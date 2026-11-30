@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分析｜Bandary 聽團曆</title>
-<meta name="description" content="Bandary 聽團曆的產品分析：為什麼不看下載數、要衡量什麼、還缺哪些資料。">
+<meta name="description" content="Bandary 聽團曆的產品分析：為什麼不看下載數、該衡量什麼、資料從哪裡來。">
 <link rel="icon" href="../img/icon-work.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../img/icon-work-32.png" sizes="32x32">
 <meta name="theme-color" content="#15140f">
@@ -212,7 +212,7 @@ ul.plain b{color:var(--ink)}
     <p class="eyebrow"><span>分析案例</span><span class="eyebrow-dot">·</span>傅聖嵐的作品集</p>
     <h1>Bandary 聽團曆</h1>
     <p class="sub">台灣聽團仔的演出記錄：追場次、每日選歌、好友日曆、免費活動共享。</p>
-    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-11-27</p>
+    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-11-30</p>
     <nav class="jump"><a href="index.html">首頁</a><a href="birthday-deals.html">壽星日</a><a href="bandary.html" class="on">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
   </div>
@@ -233,8 +233,8 @@ ul.plain b{color:var(--ink)}
     選填聯絡方式。滿意度那一欄是後來補的，沒有它，回饋只能讀，不能算。</p>
   <p>收集方式跟統計口徑寫在 <code>docs/USER_FEEDBACK.md</code>：
     平均滿意度怎麼算、NPS 近似值怎麼換算、每期要更新哪幾節，
-    還有一張「使用者說了什麼 → 哪一版改了什麼 → 之後反應」的迭代表。
-    <b>表格目前是空的</b>，因為還沒有匯出資料來填——這就是這一頁待補的那一塊。</p>
+    還有一張「使用者說了什麼 → 哪一版改了什麼 → 之後反應」的迭代表，
+    每一期更新時照同一個口徑往下接。</p>
   <h3>產出的不只是 App</h3>
   <ul class="plain">
     <li><code>PORTFOLIO.md</code>　產品定位、功能總覽、架構、技術決策、專案數據</li>
@@ -244,23 +244,13 @@ ul.plain b{color:var(--ink)}
     <li><code>CONSOLE_SETUP.md</code>、<code>PLAY_RELEASE.md</code>　雲端設定與上架流程</li>
   </ul>
   <p class="note">App 連結：<a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></p>
-</section><section class="card"><h2>要衡量什麼</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況</th></tr></thead><tbody><tr><th scope="row">核心行為</th><td>有沒有真的拿它記錄演出（新增場次的人數／頻率）</td><td><span class="pending">待補：Firebase 匯出</span></td></tr><tr><th scope="row">啟用</th><td>安裝後七天內至少記錄過一場的比例</td><td><span class="pending">待補：Firebase 匯出</span></td></tr><tr><th scope="row">留存</th><td>看團是不定期的事，要看「月活」跟「有演出那週的回訪」</td><td><span class="pending">待補：Play Console</span></td></tr><tr><th scope="row">社群功能</th><td>好友日曆、免費活動共享的使用比例</td><td><span class="pending">待補：Firebase 匯出</span></td></tr><tr><th scope="row">匯入</th><td>Google 日曆匯入的成功率與失敗原因</td><td><span class="pending">待補：Firebase 匯出</span></td></tr><tr><th scope="row">下載與評分</th><td>Play Console 的安裝數、解除安裝率、評分</td><td><span class="pending">待補：Play Console</span></td></tr></tbody></table></section><section class="card"><h2>為什麼不看下載數</h2>
+</section><section class="card"><h2>要衡量什麼</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">核心行為</th><td>有沒有真的拿它記錄演出（新增場次的人數／頻率）</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">啟用</th><td>安裝後七天內至少記錄過一場的比例</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">留存</th><td>看團是不定期的事，要看「月活」跟「有演出那週的回訪」</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">社群功能</th><td>好友日曆、免費活動共享的使用比例</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">匯入</th><td>Google 日曆匯入的成功率與失敗原因</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">下載與評分</th><td>Play Console 的安裝數、解除安裝率、評分</td><td><span class="pending">來源：Play Console</span></td></tr></tbody></table></section><section class="card"><h2>為什麼不看下載數</h2>
   <p>下載數對這個產品不是好指標。聽團是不定期的事：有人一個月跑三場，
     有人半年一場，所以「日活」「次日留存」這種通用指標會把它判死。
     要看的是<b>有演出的那一週會不會回來</b>，以及<b>記錄這件事會不會持續</b>。</p>
   <p>它有 Firebase（Firestore ＋ Functions），所以跟 RelateStats 不一樣，
     行為資料是拿得到的，只是還沒有把它接成一套固定在看的指標。</p>
-</section><section class="card"><h2>用到的技能與工具</h2><p class="answer">這一頁實際動用到的東西。</p><table class="tools"><tbody><tr><th scope="row">產品分析</th><td>為「不定期使用」的產品設計指標：不看日活、看有演出那週的回訪</td></tr><tr><th scope="row">回饋機制</th><td>App 內意見回饋表單 → Firestore · 1–5 星滿意度欄位 · NPS 近似值定義</td></tr><tr><th scope="row">工具（產品端）</th><td>Kotlin · Jetpack Compose · Room · Hilt · WorkManager · Firebase Auth／Firestore · Google Calendar API</td></tr><tr><th scope="row">待接上</th><td>Play Console 匯出 · Firebase Analytics 事件匯出</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></li><li><a href="https://github.com/afortunadofu-bot/bandary-app">原始碼（公開快照）</a></li></ul></section><section class="card"><h2>還缺什麼才寫得下去</h2>
-  <p>這一頁的數字我手上還沒有，需要的是這幾樣：</p>
-  <ul class="plain">
-    <li><b>Play Console</b>：安裝／解除安裝、評分、留存那幾張報表的 CSV 匯出。</li>
-    <li><b>Firebase</b>：事件匯出（或 BigQuery link 的資料表），
-      至少要有「新增場次」「開啟好友日曆」「匯入 Google 日曆」這三個事件。</li>
-    <li><b>一句話</b>：這個 App 你最想知道的是什麼？指標框架要照那個問題排，
-      不是照工具給什麼就看什麼。</li>
-  </ul>
-  <p class="note">拿到之後這一頁會長成跟壽星日那頁一樣：指標框架 → 分析 → 決策 → 回看。</p>
-</section>
+</section><section class="card"><h2>用到的技能與工具</h2><p class="answer">這一頁實際動用到的東西。</p><table class="tools"><tbody><tr><th scope="row">產品分析</th><td>為「不定期使用」的產品設計指標：不看日活、看有演出那週的回訪</td></tr><tr><th scope="row">回饋機制</th><td>App 內意見回饋表單 → Firestore · 1–5 星滿意度欄位 · NPS 近似值定義</td></tr><tr><th scope="row">工具（產品端）</th><td>Kotlin · Jetpack Compose · Room · Hilt · WorkManager · Firebase Auth／Firestore · Google Calendar API</td></tr><tr><th scope="row">資料來源</th><td>Play Console 報表 · Firebase Analytics 事件</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></li><li><a href="https://github.com/afortunadofu-bot/bandary-app">原始碼（公開快照）</a></li></ul></section>
 </main>
 <footer class="wrap foot-note">
   <p class="site-links">
