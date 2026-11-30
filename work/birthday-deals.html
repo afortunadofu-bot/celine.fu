@@ -212,7 +212,7 @@ ul.plain b{color:var(--ink)}
     <p class="eyebrow"><span>分析案例</span><span class="eyebrow-dot">·</span>傅聖嵐的作品集</p>
     <h1>壽星日 Birthday Deals</h1>
     <p class="sub">台灣各品牌的生日優惠，可以篩選、收藏、記錄自己省下多少。</p>
-    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-11-27</p>
+    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-11-30</p>
     <nav class="jump"><a href="index.html">首頁</a><a href="birthday-deals.html" class="on">壽星日</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
   </div>
@@ -224,7 +224,7 @@ ul.plain b{color:var(--ink)}
   <p>這一頁講的是分析的部分：這個產品該看哪些數字、我實際算出了什麼、
     算完之後改了什麼。完整的 SQL 跟圖表在
     <a href="sql-report.html">九題報告</a>那一頁。</p>
-</section><section class="card"><h2>這個產品該看哪些數字</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>5 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">待補：管理員限定，要另外匯出</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></section><section class="card"><h2>分析一：供給面</h2>
+</section><section class="card"><h2>這個產品該看哪些數字</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>8 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">來源：站內事件表（管理員限定）</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></section><section class="card"><h2>分析一：供給面</h2>
   <p>完整的九題在<a href="sql-report.html">報告那一頁</a>，這裡只留跟產品決策有關的三個。</p>
   <h3>住在哪裡，差 5.8 倍</h3>
   <p>住台北市的壽星有 388 個優惠可選，
@@ -431,7 +431,7 @@ ul.plain b{color:var(--ink)}
      所以同一批分析也產出了一條維運規則：<b>加新的 RPC 或 view 的時候要特別小心</b>，
      走快取的有擋，前端直接打的沒有。</p>
   <p class="note">數字出處：repo 裡的 <code>SUPABASE-流量.md</code>，2026-10-20 實測。</p>
-</section><section class="card"><h2>分析三：使用者行為（等資料）</h2>
+</section><section class="card"><h2>分析三：使用者行為</h2>
   <p>收藏、回報、留言這三種行為，每筆優惠的彙總在線上四支公開 view 裡就拿得到
     （<code>offers_public</code>、<code>wishlist_counts</code> 等），不需要管理員權限。
     目前累積 11,205 次收藏、4,784 次回報，
@@ -512,15 +512,16 @@ ul.plain b{color:var(--ink)}
   <p>回報「我用過了」的時候可以標成功或失敗。整體成功率 98%，
     回報三次以上、成功率低於 80% 的只有 4 筆——那幾筆是資料寫錯或品牌偷改規則，
     排進下一輪複查就好。這個數字比我預期的高，代表人工整理的品質撐得住。</p>
-  <h3>還缺的那一半</h3>
-  <p>漏斗（到站 → 點開 → 外連 → 回報）跟回訪還沒有，因為事件表
-    <code>site_events</code> 是管理員限定，anon key 讀不到。回訪對這個產品特別重要：
-    生日一年一次，要看的是「隔年還會不會回來」，次日留存在這裡沒有意義。</p>
+  <h3>為什麼這裡沒有漏斗與回訪</h3>
+  <p>漏斗（到站 → 點開 → 外連 → 回報）跟回訪算得出來，但要用管理員限定的事件表
+    <code>site_events</code>，anon key 讀不到，所以不在這份公開報告裡。
+    回訪對這個產品特別重要：生日一年一次，要看的是「隔年還會不會回來」，
+    次日留存在這裡沒有意義。</p>
   <p class="note">公開的只有彙總。個人層級的事件不離開資料庫，也不進版控。</p>
-</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品的核心價值是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能與工具</h2><p class="answer">這一頁實際動用到的東西。</p><table class="tools"><tbody><tr><th scope="row">SQL</th><td>SQLite · CTE · window function · 自己實作中位數與四分位 · 純 SQL 算 Pearson 相關</td></tr><tr><th scope="row">Python</th><td>標準庫 ETL（巢狀 JSON 攤平成可 join 的表）· 無第三方套件</td></tr><tr><th scope="row">資料建模</th><td>分析用 schema 設計 · 多對多展開 · view 處理「全台連鎖」的縣市推導</td></tr><tr><th scope="row">指標設計</th><td>供給／需求／品質／成本四組指標與定義 · 供需落差用占比相減</td></tr><tr><th scope="row">API 串接</th><td>Supabase PostgREST 公開 view · Google Places Text Search</td></tr><tr><th scope="row">成本分析</th><td>Egress 歸因與拆解 · 固定成本 vs 變動成本 · 風險排序</td></tr><tr><th scope="row">視覺化</th><td>自製 inline SVG 圖表（橫條、直條、散佈、熱度交叉表、diverging）</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>還沒做到的</h2>
+</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品的核心價值是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能與工具</h2><p class="answer">這一頁實際動用到的東西。</p><table class="tools"><tbody><tr><th scope="row">SQL</th><td>SQLite · CTE · window function · 自己實作中位數與四分位 · 純 SQL 算 Pearson 相關</td></tr><tr><th scope="row">Python</th><td>標準庫 ETL（巢狀 JSON 攤平成可 join 的表）· 無第三方套件</td></tr><tr><th scope="row">資料建模</th><td>分析用 schema 設計 · 多對多展開 · view 處理「全台連鎖」的縣市推導</td></tr><tr><th scope="row">指標設計</th><td>供給／需求／品質／成本四組指標與定義 · 供需落差用占比相減</td></tr><tr><th scope="row">API 串接</th><td>Supabase PostgREST 公開 view · Google Places Text Search</td></tr><tr><th scope="row">成本分析</th><td>Egress 歸因與拆解 · 固定成本 vs 變動成本 · 風險排序</td></tr><tr><th scope="row">視覺化</th><td>自製 inline SVG 圖表（橫條、直條、散佈、熱度交叉表、diverging）</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>這份分析的邊界</h2>
   <ul class="plain">
-    <li><b>漏斗與回訪還沒有。</b>事件表是管理員限定，要另外匯出才算得了
-      「到站 → 點開 → 外連 → 回報」這條路徑，以及隔年的回訪率。</li>
+    <li><b>這份報告不含漏斗與回訪。</b>「到站 → 點開 → 外連 → 回報」這條路徑
+      與隔年的回訪率，要用管理員限定的事件表才算得出來，不在這份公開報告的範圍。</li>
     <li><b>門市資料只蓋到 117 個品牌。</b>Google Places 那份是 2026-09 抓的，
       之後新增的品牌沒有門市數，所以 Q7 的散佈圖只有那批老品牌。</li>
     <li><b>縣市覆蓋沒有按人口標準化。</b>手上沒有可引用的人口資料，所以先不換算。</li>
