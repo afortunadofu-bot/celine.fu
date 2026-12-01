@@ -42,6 +42,7 @@ body{
   font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
   -webkit-font-smoothing:antialiased;
 }
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
 .wrap{max-width:880px; margin:0 auto; padding:0 16px}
 .top{padding:34px 0 8px; position:relative}
 .brand{
@@ -197,6 +198,38 @@ ul.plain b{color:var(--ink)}
 .foot-note{color:var(--muted); font-size:12px; padding-bottom:40px}
 .foot-note a{color:var(--ink-2)}
 .site-links{margin:0 0 6px; font-size:13px}
+@media (max-width:760px){
+  /* 圖表縮到 0.41 倍時裡面的字只剩 4.5px，改成維持原寬、讓卡片自己左右捲 */
+  .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart{min-width:720px}
+  .chart-hint{display:block}
+  /* 12px 的中文在手機上太小 */
+  table{font-size:13px}
+  code,.pending,.case-status,.stat-label,.stat-sub,.note,.answer,
+  thead th,.qno,.pill,.tl-ver,.foot,.foot-note,summary code{font-size:12.5px}
+  /* 內文與清單裡的連結在手機上只有 17px 高，點不準 */
+  ul.links a,.card p a,.foot a,.foot-note a,.brand{display:inline-block;padding:7px 0}
+  ul.links li{margin:0}
+  /* 點得到 */
+  .jump a{display:inline-block;padding:10px 0}
+  .card a{text-underline-offset:3px}
+  /* 手機上不要再 nowrap，撐爆版面比換行難看 */
+  thead th, table.metrics tbody th, table.metrics td:last-child,
+  table.tools tbody th{white-space:normal}
+  table.tools tbody th{width:auto; padding-right:12px}
+  table{table-layout:fixed}
+  /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
+  table th, table td{overflow-wrap:break-word}
+  table.metrics th:first-child, table.metrics td:first-child{width:30%}
+  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
+  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
+  .pending{white-space:normal; display:inline; border:0; padding:0;
+    border-radius:0}
+  /* 數字密集的寬表格橫向捲動，不要去推整頁 */
+  table.data, table.matrix{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+}
 @media (max-width:620px){
   .card{padding:20px 16px 16px}
   .top h1{font-size:25px}
@@ -212,7 +245,7 @@ ul.plain b{color:var(--ink)}
     <p class="eyebrow"><span>分析案例</span><span class="eyebrow-dot">·</span>傅聖嵐的作品集</p>
     <h1>壽星日 Birthday Deals</h1>
     <p class="sub">台灣各品牌的生日優惠，可以篩選、收藏、記錄自己省下多少。</p>
-    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-11-30</p>
+    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-12-01</p>
     <nav class="jump"><a href="index.html">首頁</a><a href="birthday-deals.html" class="on">壽星日</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
   </div>
@@ -224,7 +257,7 @@ ul.plain b{color:var(--ink)}
   <p>這一頁講的是分析的部分：這個產品該看哪些數字、我實際算出了什麼、
     算完之後改了什麼。完整的 SQL 跟圖表在
     <a href="sql-report.html">九題報告</a>那一頁。</p>
-</section><section class="card"><h2>這個產品該看哪些數字</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>8 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">來源：站內事件表（管理員限定）</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></section><section class="card"><h2>分析一：供給面</h2>
+</section><section class="card"><h2>這個產品該看哪些數字</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>9 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">來源：站內事件表（管理員限定）</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></section><section class="card"><h2>分析一：供給面</h2>
   <p>完整的九題在<a href="sql-report.html">報告那一頁</a>，這裡只留跟產品決策有關的三個。</p>
   <h3>住在哪裡，差 5.8 倍</h3>
   <p>住台北市的壽星有 388 個優惠可選，
