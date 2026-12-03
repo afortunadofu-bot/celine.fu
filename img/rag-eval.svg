@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans TC',sans-serif">
+  <rect width="600" height="380" fill="#faf9f6"/>
+  <text x="32" y="46" font-size="20" font-weight="700" fill="#15140f">檢索方法比較｜hit@5</text>
+  <text x="32" y="72" font-size="14" fill="#8a867c">588 筆優惠 · 30 題評估集 · 前 5 筆有沒有命中</text>
+  <g font-size="15" fill="#15140f">
+    <text x="32" y="133">關鍵字 BM25</text>
+    <text x="32" y="193">混合 RRF</text>
+    <text x="32" y="253">向量 MiniLM</text>
+    <text x="32" y="313">向量 mpnet（較大）</text>
+  </g>
+  <g>
+    <rect x="200" y="113" width="372" height="28" fill="#e6e3da"/>
+    <rect x="200" y="113" width="346" height="28" fill="#8a5a2b"/>
+    <rect x="200" y="173" width="372" height="28" fill="#e6e3da"/>
+    <rect x="200" y="173" width="346" height="28" fill="#8a5a2b"/>
+    <rect x="200" y="233" width="372" height="28" fill="#e6e3da"/>
+    <rect x="200" y="233" width="298" height="28" fill="#b8a48c"/>
+    <rect x="200" y="293" width="372" height="28" fill="#e6e3da"/>
+    <rect x="200" y="293" width="260" height="28" fill="#b8a48c"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#ffffff">
+    <text x="534" y="133" text-anchor="end">93%</text>
+    <text x="534" y="193" text-anchor="end">93%</text>
+    <text x="486" y="253" text-anchor="end">80%</text>
+    <text x="448" y="313" text-anchor="end">70%</text>
+  </g>
+  <text x="32" y="356" font-size="13" fill="#8a867c">較大的向量模型反而較差，所以保留小模型</text>
+</svg>
