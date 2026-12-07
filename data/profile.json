@@ -1282,6 +1282,7 @@
   {
    "id": "s-birthday",
    "org": "studio",
+   "period": "2026.07 —",
    "caps": [
     "product",
     "data"
@@ -1484,6 +1485,7 @@
   {
    "id": "s-apps",
    "org": "studio",
+   "period": "2026.05 —",
    "caps": [
     "product"
    ],
@@ -1545,6 +1547,7 @@
   {
    "id": "s-venues",
    "org": "studio",
+   "period": "2026.09 — 2026.11",
    "caps": [
     "data"
    ],
@@ -1720,6 +1723,7 @@
   {
    "id": "s-rag",
    "org": "studio",
+   "period": "2026.12",
    "caps": [
     "data",
     "product"
@@ -1883,6 +1887,7 @@
   {
    "id": "s-ml",
    "org": "studio",
+   "period": "2026.11",
    "caps": [
     "data"
    ],
@@ -1936,6 +1941,7 @@
   {
    "id": "s-billing",
    "org": "studio",
+   "period": "2026.11",
    "caps": [
     "cash",
     "risk"
