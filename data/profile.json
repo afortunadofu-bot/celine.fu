@@ -616,24 +616,24 @@
     "delivery"
    ],
    "title": {
-    "zh": "接手十多類機電材料送審，照審查意見重做比較表",
-    "en": "Public-works material submittals, rebuilt around the reviewer's comments"
+    "zh": "兩個案場的材料送審：統一範本，再做成自動產出",
+    "en": "Material submittals for two sites: one template, then generated automatically"
    },
    "result": {
-    "zh": "另負責台電大樓停車場系統的材料設備送審。",
-    "en": "Also handle material submittals for a Taipower building parking system."
+    "zh": "桃園案 19 本送審，到 12 月 7 日已核定 9 本。",
+    "en": "Taoyuan project: 9 of 19 submittals approved as of 7 December."
    },
    "s": {
-    "zh": "2026 年 7 月接手桃園市一件公共工程的機電材料送審，涵蓋十多類材料，其中幾本已被退件。",
-    "en": "Took over the MEP material submittals for a Taoyuan public-works project in July 2026: a dozen-plus material categories, several already returned for revision."
+    "zh": "兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。",
+    "en": "I write the material submittals for two sites: 19 for a Taoyuan public-works project, 1 for a Taipower building parking system."
    },
    "a": {
-    "zh": "把監造的審查意見逐條對回規範，重製規範比較表，並建立送審管制總表追蹤每一本的狀態。",
-    "en": "Mapped each of the supervising architect's comments back to its clause, rebuilt the comparison tables, and set up a master control sheet tracking every submittal."
+    "zh": "甲方一直退件又不講清楚原因，廠商資料格式也各不相同。我做了一套統一範本，再寫成自動產出。",
+    "en": "The client kept returning submittals without saying why, and every vendor used a different format. I built one template and then automated it."
    },
    "r": {
-    "zh": "發電機設備（9 月）、消防設備（10 月）陸續取得區公所核定；先前退件的管材、消防兩本重製後於 10 月核定。",
-    "en": "Generator equipment (September) and fire-protection equipment (October) approved by the district office; the two previously returned submittals (piping, fire protection) were approved in October after the rebuild."
+    "zh": "範本統一、改成自動產出之後，送審快很多。桃園案到 12 月 7 日已核定 9 本。",
+    "en": "Once the template and generator were in place, submittals moved much faster: 9 of the Taoyuan set approved by 7 December."
    },
    "featured": 4,
    "kicker": {
@@ -641,25 +641,25 @@
     "en": "Public sector · JustXtar"
    },
    "big": {
-    "v": "2 本",
-    "zh": "退件送審本重製後核定",
-    "en": "returned submittals approved after rebuild"
+    "v": "9 本",
+    "zh": "桃園案已核定（共 19 本）",
+    "en": "approved on the Taoyuan project (of 19)"
    },
    "stats": [
     {
-     "v": "10+",
-     "zh": "類機電材料",
-     "en": "material categories"
-    },
-    {
-     "v": "2",
-     "zh": "本退件本重製後核定",
-     "en": "returned submittals approved"
+     "v": "19",
+     "zh": "本桃園案送審",
+     "en": "Taoyuan submittals"
     },
     {
      "v": "1",
-     "zh": "張送審管制總表",
-     "en": "master control sheet"
+     "zh": "本台電大樓停車場系統送審",
+     "en": "Taipower parking-system submittal"
+    },
+    {
+     "v": "1",
+     "zh": "套統一範本，自動產出",
+     "en": "template, generated automatically"
     }
    ],
    "chain": [
@@ -669,8 +669,8 @@
       "en": "Context"
      },
      "v": {
-      "zh": "桃園市一件公共工程的機電材料送審，十多類材料，2026 年 7 月由我接手。",
-      "en": "MEP material submittals for a Taoyuan public-works project, a dozen-plus categories, which I took over in July 2026."
+      "zh": "兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。桃園案是 2026 年 7 月接手的。",
+      "en": "I write the material submittals for two sites: 19 for a Taoyuan public-works project and 1 for a Taipower building parking system. I took over the Taoyuan set in July 2026."
      }
     },
     {
@@ -679,8 +679,8 @@
       "en": "Problem"
      },
      "v": {
-      "zh": "每退一次就改一次，改完再送、再退。沒有人去問「到底是哪一條不過」，也沒有一張表看得到每本送到哪裡。",
-      "en": "Each rejection produced an edit, another submission, another rejection. Nobody had asked which clause was failing, and no single sheet showed where each submittal stood."
+      "zh": "一開始甲方一直退件，但不講清楚哪裡不行，每次退回來的理由都不一樣。原本也沒有範本，各家廠商送來的資料格式都不同，每一本都要從頭整理。",
+      "en": "At first the client kept returning submittals without saying what was wrong, with a different reason each time. There was no template either, so every vendor's material came in a different format and each book had to be rebuilt from scratch."
      }
     },
     {
@@ -689,8 +689,8 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "把退件意見逐條對回規範條文，發現規格本身沒問題，卡在比較表的排法：審查委員沒辦法一眼對上規範與型錄。",
-      "en": "Mapping every comment back to its spec clause showed the issue was not the specification but the comparison table: the reviewer could not line up the spec against the catalogue at a glance. A document-structure problem, not a product problem."
+      "zh": "退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。",
+      "en": "Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out."
      }
     },
     {
@@ -699,8 +699,8 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "重做規範比較文件，每一條規範、投標型錄、送審型號三欄並排對齊；送之前先跟審查單位當面對過，確定雙方理解一樣。",
-      "en": "Rebuilt the comparison package so spec clause, tendered catalogue and submitted model sat in three aligned columns; reopened the line to the reviewing committee to confirm understanding before resubmitting."
+      "zh": "做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。",
+      "en": "One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter."
      }
     },
     {
@@ -709,16 +709,16 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "發電機設備 9 月、消防設備 10 月取得區公所核定；先前退件的管材、消防兩本重製後也在 10 月核定。",
-      "en": "Generator equipment approved in September and fire-protection equipment in October; the two previously returned submittals were approved in October after the rebuild."
+      "zh": "範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。",
+      "en": "With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December."
      }
     }
    ],
    "skills": [
-    "投標文件撰寫 (RFP)",
-    "法規遵循",
     "公部門標案",
     "技術文件審查",
+    "法規遵循",
+    "自動化流程",
     "政府機關溝通"
    ],
    "images": [
@@ -730,16 +730,16 @@
    ],
    "tools": [
     {
-     "k": "投標文件",
-     "v": "照評選項目逐條對應，缺漏的先列成待補清單再去補"
+     "k": "統一範本",
+     "v": "規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份"
     },
     {
-     "k": "法規",
-     "v": "對照招標文件與相關規範，把硬性資格與技術規格整理成檢核表"
+     "k": "自動產出",
+     "v": "放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書"
     },
     {
-     "k": "技術文件審查",
-     "v": "廠商送來的規格與型錄逐項比對規範，不符的退回重送"
+     "k": "退件清單",
+     "v": "每次的退件意見逐條記下、對回規範條文，送出前先自己檢查"
     },
     {
      "k": "公部門溝通",
@@ -1424,8 +1424,8 @@
     "en": "Birthday Deals"
    },
    "result": {
-    "zh": "線上營運中，已累積 11,205 次收藏、4,784 次使用回報。",
-    "en": "Live, with 11,205 saves and 4,784 usage reports."
+    "zh": "線上營運中，累計超過 30 萬次瀏覽、14.9 萬個裝置來看過。",
+    "en": "Live, with over 300,000 page views from 149,000 devices."
    },
    "s": {
     "zh": "生日優惠散在各品牌的公告與部落格懶人包裡，而且常常過期。",
@@ -1436,8 +1436,8 @@
     "en": "Solo: product, front and back end, data curation and analysis — 154 versions, 92 regression tests."
    },
    "r": {
-    "zh": "581 筆優惠在線，兌換成功率 98%。",
-    "en": "581 offers live, 98% redemption success rate."
+    "zh": "超過 30 萬次瀏覽；581 筆優惠在線，兌換成功率 98%。",
+    "en": "300,000+ page views; 581 offers live with a 98% redemption success rate."
    },
    "link": "work/birthday-deals.html",
    "featured": 5,
@@ -1446,12 +1446,18 @@
     "en": "Own product · Small Data Lab"
    },
    "big": {
-    "v": "581",
-    "zh": "筆優惠在線上營運",
-    "en": "offers live",
-    "live": "offers"
+    "v": "303,895",
+    "zh": "次瀏覽（累計，即時更新）",
+    "en": "page views (live)",
+    "live": "pageviews"
    },
    "stats": [
+    {
+     "v": "149,337",
+     "zh": "個不重複裝置來看過",
+     "en": "unique devices",
+     "live": "visitors"
+    },
     {
      "v": "11,205",
      "zh": "次使用者收藏",
@@ -1463,12 +1469,6 @@
      "zh": "次使用回報",
      "en": "usage reports",
      "live": "reports"
-    },
-    {
-     "v": "98%",
-     "zh": "兌換成功率",
-     "en": "redemption success",
-     "live": "success_rate"
     }
    ],
    "images": [
@@ -1540,8 +1540,8 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
-      "en": "11,205 saves, 4,784 usage reports, 98% redemption success, all on free tiers, with daily usage cut 25% after one quota overrun."
+      "zh": "累計超過 30 萬次瀏覽、14.9 萬個裝置來看過；11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
+      "en": "300,000+ page views from 149,000 devices; 11,205 saves, 4,784 usage reports, 98% redemption success. All on free tiers; after one bandwidth overrun I cut daily usage by 25%."
      }
     }
    ],
