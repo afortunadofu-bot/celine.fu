@@ -30,8 +30,8 @@
    "zh": "同時管理的專案",
    "en": "concurrent projects",
    "note": {
-    "zh": "總額 9,000 萬元",
-    "en": "NT$90M aggregate"
+    "zh": "合計約 9,000 萬元，占公司 2026 年業績六成",
+    "en": "about NT$90M, 60% of 2026 company revenue"
    }
   },
   {
@@ -57,8 +57,8 @@
    "zh": "個自己上架的產品",
    "en": "shipped products",
    "note": {
-    "zh": "外加五份資料分析專題",
-    "en": "plus five analysis case studies"
+    "zh": "另外寫了八份分析筆記",
+    "en": "plus eight analysis notes"
    }
   }
  ],
@@ -116,8 +116,8 @@
    "period": "2025.11 —",
    "current": true,
    "note": {
-    "zh": "客戶包含台電、桃園市政府、台泥、伊甸基金會",
-    "en": "Clients incl. Taipower, Taoyuan City Government, Taiwan Cement, Eden Foundation"
+    "zh": "軟體新創轉做機電整合；客戶包含台電、桃園市政府、台泥、伊甸基金會",
+    "en": "Software start-up moving into MEP integration; clients incl. Taipower, Taoyuan City Government, Taiwan Cement, Eden Foundation"
    },
    "url": "https://www.justxtar.com/"
   },
@@ -189,32 +189,33 @@
     "risk"
    ],
    "title": {
-    "zh": "20 件專案、9,000 萬元的組合管理",
-    "en": "A 20-project, NT$90M portfolio"
+    "zh": "軟體公司轉做機電工程：第一件、也是最大的機電案由我負責",
+    "en": "A software company moves into MEP engineering: I ran its first and largest MEP project"
    },
    "result": {
-    "zh": "兩件 4,000 萬元案從開案跟到兩年交付結束。",
-    "en": "Two NT$40M programs held from kickoff through a two-year delivery cycle."
+    "zh": "2026 年公司業績約 1.4 億元，其中約 9,000 萬元是我負責的案子，大約六成。",
+    "en": "Of the company's roughly NT$140M revenue in 2026, about NT$90M, around 60%, came from projects I ran."
    },
    "s": {
-    "zh": "同時在跑 20 件以上的案子：智慧建築、智慧工廠、硬體採購、公部門物聯網。每案 5 到 20 家下包商，還有公家審查單位。",
-    "en": "A rolling portfolio of 20+ concurrent projects — smart buildings, smart factories, hardware procurement, public-sector IoT — each with 5–20 subcontractors and government reviewers."
+    "zh": "公司原本只做軟體，開始轉做智慧建築、智慧工廠這類機電整合案。第一件機電案，也是金額最大的一件，交給我。",
+    "en": "The company had only ever built software and was moving into smart-building and smart-factory MEP work. Its first MEP project, also its largest, was handed to me."
    },
    "a": {
-    "zh": "每案的業主、下包、審查單位由我自己對口，跨案的風險和相依關係集中追。",
-    "en": "Own stakeholder management per project; track cross-project risks and dependencies centrally."
+    "zh": "這件案子的業務、採購發包、專案管理、成本控管、財務規劃，到工程文件，都由我負責；同時手上還有 20 件以上其他案子。",
+    "en": "On that project I handled sales, procurement, project management, cost control, financial planning and the engineering paperwork, while running 20+ other projects in parallel."
    },
    "r": {
-    "zh": "單案規模從 30 萬到 4,000 萬，兩件最大的從開案帶到交付結束。",
-    "en": "Project size NT$300K–40M; the two largest owned end to end."
+    "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元。兩件 4,000 萬元的案子從開案跟到交付。",
+    "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M. Two NT$40M projects held from kickoff to delivery."
    },
    "skills": [
     "專案管理",
+    "採購發包",
+    "專案成本控管",
+    "財務模型",
     "風險管理",
     "利害關係人管理",
-    "跨部門協作",
-    "系統整合",
-    "時程管控"
+    "系統整合"
    ],
    "images": [
     {
@@ -225,29 +226,29 @@
    ],
    "featured": 1,
    "kicker": {
-    "zh": "專案組合管理 · 集星資通",
-    "en": "Portfolio delivery · JustXtar"
+    "zh": "企業轉型 · 集星資通",
+    "en": "Business transition · JustXtar"
    },
    "big": {
     "v": "9,000 萬",
-    "zh": "同時在跑的專案組合總額",
-    "en": "concurrent portfolio value"
+    "zh": "我負責的案子，約占公司 2026 年業績六成",
+    "en": "from my projects, about 60% of 2026 company revenue"
    },
    "stats": [
     {
+     "v": "1.4 億",
+     "zh": "公司 2026 年業績（約）",
+     "en": "company revenue in 2026 (approx.)"
+    },
+    {
+     "v": "6",
+     "zh": "個角色一人做：業務、採購、專案、成本、財務、工程文件",
+     "en": "roles in one: sales, procurement, PM, cost, finance, engineering docs"
+    },
+    {
      "v": "20+",
-     "zh": "件專案同時進行",
-     "en": "concurrent projects"
-    },
-    {
-     "v": "5–20",
-     "zh": "家下包／每案",
-     "en": "subcontractors per project"
-    },
-    {
-     "v": "2",
-     "zh": "件 4,000 萬案從開案帶到交付",
-     "en": "NT$40M programs end to end"
+     "zh": "件案子同時在跑",
+     "en": "projects running at once"
     }
    ],
    "chain": [
@@ -257,38 +258,38 @@
       "en": "Context"
      },
      "v": {
-      "zh": "智慧建築、智慧工廠、硬體採購、公部門物聯網，四種性質不同的案子同時在跑，單案從 30 萬到 4,000 萬都有。",
-      "en": "Smart buildings, smart factories, hardware procurement and public-sector IoT running in parallel, from NT$300K to NT$40M each."
+      "zh": "集星資通原本是做軟體的新創，後來開始轉做智慧建築、智慧工廠、公部門物聯網這類機電整合案。軟體案跟機電案是兩種生意：機電案要發包給下包、要送審、要跟著工程進度請款，公司以前都沒做過。",
+      "en": "JustXtar started as a software company and began moving into MEP systems integration: smart buildings, smart factories, public-sector IoT. MEP work is a different business: subcontracting, submittals, progress billing. The company had never done any of it."
      }
     },
     {
      "k": {
-      "zh": "問題",
+      "zh": "我負責什麼",
+      "en": "My role"
+     },
+     "v": {
+      "zh": "公司第一件機電案，也是最大的一件，由我負責。業務、採購發包、專案管理、成本控管、財務規劃、工程文件，都是我在做。後來接的案子越來越多，同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。",
+      "en": "The company's first MEP project, also its largest, was mine: sales, procurement, project management, cost control, financial planning and engineering paperwork. More projects followed; at any time 20+ were running, from NT$300K to NT$40M each."
+     }
+    },
+    {
+     "k": {
+      "zh": "難在哪",
       "en": "Problem"
      },
      "v": {
-      "zh": "每案 5 到 20 家下包，加上公家審查單位。難的是二十件案子的風險跟相依關係散在各自的進度表裡，沒有人看得到全部。",
-      "en": "Each project carries 5–20 subcontractors plus government reviewers. The hard part is not any one project; it is that risk and dependency live in twenty separate schedules with no shared view."
+      "zh": "每案 5 到 20 家下包，加上公家審查單位。二十件案子的風險跟相依關係散在各自的進度表裡，沒有人看得到全部。",
+      "en": "Each project had 5 to 20 subcontractors plus government reviewers. The risks and dependencies across twenty projects sat in separate schedules, and nobody could see all of them."
      }
     },
     {
      "k": {
-      "zh": "怎麼分析",
-      "en": "Analysis"
+      "zh": "怎麼管",
+      "en": "Approach"
      },
      "v": {
-      "zh": "把每一案拆成「我方可控」與「他方決定」兩類節點。可控的自己排，他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，要盯的就是這些。",
-      "en": "Split every project into nodes we control and nodes others decide. We schedule the former; the latter (approvals, award decisions, vendor lead times) become tracked risk points. Across twenty projects they collapse to about a dozen — that is the real watchlist."
-     }
-    },
-    {
-     "k": {
-      "zh": "解法",
-      "en": "Solution"
-     },
-     "v": {
-      "zh": "每案的業主、下包、審查單位由我自己對口，跨案的風險和相依關係集中追；系統整合的案子先把架構圖定下來，介面責任才切得清楚。",
-      "en": "Stakeholder management per project, with cross-project risks and dependencies tracked centrally; for integration work the architecture is fixed first, so interface ownership is unambiguous."
+      "zh": "把每一案拆成「我方可控」和「他方決定」兩類節點。可控的自己排；他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，盯住這些就好。",
+      "en": "I split every project into nodes we control and nodes others decide. The first I scheduled myself; the second (approvals, client awards, vendor lead times) went onto one risk list. Across twenty projects that came to a dozen or so items to watch."
      }
     },
     {
@@ -297,27 +298,31 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "兩件 4,000 萬元的案子從開案跟到兩年交付結束。",
-      "en": "Two NT$40M programs held from kickoff through a two-year delivery cycle."
+      "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元，大約六成。兩件 4,000 萬元的案子從開案跟到交付。",
+      "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. Two NT$40M projects held from kickoff to delivery."
      }
     }
    ],
    "tools": [
     {
-     "k": "專案組合追蹤",
-     "v": "20+ 案同時在跑，每案拆成「我方可控」與「他方決定」兩類節點，他方決定的集中成一張風險清單"
+     "k": "業務",
+     "v": "第一件機電案跟業主的往來由我對口"
     },
     {
-     "k": "利害關係人",
-     "v": "每案 5–20 家下包加上公家審查單位，各自的窗口、送件期限與決策點分開管"
+     "k": "採購發包",
+     "v": "下包報價逐項比對、議價、整併成執行合約"
     },
     {
-     "k": "系統整合",
-     "v": "智慧建築與智慧工廠的案子先定架構圖，介面責任照圖切，驗收才有依據"
+     "k": "專案管理",
+     "v": "20 件以上同時在跑，每案拆成「我方可控」和「他方決定」，他方決定的集中成一張風險清單"
     },
     {
-     "k": "交付",
-     "v": "兩件 4,000 萬元的案子從開案跟到兩年後交付結束"
+     "k": "成本與財務",
+     "v": "已發包／已計價／已收款逐月對照，請款與現金流預估"
+    },
+    {
+     "k": "工程文件",
+     "v": "材料送審、規範比較表、送審書"
     }
    ],
    "figures": [
@@ -760,8 +765,8 @@
     "en": "The company's first portfolio-wide control layer"
    },
    "result": {
-    "zh": "內部期限固定提前契約里程碑一週。",
-    "en": "Internal deadlines held one week ahead of contractual milestones."
+    "zh": "所有案子的錢和進度第一次放進同一張表，內部期限固定比合約早一週。",
+    "en": "Every project's money and schedule in one sheet for the first time; internal deadlines set a week ahead of the contract."
    },
    "s": {
     "zh": "原本沒有一張表看得到所有案子的金流和排程，進度只在每週開會時口頭講。",
@@ -782,7 +787,7 @@
    },
    "big": {
     "v": "提前一週",
-    "zh": "內部期限對契約里程碑",
+    "zh": "內部期限比合約里程碑早",
     "en": "internal deadlines vs. contract milestones"
    },
    "stats": [
@@ -916,24 +921,24 @@
     "product"
    ],
    "title": {
-    "zh": "從 0 建到 10+ 投資人 pipeline",
-    "en": "Built a 10+ investor pipeline from zero"
+    "zh": "量化交易新創募資：從零建立 10 位以上的投資人名單",
+    "en": "Fundraising for a quant-trading start-up: an investor list built from zero"
    },
    "result": {
     "zh": "所有募資進度都記在同一份名單上。",
     "en": "A single source of truth for all fundraising."
    },
    "s": {
-    "zh": "0 個投資人會議、沒有 GTM、沒有任何對外材料。",
-    "en": "Zero investor meetings, no GTM, no materials."
+    "zh": "公司還沒開過任何投資人會議，也沒有市場策略和任何對外材料。",
+    "en": "No investor meetings yet, no go-to-market plan, no external material at all."
    },
    "a": {
-    "zh": "把 GTM 拆成三個工作軌道；撰寫 37 頁白皮書與 Pitch Deck（Sharpe、最大回撤、相對基準的 alpha），對象是 LP。",
-    "en": "Decomposed GTM into three workstreams; authored a 37-page white paper and pitch deck (Sharpe, max drawdown, alpha vs. benchmark) for LP audiences."
+    "zh": "把上市策略拆成三條線分頭推；寫了 37 頁白皮書和募資簡報，用投資人看得懂的指標（Sharpe、最大回撤、超額報酬）說明績效。",
+    "en": "Split go-to-market into three tracks; wrote a 37-page white paper and pitch deck that explain performance in investor terms (Sharpe, max drawdown, excess return)."
    },
    "r": {
-    "zh": "從零建立 10+ 投資人 pipeline。",
-    "en": "10+ investor pipeline built from zero."
+    "zh": "從零建立 10 位以上的潛在投資人名單。",
+    "en": "Built a list of 10+ prospective investors from zero."
    },
    "featured": 8,
    "kicker": {
@@ -942,8 +947,8 @@
    },
    "big": {
     "v": "0 → 10+",
-    "zh": "投資人 pipeline",
-    "en": "investor pipeline"
+    "zh": "位潛在投資人",
+    "en": "prospective investors"
    },
    "stats": [
     {
@@ -1218,8 +1223,8 @@
     "product"
    ],
    "title": {
-    "zh": "投資人 CRM",
-    "en": "A structured investor CRM"
+    "zh": "投資人追蹤表：先追誰有依據",
+    "en": "An investor tracker that says who to chase first"
    },
    "result": {
     "zh": "10+ 潛在投資人依資料排優先順序，不靠印象。",
@@ -1230,8 +1235,8 @@
     "en": "Fundraising status lived in conversations and memory."
    },
    "a": {
-    "zh": "設計 3 個 pipeline 階段與轉換機率分數。",
-    "en": "Three pipeline stages and conversion probability scores."
+    "zh": "把洽談分成 3 個階段，每位投資人給一個成交機率分數。",
+    "en": "Three stages of conversation, and a likelihood score for each investor."
    },
    "r": {
     "zh": "排序有依據，異議也能回頭統計。",
@@ -1251,8 +1256,8 @@
     "risk"
    ],
    "title": {
-    "zh": "跨六個司法管轄區的設點決策摘要",
-    "en": "A cross-jurisdiction decision brief"
+    "zh": "亞洲分公司設在哪：六個地區的法規與成本比較",
+    "en": "Where to set up in Asia: six jurisdictions compared"
    },
    "result": {
     "zh": "董事會用它決定設點地點與成本結構。",
@@ -1263,8 +1268,8 @@
     "en": "Go/no-go on a Web3 Asia subsidiary: 20+ documents, 6 jurisdictions, 3 languages, 4 formats."
    },
    "a": {
-    "zh": "拆成四層、標出 8 個差異點，三週內寫成 12 頁。",
-    "en": "Four-layer decomposition plus eight variance flags, condensed into 12 pages in three weeks."
+    "zh": "把文件拆成四層、標出 8 個關鍵差異，三週內寫成 12 頁摘要。",
+    "en": "Broke the material into four layers, flagged eight key differences, and wrote a 12-page brief in three weeks."
    },
    "r": {
     "zh": "12 頁摘要直接進董事會。",
@@ -1284,8 +1289,8 @@
     "data"
    ],
    "title": {
-    "zh": "非結構化資料的 Python pipeline",
-    "en": "Python pipelines for unstructured sources"
+    "zh": "用 Python 整理散在各處的投資資料",
+    "en": "Python to tidy scattered investment data"
    },
    "result": {
     "zh": "每案 5 份以上散在 PDF、網頁、報表裡的資料，整理成可以互相比較的數字。",
@@ -1684,20 +1689,20 @@
     "data"
    ],
    "title": {
-    "zh": "21,209 家店的座標，自動長出商圈",
-    "en": "Clustering 21,209 stores into districts"
+    "zh": "用 21,209 家店的位置，自動找出商圈",
+    "en": "Finding shopping districts from 21,209 store locations"
    },
    "result": {
-    "zh": "對上人工圈的商圈 79.7%，並補出台中、台南等手工沒做到的縣市。",
-    "en": "79.7% match against 148 hand-drawn districts, and filled in the counties the manual list never reached."
+    "zh": "人工圈的商圈有 79.7% 被自動找到，還補上台中、台南這些手工沒做到的縣市。",
+    "en": "Found 79.7% of the hand-drawn districts automatically, and filled in counties the manual list never reached."
    },
    "s": {
     "zh": "手工圈的 148 個商圈只覆蓋雙北與幾個大城市。",
     "en": "The 148 hand-drawn districts only covered Taipei and a few cities."
    },
    "a": {
-    "zh": "DBSCAN + haversine 分群，掃 12 組參數，用人工商圈當對照組驗收。",
-    "en": "DBSCAN with haversine distance, 12 parameter sets, validated against the manual districts."
+    "zh": "用密度分群（DBSCAN）試了 12 組參數，拿人工圈的商圈當標準答案對照。",
+    "en": "Density clustering (DBSCAN) across 12 parameter sets, checked against the hand-drawn districts."
    },
    "r": {
     "zh": "對不上的 30 個全是郊區購物中心，密度法本來就抓不到這種。",
@@ -1711,7 +1716,7 @@
    },
    "big": {
     "v": "79.7%",
-    "zh": "自動分群對上人工圈的商圈",
+    "zh": "的人工商圈被自動找到",
     "en": "match against hand-drawn districts"
    },
    "stats": [
@@ -1861,24 +1866,24 @@
     "product"
    ],
    "title": {
-    "zh": "用問的查優惠：RAG 問答與 MCP 工具",
-    "en": "Ask the deals: RAG Q&A and an MCP tool"
+    "zh": "直接用問的找優惠：回答每一句都附出處",
+    "en": "Ask for a deal in plain words, with a source for every line"
    },
    "result": {
-    "zh": "588 筆爬取優惠，問一句就回答並逐句附新聞出處；30 題評估下關鍵字與混合檢索命中 93%。",
-    "en": "Ask in plain language over 588 crawled offers and get answers that cite the source article for each claim; 93% hit@5 on a 30-query eval."
+    "zh": "從 588 筆優惠裡回答「這週台北有什麼百貨滿額送」這種問題，每句話都附新聞出處；30 題測試有 93% 找得到正確優惠。",
+    "en": "Answers questions like “any department-store spend-and-get deals in Taipei this week?” from 588 offers, citing a news source for every line; 93% of 30 test questions found the right offer."
    },
    "s": {
     "zh": "優惠越來越多，使用者要的是直接問「現在有什麼咖啡買一送一」。",
     "en": "With hundreds of offers, users want to just ask what's on right now."
    },
    "a": {
-    "zh": "BM25 加本機 embedding，以 RRF 合併；Claude 只根據檢索結果回答並附出處；另包成 MCP server。",
-    "en": "BM25 plus local embeddings merged with RRF; Claude answers only from retrieved offers with citations; also exposed as an MCP server."
+    "zh": "先用關鍵字和語意兩種方式找出相關優惠，再讓 Claude 只根據找到的內容回答、標出處；也包成其他 AI 助理能直接呼叫的工具（MCP）。",
+    "en": "Find matching offers by keyword and by meaning, then let Claude answer only from what was found, with citations; also packaged as a tool other AI assistants can call (MCP)."
    },
    "r": {
-    "zh": "比較三種檢索後，依數據保留較小的 embedding 模型。",
-    "en": "Compared three retrieval methods and kept the smaller embedding model on the evidence."
+    "zh": "比較三種搜尋方式後，留下較小、反而比較準的語意模型。",
+    "en": "After comparing three search methods, kept the smaller semantic model, which scored better."
    },
    "featured": 7,
    "kicker": {
@@ -1887,8 +1892,8 @@
    },
    "big": {
     "v": "93%",
-    "zh": "前 5 筆命中正確優惠（30 題評估）",
-    "en": "hit@5 on a 30-query eval"
+    "zh": "的測試問題，前 5 筆就找到正確優惠",
+    "en": "of test questions found the right offer in the top 5"
    },
    "stats": [
     {
@@ -2024,8 +2029,8 @@
     "data"
    ],
    "title": {
-    "zh": "投稿欄位自動預填（文字分類）",
-    "en": "A text classifier for submission fields"
+    "zh": "使用者投稿時，讓模型先幫忙填欄位",
+    "en": "Letting a model pre-fill submission fields"
    },
    "result": {
     "zh": "六成投稿可以自動填，其中 92.4% 正確。",
@@ -2036,8 +2041,8 @@
     "en": "User submissions arrive as free text; three coded fields were judged by hand."
    },
    "a": {
-    "zh": "581 筆標註資料、字元 n-gram TF-IDF、五折交叉驗證，並用信心門檻換覆蓋率。",
-    "en": "581 labelled rows, char n-gram TF-IDF, 5-fold CV, and a confidence threshold traded for coverage."
+    "zh": "用 581 筆整理好的優惠訓練文字分類模型；模型沒把握的欄位留空，交給人填。",
+    "en": "Trained a text classifier on 581 curated offers; fields the model isn't sure about stay blank for a person."
    },
    "r": {
     "zh": "另外兩個欄位做不起來。消融實驗查出來，問題出在資料洩漏和分類法，換模型也沒用。",
@@ -2083,8 +2088,8 @@
     "en": "A billing forecast and cash-flow model"
    },
    "result": {
-    "zh": "手上看似有 528 萬，還原預收與保留款後實質是 −51 萬。",
-    "en": "A NT$5.28M cash balance that, adjusted for deposit and retention, is actually −NT$509K."
+    "zh": "帳上看起來有 528 萬，扣掉先收的訂金和被扣住的保留款，其實是 −51 萬。",
+    "en": "The books showed NT$5.28M; after the deposit received up front and the retention held back, it was really −NT$509K."
    },
    "s": {
     "zh": "一個 4,242 萬元的機電工程案，四期請款、23 家下包、到 2028 年的現金流。",

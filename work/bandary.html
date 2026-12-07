@@ -323,7 +323,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     要看的是<b>有演出的那一週會不會回來</b>，以及<b>記錄這件事會不會持續</b>。</p>
   <p>它有 Firebase（Firestore ＋ Functions），所以跟 RelateStats 不一樣，
     行為資料是拿得到的，只是還沒有把它接成一套固定在看的指標。</p>
-</section><section class="card"><h2>用到的技能與工具</h2><p class="answer">這一頁實際動用到的東西。</p><table class="tools"><tbody><tr><th scope="row">產品分析</th><td>為「不定期使用」的產品設計指標：不看日活、看有演出那週的回訪</td></tr><tr><th scope="row">回饋機制</th><td>App 內意見回饋表單 → Firestore · 1–5 星滿意度欄位 · NPS 近似值定義</td></tr><tr><th scope="row">工具（產品端）</th><td>Kotlin · Jetpack Compose · Room · Hilt · WorkManager · Firebase Auth／Firestore · Google Calendar API</td></tr><tr><th scope="row">資料來源</th><td>Play Console 報表 · Firebase Analytics 事件</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></li><li><a href="https://github.com/afortunadofu-bot/bandary-app">原始碼（公開快照）</a></li></ul></section>
+</section><section class="card"><h2>用到的技能</h2><p class="answer">左邊是技能，右邊是在這份分析裡拿它做了什麼。</p><table class="tools"><tbody><tr><th scope="row">指標設計</th><td>聽團不是天天的事，所以不看日活，改看有演出的那一週會不會回來</td></tr><tr><th scope="row">回饋機制</th><td>App 裡的意見回饋表單和滿意度評分，資料存在 Firebase</td></tr><tr><th scope="row">App 開發</th><td>Kotlin、Jetpack Compose、Firebase、Google 日曆串接</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></li><li><a href="https://github.com/afortunadofu-bot/bandary-app">原始碼（公開快照）</a></li></ul></section>
 </main>
 <footer class="wrap foot-note">
   <p class="site-links">
