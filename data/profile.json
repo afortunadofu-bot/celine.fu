@@ -5,15 +5,15 @@
   "en": "Fu Sheng-Lan"
  },
  "tagline": {
-  "zh": "把二十件同時在跑的專案，變成一份交付得出來的計畫。",
-  "en": "I turn twenty moving projects into one delivered plan."
+  "zh": "同時管二十件案子，從發包、送審一路跟到收款。",
+  "en": "Twenty projects at once, from procurement and permits to getting paid."
  },
  "tagline_hl": {
-  "zh": "一份交付得出來的計畫",
-  "en": "one delivered plan"
+  "zh": "從發包、送審一路跟到收款",
+  "en": "from procurement and permits to getting paid"
  },
  "sub": {
-  "zh": "清華大學經濟學系，修過計量經濟。做過公家標案、議價發包、金流管控，也自己上架產品。需要算的地方，SQL 我自己寫。",
+  "zh": "清大經濟系，修過計量經濟。白天在系統整合公司做公家標案、發包議價和金流；下班自己做 app，資料用 SQL 和 Python 自己分析。",
   "en": "B.A. Economics, NTHU, with econometrics coursework. Public tenders to sourcing, cash-flow control to shipping my own products — and when the numbers matter, I write the SQL myself."
  },
  "contact": {
@@ -418,7 +418,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "不比總價，先把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大部分來自範圍認定不同，不是單價。",
+      "zh": "先不比總價，把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大多出在各家認定的範圍不一樣，單價差得不多。",
       "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
      }
     },
@@ -585,7 +585,7 @@
      "v": "把 20 家以上下包的報價逐項拆成同一套工項，才比得出來誰報了什麼範圍"
     },
     {
-     "k": "評分框架",
+     "k": "評分表",
      "v": "價格之外加上範圍完整度、資格、工期承諾，用同一張表評分"
     },
     {
@@ -859,7 +859,7 @@
       "en": "Extension"
      },
      "v": {
-      "zh": "同一套邏輯，後來我拿去做單一案子的請款預估與現金流分析。那份有完整的圖表與結論，去識別化後放在作品集裡。",
+      "zh": "後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
       "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project — charted end to end, de-identified and published in the portfolio."
      }
     }
@@ -979,7 +979,7 @@
       "en": "Problem"
      },
      "v": {
-      "zh": "團隊講得出 Sharpe 跟回撤，但 LP 聽不懂；LP 想問的是「這跟我現在持有的部位比起來如何」。兩邊用的不是同一種語言。",
+      "zh": "團隊講得出 Sharpe 跟回撤，但 LP 聽不懂；LP 想問的是「這跟我現在持有的部位比起來如何」。",
       "en": "The team could talk Sharpe and drawdown; LPs could not. LPs wanted to know how it compared with what they already held. The two sides were not speaking the same language."
      }
     },
@@ -1024,7 +1024,7 @@
    "tools": [
     {
      "k": "募資文件",
-     "v": "37 頁白皮書與簡報，把量化模型翻成投資人讀得懂的財務敘事"
+     "v": "37 頁白皮書與簡報，把量化模型改寫成投資人讀得懂的財務說明"
     },
     {
      "k": "GTM",
@@ -1036,7 +1036,7 @@
     },
     {
      "k": "財務分析",
-     "v": "模型假設與敏感度一起放進文件，不只給結論"
+     "v": "模型假設和敏感度分析也寫進文件"
     }
    ],
    "figures": [
@@ -1082,7 +1082,7 @@
      "zh": "Pitch Deck 完整版",
      "en": "Pitch deck, full version",
      "note": {
-      "zh": "問題、解法、方法論都攤開，附錄放給想看細節的人。",
+      "zh": "問題、解法、方法論都寫進去，細節放附錄。",
       "en": "Problem, solution and method in full, with an appendix for the detail-minded."
      },
      "pdf": "../files/airquant-deck-excerpt.pdf",
@@ -1288,7 +1288,7 @@
     "en": "Python pipelines for unstructured sources"
    },
    "result": {
-    "zh": "每案 5 份以上的非結構化來源，轉成拿來做決定的指標。",
+    "zh": "每案 5 份以上散在 PDF、網頁、報表裡的資料，整理成可以互相比較的數字。",
     "en": "5+ unstructured sources per project turned into decision-ready metrics."
    },
    "s": {
@@ -1296,7 +1296,7 @@
     "en": "Data arrived as PDFs, web pages and reports — re-done by hand every time."
    },
    "a": {
-    "zh": "寫 pipeline 處理，處理時一併做資產分類、資金流向對應、風險量化。",
+    "zh": "用 Python 把資料抓下來清乾淨，順便做資產分類、資金流向對照和風險評分。",
     "en": "Built pipelines with financial logic applied throughout: asset categorisation, fund-flow mapping, risk quantification."
    },
    "r": {
@@ -1760,7 +1760,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "先定義什麼叫商圈：密度夠、而且品牌夠雜。只看密度會把同一條街的五家手搖當成商圈，那是展店策略不是商圈，所以加一條「至少三個不同品牌」。參數掃 12 組，用人工圈的 148 個當對照組驗收，而不是用 silhouette 自我感覺良好。",
+      "zh": "先定義什麼叫商圈：店夠密，品牌也夠雜。只看密度會把同一條街的五家手搖當成商圈，那其實是展店策略，所以加一條「至少三個不同品牌」。參數掃 12 組，拿人工圈的 148 個商圈當對照組驗收，沒有只看 silhouette 分數。",
       "en": "First define a district: dense enough, and mixed enough. Density alone would call five branches of one chain a district, which is an expansion strategy, not a district, so clusters need at least three distinct brands. Twelve parameter sets, validated against the 148 manual districts rather than against silhouette alone."
      }
     },
@@ -1780,7 +1780,7 @@
       "en": "The boundary"
      },
      "v": {
-      "zh": "對不上的 30 個全是郊區大型購物中心。一棟樓裡五十家店，在地圖上只是一個點，密度法本來就抓不到。結論是商圈有兩種。",
+      "zh": "對不上的 30 個全是郊區大型購物中心。一棟樓裡五十家店，在地圖上只是一個點，密度法本來就抓不到。所以商圈其實分兩種：街區型和購物中心型，後者要另外處理。",
       "en": "All 30 misses are suburban malls: fifty shops in one building is a single point on the map. There are two kinds of district, not one weak model."
      }
     },
@@ -1941,7 +1941,7 @@
       "en": "Evaluation"
      },
      "v": {
-      "zh": "寫 30 題故意換句話說的問題，每題的正確答案用規則定義（例如內文含「壽星」或「生日」），不是人工挑，可以重跑。比較關鍵字、向量、混合三種方法的命中率、精確率與 MRR。",
+      "zh": "寫 30 題故意換句話說的問題，每題的正確答案用規則定義（例如內文含「壽星」或「生日」），所以隨時可以重跑。比較關鍵字、向量、混合三種方法的命中率、精確率與 MRR。",
       "en": "Thirty deliberately paraphrased questions, each with its correct offers defined by a rule rather than hand-picked, so the eval is reproducible. Compared keyword, embedding and hybrid retrieval on hit rate, precision and MRR."
      }
     },
@@ -2040,7 +2040,7 @@
     "en": "581 labelled rows, char n-gram TF-IDF, 5-fold CV, and a confidence threshold traded for coverage."
    },
    "r": {
-    "zh": "另外兩個欄位做不起來，消融實驗證明原因是資料洩漏與分類法，不是模型。",
+    "zh": "另外兩個欄位做不起來。消融實驗查出來，問題出在資料洩漏和分類法，換模型也沒用。",
     "en": "Two other fields failed; ablations showed the cause was leakage and taxonomy, not the model."
    },
    "link": "work/ml-autofill.html",
@@ -2182,7 +2182,7 @@
    "zh": "先講清楚要做什麼",
    "en": "Define before you dive",
    "body": {
-    "zh": "專案最貴的錯，是把錯的東西做得很準。所以動工前，我先把範圍白紙黑字寫下來。",
+    "zh": "動工前我先把範圍寫下來。範圍沒講清楚，後面做得再快也可能是白做。",
     "en": "The most expensive project mistake is building precisely the wrong thing. I lock scope in writing before anyone starts work."
    }
   },
@@ -2190,15 +2190,15 @@
    "zh": "拆開來找卡點",
    "en": "Break into testable layers",
    "body": {
-    "zh": "「為什麼會延？」先分成範圍、廠商、送審、金流四塊。拆開來看才找得到卡在哪，不會一直追著症狀跑。",
+    "zh": "案子延了，我先分成範圍、廠商、送審、金流四塊去查，看是哪一塊卡住。",
     "en": "\"Why is this late?\" → scope vs. vendor vs. approval vs. cash. Separating the layers finds the real blocker instead of chasing symptoms."
    }
   },
   {
-   "zh": "回報要帶著一個決定",
+   "zh": "回報時附上要誰決定什麼",
    "en": "Every report asks for a call",
    "body": {
-    "zh": "進度回報如果不會讓誰做任何決定，就只是雜訊。我寫的報告，最後一定寫：需要你決定什麼、最晚什麼時候。",
+    "zh": "我寫的進度報告，最後一段固定寫兩件事：需要誰決定什麼，最晚哪一天要決定。",
     "en": "A status update that changes no decision is noise. Every report I send ends with: here is the call I need from you, and by when."
    }
   }

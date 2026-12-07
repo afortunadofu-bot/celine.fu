@@ -318,7 +318,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   </ul>
   <p class="note">App 連結：<a href="https://play.google.com/store/apps/details?id=com.bandary.app">Google Play</a></p>
 </section><section class="card"><h2>要衡量什麼</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">核心行為</th><td>有沒有真的拿它記錄演出（新增場次的人數／頻率）</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">啟用</th><td>安裝後七天內至少記錄過一場的比例</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">留存</th><td>看團是不定期的事，要看「月活」跟「有演出那週的回訪」</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">社群功能</th><td>好友日曆、免費活動共享的使用比例</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">匯入</th><td>Google 日曆匯入的成功率與失敗原因</td><td><span class="pending">來源：Firebase 事件</span></td></tr><tr><th scope="row">下載與評分</th><td>Play Console 的安裝數、解除安裝率、評分</td><td><span class="pending">來源：Play Console</span></td></tr></tbody></table></section><section class="card"><h2>為什麼不看下載數</h2>
-  <p>下載數對這個產品不是好指標。聽團是不定期的事：有人一個月跑三場，
+  <p>這個產品看下載數沒什麼用。聽團是不定期的事：有人一個月跑三場，
     有人半年一場，所以「日活」「次日留存」這種通用指標會把它判死。
     要看的是<b>有演出的那一週會不會回來</b>，以及<b>記錄這件事會不會持續</b>。</p>
   <p>它有 Firebase（Firestore ＋ Functions），所以跟 RelateStats 不一樣，
