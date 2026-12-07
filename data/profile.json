@@ -201,7 +201,7 @@
     "en": "A rolling portfolio of 20+ concurrent projects — smart buildings, smart factories, hardware procurement, public-sector IoT — each with 5–20 subcontractors and government reviewers."
    },
    "a": {
-    "zh": "每案自己負責利害關係人管理，跨案的風險與相依關係集中追蹤。",
+    "zh": "每案的業主、下包、審查單位由我自己對口，跨案的風險和相依關係集中追。",
     "en": "Own stakeholder management per project; track cross-project risks and dependencies centrally."
    },
    "r": {
@@ -287,7 +287,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "每案自己負責利害關係人管理，跨案的風險與相依關係集中追蹤；系統整合的案子先把架構圖定下來，介面責任才切得清楚。",
+      "zh": "每案的業主、下包、審查單位由我自己對口，跨案的風險和相依關係集中追；系統整合的案子先把架構圖定下來，介面責任才切得清楚。",
       "en": "Stakeholder management per project, with cross-project risks and dependencies tracked centrally; for integration work the architecture is fixed first, so interface ownership is unambiguous."
      }
     },
@@ -764,7 +764,7 @@
     "en": "Internal deadlines held one week ahead of contractual milestones."
    },
    "s": {
-    "zh": "原本沒有跨案的金流與排程視圖，進度只存在於每週的口頭會議裡。",
+    "zh": "原本沒有一張表看得到所有案子的金流和排程，進度只在每週開會時口頭講。",
     "en": "No shared view of project cash or schedule — status lived in a weekly verbal meeting."
    },
    "a": {
@@ -819,7 +819,7 @@
       "en": "Problem"
      },
      "v": {
-      "zh": "沒有跨案的金流與排程視圖。進度只存在於每週的口頭會議，收款落後或相依卡住，往往等到開會才知道。",
+      "zh": "沒有一張表看得到所有案子的金流和排程。進度只在每週開會時口頭講，收款落後或相依卡住，往往等到開會才知道。",
       "en": "No portfolio-wide view of cash or schedule. Status lived in a weekly verbal meeting, so late collections and blocked dependencies surfaced only at that meeting."
      }
     },
@@ -928,8 +928,8 @@
     "en": "Zero investor meetings, no GTM, no materials."
    },
    "a": {
-    "zh": "把 GTM 拆成三個工作軌道；撰寫 15 頁白皮書與 Pitch Deck（Sharpe、最大回撤、相對基準的 alpha），對象是 LP。",
-    "en": "Decomposed GTM into three workstreams; authored a 15-page white paper and pitch deck (Sharpe, max drawdown, alpha vs. benchmark) for LP audiences."
+    "zh": "把 GTM 拆成三個工作軌道；撰寫 37 頁白皮書與 Pitch Deck（Sharpe、最大回撤、相對基準的 alpha），對象是 LP。",
+    "en": "Decomposed GTM into three workstreams; authored a 37-page white paper and pitch deck (Sharpe, max drawdown, alpha vs. benchmark) for LP audiences."
    },
    "r": {
     "zh": "從零建立 10+ 投資人 pipeline。",
@@ -947,7 +947,7 @@
    },
    "stats": [
     {
-     "v": "15",
+     "v": "37",
      "zh": "頁白皮書",
      "en": "page white paper"
     },
@@ -999,8 +999,8 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "寫 15 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。",
-      "en": "A 15-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability."
+      "zh": "寫 37 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。",
+      "en": "A 37-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability."
      }
     },
     {
@@ -1024,7 +1024,7 @@
    "tools": [
     {
      "k": "募資文件",
-     "v": "15 頁白皮書與簡報，把量化模型翻成投資人讀得懂的財務敘事"
+     "v": "37 頁白皮書與簡報，把量化模型翻成投資人讀得懂的財務敘事"
     },
     {
      "k": "GTM",
@@ -1048,6 +1048,122 @@
      "kind": "funnel",
      "cap": "募資三個階段的漏斗，寬度代表還留著多少。比例為示意。"
     }
+   ],
+   "decks": [
+    {
+     "zh": "Pitch Deck 極簡版",
+     "en": "Pitch deck, short version",
+     "note": {
+      "zh": "第一次見面用，一頁一個重點。",
+      "en": "For a first meeting: one point per slide."
+     },
+     "pdf": "../files/airquant-mini-excerpt.pdf",
+     "pages": [
+      "../img/aq/mini-01.jpg",
+      "../img/aq/mini-02.jpg",
+      "../img/aq/mini-03.jpg",
+      "../img/aq/mini-04.jpg",
+      "../img/aq/mini-05.jpg",
+      "../img/aq/mini-06.jpg",
+      "../img/aq/mini-07.jpg"
+     ],
+     "src_pages": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      10
+     ],
+     "total": 13
+    },
+    {
+     "zh": "Pitch Deck 完整版",
+     "en": "Pitch deck, full version",
+     "note": {
+      "zh": "問題、解法、方法論都攤開，附錄放給想看細節的人。",
+      "en": "Problem, solution and method in full, with an appendix for the detail-minded."
+     },
+     "pdf": "../files/airquant-deck-excerpt.pdf",
+     "pages": [
+      "../img/aq/deck-01.jpg",
+      "../img/aq/deck-02.jpg",
+      "../img/aq/deck-03.jpg",
+      "../img/aq/deck-04.jpg",
+      "../img/aq/deck-05.jpg",
+      "../img/aq/deck-06.jpg",
+      "../img/aq/deck-07.jpg",
+      "../img/aq/deck-08.jpg",
+      "../img/aq/deck-09.jpg",
+      "../img/aq/deck-10.jpg",
+      "../img/aq/deck-11.jpg",
+      "../img/aq/deck-12.jpg",
+      "../img/aq/deck-13.jpg",
+      "../img/aq/deck-14.jpg",
+      "../img/aq/deck-15.jpg",
+      "../img/aq/deck-16.jpg",
+      "../img/aq/deck-17.jpg",
+      "../img/aq/deck-18.jpg",
+      "../img/aq/deck-19.jpg"
+     ],
+     "src_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      17,
+      18,
+      19,
+      20,
+      28,
+      30,
+      31,
+      32,
+      33
+     ],
+     "total": 44
+    },
+    {
+     "zh": "投資人白皮書",
+     "en": "Investor whitepaper",
+     "note": {
+      "zh": "給要做盡職調查的人：模組怎麼運作、為什麼這樣設計。",
+      "en": "For due diligence: how each module works and why."
+     },
+     "pdf": "../files/airquant-whitepaper-excerpt.pdf",
+     "pages": [
+      "../img/aq/whitepaper-01.jpg",
+      "../img/aq/whitepaper-02.jpg",
+      "../img/aq/whitepaper-03.jpg",
+      "../img/aq/whitepaper-04.jpg",
+      "../img/aq/whitepaper-05.jpg",
+      "../img/aq/whitepaper-06.jpg",
+      "../img/aq/whitepaper-07.jpg",
+      "../img/aq/whitepaper-08.jpg",
+      "../img/aq/whitepaper-09.jpg",
+      "../img/aq/whitepaper-10.jpg"
+     ],
+     "src_pages": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      37
+     ],
+     "total": 37
+    }
    ]
   },
   {
@@ -1061,7 +1177,7 @@
     "en": "A three-tier white paper"
    },
    "result": {
-    "zh": "不需要為不同層級的投資人各做一個版本。",
+    "zh": "不用替每種投資人各做一版。",
     "en": "Eliminated the need for three separate versions."
    },
    "s": {
@@ -1080,6 +1196,18 @@
     "技術文件撰寫",
     "財務敘事",
     "簡報設計"
+   ],
+   "links": [
+    {
+     "href": "../files/airquant-whitepaper-excerpt.pdf",
+     "zh": "白皮書節錄（PDF）",
+     "en": "Whitepaper excerpt (PDF)"
+    },
+    {
+     "href": "../case/a-gtm.html",
+     "zh": "逐頁看白皮書與簡報",
+     "en": "Browse the whitepaper and decks"
+    }
    ]
   },
   {
@@ -1135,7 +1263,7 @@
     "en": "Go/no-go on a Web3 Asia subsidiary: 20+ documents, 6 jurisdictions, 3 languages, 4 formats."
    },
    "a": {
-    "zh": "四層拆解加上 8 個差異標記，三週內收斂成 12 頁。",
+    "zh": "拆成四層、標出 8 個差異點，三週內寫成 12 頁。",
     "en": "Four-layer decomposition plus eight variance flags, condensed into 12 pages in three weeks."
    },
    "r": {
@@ -1198,7 +1326,7 @@
     "en": "Drove product repositioning and restructured LP outreach."
    },
    "s": {
-    "zh": "產品對誰說話沒有共識。",
+    "zh": "團隊對產品要講給誰聽，意見不一。",
     "en": "No agreement on who the product was for."
    },
    "a": {
@@ -2051,7 +2179,7 @@
  ],
  "approach": [
   {
-   "zh": "先定義再深入",
+   "zh": "先講清楚要做什麼",
    "en": "Define before you dive",
    "body": {
     "zh": "專案最貴的錯，是把錯的東西做得很準。所以動工前，我先把範圍白紙黑字寫下來。",
@@ -2059,7 +2187,7 @@
    }
   },
   {
-   "zh": "拆解成可測試的層次",
+   "zh": "拆開來找卡點",
    "en": "Break into testable layers",
    "body": {
     "zh": "「為什麼會延？」先分成範圍、廠商、送審、金流四塊。拆開來看才找得到卡在哪，不會一直追著症狀跑。",
@@ -2067,7 +2195,7 @@
    }
   },
   {
-   "zh": "每份回報都要一個決定",
+   "zh": "回報要帶著一個決定",
    "en": "Every report asks for a call",
    "body": {
     "zh": "進度回報如果不會讓誰做任何決定，就只是雜訊。我寫的報告，最後一定寫：需要你決定什麼、最晚什麼時候。",
