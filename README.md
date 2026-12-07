@@ -36,6 +36,11 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-07　掛上 Google Analytics 4
+
+GA4 資源「celine.fu 個人網站」，評估 ID `G-SM2LCBCC5P`。個人網頁正式版與 `work/` 作品集都有；
+草稿（`draft/`）不掛，本機預覽（localhost）也不送資料。`work/billing-forecast.html`、`work/staffing-model.html` 是另外產生的頁面，還沒掛。
+
 ### 2026-12-07　案例頁改版、捲動按鈕、可展開的作品列、AirQuant 文件節錄
 
 案例頁換成跟首頁同一套：深色開場、金色大數字會跳動、「背景 → 結果」改成捲動時亮起的步驟軸、頁尾上一個／下一個案例。
