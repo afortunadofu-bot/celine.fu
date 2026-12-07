@@ -416,7 +416,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">接手十多類機電材料送審，照審查意見重做比較表</span><span class="en">Public-works material submittals, rebuilt around the reviewer&#x27;s comments</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">21,209 家店的座標，自動長出商圈</span><span class="en">Clustering 21,209 stores into districts</span></a></li><li><a href="../case/s-rag.html" aria-current="page"><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">21,209 家店的座標，自動長出商圈</span><span class="en">Clustering 21,209 stores into districts</span></a></li><li><a href="../case/s-rag.html" aria-current="page"><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
@@ -690,16 +690,26 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   });
   // 數字只在作品集算一次，這裡 fetch 蓋上去；抓不到就留 JSON 裡的值
   var cells = document.querySelectorAll("[data-live]");
+  function putLive(s) {
+    cells.forEach(function (el) {
+      var k = el.getAttribute("data-live"), v = s[k];
+      if (v == null) return;
+      el.textContent = (k === "success_rate") ? v + "%" : Number(v).toLocaleString("en-US");
+    });
+  }
   if (cells.length && typeof fetch === "function") {
     fetch("../work/stats.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(0); })
-      .then(function (s) {
-        cells.forEach(function (el) {
-          var k = el.getAttribute("data-live"), v = s[k];
-          if (v == null) return;
-          el.textContent = (k === "success_rate") ? v + "%" : Number(v).toLocaleString("en-US");
-        });
-      }).catch(function () {});
+      .then(putLive).catch(function () {});
+    // 壽星日的瀏覽人次直接問它的邊緣快取（Cloudflare 存 30 分鐘、允許跨站），不打資料庫
+    if (document.querySelector('[data-live="pageviews"],[data-live="visitors"]')) {
+      fetch("https://birthdaydeals-api.celine-fu-work.workers.dev/stats")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(0); })
+        .then(function (j) {
+          var d = j && j.data;
+          if (d) putLive({ pageviews: d.pageview_count, visitors: d.visitor_count });
+        }).catch(function () {});
+    }
   }
   var prog = document.getElementById("prog");
   function onScroll() {
