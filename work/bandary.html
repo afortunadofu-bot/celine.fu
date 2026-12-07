@@ -236,6 +236,15 @@ ul.plain b{color:var(--ink)}
   .hero-num{font-size:40px}
 }
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
 </head>
 <body>
 <div class="prog" id="prog"></div>
@@ -245,7 +254,7 @@ ul.plain b{color:var(--ink)}
     <p class="eyebrow"><span>分析案例</span><span class="eyebrow-dot">·</span>傅聖嵐的作品集</p>
     <h1>Bandary 聽團曆</h1>
     <p class="sub">台灣聽團仔的演出記錄：追場次、每日選歌、好友日曆、免費活動共享。</p>
-    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-12-01</p>
+    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-12-07</p>
     <nav class="jump"><a href="index.html">首頁</a><a href="birthday-deals.html">壽星日</a><a href="bandary.html" class="on">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
   </div>
