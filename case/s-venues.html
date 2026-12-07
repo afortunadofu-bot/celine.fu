@@ -223,8 +223,35 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .btn{display:inline-block;padding:13px 26px;background:var(--ink);color:var(--page);
   text-decoration:none;font-size:14px;border-radius:2px}
 .btn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line)}
-.cta-blk{padding:26px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
-.cta-blk .btns{margin:18px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;padding:0}
+.duo-c{padding:26px 26px 24px;display:block;color:inherit;text-decoration:none}
+.duo-c h2{font-size:21px;margin:4px 0 8px}
+.duo-c p{margin:0;color:var(--ink-2);font-size:14.5px}
+.duo-k{font-size:11.5px!important;letter-spacing:.1em;color:var(--muted)!important}
+.duo-here{background:var(--card)}
+.duo-nb{background-color:#f6f3ea;
+  background-image:linear-gradient(rgba(168,123,34,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.10) 1px,transparent 1px);
+  background-size:18px 18px;border-left:1px dashed var(--rule)}
+.duo-nb h2,.duo-nb .duo-k{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+.duo-go{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);
+  border-bottom:1px solid currentColor}
+.duo-nb:hover .duo-go{color:var(--ink)}
+:root[data-theme=dark] .duo-nb{background-color:#1f1d18}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .duo-nb{background-color:#1f1d18}}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.duo-nb{border-left:0;border-top:1px dashed var(--rule)}}
+.nbk{margin:26px 0;padding:18px 20px;border:1px dashed var(--rule);border-radius:3px;
+  background-image:linear-gradient(rgba(168,123,34,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.08) 1px,transparent 1px);background-size:18px 18px}
+.row-d .nbk{margin:14px 0 6px;padding:12px 14px}
+.nbk-k{margin:0 0 8px;font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.08em;color:var(--accent)}
+.nbk-l{display:flex;flex-direction:column;gap:2px}
+.nbk-a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--ink);
+  text-decoration:none;font-size:14.5px;border-bottom:1px solid var(--line)}
+.nbk-a:last-child{border-bottom:0}
+.nbk-a:hover{color:var(--accent)}
+.nbk-go{color:var(--accent)}
 .cl{display:grid;grid-template-columns:auto 1fr;gap:9px 24px;margin:0;font-size:15.5px}
 .cl dt{color:var(--muted);font-size:13px;padding-top:3px}
 .cl dd{margin:0}
@@ -400,7 +427,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
         <li><a href="../index.html#think"><span class="zh">怎麼想事情</span><span class="en">How I think</span></a></li>
-        <li><a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis portfolio</span></a></li>
+        <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
         <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
       </ul>
@@ -576,7 +603,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="nb cs-nb rv"><div class="nb-c"><span class="nb-v"><span data-n="21209">21,209</span></span><span class="zh nb-l">家店的座標</span><span class="en nb-l">store coordinates</span></div><div class="nb-c"><span class="nb-v"><span data-n="1149">1,149</span></span><span class="zh nb-l">個自動長出的商圈</span><span class="en nb-l">clusters found</span></div><div class="nb-c"><span class="nb-v"><span data-n="21">21</span>×</span><span class="zh nb-l">BallTree 比暴力法快</span><span class="en nb-l">faster than brute force</span></div></section>
   <div class="tlw cs-tl"><span class="tl-rail"></span><span class="tl-fill"></span>
     <ol class="chain"><li class="tl-i step"><span class="cs-n">01</span><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">優惠綁在店家上，但使用者問的是「我附近有什麼」。手工圈的 148 個商圈只覆蓋雙北跟幾個大城市，其他縣市等於沒有。</span><span class="en">Offers attach to stores, but users ask what is near them. The 148 hand-drawn districts only covered Taipei and a few cities; everywhere else had none.</span></p></li><li class="tl-i step"><span class="cs-n">02</span><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">先定義什麼叫商圈：密度夠、而且品牌夠雜。只看密度會把同一條街的五家手搖當成商圈，那是展店策略不是商圈，所以加一條「至少三個不同品牌」。參數掃 12 組，用人工圈的 148 個當對照組驗收，而不是用 silhouette 自我感覺良好。</span><span class="en">First define a district: dense enough, and mixed enough. Density alone would call five branches of one chain a district, which is an expansion strategy, not a district, so clusters need at least three distinct brands. Twelve parameter sets, validated against the 148 manual districts rather than against silhouette alone.</span></p></li><li class="tl-i step"><span class="cs-n">03</span><h2><span class="zh">發現</span><span class="en">What it showed</span></h2><p><span class="zh">半徑放大反而對不上：150 公尺拉到 300 公尺，收進的店從 50% 升到 78%，但對上人工的比例從 79.7% 掉到 33.8%。街區被黏成一塊，重心飄走了。</span><span class="en">A bigger radius matched worse: from 150m to 300m, store coverage rose from 50% to 78% but the match rate fell from 79.7% to 33.8%, because neighbouring blocks merged and the centroid drifted.</span></p></li><li class="tl-i step"><span class="cs-n">04</span><h2><span class="zh">邊界</span><span class="en">The boundary</span></h2><p><span class="zh">對不上的 30 個全是郊區大型購物中心。一棟樓裡五十家店，在地圖上只是一個點，密度法本來就抓不到。結論是商圈有兩種。</span><span class="en">All 30 misses are suburban malls: fifty shops in one building is a single point on the map. There are two kinds of district, not one weak model.</span></p></li><li class="tl-i step"><span class="cs-n">05</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">台中人工 19 個、自動 203 個；台南 6 對 82。手工做不動的縣市，自動分群補上了。</span><span class="en">Taichung: 19 manual versus 203 automatic; Tainan 6 versus 82. Automation filled exactly the gap manual work could not reach.</span></p></li></ol></div>
-  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">分群</th><td>DBSCAN + haversine 球面距離，參數掃過一輪再挑操作點</td></tr><tr><th scope="row">效能</th><td>BallTree 空間索引：21,209 個點從 55.5 秒降到 2.6 秒</td></tr><tr><th scope="row">評估</th><td>拿 148 個人工圈的商圈當對照組算 recall 與 silhouette</td></tr><tr><th scope="row">領域規則</th><td>一群至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈</td></tr><tr><th scope="row">資料來源</th><td>自己寫的爬蟲抓店家、去重後做地理編碼；另外接 OpenStreetMap（ODbL）補點位，成果存在 Cloudflare D1</td></tr></tbody></table></div><a class="cta" href="../work/venue-clusters.html"><span class="zh">看完整分析 →</span><span class="en">Full analysis →</span></a><div class="links"><p class="links-h"><span class="zh">連結</span><span class="en">Links</span></p><ul><li><a href="https://tw-deals.pages.dev/"><span class="zh">好康地圖（資料來源）</span><span class="en">The map product</span></a></li><li><a href="../work/venue-clusters.html"><span class="zh">完整分析</span><span class="en">Full analysis</span></a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo"><span class="zh">分群程式</span><span class="en">Clustering code</span></a></li></ul></div><div class="tags"><span class="tag"><span class="zh">資料分析</span><span class="en">Data &amp; Analysis</span></span></div></div>
+  <div class="rv"><div class="nbk"><p class="nbk-k"><span class="zh">分析筆記 · 看怎麼算出來的</span><span class="en">Analysis notes · how it was worked out</span></p><div class="nbk-l"><a class="nbk-a" href="../work/venue-clusters.html"><span class="zh">DBSCAN 參數掃描、跟人工商圈對照</span><span class="en">DBSCAN grid search vs hand-made zones</span><span class="nbk-go">→</span></a></div></div><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">分群</th><td>DBSCAN + haversine 球面距離，參數掃過一輪再挑操作點</td></tr><tr><th scope="row">效能</th><td>BallTree 空間索引：21,209 個點從 55.5 秒降到 2.6 秒</td></tr><tr><th scope="row">評估</th><td>拿 148 個人工圈的商圈當對照組算 recall 與 silhouette</td></tr><tr><th scope="row">領域規則</th><td>一群至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈</td></tr><tr><th scope="row">資料來源</th><td>自己寫的爬蟲抓店家、去重後做地理編碼；另外接 OpenStreetMap（ODbL）補點位，成果存在 Cloudflare D1</td></tr></tbody></table></div><a class="cta" href="../work/venue-clusters.html"><span class="zh">看完整分析 →</span><span class="en">Full analysis →</span></a><div class="links"><p class="links-h"><span class="zh">連結</span><span class="en">Links</span></p><ul><li><a href="https://tw-deals.pages.dev/"><span class="zh">好康地圖（資料來源）</span><span class="en">The map product</span></a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo"><span class="zh">分群程式</span><span class="en">Clustering code</span></a></li></ul></div><div class="tags"><span class="tag"><span class="zh">資料分析</span><span class="en">Data &amp; Analysis</span></span></div></div>
 </main>
 <nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-birthday.html"><span class="pn-k">← PREV</span><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a><a class="pn pn-r" href="s-rag.html"><span class="pn-k">NEXT →</span><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></div></nav>
 <script>
@@ -633,7 +660,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
-    <a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis</span></a>　·
+    <a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
@@ -784,6 +811,10 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
       syncAll();
     });
   });
+  if (location.hash.indexOf("#r-") === 0) {
+    var hit = document.getElementById(location.hash.slice(1));
+    if (hit && hit.tagName === "DETAILS") hit.open = true;
+  }
   var allBtn = document.querySelector(".rows-all");
   function shown() { return [].filter.call(rows, function (r) { return !r.hidden; }); }
   function syncAll() {

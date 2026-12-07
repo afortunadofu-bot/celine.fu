@@ -223,8 +223,35 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .btn{display:inline-block;padding:13px 26px;background:var(--ink);color:var(--page);
   text-decoration:none;font-size:14px;border-radius:2px}
 .btn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line)}
-.cta-blk{padding:26px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
-.cta-blk .btns{margin:18px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;padding:0}
+.duo-c{padding:26px 26px 24px;display:block;color:inherit;text-decoration:none}
+.duo-c h2{font-size:21px;margin:4px 0 8px}
+.duo-c p{margin:0;color:var(--ink-2);font-size:14.5px}
+.duo-k{font-size:11.5px!important;letter-spacing:.1em;color:var(--muted)!important}
+.duo-here{background:var(--card)}
+.duo-nb{background-color:#f6f3ea;
+  background-image:linear-gradient(rgba(168,123,34,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.10) 1px,transparent 1px);
+  background-size:18px 18px;border-left:1px dashed var(--rule)}
+.duo-nb h2,.duo-nb .duo-k{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+.duo-go{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);
+  border-bottom:1px solid currentColor}
+.duo-nb:hover .duo-go{color:var(--ink)}
+:root[data-theme=dark] .duo-nb{background-color:#1f1d18}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .duo-nb{background-color:#1f1d18}}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.duo-nb{border-left:0;border-top:1px dashed var(--rule)}}
+.nbk{margin:26px 0;padding:18px 20px;border:1px dashed var(--rule);border-radius:3px;
+  background-image:linear-gradient(rgba(168,123,34,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.08) 1px,transparent 1px);background-size:18px 18px}
+.row-d .nbk{margin:14px 0 6px;padding:12px 14px}
+.nbk-k{margin:0 0 8px;font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.08em;color:var(--accent)}
+.nbk-l{display:flex;flex-direction:column;gap:2px}
+.nbk-a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--ink);
+  text-decoration:none;font-size:14.5px;border-bottom:1px solid var(--line)}
+.nbk-a:last-child{border-bottom:0}
+.nbk-a:hover{color:var(--accent)}
+.nbk-go{color:var(--accent)}
 .cl{display:grid;grid-template-columns:auto 1fr;gap:9px 24px;margin:0;font-size:15.5px}
 .cl dt{color:var(--muted);font-size:13px;padding-top:3px}
 .cl dd{margin:0}
@@ -400,7 +427,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
         <li><a href="../index.html#think"><span class="zh">怎麼想事情</span><span class="en">How I think</span></a></li>
-        <li><a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis portfolio</span></a></li>
+        <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
         <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
       </ul>
@@ -646,7 +673,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
-    <a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis</span></a>　·
+    <a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
@@ -797,6 +824,10 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
       syncAll();
     });
   });
+  if (location.hash.indexOf("#r-") === 0) {
+    var hit = document.getElementById(location.hash.slice(1));
+    if (hit && hit.tagName === "DETAILS") hit.open = true;
+  }
   var allBtn = document.querySelector(".rows-all");
   function shown() { return [].filter.call(rows, function (r) { return !r.hidden; }); }
   function syncAll() {
