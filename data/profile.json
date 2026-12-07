@@ -8,8 +8,12 @@
   "zh": "把二十件同時在跑的專案，變成一份交付得出來的計畫。",
   "en": "I turn twenty moving projects into one delivered plan."
  },
+ "tagline_hl": {
+  "zh": "一份交付得出來的計畫",
+  "en": "one delivered plan"
+ },
  "sub": {
-  "zh": "清華大學經濟學系，修過計量經濟。從公家標案到議價發包、從金流管控到自己上架產品——需要算的地方，SQL 我自己寫。",
+  "zh": "清華大學經濟學系，修過計量經濟。做過公家標案、議價發包、金流管控，也自己上架產品。需要算的地方，SQL 我自己寫。",
   "en": "B.A. Economics, NTHU, with econometrics coursework. Public tenders to sourcing, cash-flow control to shipping my own products — and when the numbers matter, I write the SQL myself."
  },
  "contact": {
@@ -41,7 +45,7 @@
   },
   {
    "value": "4",
-   "zh": "個組織的實戰",
+   "zh": "個待過的組織",
    "en": "organisations",
    "note": {
     "zh": "系統整合、創投、新創、校園活動",
@@ -193,7 +197,7 @@
     "en": "Two NT$40M programs held from kickoff through a two-year delivery cycle."
    },
    "s": {
-    "zh": "同時在跑 20 件以上的案子——智慧建築、智慧工廠、硬體採購、公部門物聯網——每案 5 到 20 家下包商，外加公家審查單位。",
+    "zh": "同時在跑 20 件以上的案子：智慧建築、智慧工廠、硬體採購、公部門物聯網。每案 5 到 20 家下包商，還有公家審查單位。",
     "en": "A rolling portfolio of 20+ concurrent projects — smart buildings, smart factories, hardware procurement, public-sector IoT — each with 5–20 subcontractors and government reviewers."
    },
    "a": {
@@ -263,7 +267,7 @@
       "en": "Problem"
      },
      "v": {
-      "zh": "每案 5 到 20 家下包，加上公家審查單位。難的地方在於二十件案子的風險跟相依關係散在各自的進度表裡，沒有人看得到全貌。",
+      "zh": "每案 5 到 20 家下包，加上公家審查單位。難的是二十件案子的風險跟相依關係散在各自的進度表裡，沒有人看得到全部。",
       "en": "Each project carries 5–20 subcontractors plus government reviewers. The hard part is not any one project; it is that risk and dependency live in twenty separate schedules with no shared view."
      }
     },
@@ -273,7 +277,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "把每一案拆成「我方可控」與「他方決定」兩類節點。可控的自己排，他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，那才是真正要盯的清單。",
+      "zh": "把每一案拆成「我方可控」與「他方決定」兩類節點。可控的自己排，他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，要盯的就是這些。",
       "en": "Split every project into nodes we control and nodes others decide. We schedule the former; the latter (approvals, award decisions, vendor lead times) become tracked risk points. Across twenty projects they collapse to about a dozen — that is the real watchlist."
      }
     },
@@ -343,7 +347,7 @@
     "en": "A NT$40M MEP package quoted by 20+ subcontractors, fragmented and overlapping."
    },
    "a": {
-    "zh": "用成本與範圍的結構化評分框架逐一審查每份報價，再議價整併成一份執行合約。",
+    "zh": "做一張成本與範圍的評分表，逐份審報價，再議價整併成一份執行合約。",
     "en": "Scored every proposal against a structured cost-and-scope framework, then negotiated consolidation into one execution contract."
    },
    "r": {
@@ -404,7 +408,7 @@
       "en": "Problem"
      },
      "v": {
-      "zh": "20 家以上的下包各報各的，報價範圍互相重疊也互相漏接。同一項工作有三家報、另一項沒人報，總價看起來合理，但責任邊界是破的——真的照這樣發包，施工時每個介面都會吵。",
+      "zh": "20 家以上的下包各報各的，報價範圍互相重疊也互相漏接。同一項工作有三家報、另一項沒人報，總價看起來合理，但責任邊界是破的。真的照這樣發包，施工時每個介面都會吵。",
       "en": "20+ subcontractors each quoted their own scope. The scopes overlapped in places and left gaps in others: three bids for the same work, none for the next item. The total looked reasonable, but the responsibility boundaries were broken — every interface would become a dispute on site."
      }
     },
@@ -414,7 +418,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "不比總價，先把每一份報價拆回「成本 × 範圍」兩個軸。做一張結構化評分表：每個工項逐一對照，誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大部分來自範圍認定不同，不是單價。",
+      "zh": "不比總價，先把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大部分來自範圍認定不同，不是單價。",
       "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
      }
     },
@@ -424,7 +428,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "用那張表當議價的共同語言：把重疊的部分攤開讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。",
+      "zh": "議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。",
       "en": "The sheet became the shared language for negotiation: overlaps were put on the table so vendors knew I could see exactly what each had quoted; scope was then re-cut cleanly and consolidated into one execution contract."
      }
     },
@@ -449,7 +453,7 @@
    ],
    "table": {
     "caption": {
-     "zh": "實際標單的前 14 項（全表共 39 項）。單價、複價、經銷價已遮去——評分框架比的是「誰報了什麼範圍」。",
+     "zh": "實際標單的前 14 項（全表共 39 項）。單價、複價、經銷價已遮去，評分表比的是「誰報了什麼範圍」。",
      "en": "The first 14 of 39 line items from the actual tender schedule. Unit, extended and dealer prices are withheld."
     },
     "head": [
@@ -685,7 +689,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "把退件意見逐條對回規範條文，發現問題不在規格本身，而在比較表的呈現方式——審查委員沒辦法一眼對上規範與型錄。那是文件結構的問題。",
+      "zh": "把退件意見逐條對回規範條文，發現規格本身沒問題，卡在比較表的排法：審查委員沒辦法一眼對上規範與型錄。",
       "en": "Mapping every comment back to its spec clause showed the issue was not the specification but the comparison table: the reviewer could not line up the spec against the catalogue at a glance. A document-structure problem, not a product problem."
      }
     },
@@ -695,7 +699,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "重建規範比較文件，讓每一條規範、投標型錄、送審型號三欄並排對齊；同時重新打通與審查單位的溝通，當面確認理解一致再送。",
+      "zh": "重做規範比較文件，每一條規範、投標型錄、送審型號三欄並排對齊；送之前先跟審查單位當面對過，確定雙方理解一樣。",
       "en": "Rebuilt the comparison package so spec clause, tendered catalogue and submitted model sat in three aligned columns; reopened the line to the reviewing committee to confirm understanding before resubmitting."
      }
     },
@@ -768,7 +772,7 @@
     "en": "Put committed, certified and collected amounts for all 20+ projects into one monthly cash-flow view."
    },
    "r": {
-    "zh": "管理層取得「已發包 / 已計價 / 已收款」的單一視圖；各團隊可以直接對照相依關係，不用等開會。",
+    "zh": "管理層第一次能在同一張表看到「已發包／已計價／已收款」；各團隊自己對照相依關係，不用等開會。",
     "en": "Management gained a single view of committed vs. billed vs. collected cash; teams self-align on dependencies instead of waiting for the meeting."
    },
    "featured": 3,
@@ -794,7 +798,7 @@
     },
     {
      "v": "1",
-     "zh": "套，公司第一個跨案管控層",
+     "zh": "套，公司第一套跨案管控表",
      "en": "the company's first control layer"
     }
    ],
@@ -825,7 +829,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。延遲會卡在哪一段，決定要找的人完全不同——卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。把三段分開記，問題才有歸屬。",
+      "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。",
       "en": "I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it — billing is ours, collection is the client's, commitment is sourcing's. Separating the three gave every delay an owner."
      }
     },
@@ -845,7 +849,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "管理層第一次有單一視圖；團隊自己對照相依關係，不用等每週會議。內部期限固定壓在契約里程碑前一週。",
+      "zh": "管理層第一次能在一張表上看到所有專案；團隊自己對照相依關係，不用等每週會議。內部期限固定壓在契約里程碑前一週。",
       "en": "Management gained a single view; teams self-align on dependencies instead of waiting for the meeting. Internal deadlines now sit a week ahead of contractual milestones."
      }
     },
@@ -855,7 +859,7 @@
       "en": "Extension"
      },
      "v": {
-      "zh": "同一套邏輯後來被我拿去做單一案子的請款預估與現金流分析——那份有完整的圖表與結論，已去識別化之後放在作品集裡。",
+      "zh": "同一套邏輯，後來我拿去做單一案子的請款預估與現金流分析。那份有完整的圖表與結論，去識別化後放在作品集裡。",
       "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project — charted end to end, de-identified and published in the portfolio."
      }
     }
@@ -916,7 +920,7 @@
     "en": "Built a 10+ investor pipeline from zero"
    },
    "result": {
-    "zh": "成為所有募資動作的單一事實來源。",
+    "zh": "所有募資進度都記在同一份名單上。",
     "en": "A single source of truth for all fundraising."
    },
    "s": {
@@ -995,7 +999,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "15 頁白皮書加 Pitch Deck，把量化模型翻譯成 LP 讀得懂的財務敘事；GTM 拆成三條軌道分頭推進；投資人 CRM 記 3 個階段與轉換機率。",
+      "zh": "寫 15 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。",
       "en": "A 15-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability."
      }
     },
@@ -1005,7 +1009,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "從零建立 10+ 投資人 pipeline，一份材料服務所有層級，募資動作有單一事實來源。",
+      "zh": "從零建立 10+ 投資人 pipeline。不同層級的投資人看同一份材料，募資進度都記在同一個地方。",
       "en": "A 10+ investor pipeline from zero, one document serving every reader level, and a single source of truth for fundraising."
      }
     }
@@ -1053,7 +1057,7 @@
     "product"
    ],
    "title": {
-    "zh": "三層白皮書，一份文件服務所有層級",
+    "zh": "三層白皮書：一份文件給三種讀者",
     "en": "A three-tier white paper"
    },
    "result": {
@@ -1069,7 +1073,7 @@
     "en": "Three tiers: C-suite exec summary → standardized financial metrics → quant DD appendix."
    },
    "r": {
-    "zh": "單一份材料服務每一種投資人。",
+    "zh": "一份材料，每種投資人各看自己要的那一層。",
     "en": "One document served every investor level."
    },
    "skills": [
@@ -1086,7 +1090,7 @@
     "product"
    ],
    "title": {
-    "zh": "結構化投資人 CRM",
+    "zh": "投資人 CRM",
     "en": "A structured investor CRM"
    },
    "result": {
@@ -1123,7 +1127,7 @@
     "en": "A cross-jurisdiction decision brief"
    },
    "result": {
-    "zh": "成為董事會選址與成本結構決策的主要依據。",
+    "zh": "董事會用它決定設點地點與成本結構。",
     "en": "Became the board's primary input for the location and cost-structure decision."
    },
    "s": {
@@ -1156,7 +1160,7 @@
     "en": "Python pipelines for unstructured sources"
    },
    "result": {
-    "zh": "每案 5 份以上的非結構化來源，轉成可以決策的指標。",
+    "zh": "每案 5 份以上的非結構化來源，轉成拿來做決定的指標。",
     "en": "5+ unstructured sources per project turned into decision-ready metrics."
    },
    "s": {
@@ -1164,7 +1168,7 @@
     "en": "Data arrived as PDFs, web pages and reports — re-done by hand every time."
    },
    "a": {
-    "zh": "寫 pipeline 處理，並在過程中套用財務邏輯：資產分類、資金流向對應、風險量化。",
+    "zh": "寫 pipeline 處理，處理時一併做資產分類、資金流向對應、風險量化。",
     "en": "Built pipelines with financial logic applied throughout: asset categorisation, fund-flow mapping, risk quantification."
    },
    "r": {
@@ -1190,7 +1194,7 @@
     "en": "200+ responses, three user segments"
    },
    "result": {
-    "zh": "推動產品重新定位與 LP 溝通策略重組。",
+    "zh": "產品重新定位，對 LP 的說法也跟著改。",
     "en": "Drove product repositioning and restructured LP outreach."
    },
    "s": {
@@ -1231,7 +1235,7 @@
     "en": "1,000 people, 30+ teams, 5+ sponsors, zero unified tracking."
    },
    "a": {
-    "zh": "統一的進度追蹤表 + 里程碑責任制 + 每週站立會議。",
+    "zh": "一張共用的進度表，每個里程碑指定負責人，每週開站立會議。",
     "en": "One shared schedule, milestone accountability, weekly standups."
    },
    "r": {
@@ -1261,11 +1265,11 @@
     "en": "5+ brand partnerships secured."
    },
    "s": {
-    "zh": "通用的贊助提案，跟品牌幾乎沒有契合度。",
+    "zh": "原本的贊助提案是通用版，跟各家品牌幾乎對不上。",
     "en": "Generic sponsorship decks with near-zero brand fit."
    },
    "a": {
-    "zh": "針對每一個贊助商做受眾 KPI 側寫，提出可量測的曝光方案。",
+    "zh": "每家贊助商各自分析受眾與 KPI，提出量得到成效的曝光方案。",
     "en": "Audience KPI profiling per sponsor, with measurable exposure packages."
    },
    "r": {
@@ -1388,7 +1392,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "把資料丟進 SQLite 問十一個問題：哪一類最大方、多少優惠其實當天辦來不及、住不同縣市差多少、資料本身有多可信。供給面算完才發現需求跟供給是錯開的——零售美妝只佔 3.3% 的優惠數，卻吃掉 9.3% 的收藏。",
+      "zh": "把資料丟進 SQLite 問十一個問題：哪一類最大方、多少優惠其實當天辦來不及、住不同縣市差多少、資料本身有多可信。供給面算完才發現需求跟供給對不上：零售美妝只佔 3.3% 的優惠數，卻吃掉 9.3% 的收藏。",
       "en": "Eleven questions in SQL: which category is most generous, how many offers cannot be claimed same-day, how much location matters, how trustworthy the data is. The supply-demand gap only showed up once both sides were measured: cosmetics is 3.3% of supply but 9.3% of saves."
      }
     },
@@ -1506,7 +1510,7 @@
     "en": "Bandary: Kotlin + Compose, 59,526 lines. RelateStats: deliberately no INTERNET permission — data never leaves the phone."
    },
    "r": {
-    "zh": "RelateStats 的取捨是「收不到任何遙測」，所以衡量方式整套要換，這本身就是一個產品決策案例。",
+    "zh": "RelateStats 選擇不連網，代價是收不到任何遙測，衡量方式只能整套換掉。",
     "en": "RelateStats trades away all telemetry, so the whole measurement approach had to change — a product decision case in itself."
    },
    "link": "work/relatestats.html",
@@ -1568,7 +1572,7 @@
     "en": "DBSCAN with haversine distance, 12 parameter sets, validated against the manual districts."
    },
    "r": {
-    "zh": "對不上的 30 個全是郊區購物中心——那是方法的邊界，不是模型不好。",
+    "zh": "對不上的 30 個全是郊區購物中心，密度法本來就抓不到這種。",
     "en": "The 30 misses are all suburban malls — the method's boundary, not a model failure."
    },
    "link": "work/venue-clusters.html",
@@ -1638,7 +1642,7 @@
       "en": "What it showed"
      },
      "v": {
-      "zh": "半徑放大反而對不上：150 公尺拉到 300 公尺，收進的店從 50% 升到 78%，但對上人工的比例從 79.7% 掉到 33.8%——街區被黏成一塊，重心飄走了。",
+      "zh": "半徑放大反而對不上：150 公尺拉到 300 公尺，收進的店從 50% 升到 78%，但對上人工的比例從 79.7% 掉到 33.8%。街區被黏成一塊，重心飄走了。",
       "en": "A bigger radius matched worse: from 150m to 300m, store coverage rose from 50% to 78% but the match rate fell from 79.7% to 33.8%, because neighbouring blocks merged and the centroid drifted."
      }
     },
@@ -1658,7 +1662,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "台中人工 19 個、自動 203 個；台南 6 對 82。自動化補的正是手工做不動的地方。",
+      "zh": "台中人工 19 個、自動 203 個；台南 6 對 82。手工做不動的縣市，自動分群補上了。",
       "en": "Taichung: 19 manual versus 203 automatic; Tainan 6 versus 82. Automation filled exactly the gap manual work could not reach."
      }
     }
@@ -1963,7 +1967,7 @@
     "en": "Unwound the deposit, advances and retention held on both sides, period by period."
    },
    "r": {
-    "zh": "每收 100 元的估驗要付出去 86 元——施工期墊錢不是虧損，是在還簽約時收的訂金。順帶抓出四個待確認項目。",
+    "zh": "每收 100 元的估驗要付出去 86 元。施工期墊錢不是虧損，是在還簽約時收的訂金。順帶抓出四個待確認項目。",
     "en": "Per NT$100 billed, NT$86 goes out — the shortfall is the deposit being repaid, not a loss. Four open items surfaced along the way."
    },
    "link": "work/billing-forecast.html",
@@ -2015,7 +2019,7 @@
     "en": "Decomposed the site manager and site admin roles into a dozen tasks each, estimated monthly hours per task, and divided by a 150-hour person-month (176 nominal, less travel, waiting, meetings and leave). Statutory thresholds are kept in a separate table."
    },
    "r": {
-    "zh": "中型案裡工地主任與工務行政都落在 130 小時上下，佔一人月 150 小時的九成，這解釋了為什麼中型案最容易「看起來人夠、實際上天天加班」。另外現場人力的尖峰在結構期、行政文件的尖峰在裝修期，兩條曲線不同步，所以不能用同一條排人。",
+    "zh": "中型案裡工地主任與工務行政都落在 130 小時上下，佔一人月 150 小時的九成，所以中型案最容易「看起來人夠、實際上天天加班」。另外現場人力的尖峰在結構期、行政文件的尖峰在裝修期，兩條曲線不同步，不能用同一條排人。",
     "en": "On a mid-size project both the site manager and the site admin land around 130 hours, nine tenths of a 150-hour person-month. Field headcount peaks during structure, paperwork peaks during fit-out, and the two do not coincide."
    },
    "links": [
@@ -2050,7 +2054,7 @@
    "zh": "先定義再深入",
    "en": "Define before you dive",
    "body": {
-    "zh": "專案最昂貴的錯誤，是精準地做出了錯的東西。我在任何人動工前，先把範圍白紙黑字定下來。",
+    "zh": "專案最貴的錯，是把錯的東西做得很準。所以動工前，我先把範圍白紙黑字寫下來。",
     "en": "The most expensive project mistake is building precisely the wrong thing. I lock scope in writing before anyone starts work."
    }
   },
@@ -2058,7 +2062,7 @@
    "zh": "拆解成可測試的層次",
    "en": "Break into testable layers",
    "body": {
-    "zh": "「為什麼會延？」→ 範圍 vs. 廠商 vs. 送審 vs. 金流。拆開來看才找得到真正的卡點，而不是追著症狀跑。",
+    "zh": "「為什麼會延？」先分成範圍、廠商、送審、金流四塊。拆開來看才找得到卡在哪，不會一直追著症狀跑。",
     "en": "\"Why is this late?\" → scope vs. vendor vs. approval vs. cash. Separating the layers finds the real blocker instead of chasing symptoms."
    }
   },
@@ -2066,7 +2070,7 @@
    "zh": "每份回報都要一個決定",
    "en": "Every report asks for a call",
    "body": {
-    "zh": "不會改變任何決策的進度回報只是雜訊。我發出的每份報告都以「我需要你做什麼決定、什麼時候之前」作結。",
+    "zh": "進度回報如果不會讓誰做任何決定，就只是雜訊。我寫的報告，最後一定寫：需要你決定什麼、最晚什麼時候。",
     "en": "A status update that changes no decision is noise. Every report I send ends with: here is the call I need from you, and by when."
    }
   }
