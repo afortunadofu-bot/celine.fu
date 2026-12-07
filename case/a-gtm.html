@@ -76,6 +76,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .dkx-s img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in;background:#fff;
   transition:transform .25s,box-shadow .25s}
 .dkx-s img:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.dkx-s img,.lb.lb-aq img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .dkx-s figcaption{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted);margin-top:6px}
 .dkx-b{position:absolute;top:calc(50% - 30px);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);
   background:var(--page);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;
@@ -602,19 +603,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <div class="dkxs"><p class="dkxs-h"><span class="zh">實際做出來的文件（節錄）</span><span class="en">The actual documents (excerpts)</span></p>
   <section class="dkx rv">
     <div class="dkx-h">
-      <div><h3><span class="zh">Pitch Deck 極簡版</span><span class="en">Pitch deck, short version</span></h3><p class="dkx-n"><span class="zh">第一次見面用，一頁一個重點。</span><span class="en">For a first meeting: one point per slide.</span><span class="dkx-c"><span class="zh">節錄 7 頁</span><span class="en">7 pages excerpted</span></span></p></div>
-      <a class="dkx-dl" href="../files/airquant-mini-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
-    </div>
-    <div class="dkx-w">
-      <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
-      <div class="dkx-s" tabindex="0" aria-label="Pitch Deck 極簡版，可以左右捲動"><figure><img src="../img/aq/mini-01.jpg" alt="Pitch Deck 極簡版 第 1 頁" loading="lazy"><figcaption>p.1</figcaption></figure><figure><img src="../img/aq/mini-02.jpg" alt="Pitch Deck 極簡版 第 2 頁" loading="lazy"><figcaption>p.2</figcaption></figure><figure><img src="../img/aq/mini-03.jpg" alt="Pitch Deck 極簡版 第 3 頁" loading="lazy"><figcaption>p.3</figcaption></figure><figure><img src="../img/aq/mini-04.jpg" alt="Pitch Deck 極簡版 第 5 頁" loading="lazy"><figcaption>p.5</figcaption></figure><figure><img src="../img/aq/mini-05.jpg" alt="Pitch Deck 極簡版 第 6 頁" loading="lazy"><figcaption>p.6</figcaption></figure><figure><img src="../img/aq/mini-06.jpg" alt="Pitch Deck 極簡版 第 8 頁" loading="lazy"><figcaption>p.8</figcaption></figure><figure><img src="../img/aq/mini-07.jpg" alt="Pitch Deck 極簡版 第 10 頁" loading="lazy"><figcaption>p.10</figcaption></figure></div>
-      <button type="button" class="dkx-b dkx-next" aria-label="往後"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
-    </div>
-  </section>
-  <section class="dkx rv">
-    <div class="dkx-h">
       <div><h3><span class="zh">Pitch Deck 完整版</span><span class="en">Pitch deck, full version</span></h3><p class="dkx-n"><span class="zh">問題、解法、方法論都寫進去，細節放附錄。</span><span class="en">Problem, solution and method in full, with an appendix for the detail-minded.</span><span class="dkx-c"><span class="zh">節錄 19 頁</span><span class="en">19 pages excerpted</span></span></p></div>
-      <a class="dkx-dl" href="../files/airquant-deck-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
     </div>
     <div class="dkx-w">
       <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -625,14 +614,13 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="dkx rv">
     <div class="dkx-h">
       <div><h3><span class="zh">投資人白皮書</span><span class="en">Investor whitepaper</span></h3><p class="dkx-n"><span class="zh">給要做盡職調查的人：模組怎麼運作、為什麼這樣設計。</span><span class="en">For due diligence: how each module works and why.</span><span class="dkx-c"><span class="zh">節錄 10 頁</span><span class="en">10 pages excerpted</span></span></p></div>
-      <a class="dkx-dl" href="../files/airquant-whitepaper-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
     </div>
     <div class="dkx-w">
       <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
       <div class="dkx-s dkx-tall" tabindex="0" aria-label="投資人白皮書，可以左右捲動"><figure><img src="../img/aq/whitepaper-01.jpg" alt="投資人白皮書 第 1 頁" loading="lazy"><figcaption>p.1</figcaption></figure><figure><img src="../img/aq/whitepaper-02.jpg" alt="投資人白皮書 第 2 頁" loading="lazy"><figcaption>p.2</figcaption></figure><figure><img src="../img/aq/whitepaper-03.jpg" alt="投資人白皮書 第 5 頁" loading="lazy"><figcaption>p.5</figcaption></figure><figure><img src="../img/aq/whitepaper-04.jpg" alt="投資人白皮書 第 6 頁" loading="lazy"><figcaption>p.6</figcaption></figure><figure><img src="../img/aq/whitepaper-05.jpg" alt="投資人白皮書 第 7 頁" loading="lazy"><figcaption>p.7</figcaption></figure><figure><img src="../img/aq/whitepaper-06.jpg" alt="投資人白皮書 第 8 頁" loading="lazy"><figcaption>p.8</figcaption></figure><figure><img src="../img/aq/whitepaper-07.jpg" alt="投資人白皮書 第 9 頁" loading="lazy"><figcaption>p.9</figcaption></figure><figure><img src="../img/aq/whitepaper-08.jpg" alt="投資人白皮書 第 11 頁" loading="lazy"><figcaption>p.11</figcaption></figure><figure><img src="../img/aq/whitepaper-09.jpg" alt="投資人白皮書 第 12 頁" loading="lazy"><figcaption>p.12</figcaption></figure><figure><img src="../img/aq/whitepaper-10.jpg" alt="投資人白皮書 第 37 頁" loading="lazy"><figcaption>p.37</figcaption></figure></div>
       <button type="button" class="dkx-b dkx-next" aria-label="往後"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
     </div>
-  </section><p class="dkxs-f"><span class="zh">績效數字、估值、募資條件與團隊頁已拿掉；這些是作品節錄，不是投資邀約。</span><span class="en">Performance figures, valuation, deal terms and team pages removed. Portfolio excerpts, not an offer.</span></p></div>
+  </section><p class="dkxs-f"><span class="zh">績效數字、估值、募資條件與團隊頁已拿掉；這些是作品節錄，不是投資邀約，不提供下載。</span><span class="en">Performance figures, valuation, deal terms and team pages removed. Portfolio excerpts, not an offer.</span></p></div>
   <section class="nb cs-nb rv"><div class="nb-c"><span class="nb-v"><span data-n="37">37</span></span><span class="zh nb-l">頁白皮書</span><span class="en nb-l">page white paper</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">層文件架構</span><span class="en nb-l">document tiers</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">條 GTM 工作軌道</span><span class="en nb-l">GTM workstreams</span></div></section>
   <div class="tlw cs-tl"><span class="tl-rail"></span><span class="tl-fill"></span>
     <ol class="chain"><li class="tl-i step"><span class="cs-n">01</span><h2><span class="zh">背景</span><span class="en">Context</span></h2><p><span class="zh">量化交易新創，技術做得出來，但對外一份材料都沒有，投資人會議是 0。</span><span class="en">A quant trading startup with working technology, zero outbound materials and zero investor meetings.</span></p></li><li class="tl-i step"><span class="cs-n">02</span><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">團隊講得出 Sharpe 跟回撤，但 LP 聽不懂；LP 想問的是「這跟我現在持有的部位比起來如何」。</span><span class="en">The team could talk Sharpe and drawdown; LPs could not. LPs wanted to know how it compared with what they already held. The two sides were not speaking the same language.</span></p></li><li class="tl-i step"><span class="cs-n">03</span><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">先分清楚讀者層級：C-level 要三分鐘看完結論、投資經理要標準化的財務指標、技術盡職調查要模型細節。同一份東西寫三個版本會立刻不同步，所以改成一份文件分三層。</span><span class="en">Separate the readers: C-suite needs a three-minute conclusion, investment managers need standardised financial metrics, technical DD needs model detail. Three separate versions would drift apart immediately, so one document in three tiers.</span></p></li><li class="tl-i step"><span class="cs-n">04</span><h2><span class="zh">解法</span><span class="en">Solution</span></h2><p><span class="zh">寫 37 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。</span><span class="en">A 37-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability.</span></p></li><li class="tl-i step"><span class="cs-n">05</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">從零建立 10+ 投資人 pipeline。不同層級的投資人看同一份材料，募資進度都記在同一個地方。</span><span class="en">A 10+ investor pipeline from zero, one document serving every reader level, and a single source of truth for fundraising.</span></p></li></ol></div>
@@ -786,8 +774,15 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     lb.hidden = true; document.body.style.overflow = "";
     if (grp[at]) grp[at].focus({ preventScroll: true });
   }
+  // 簡報與白皮書的頁面：不給右鍵另存、不給拖出去（圖本身也壓了浮水印，擋不住截圖但轉出去看得出來源）
+  function noSave(e) {
+    if (e.target.closest && e.target.closest(".dkx-s, .lb.lb-aq")) e.preventDefault();
+  }
+  document.addEventListener("contextmenu", noSave);
+  document.addEventListener("dragstart", noSave);
   document.querySelectorAll(".shots img, .dkx-s img").forEach(function (im) {
     im.tabIndex = 0; im.setAttribute("role", "button");
+    im.addEventListener("click", function () { lb.classList.toggle("lb-aq", !!im.closest(".dkx-s")); });
     im.setAttribute("aria-label", "放大：" + (im.alt || "圖片"));
     function open() {
       grp = [].slice.call(im.closest(".shots, .dkx-s").querySelectorAll("img"));

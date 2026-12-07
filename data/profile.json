@@ -1056,41 +1056,12 @@
    ],
    "decks": [
     {
-     "zh": "Pitch Deck 極簡版",
-     "en": "Pitch deck, short version",
-     "note": {
-      "zh": "第一次見面用，一頁一個重點。",
-      "en": "For a first meeting: one point per slide."
-     },
-     "pdf": "../files/airquant-mini-excerpt.pdf",
-     "pages": [
-      "../img/aq/mini-01.jpg",
-      "../img/aq/mini-02.jpg",
-      "../img/aq/mini-03.jpg",
-      "../img/aq/mini-04.jpg",
-      "../img/aq/mini-05.jpg",
-      "../img/aq/mini-06.jpg",
-      "../img/aq/mini-07.jpg"
-     ],
-     "src_pages": [
-      1,
-      2,
-      3,
-      5,
-      6,
-      8,
-      10
-     ],
-     "total": 13
-    },
-    {
      "zh": "Pitch Deck 完整版",
      "en": "Pitch deck, full version",
      "note": {
       "zh": "問題、解法、方法論都寫進去，細節放附錄。",
       "en": "Problem, solution and method in full, with an appendix for the detail-minded."
      },
-     "pdf": "../files/airquant-deck-excerpt.pdf",
      "pages": [
       "../img/aq/deck-01.jpg",
       "../img/aq/deck-02.jpg",
@@ -1142,7 +1113,6 @@
       "zh": "給要做盡職調查的人：模組怎麼運作、為什麼這樣設計。",
       "en": "For due diligence: how each module works and why."
      },
-     "pdf": "../files/airquant-whitepaper-excerpt.pdf",
      "pages": [
       "../img/aq/whitepaper-01.jpg",
       "../img/aq/whitepaper-02.jpg",
@@ -1203,11 +1173,6 @@
     "簡報設計"
    ],
    "links": [
-    {
-     "href": "../files/airquant-whitepaper-excerpt.pdf",
-     "zh": "白皮書節錄（PDF）",
-     "en": "Whitepaper excerpt (PDF)"
-    },
     {
      "href": "../case/a-gtm.html",
      "zh": "逐頁看白皮書與簡報",
