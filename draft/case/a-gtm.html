@@ -36,6 +36,68 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+/* ── 使用體驗：錨點不被頂欄蓋住、鍵盤看得到焦點、跳到內容、浮動按鈕、放大圖 ── */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+[id]{scroll-margin-top:72px}
+:focus-visible{outline:2px solid #e0ad3a;outline-offset:3px;border-radius:2px}
+.skip{position:fixed;left:12px;top:-60px;z-index:30;background:#15140f;color:#f3efe6;padding:10px 16px;
+  text-decoration:none;font-size:14px;transition:top .2s}
+.skip:focus{top:10px}
+.menu-cases a[aria-current="page"]{color:var(--accent)}
+.menu-cases a[aria-current="page"]::after{content:"　·　現在這頁";font-family:var(--sans);font-weight:400;
+  font-size:12px;color:var(--muted)}
+:root[data-lang="en"] .menu-cases a[aria-current="page"]::after{content:"  ·  you are here"}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:17;display:flex;flex-direction:column;gap:10px}
+.fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;
+  color:#e0ad3a;cursor:pointer;display:grid;place-items:center;padding:0;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.fab button.show{opacity:1;visibility:visible;transform:none}
+.fab button:hover{background:#e0ad3a;color:#15140f}
+.fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.shots img{cursor:zoom-in}
+.dkxs{margin:56px 0 8px}
+.dkxs-h{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--muted);margin:0 0 18px}
+.dkxs-f{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.dkx{padding:24px 0 30px;border-top:1px solid var(--line)}
+.dkx-h{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:0 0 16px}
+.dkx-h h3{font-family:var(--serif);font-weight:900;font-size:21px;margin:0 0 6px}
+.dkx-n{margin:0;color:var(--ink-2);font-size:14px}
+.dkx-c{margin-left:.8em;font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+.dkx-dl{flex:none;text-decoration:none;font-size:13.5px;padding:9px 16px;border:1px solid var(--ink);color:var(--ink);
+  transition:background .2s,color .2s}
+.dkx-dl:hover{background:var(--ink);color:var(--page)}
+.dkx-w{position:relative}
+.dkx-s{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:14px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.dkx-s.dkx-tall{grid-auto-columns:minmax(180px,21%)}
+.dkx-s figure{margin:0;scroll-snap-align:start}
+.dkx-s img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in;background:#fff;
+  transition:transform .25s,box-shadow .25s}
+.dkx-s img:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.dkx-s figcaption{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted);margin-top:6px}
+.dkx-b{position:absolute;top:calc(50% - 30px);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);
+  background:var(--page);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);transition:opacity .2s}
+.dkx-b:disabled{opacity:0;pointer-events:none}
+.dkx-prev{left:-18px}.dkx-next{right:-18px}
+.dkx-b svg,.lb-n svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.dkx-b{display:none}.dkx-s{grid-auto-columns:78%}.dkx-s.dkx-tall{grid-auto-columns:56%}}
+.lb-n{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid #4a463d;
+  background:rgba(20,19,15,.7);color:#f3efe6;display:grid;place-items:center;cursor:pointer;padding:0}
+.lb-n[hidden]{display:none}
+.lb-p{left:16px}.lb-f{right:16px}
+.lb-n:hover{border-color:#e0ad3a;color:#e0ad3a}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(14,13,10,.92);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px;gap:14px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1100px,100%);max-height:82vh;object-fit:contain;cursor:default;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-c{color:#b3ad9f;font-size:13px;max-width:46em;text-align:center;margin:0}
+.lb-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #4a463d;
+  background:none;color:#f3efe6;font-size:24px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fab button,.skip{transition:none}}
+@media print{.fab,.lb,.skip,.prog{display:none!important}}
 a{color:inherit}
 .prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:20;
   transition:width .08s linear}
@@ -109,11 +171,33 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 .chip.on{background:var(--ink);color:var(--page);border-color:var(--ink)}
 .chip i{font-style:normal;font-size:11px;opacity:.55}
 .rows{margin-top:14px}
+.rows-all{margin:14px 0 0;background:none;border:0;padding:6px 0;font:inherit;font-size:13.5px;
+  color:var(--accent);cursor:pointer;border-bottom:1px solid transparent}
+.rows-all:hover{border-bottom-color:var(--accent)}
+details.row>summary{list-style:none;cursor:pointer;position:relative;padding-right:44px}
+details.row>summary::-webkit-details-marker{display:none}
+details.row>summary:hover .row-t{color:var(--accent)}
+.row-x{position:absolute;right:0;top:0;width:28px;height:28px;border:1px solid var(--rule);border-radius:50%;
+  transition:transform .25s,background .2s,border-color .2s}
+.row-x::before,.row-x::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;
+  background:var(--ink-2);transform:translate(-50%,-50%)}
+.row-x::after{transform:translate(-50%,-50%) rotate(90deg)}
+details.row[open] .row-x{transform:rotate(45deg);background:#e0ad3a;border-color:#e0ad3a}
+details.row[open] .row-x::before,details.row[open] .row-x::after{background:#15140f}
+.row-d{margin:14px 0 4px;padding:18px 20px;background:var(--card);border:1px solid var(--line);
+  border-left:3px solid #e0ad3a}
+.row-d dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 18px;margin:0}
+.row-d dt{font-size:12.5px;color:var(--muted);padding-top:3px}
+.row-d dd{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+.row-d .row-sk{margin-top:14px}
+@media (max-width:600px){.row-d{padding:14px 14px}.row-d dl{grid-template-columns:1fr;gap:2px}
+  .row-d dd{margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.row-x{transition:none}}
 .row{padding:17px 0;border-top:1px solid var(--line)}
 .row[hidden]{display:none}
 .row-m{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
 .row-t{font-weight:600;font-size:15.5px}
-.row-o{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.row-o{font-size:12.5px;color:var(--muted)}
 .row-r{margin:5px 0 0;color:var(--ink-2);font-size:14.5px;max-width:52em}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:140px 1fr;gap:3px 22px;padding:16px 0;border-top:1px solid var(--line)}
@@ -277,6 +361,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 </style>
 </head>
 <body>
+<a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
 <div class="prog" id="prog"></div>
 <header class="bar">
   <div class="wrap bar-in">
@@ -295,12 +380,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">接手十多類機電材料送審，照審查意見重做比較表</span><span class="en">Public-works material submittals, rebuilt around the reviewer&#x27;s comments</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">21,209 家店的座標，自動長出商圈</span><span class="en">Clustering 21,209 stores into districts</span></a></li><li><a href="../case/s-rag.html"><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">接手十多類機電材料送審，照審查意見重做比較表</span><span class="en">Public-works material submittals, rebuilt around the reviewer&#x27;s comments</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">21,209 家店的座標，自動長出商圈</span><span class="en">Clustering 21,209 stores into districts</span></a></li><li><a href="../case/s-rag.html"><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></li><li><a href="../case/a-gtm.html" aria-current="page"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
         <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
+        <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
         <li><a href="../index.html#rest"><span class="zh">其他做過的事</span><span class="en">Everything else</span></a></li>
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
@@ -313,24 +399,262 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
   </div>
 </div>
 
-<main class="wrap case">
-  <a class="back" href="../index.html"><span class="zh">← 回所有案例</span><span class="en">← All cases</span></a>
-  <p class="kicker"><span class="zh">策略與募資 · AirQuant</span><span class="en">Strategy · AirQuant</span><span class="kdot">·</span>2025.12 — 2026.03</p>
-  <h1><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></h1>
-  <p class="lead"><span class="zh">所有募資進度都記在同一份名單上。</span><span class="en">A single source of truth for all fundraising.</span></p>
-  <div class="skills"><span class="skills-h"><span class="zh">用到的技能</span><span class="en">Skills</span></span><span class="sk">商業開發</span><span class="sk">市場進入策略 (GTM)</span><span class="sk">募資簡報</span><span class="sk">投資人關係 (IR)</span><span class="sk">財務分析</span></div>
-  <div class="bignum"><span class="bn-v">0 → 10+</span><span class="zh bn-l">投資人 pipeline</span><span class="en bn-l">investor pipeline</span></div>
-  <div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 176" class="fig" role="img" aria-label="一份白皮書分三層，服務三種讀者"><text x="24" y="32" class="f-h">一份白皮書，三層深度</text><rect x="24" y="52" width="8" height="24" rx="1.5" class="f-bar-on"/><text x="44" y="63" class="f-h f-on">C-level</text><text x="44" y="80" class="f-n">三分鐘看完結論</text><rect x="44" y="90" width="8" height="24" rx="1.5" class="f-bar"/><text x="64" y="101" class="f-h">投資經理</text><text x="64" y="118" class="f-n">標準化財務指標</text><rect x="64" y="128" width="8" height="24" rx="1.5" class="f-bar"/><text x="84" y="139" class="f-h">技術盡職調查</text><text x="84" y="156" class="f-n">模型細節與附錄</text><line x1="400" y1="52" x2="400" y2="152" class="f-rule"/><text x="424" y="96" class="f-n">改一次，三種讀者同時更新；</text><text x="424" y="113" class="f-n">不用維護三個版本，也不會互相矛盾</text></svg><p class="figcap">一份白皮書分三層，服務三種讀者。</p></div><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 302" class="fig" role="img" aria-label="募資三個階段的漏斗，寬度代表還留著多少投資人"><text x="24" y="30" class="f-h">三個階段，每一段都會掉人</text><text x="24" y="47" class="f-n">寬度＝還留著多少，不是等寬的漏斗圖</text><rect x="24" y="72" width="560" height="26" rx="2" class="f-bar"/><text x="24" y="118" class="f-h">接觸</text><text x="120" y="118" class="f-n">名單來自產業活動與引薦</text><rect x="24" y="138" width="320" height="26" rx="2" class="f-bar"/><text x="24" y="184" class="f-h">第一次會議</text><text x="120" y="184" class="f-n">白皮書先寄，會議只談假設</text><rect x="24" y="204" width="150" height="26" rx="2" class="f-bar-on"/><text x="24" y="250" class="f-h f-on">盡職調查</text><text x="120" y="250" class="f-n">模型細節與附錄這時候才用得到</text><text x="24" y="272" class="f-n">每一次拒絕都記下理由與階段，下一輪才知道要先補哪一塊；</text><text x="24" y="289" class="f-n">轉換機率分數就是這樣長出來的</text></svg><p class="figcap">募資三個階段的漏斗，寬度代表還留著多少。比例為示意。</p></div>
-  
-  <div class="sts"><div class="st"><div class="st-v">15</div><span class="zh st-l">頁白皮書</span><span class="en st-l">page white paper</span></div><div class="st"><div class="st-v">3</div><span class="zh st-l">層文件架構</span><span class="en st-l">document tiers</span></div><div class="st"><div class="st-v">3</div><span class="zh st-l">條 GTM 工作軌道</span><span class="en st-l">GTM workstreams</span></div></div>
-  <div class="chain"><section class="step"><h2><span class="zh">背景</span><span class="en">Context</span></h2><p><span class="zh">量化交易新創，技術做得出來，但對外一份材料都沒有，投資人會議是 0。</span><span class="en">A quant trading startup with working technology, zero outbound materials and zero investor meetings.</span></p></section><section class="step"><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">團隊講得出 Sharpe 跟回撤，但 LP 聽不懂；LP 想問的是「這跟我現在持有的部位比起來如何」。兩邊用的不是同一種語言。</span><span class="en">The team could talk Sharpe and drawdown; LPs could not. LPs wanted to know how it compared with what they already held. The two sides were not speaking the same language.</span></p></section><section class="step"><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">先分清楚讀者層級：C-level 要三分鐘看完結論、投資經理要標準化的財務指標、技術盡職調查要模型細節。同一份東西寫三個版本會立刻不同步，所以改成一份文件分三層。</span><span class="en">Separate the readers: C-suite needs a three-minute conclusion, investment managers need standardised financial metrics, technical DD needs model detail. Three separate versions would drift apart immediately, so one document in three tiers.</span></p></section><section class="step"><h2><span class="zh">解法</span><span class="en">Solution</span></h2><p><span class="zh">寫 15 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。</span><span class="en">A 15-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability.</span></p></section><section class="step"><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">從零建立 10+ 投資人 pipeline。不同層級的投資人看同一份材料，募資進度都記在同一個地方。</span><span class="en">A 10+ investor pipeline from zero, one document serving every reader level, and a single source of truth for fundraising.</span></p></section></div>
-  <div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">募資文件</th><td>15 頁白皮書與簡報，把量化模型翻成投資人讀得懂的財務敘事</td></tr><tr><th scope="row">GTM</th><td>拆成三條平行工作流，各自有負責人與里程碑</td></tr><tr><th scope="row">投資人 CRM</th><td>三個 pipeline 階段加上轉換機率分數</td></tr><tr><th scope="row">財務分析</th><td>模型假設與敏感度一起放進文件，不只給結論</td></tr></tbody></table></div>
-  
-  
-  <div class="tags"><span class="tag"><span class="zh">產品與成長</span><span class="en">Product &amp; Growth</span></span></div>
-  <nav class="pns"><a class="pn" href="s-rag.html"><span class="pn-k">←</span><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></nav>
+<style>
+:root{--gold:#e0ad3a;--gold-d:#a87b22;--night:#15140f;--night-2:#24221c;--cream:#f3efe6;--dim:#b3ad9f}
+html:has(.hx,.cx),body:has(.hx,.cx){overflow-x:clip}
+body:has(.hx,.cx) .bar{background:var(--night);border-bottom-color:#2a2822}
+body:has(.hx,.cx) .bname,body:has(.hx,.cx) .lang.on{color:var(--cream)}
+body:has(.hx,.cx) .bar-in{max-width:1180px}
+body:has(.hx,.cx) .burger span{background:var(--cream)}
+body:has(.hx,.cx) .prog{background:var(--gold)}
+.hx{background:var(--night);color:var(--cream);overflow:hidden}
+.hx-in{max-width:1180px;margin:0 auto;padding:64px 24px 110px;display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
+.hx-k{font:500 12.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.26em;color:var(--gold);margin:0}
+.hx-bar{margin:0 .5em;color:#57524a}
+.hx-w{font-family:"Archivo Black",sans-serif;font-size:clamp(68px,10.5vw,158px);line-height:.86;
+  letter-spacing:-.015em;margin:22px 0 30px}
+.hx-w span{display:block;overflow:hidden;padding-bottom:.04em}
+.hx-w i{display:block;font-style:normal;animation:hxUp 1s cubic-bezier(.2,.8,.2,1) both}
+.hx-w span+span i{animation-delay:.12s}
+.hx-w b{color:var(--gold);font-weight:inherit}
+@keyframes hxUp{from{transform:translateY(105%)}}
+.hx-c{font-family:var(--serif);font-weight:900;font-size:clamp(25px,2.9vw,38px);line-height:1.5;
+  margin:0 0 22px;max-width:17em;letter-spacing:0}
+.hx-hl{background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 88%/100% .38em;color:inherit;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em;
+  animation:hxSweep .8s .85s cubic-bezier(.6,0,.2,1) both}
+@keyframes hxSweep{from{background-size:0 .38em}}
+.hx-s{color:var(--dim);font-size:15.5px;line-height:1.9;max-width:36em;margin:0;animation:hxFade .9s 1.1s both}
+@keyframes hxFade{from{opacity:0;transform:translateY(10px)}}
+.hx-btns{margin:30px 0 0;animation:hxFade .9s 1.25s both}
+.hx .btn{background:var(--gold);color:var(--night);border:1px solid var(--gold);font-weight:700}
+.hx .btn:hover{background:var(--cream);border-color:var(--cream)}
+.hx .btn.ghost{background:none;color:var(--cream);border-color:#4d4840}
+.hx .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hx-p{position:relative;justify-self:center;width:100%;max-width:400px}
+.hx-p::before{content:"";position:absolute;inset:9% -7% -7% 9%;background:var(--gold);
+  animation:hxWipeA .9s .25s cubic-bezier(.6,0,.2,1) both}
+.hx-p img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+  animation:hxWipeB 1.05s .5s cubic-bezier(.6,0,.2,1) both}
+@keyframes hxWipeA{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes hxWipeB{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (max-width:860px){
+  .hx-in{grid-template-columns:1fr;gap:44px;padding:44px 22px 96px}
+  .hx-p{max-width:300px;justify-self:start;margin-left:4px}
+}
+.mq{background:var(--gold);color:var(--night);transform:rotate(-2deg);margin:-38px -24px 0;position:relative;
+  z-index:2;padding:15px 0;overflow:hidden;border-block:2px solid var(--night)}
+.mq-t{display:flex;width:max-content;animation:mq 36s linear infinite}
+.mq-t span{font:19px/1 "Archivo Black",sans-serif;letter-spacing:.05em;white-space:nowrap;
+  display:flex;align-items:center;gap:26px;padding-right:26px}
+.mq-t span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--night)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (max-width:640px){.mq-t{animation-duration:48s}.mq-t span{font-size:15px}}
+.nb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);
+  margin:96px 0 0}
+.nb-c{padding:26px 22px 4px 0;border-right:1px solid var(--line)}
+.nb-c+.nb-c{padding-left:22px}
+.nb-c:last-child{border-right:0}
+.nb-v{display:block;font-family:"Archivo Black",sans-serif;font-size:clamp(32px,4.2vw,54px);line-height:1.05;
+  letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb-u{font-family:var(--serif);font-weight:900;font-size:.46em;margin-left:.18em;letter-spacing:0}
+.nb-l{display:block;font-weight:700;font-size:14px;margin-top:12px}
+.nb-n{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.6}
+@media (max-width:760px){.nb{grid-template-columns:1fr 1fr}.nb-c{border-right:0;border-bottom:1px solid var(--line);padding:22px 12px 18px 0}
+  .nb-c+.nb-c{padding-left:0}.nb-c:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.fc{transition:transform .3s,box-shadow .3s,border-color .3s,opacity .8s}
+.fc.rv.in:hover{transform:translate(-5px,-5px);box-shadow:7px 7px 0 var(--ink);border-color:var(--ink)}
+.fc .kicker{color:var(--gold-d)}
+.dk{background:var(--night);color:var(--cream);margin-top:110px;padding:96px 0 104px}
+.dk .bh h2{color:var(--cream);font-size:clamp(28px,3.4vw,40px);font-weight:900;margin:0}
+.dk-en{font:15px/1 "Archivo Black",sans-serif;color:var(--gold);letter-spacing:.06em;margin:10px 0 0}
+.tlw{position:relative;margin-top:44px;padding-left:46px}
+.tl-rail,.tl-fill{position:absolute;left:8px;top:8px;width:2px;background:#3a372f}
+.tl-rail{bottom:8px}
+.tl-fill{background:var(--gold);height:0;box-shadow:0 0 12px var(--gold)}
+.dk .tl li{position:relative;border-top:0;padding:0 0 46px;grid-template-columns:150px 1fr}
+.dk .tl li::before{content:"";position:absolute;left:-46px;top:5px;width:16px;height:16px;border-radius:50%;
+  background:var(--night);border:2px solid #4a463d;transition:.4s}
+.dk .tl li.on::before{background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 0 6px rgba(224,173,58,.18),0 0 20px var(--gold)}
+.dk .tl-p{color:#8e887a;font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.dk .tl-o{font-size:22px;font-weight:900;color:var(--cream);opacity:.5;transition:opacity .4s}
+.dk .tl li.on .tl-o{opacity:1}
+.dk .tl-r{color:var(--dim)}.dk .tl-n{color:#8e887a}
+.dk .tl-a{border-bottom-color:#3a372f}
+.dk .tl li.now .tl-o::after{background:var(--gold)}
+.dk+.wrap .blk:first-child{border-top:0;margin-top:0}
+@media (max-width:760px){.dk .tl li{grid-template-columns:1fr}.tlw{padding-left:38px}.dk .tl li::before{left:-38px}}
+@media (prefers-reduced-motion:reduce){
+  .hx *,.hx-p::before,.mq-t{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+  .dk .tl li::before,.dk .tl-o{transition:none}
+}
+
+.cx{background:var(--night);color:var(--cream)}
+.cx-in{max-width:1180px;margin:0 auto;padding:40px 24px 72px}
+.cx .back{color:#8e887a;margin-bottom:34px}.cx .back:hover{color:var(--gold)}
+.cx-k{font:500 12.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--gold);margin:0 0 18px;
+  animation:hxFade .7s both}
+.cx-k .kdot{color:#57524a}
+.cx-h{font-family:var(--serif);font-weight:900;font-size:clamp(30px,4.6vw,56px);line-height:1.28;
+  margin:0 0 22px;max-width:18em;color:var(--cream);animation:hxFade .9s .1s both}
+.cx-l{color:var(--dim);font-size:17.5px;line-height:1.85;max-width:38em;margin:0 0 40px;animation:hxFade .9s .3s both}
+.cx-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;padding:26px 0 28px;
+  border-top:1px solid #34312a;border-bottom:1px solid #34312a;margin:0 0 30px;animation:hxFade .9s .45s both}
+.cx-v{font-family:"Archivo Black",sans-serif;font-size:clamp(46px,8vw,104px);line-height:.95;color:var(--gold);
+  letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cx-v .nb-u{color:var(--gold)}
+.cx-bl{color:var(--dim);font-size:15px}
+.cx .skills{margin:0;animation:hxFade .9s .6s both}
+.cx .skills-h{color:#8e887a}
+.cx .sk{color:var(--cream);border-color:#4a463d;background:none}
+.case{max-width:900px;padding-top:64px}
+.case .shots,.case .figwrap,.case .doc{margin-bottom:28px}
+.cs-nb{grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0}
+.cs-nb .nb-v{font-size:clamp(30px,3.6vw,46px)}
+.cs-nb .nb-l{font-weight:400;color:var(--muted);font-size:13.5px;max-width:15em}
+.cs-tl{margin:72px 0 40px;padding-left:46px}
+.cs-tl .tl-rail{background:var(--line)}
+.chain{list-style:none;margin:0;padding:0}
+.chain .step{position:relative;padding:0 0 44px}
+.chain .step::before{content:"";position:absolute;left:-46px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--page);border:2px solid var(--rule);transition:.4s}
+.chain .step.on::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(224,173,58,.18)}
+.cs-n{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.1em}
+.chain .step h2{font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink);letter-spacing:0;
+  margin:8px 0 10px;opacity:.45;transition:opacity .4s}
+.chain .step h2::before{content:none}
+.chain .step.on h2{opacity:1}
+.chain .step p{font-size:16.5px;line-height:1.95;color:var(--ink-2);max-width:40em;margin:0}
+.cx-pn{background:var(--night);margin-top:90px}
+.cx-pn-in{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr}
+.cx-pn .pn{display:block;max-width:none;padding:46px 28px 50px 0;color:var(--cream);text-decoration:none;
+  font-family:var(--serif);font-weight:900;font-size:clamp(18px,2vw,24px);line-height:1.45;transition:color .3s}
+.cx-pn .pn-r{grid-column:2;margin-left:0;text-align:right;padding:46px 0 50px 28px;border-left:1px solid #2f2c25}
+.cx-pn .pn:hover{color:var(--gold)}
+.cx-pn .pn-k{display:block;margin:0 0 12px;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--gold)}
+.cx-pn+.foot{margin-top:0}
+@media (max-width:760px){
+  .cx-in{padding:28px 20px 56px}
+  .cs-nb{grid-template-columns:1fr 1fr}
+  .cs-tl{padding-left:34px}.chain .step::before{left:-34px}
+  .cx-pn-in{grid-template-columns:1fr}
+  .cx-pn .pn,.cx-pn .pn-r{grid-column:1;text-align:left;padding:30px 0;border-left:0}
+  .cx-pn .pn-r{border-top:1px solid #2f2c25}
+}
+@media (prefers-reduced-motion:reduce){
+  .cx *{animation:none!important}
+  .chain .step::before,.chain .step h2{transition:none}
+}
+</style>
+<section class="cx">
+  <div class="cx-in">
+    <a class="back" href="../index.html#featured"><span class="zh">← 回所有案例</span><span class="en">← All cases</span></a>
+    <p class="cx-k"><span class="zh">策略與募資 · AirQuant</span><span class="en">Strategy · AirQuant</span><span class="kdot">·</span>2025.12 — 2026.03</p>
+    <h1 class="cx-h"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></h1>
+    <p class="cx-l"><span class="zh">所有募資進度都記在同一份名單上。</span><span class="en">A single source of truth for all fundraising.</span></p>
+    <div class="cx-big"><span class="cx-v">0 → 10+</span><span class="zh cx-bl">投資人 pipeline</span><span class="en cx-bl">investor pipeline</span></div>
+    <div class="skills"><span class="skills-h"><span class="zh">用到的技能</span><span class="en">Skills</span></span><span class="sk">商業開發</span><span class="sk">市場進入策略 (GTM)</span><span class="sk">募資簡報</span><span class="sk">投資人關係 (IR)</span><span class="sk">財務分析</span></div>
+  </div>
+</section>
+<main class="wrap case" id="main">
+  <div class="rv"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 176" class="fig" role="img" aria-label="一份白皮書分三層，服務三種讀者"><text x="24" y="32" class="f-h">一份白皮書，三層深度</text><rect x="24" y="52" width="8" height="24" rx="1.5" class="f-bar-on"/><text x="44" y="63" class="f-h f-on">C-level</text><text x="44" y="80" class="f-n">三分鐘看完結論</text><rect x="44" y="90" width="8" height="24" rx="1.5" class="f-bar"/><text x="64" y="101" class="f-h">投資經理</text><text x="64" y="118" class="f-n">標準化財務指標</text><rect x="64" y="128" width="8" height="24" rx="1.5" class="f-bar"/><text x="84" y="139" class="f-h">技術盡職調查</text><text x="84" y="156" class="f-n">模型細節與附錄</text><line x1="400" y1="52" x2="400" y2="152" class="f-rule"/><text x="424" y="96" class="f-n">改一次，三種讀者同時更新；</text><text x="424" y="113" class="f-n">不用維護三個版本，也不會互相矛盾</text></svg><p class="figcap">一份白皮書分三層，服務三種讀者。</p></div><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 302" class="fig" role="img" aria-label="募資三個階段的漏斗，寬度代表還留著多少投資人"><text x="24" y="30" class="f-h">三個階段，每一段都會掉人</text><text x="24" y="47" class="f-n">寬度＝還留著多少，不是等寬的漏斗圖</text><rect x="24" y="72" width="560" height="26" rx="2" class="f-bar"/><text x="24" y="118" class="f-h">接觸</text><text x="120" y="118" class="f-n">名單來自產業活動與引薦</text><rect x="24" y="138" width="320" height="26" rx="2" class="f-bar"/><text x="24" y="184" class="f-h">第一次會議</text><text x="120" y="184" class="f-n">白皮書先寄，會議只談假設</text><rect x="24" y="204" width="150" height="26" rx="2" class="f-bar-on"/><text x="24" y="250" class="f-h f-on">盡職調查</text><text x="120" y="250" class="f-n">模型細節與附錄這時候才用得到</text><text x="24" y="272" class="f-n">每一次拒絕都記下理由與階段，下一輪才知道要先補哪一塊；</text><text x="24" y="289" class="f-n">轉換機率分數就是這樣長出來的</text></svg><p class="figcap">募資三個階段的漏斗，寬度代表還留著多少。比例為示意。</p></div></div>
+  <div class="dkxs"><p class="dkxs-h"><span class="zh">實際做出來的文件（節錄）</span><span class="en">The actual documents (excerpts)</span></p>
+  <section class="dkx rv">
+    <div class="dkx-h">
+      <div><h3><span class="zh">Pitch Deck 極簡版</span><span class="en">Pitch deck, short version</span></h3><p class="dkx-n"><span class="zh">第一次見面用，一頁一個重點。</span><span class="en">For a first meeting: one point per slide.</span><span class="dkx-c"><span class="zh">節錄 7 頁</span><span class="en">7 pages excerpted</span></span></p></div>
+      <a class="dkx-dl" href="../files/airquant-mini-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
+    </div>
+    <div class="dkx-w">
+      <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <div class="dkx-s" tabindex="0" aria-label="Pitch Deck 極簡版，可以左右捲動"><figure><img src="../../img/aq/mini-01.jpg" alt="Pitch Deck 極簡版 第 1 頁" loading="lazy"><figcaption>p.1</figcaption></figure><figure><img src="../../img/aq/mini-02.jpg" alt="Pitch Deck 極簡版 第 2 頁" loading="lazy"><figcaption>p.2</figcaption></figure><figure><img src="../../img/aq/mini-03.jpg" alt="Pitch Deck 極簡版 第 3 頁" loading="lazy"><figcaption>p.3</figcaption></figure><figure><img src="../../img/aq/mini-04.jpg" alt="Pitch Deck 極簡版 第 5 頁" loading="lazy"><figcaption>p.5</figcaption></figure><figure><img src="../../img/aq/mini-05.jpg" alt="Pitch Deck 極簡版 第 6 頁" loading="lazy"><figcaption>p.6</figcaption></figure><figure><img src="../../img/aq/mini-06.jpg" alt="Pitch Deck 極簡版 第 8 頁" loading="lazy"><figcaption>p.8</figcaption></figure><figure><img src="../../img/aq/mini-07.jpg" alt="Pitch Deck 極簡版 第 10 頁" loading="lazy"><figcaption>p.10</figcaption></figure></div>
+      <button type="button" class="dkx-b dkx-next" aria-label="往後"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="dkx rv">
+    <div class="dkx-h">
+      <div><h3><span class="zh">Pitch Deck 完整版</span><span class="en">Pitch deck, full version</span></h3><p class="dkx-n"><span class="zh">問題、解法、方法論都攤開，附錄放給想看細節的人。</span><span class="en">Problem, solution and method in full, with an appendix for the detail-minded.</span><span class="dkx-c"><span class="zh">節錄 19 頁</span><span class="en">19 pages excerpted</span></span></p></div>
+      <a class="dkx-dl" href="../files/airquant-deck-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
+    </div>
+    <div class="dkx-w">
+      <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <div class="dkx-s" tabindex="0" aria-label="Pitch Deck 完整版，可以左右捲動"><figure><img src="../../img/aq/deck-01.jpg" alt="Pitch Deck 完整版 第 1 頁" loading="lazy"><figcaption>p.1</figcaption></figure><figure><img src="../../img/aq/deck-02.jpg" alt="Pitch Deck 完整版 第 2 頁" loading="lazy"><figcaption>p.2</figcaption></figure><figure><img src="../../img/aq/deck-03.jpg" alt="Pitch Deck 完整版 第 3 頁" loading="lazy"><figcaption>p.3</figcaption></figure><figure><img src="../../img/aq/deck-04.jpg" alt="Pitch Deck 完整版 第 4 頁" loading="lazy"><figcaption>p.4</figcaption></figure><figure><img src="../../img/aq/deck-05.jpg" alt="Pitch Deck 完整版 第 5 頁" loading="lazy"><figcaption>p.5</figcaption></figure><figure><img src="../../img/aq/deck-06.jpg" alt="Pitch Deck 完整版 第 6 頁" loading="lazy"><figcaption>p.6</figcaption></figure><figure><img src="../../img/aq/deck-07.jpg" alt="Pitch Deck 完整版 第 7 頁" loading="lazy"><figcaption>p.7</figcaption></figure><figure><img src="../../img/aq/deck-08.jpg" alt="Pitch Deck 完整版 第 8 頁" loading="lazy"><figcaption>p.8</figcaption></figure><figure><img src="../../img/aq/deck-09.jpg" alt="Pitch Deck 完整版 第 9 頁" loading="lazy"><figcaption>p.9</figcaption></figure><figure><img src="../../img/aq/deck-10.jpg" alt="Pitch Deck 完整版 第 10 頁" loading="lazy"><figcaption>p.10</figcaption></figure><figure><img src="../../img/aq/deck-11.jpg" alt="Pitch Deck 完整版 第 17 頁" loading="lazy"><figcaption>p.17</figcaption></figure><figure><img src="../../img/aq/deck-12.jpg" alt="Pitch Deck 完整版 第 18 頁" loading="lazy"><figcaption>p.18</figcaption></figure><figure><img src="../../img/aq/deck-13.jpg" alt="Pitch Deck 完整版 第 19 頁" loading="lazy"><figcaption>p.19</figcaption></figure><figure><img src="../../img/aq/deck-14.jpg" alt="Pitch Deck 完整版 第 20 頁" loading="lazy"><figcaption>p.20</figcaption></figure><figure><img src="../../img/aq/deck-15.jpg" alt="Pitch Deck 完整版 第 28 頁" loading="lazy"><figcaption>p.28</figcaption></figure><figure><img src="../../img/aq/deck-16.jpg" alt="Pitch Deck 完整版 第 30 頁" loading="lazy"><figcaption>p.30</figcaption></figure><figure><img src="../../img/aq/deck-17.jpg" alt="Pitch Deck 完整版 第 31 頁" loading="lazy"><figcaption>p.31</figcaption></figure><figure><img src="../../img/aq/deck-18.jpg" alt="Pitch Deck 完整版 第 32 頁" loading="lazy"><figcaption>p.32</figcaption></figure><figure><img src="../../img/aq/deck-19.jpg" alt="Pitch Deck 完整版 第 33 頁" loading="lazy"><figcaption>p.33</figcaption></figure></div>
+      <button type="button" class="dkx-b dkx-next" aria-label="往後"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="dkx rv">
+    <div class="dkx-h">
+      <div><h3><span class="zh">投資人白皮書</span><span class="en">Investor whitepaper</span></h3><p class="dkx-n"><span class="zh">給要做盡職調查的人：模組怎麼運作、為什麼這樣設計。</span><span class="en">For due diligence: how each module works and why.</span><span class="dkx-c"><span class="zh">節錄 10 頁</span><span class="en">10 pages excerpted</span></span></p></div>
+      <a class="dkx-dl" href="../files/airquant-whitepaper-excerpt.pdf" download><span class="zh">下載 PDF</span><span class="en">PDF</span> ↓</a>
+    </div>
+    <div class="dkx-w">
+      <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+      <div class="dkx-s dkx-tall" tabindex="0" aria-label="投資人白皮書，可以左右捲動"><figure><img src="../../img/aq/whitepaper-01.jpg" alt="投資人白皮書 第 1 頁" loading="lazy"><figcaption>p.1</figcaption></figure><figure><img src="../../img/aq/whitepaper-02.jpg" alt="投資人白皮書 第 2 頁" loading="lazy"><figcaption>p.2</figcaption></figure><figure><img src="../../img/aq/whitepaper-03.jpg" alt="投資人白皮書 第 5 頁" loading="lazy"><figcaption>p.5</figcaption></figure><figure><img src="../../img/aq/whitepaper-04.jpg" alt="投資人白皮書 第 6 頁" loading="lazy"><figcaption>p.6</figcaption></figure><figure><img src="../../img/aq/whitepaper-05.jpg" alt="投資人白皮書 第 7 頁" loading="lazy"><figcaption>p.7</figcaption></figure><figure><img src="../../img/aq/whitepaper-06.jpg" alt="投資人白皮書 第 8 頁" loading="lazy"><figcaption>p.8</figcaption></figure><figure><img src="../../img/aq/whitepaper-07.jpg" alt="投資人白皮書 第 9 頁" loading="lazy"><figcaption>p.9</figcaption></figure><figure><img src="../../img/aq/whitepaper-08.jpg" alt="投資人白皮書 第 11 頁" loading="lazy"><figcaption>p.11</figcaption></figure><figure><img src="../../img/aq/whitepaper-09.jpg" alt="投資人白皮書 第 12 頁" loading="lazy"><figcaption>p.12</figcaption></figure><figure><img src="../../img/aq/whitepaper-10.jpg" alt="投資人白皮書 第 37 頁" loading="lazy"><figcaption>p.37</figcaption></figure></div>
+      <button type="button" class="dkx-b dkx-next" aria-label="往後"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+    </div>
+  </section><p class="dkxs-f"><span class="zh">績效數字、估值、募資條件與團隊頁已拿掉；這些是作品節錄，不是投資邀約。</span><span class="en">Performance figures, valuation, deal terms and team pages removed. Portfolio excerpts, not an offer.</span></p></div>
+  <section class="nb cs-nb rv"><div class="nb-c"><span class="nb-v"><span data-n="37">37</span></span><span class="zh nb-l">頁白皮書</span><span class="en nb-l">page white paper</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">層文件架構</span><span class="en nb-l">document tiers</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">條 GTM 工作軌道</span><span class="en nb-l">GTM workstreams</span></div></section>
+  <div class="tlw cs-tl"><span class="tl-rail"></span><span class="tl-fill"></span>
+    <ol class="chain"><li class="tl-i step"><span class="cs-n">01</span><h2><span class="zh">背景</span><span class="en">Context</span></h2><p><span class="zh">量化交易新創，技術做得出來，但對外一份材料都沒有，投資人會議是 0。</span><span class="en">A quant trading startup with working technology, zero outbound materials and zero investor meetings.</span></p></li><li class="tl-i step"><span class="cs-n">02</span><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">團隊講得出 Sharpe 跟回撤，但 LP 聽不懂；LP 想問的是「這跟我現在持有的部位比起來如何」。兩邊用的不是同一種語言。</span><span class="en">The team could talk Sharpe and drawdown; LPs could not. LPs wanted to know how it compared with what they already held. The two sides were not speaking the same language.</span></p></li><li class="tl-i step"><span class="cs-n">03</span><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">先分清楚讀者層級：C-level 要三分鐘看完結論、投資經理要標準化的財務指標、技術盡職調查要模型細節。同一份東西寫三個版本會立刻不同步，所以改成一份文件分三層。</span><span class="en">Separate the readers: C-suite needs a three-minute conclusion, investment managers need standardised financial metrics, technical DD needs model detail. Three separate versions would drift apart immediately, so one document in three tiers.</span></p></li><li class="tl-i step"><span class="cs-n">04</span><h2><span class="zh">解法</span><span class="en">Solution</span></h2><p><span class="zh">寫 37 頁白皮書加 Pitch Deck，把量化模型改寫成 LP 讀得懂的財務說明；GTM 拆成三條軌道分頭推；投資人 CRM 記 3 個階段與轉換機率。</span><span class="en">A 37-page white paper and pitch deck translating the quant models into LP-readable financial narrative; GTM split into three parallel workstreams; an investor CRM tracking three pipeline stages and conversion probability.</span></p></li><li class="tl-i step"><span class="cs-n">05</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">從零建立 10+ 投資人 pipeline。不同層級的投資人看同一份材料，募資進度都記在同一個地方。</span><span class="en">A 10+ investor pipeline from zero, one document serving every reader level, and a single source of truth for fundraising.</span></p></li></ol></div>
+  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">募資文件</th><td>37 頁白皮書與簡報，把量化模型翻成投資人讀得懂的財務敘事</td></tr><tr><th scope="row">GTM</th><td>拆成三條平行工作流，各自有負責人與里程碑</td></tr><tr><th scope="row">投資人 CRM</th><td>三個 pipeline 階段加上轉換機率分數</td></tr><tr><th scope="row">財務分析</th><td>模型假設與敏感度一起放進文件，不只給結論</td></tr></tbody></table></div><div class="tags"><span class="tag"><span class="zh">產品與成長</span><span class="en">Product &amp; Growth</span></span></div></div>
 </main>
-<footer class="wrap foot">
+<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-rag.html"><span class="pn-k">← PREV</span><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></div></nav>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var to = parseFloat(el.dataset.n), dp = (el.dataset.n.split('.')[1] || '').length;
+    if (reduce || !(to > 0)) return;
+    var t0 = performance.now();
+    (function f(now){
+      var p = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (to * e).toLocaleString('en-US', {minimumFractionDigits: dp, maximumFractionDigits: dp});
+      if (p < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || reduce) {
+    els.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-n]').forEach(count);
+        io.unobserve(e.target);
+      });
+    }, {threshold: .18});
+    els.forEach(function(el){ io.observe(el); });
+  }
+  var wraps = document.querySelectorAll('.tlw');
+  if (!wraps.length) return;
+  function tl(){
+    var mid = innerHeight * .62;
+    wraps.forEach(function(wrap){
+      var r = wrap.getBoundingClientRect(), fill = wrap.querySelector('.tl-fill');
+      fill.style.height = (reduce ? wrap.offsetHeight - 16 : Math.max(0, Math.min(r.height - 16, mid - r.top))) + 'px';
+      wrap.querySelectorAll('.tl-i').forEach(function(li){
+        li.classList.toggle('on', reduce || li.getBoundingClientRect().top + 12 < mid);
+      });
+    });
+  }
+  tl(); if (reduce) return;
+  addEventListener('scroll', tl, {passive: true}); addEventListener('resize', tl);
+})();
+</script>
+<div class="fab" aria-label="捲動">
+  <button type="button" id="toTop" title="回到最上面" aria-label="回到最上面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+  <button type="button" id="toEnd" title="到最下面" aria-label="到最下面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
+</div>
+<div class="lb" id="lb" hidden><img alt=""><p class="lb-c"></p>
+  <button type="button" class="lb-x" aria-label="關閉">×</button>
+  <button type="button" class="lb-n lb-p" aria-label="上一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+  <button type="button" class="lb-n lb-f" aria-label="下一張"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button></div>
+<footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
     <a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis</span></a>　·
@@ -380,9 +704,84 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
     var max = h.scrollHeight - h.clientHeight;
     prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
   }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
+  // 回到最上面／到最下面：頁面夠長才出現，靠近頂端就藏「上」、靠近底部就藏「下」
+  var toTop = document.getElementById("toTop"), toEnd = document.getElementById("toEnd");
+  var smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  toTop.addEventListener("click", function () {
+    scrollTo({ top: 0, behavior: smooth });
+    var bar = document.querySelector(".bname"); if (bar) bar.focus({ preventScroll: true });
+  });
+  toEnd.addEventListener("click", function () {
+    scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth });
+  });
+  function fab() {
+    var h = document.documentElement, y = h.scrollTop, max = h.scrollHeight - h.clientHeight;
+    var long = max > h.clientHeight * 0.8;
+    toTop.classList.toggle("show", long && y > 480);
+    toEnd.classList.toggle("show", long && max - y > 480);
+  }
+  addEventListener("scroll", function () { onScroll(); fab(); }, { passive: true });
+  addEventListener("resize", function () { onScroll(); fab(); });
+  onScroll(); fab();
+
+  // 截圖、簡報頁點了放大；同一組可以左右切換。Esc、點背景、按 × 都能關
+  var lb = document.getElementById("lb"), lbImg = lb.querySelector("img"),
+      lbCap = lb.querySelector(".lb-c"), lbX = lb.querySelector(".lb-x"),
+      lbP = lb.querySelector(".lb-p"), lbF = lb.querySelector(".lb-f"), lbFrom = null, grp = [], at = 0;
+  function show(i) {
+    at = (i + grp.length) % grp.length; var im = grp[at];
+    lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+    var cap = im.closest("figure") && im.closest("figure").querySelector("figcaption");
+    lbCap.innerHTML = (cap ? cap.innerHTML : "") + (grp.length > 1 ? "　" + (at + 1) + " / " + grp.length : "");
+    var box = im.closest(".dkx-s"); if (box) im.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  function lbClose() {
+    if (lb.hidden) return;
+    lb.hidden = true; document.body.style.overflow = "";
+    if (grp[at]) grp[at].focus({ preventScroll: true });
+  }
+  document.querySelectorAll(".shots img, .dkx-s img").forEach(function (im) {
+    im.tabIndex = 0; im.setAttribute("role", "button");
+    im.setAttribute("aria-label", "放大：" + (im.alt || "圖片"));
+    function open() {
+      grp = [].slice.call(im.closest(".shots, .dkx-s").querySelectorAll("img"));
+      lbP.hidden = lbF.hidden = grp.length < 2;
+      show(grp.indexOf(im));
+      lb.hidden = false; document.body.style.overflow = "hidden"; lbX.focus();
+    }
+    im.addEventListener("click", open);
+    im.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+  });
+  lbP.addEventListener("click", function (e) { e.stopPropagation(); show(at - 1); });
+  lbF.addEventListener("click", function (e) { e.stopPropagation(); show(at + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbX || e.target === lbCap) lbClose(); });
+  addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") lbClose();
+    else if (e.key === "ArrowLeft" && grp.length > 1) show(at - 1);
+    else if (e.key === "ArrowRight" && grp.length > 1) show(at + 1);
+  });
+  // 手機：放大後左右滑換頁
+  var tx = null;
+  lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (tx === null || grp.length < 2) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+  // 頁面列的左右按鈕；滑到頭尾就變淡
+  document.querySelectorAll(".dkx-w").forEach(function (wr) {
+    var sc = wr.querySelector(".dkx-s"), pv = wr.querySelector(".dkx-prev"), nx = wr.querySelector(".dkx-next");
+    function upd() {
+      pv.disabled = sc.scrollLeft < 4;
+      nx.disabled = sc.scrollLeft + sc.clientWidth > sc.scrollWidth - 4;
+    }
+    pv.addEventListener("click", function () { sc.scrollBy({ left: -sc.clientWidth * 0.8, behavior: smooth }); });
+    nx.addEventListener("click", function () { sc.scrollBy({ left: sc.clientWidth * 0.8, behavior: smooth }); });
+    sc.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  });
 
   var burger = document.getElementById("burger"), menu = document.getElementById("menu");
   function setMenu(open) {
@@ -390,10 +789,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
     burger.classList.toggle("on", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) { var a = menu.querySelector("a"); if (a) a.focus(); }
   }
   burger.addEventListener("click", function () { setMenu(menu.hidden); });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
+  });
 
   var chips = document.querySelectorAll(".chip"), rows = document.querySelectorAll(".row");
   chips.forEach(function (c) {
@@ -403,8 +805,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
         r.hidden = !(c.dataset.cap === "all" ||
                      r.dataset.caps.split(" ").indexOf(c.dataset.cap) >= 0);
       });
+      syncAll();
     });
   });
+  var allBtn = document.querySelector(".rows-all");
+  function shown() { return [].filter.call(rows, function (r) { return !r.hidden; }); }
+  function syncAll() {
+    if (!allBtn) return;
+    var open = shown().length && shown().every(function (r) { return r.open; });
+    allBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    allBtn.querySelector(".zh").textContent = open ? "全部收合" : "全部展開";
+    allBtn.querySelector(".en").textContent = open ? "Collapse all" : "Expand all";
+  }
+  if (allBtn) {
+    allBtn.addEventListener("click", function () {
+      var open = allBtn.getAttribute("aria-expanded") !== "true";
+      shown().forEach(function (r) { r.open = open; });
+      syncAll();
+    });
+    rows.forEach(function (r) { r.addEventListener("toggle", syncAll); });
+  }
 })();
 </script>
 </body></html>
