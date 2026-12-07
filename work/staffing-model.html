@@ -700,4 +700,32 @@ h1,h2,h3{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto
 .nbh-nav{margin:12px 0 0;font-size:13px}
 .nbh-nav a{color:var(--nb-gold);text-decoration:none;margin-right:18px}
 </style>
-</body></html>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script></body></html>
