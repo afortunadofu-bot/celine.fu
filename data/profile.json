@@ -2682,6 +2682,88 @@
      }
     ]
    }
+  ],
+  "apps": [
+   {
+    "zh": "RelateStats 社交時間統計",
+    "en": "RelateStats",
+    "note": {
+     "zh": "七個分頁：總覽、每日報告、排行、關係分布、聯絡人、趨勢、隱私。資訊架構、畫面和商店截圖都是自己做的。",
+     "en": "Seven screens, from weekly overview to privacy. Information architecture, UI and store screenshots by me."
+    },
+    "shots": [
+     {
+      "img": "img/ui/rs-01.jpg",
+      "zh": "一週總覽",
+      "en": "Weekly overview"
+     },
+     {
+      "img": "img/ui/rs-02.jpg",
+      "zh": "每日報告",
+      "en": "Daily report"
+     },
+     {
+      "img": "img/ui/rs-03.jpg",
+      "zh": "排行",
+      "en": "Ranking"
+     },
+     {
+      "img": "img/ui/rs-04.jpg",
+      "zh": "關係分布",
+      "en": "Relationship mix"
+     },
+     {
+      "img": "img/ui/rs-05.jpg",
+      "zh": "聯絡人",
+      "en": "Contacts"
+     },
+     {
+      "img": "img/ui/rs-06.jpg",
+      "zh": "趨勢分析",
+      "en": "Trends"
+     },
+     {
+      "img": "img/ui/rs-07.jpg",
+      "zh": "隱私",
+      "en": "Privacy"
+     }
+    ]
+   },
+   {
+    "zh": "Bandary 聽團歷",
+    "en": "Bandary",
+    "note": {
+     "zh": "把看過的演出、票根和照片收在一起，再用行事曆和統計回頭看。",
+     "en": "Shows, tickets and photos in one place, with a calendar and stats to look back on."
+    },
+    "shots": [
+     {
+      "img": "img/ui/bd-01.jpg",
+      "zh": "演唱會清單",
+      "en": "Shows"
+     },
+     {
+      "img": "img/ui/bd-02.jpg",
+      "zh": "演出詳情",
+      "en": "Show detail"
+     },
+     {
+      "img": "img/ui/bd-03.jpg",
+      "zh": "行事曆",
+      "en": "Calendar"
+     },
+     {
+      "img": "img/ui/bd-04.jpg",
+      "zh": "觀演統計",
+      "en": "Stats"
+     },
+     {
+      "img": "img/ui/bd-05.jpg",
+      "zh": "活動",
+      "en": "Events"
+     }
+    ]
+   }
   ]
  }
 }
