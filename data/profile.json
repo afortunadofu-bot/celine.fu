@@ -22,7 +22,37 @@
   "location": {
    "zh": "台北 · 新竹 · 台中 · 遠端",
    "en": "Taipei · Hsinchu · Taichung · Remote"
-  }
+  },
+  "links": [
+   {
+    "k": "linkedin",
+    "zh": "LinkedIn",
+    "en": "LinkedIn",
+    "sub": "sheng-lan-fu",
+    "href": "https://www.linkedin.com/in/sheng-lan-fu"
+   },
+   {
+    "k": "threads",
+    "zh": "Threads",
+    "en": "Threads",
+    "sub": "@lavender_0806",
+    "href": "https://www.threads.net/@lavender_0806"
+   },
+   {
+    "k": "instagram",
+    "zh": "Instagram",
+    "en": "Instagram",
+    "sub": "@lavender_0806",
+    "href": "https://www.instagram.com/lavender_0806/"
+   },
+   {
+    "k": "threads",
+    "zh": "小數據所 Threads",
+    "en": "Small Data Lab on Threads",
+    "sub": "@dayscount",
+    "href": "https://www.threads.net/@dayscount"
+   }
+  ]
  },
  "headline": [
   {
@@ -2763,6 +2793,44 @@
       "en": "Events"
      }
     ]
+   }
+  ]
+ },
+ "about": {
+  "lede": {
+   "zh": "清大經濟系畢業，修過計量經濟。大學時辦過梅竹音樂祭、拉贊助、當百人營隊的副召集人，也幫社團做海報和拍照。畢業後做過資產管理公司的數據分析實習、量化交易新創的募資，現在在系統整合公司管機電標案。",
+   "en": "Economics at National Tsing Hua University, with econometrics. At university I ran the Meichu Music Festival, raised sponsorship, co-led a hundred-person camp, and made posters and photos for clubs. Since then: a data-analysis internship at an asset manager, fundraising at a quant start-up, and now MEP tenders at a systems integrator."
+  },
+  "rows": [
+   {
+    "k": {
+     "zh": "學校",
+     "en": "School"
+    },
+    "v": {
+     "zh": "國立清華大學 經濟學系　2021 — 2025",
+     "en": "National Tsing Hua University, B.A. Economics, 2021 — 2025"
+    }
+   },
+   {
+    "k": {
+     "zh": "學分學程",
+     "en": "Minors"
+    },
+    "v": {
+     "zh": "創新創業學程、藝術學程、音樂科技與健康學程",
+     "en": "Innovation & Entrepreneurship, Arts, Music Technology & Health"
+    }
+   },
+   {
+    "k": {
+     "zh": "上課語言",
+     "en": "Language"
+    },
+    "v": {
+     "zh": "系上過半必選修是全英語授課",
+     "en": "Over half of my department courses were taught in English"
+    }
    }
   ]
  }

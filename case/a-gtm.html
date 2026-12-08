@@ -47,6 +47,55 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .menu-cases a[aria-current="page"]::after{content:"　·　現在這頁";font-family:var(--sans);font-weight:400;
   font-size:12px;color:var(--muted)}
 :root[data-lang="en"] .menu-cases a[aria-current="page"]::after{content:"  ·  you are here"}
+/* 關於我 */
+.ab{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.ab h2{margin:0 0 18px}
+.ab-lede{font-size:16.5px;line-height:1.95;margin:0 0 18px;color:var(--ink-2)}
+.ab-go a{color:var(--gold-d);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.ab-r{display:grid;grid-template-columns:5.5em 1fr;gap:16px 20px;margin:6px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.ab-r dt{font-size:12.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.ab-r dd{margin:0;font-size:15px;line-height:1.75}
+@media (max-width:820px){.ab{grid-template-columns:1fr;gap:22px}}
+/* 連結卡 */
+.lk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.lk{grid-template-columns:1fr 1fr}}
+.lk a{display:grid;grid-template-columns:22px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;
+  padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card,transparent);
+  transition:border-color .2s,transform .2s}
+.lk a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.lk svg{grid-row:span 2;width:20px;height:20px;fill:currentColor}
+.lk svg.ln,.foot-soc svg.ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lk svg .dot,.foot-soc svg .dot{fill:currentColor;stroke:none}
+.lk-t{font-weight:600;font-size:14.5px}.lk-s{grid-column:2;font-size:12.5px;color:var(--muted)}
+.lk-go{grid-row:1/span 2;grid-column:3;color:var(--gold-d);font-size:14px}
+.ct-lk{grid-column:1/-1;margin-top:8px}
+.foot-soc{display:flex;gap:14px;margin:0 0 10px}
+.foot-soc a{color:var(--muted);display:inline-flex}.foot-soc a:hover{color:var(--gold-d)}
+.foot-soc svg{width:19px;height:19px;fill:currentColor}
+/* 手機底部膠囊導覽 */
+.pill{display:none}
+@media (max-width:760px){
+  .pill{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:16;
+    gap:2px;padding:5px;border-radius:999px;background:rgba(21,20,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 8px 28px rgba(0,0,0,.25);border:1px solid rgba(224,173,58,.28)}
+  .pill a{color:rgba(244,239,228,.75);text-decoration:none;font-size:13.5px;letter-spacing:.06em;padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
+  .pill a.on{background:#e0ad3a;color:#15140f;font-weight:600}
+  .pill a{white-space:nowrap;flex:0 0 auto}
+  .fab{display:none!important}
+  body{padding-bottom:76px}
+}
+/* Loading：每次開瀏覽器第一次進站才出現，最多 1.2 秒 */
+.ld{display:none}
+.ld-on .ld{display:flex;position:fixed;inset:0;z-index:60;background:#15140f;color:#f4efe4;align-items:center;justify-content:center;
+  transition:opacity .45s ease,visibility .45s}
+.ld-on.ld-done .ld{opacity:0;visibility:hidden}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ld-n{font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:.12em}
+.ld-e{font-size:11px;letter-spacing:.4em;color:#e0ad3a}
+.ld-bar{width:180px;height:2px;background:rgba(244,239,228,.15);margin-top:14px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;background:#e0ad3a;transform-origin:left;transform:scaleX(0);animation:ldbar 1s cubic-bezier(.6,.1,.2,1) forwards}
+.ld-t{font-size:12px;letter-spacing:.2em;opacity:.55;margin-top:4px}
+@keyframes ldbar{to{transform:scaleX(1)}}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
   z-index:17;display:flex;flex-direction:column;gap:10px}
 .fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;
@@ -387,6 +436,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hns{gap:26px 36px}
 }
 </style>
+<script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -400,6 +450,10 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <body>
 <a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
 <div class="prog" id="prog"></div>
+<div class="ld" id="ld" aria-hidden="true"><div class="ld-in">
+  <span class="ld-n">傅聖嵐</span><span class="ld-e">CELINE FU</span>
+  <span class="ld-bar"><i></i></span><span class="ld-t"><span class="zh">作品整理中</span><span class="en">Loading the work</span></span>
+</div></div>
 <header class="bar">
   <div class="wrap bar-in">
     <a class="bname" href="../index.html"><span class="zh">傅聖嵐</span><span class="en">Fu Sheng-Lan</span></a>
@@ -427,6 +481,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
         <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
         <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
         <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
+        <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
         <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
@@ -746,6 +801,12 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   addEventListener('scroll', tl, {passive: true}); addEventListener('resize', tl);
 })();
 </script>
+<nav class="pill" aria-label="快速導覽">
+  <a href="../index.html#featured" data-s="featured"><span class="zh">案例</span><span class="en">Cases</span></a>
+  <a href="../index.html#demos" data-s="demos"><span class="zh">作品</span><span class="en">Work</span></a>
+  <a href="../index.html#about" data-s="about"><span class="zh">關於</span><span class="en">About</span></a>
+  <a href="../index.html#contact" data-s="contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
+</nav>
 <div class="fab" aria-label="捲動">
   <button type="button" id="toTop" title="回到最上面" aria-label="回到最上面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
   <button type="button" id="toEnd" title="到最下面" aria-label="到最下面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
@@ -761,12 +822,31 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
+  <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
      <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-08</p>
 </footer>
 <script>
 (function () {
   var root = document.documentElement;
+  // Loading：載入完或 1.2 秒就收起來
+  if (root.classList.contains("ld-on")) {
+    var t0 = Date.now(), done = function () {
+      if (root.classList.contains("ld-done")) return;
+      setTimeout(function () { root.classList.add("ld-done");
+        setTimeout(function () { root.classList.remove("ld-on", "ld-done"); }, 500); }, Math.max(0, 900 - (Date.now() - t0)));
+      try { sessionStorage.setItem("fsl-ld", "1"); } catch (e) {}
+    };
+    addEventListener("load", done); setTimeout(done, 1200);
+  }
+  // 底部膠囊：跟著捲到哪一區亮起來
+  var pills = document.querySelectorAll(".pill a[data-s]");
+  if (pills.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) pills.forEach(function (a) { a.classList.toggle("on", a.dataset.s === e.target.id); }); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    pills.forEach(function (a) { var el = document.getElementById(a.dataset.s); if (el) io.observe(el); });
+  }
   function setLang(l) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
     try { localStorage.setItem("fsl-lang", l); } catch (e) {}
