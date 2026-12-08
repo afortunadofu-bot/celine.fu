@@ -197,7 +197,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .row{padding:17px 0;border-top:1px solid var(--line)}
 .row[hidden]{display:none}
 .row-m{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
-.row-n{display:block;font-weight:700;font-size:17px;line-height:1.4;margin-bottom:2px}.row-n+.row-t{font-weight:500;font-size:14.5px;color:var(--mut,#666)}.row-t{font-weight:600;font-size:15.5px}
+.row-n{display:block;font-weight:700;font-size:17px;line-height:1.4;margin-bottom:2px}.row-m:has(.row-n) .row-t{font-weight:500;font-size:14.5px;opacity:.75}.row-t{font-weight:600;font-size:15.5px}
 .row-o{font-size:12.5px;color:var(--muted)}
 .row-r{margin:5px 0 0;color:var(--ink-2);font-size:14.5px;max-width:52em}
 .tl{list-style:none;margin:0;padding:0}
@@ -417,15 +417,18 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">用 21,209 家店的位置，自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a></li><li><a href="../case/s-rag.html" aria-current="page"><span class="zh">優惠問答機器人：只照真的新聞回答，不亂編</span><span class="en">A deals Q&amp;A bot that answers only from real news, never makes one up</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></li><li><a href="../case/j-sourcing.html"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/s-venues.html"><span class="zh">用 21,209 家店的位置，自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a></li><li><a href="../case/s-rag.html" aria-current="page"><span class="zh">優惠問答機器人：只照真的新聞回答，不亂編</span><span class="en">A deals Q&amp;A bot that answers only from real news, never makes one up</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
         <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
         <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
+        <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
+        <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
         <li><a href="../index.html#rest"><span class="zh">其他做過的事</span><span class="en">Everything else</span></a></li>
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
+        <li><a href="../index.html#cv"><span class="zh">履歷</span><span class="en">Résumé</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
         <li><a href="../index.html#think"><span class="zh">怎麼想事情</span><span class="en">How I think</span></a></li>
         <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
@@ -437,6 +440,47 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 </div>
 
 <style>
+.mcs-h{margin:46px 0 14px;font-size:13px;letter-spacing:.08em;color:var(--dim)}
+.mcs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mc{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.mc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mc h3{font-size:16.5px;line-height:1.45;margin:0}
+.mc-big{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mc-big b{font-size:22px;color:var(--gold-d)}
+.mc-l{font-size:13px;opacity:.75}
+.mc .fc-go{margin-top:auto}
+.dms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dm{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;background:var(--bg,transparent);transition:transform .2s,box-shadow .2s}
+.dm:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.dm-img{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f4f2ec}
+.dm-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dm-t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dm-t h3{margin:0;font-size:16px}.dm-t p{margin:0;font-size:13.5px;line-height:1.6;opacity:.8}
+.dm-t .fc-go{margin-top:auto}
+.dz-tz{display:block;text-decoration:none;color:inherit}
+.dz-tz-g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin-bottom:14px}
+.dz-tz-g figure{margin:0;overflow:hidden;border-radius:4px}
+.dz-tz-g figure:first-child{grid-row:span 2}
+.dz-tz-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dz-tz:hover img{transform:scale(1.03)}
+.dz-tz-g figcaption{display:none}
+.cv-btns{margin:6px 0 26px}
+.exs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.exs li{border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ex-k{font-size:12px;letter-spacing:.08em;color:var(--gold-d)}
+.ex-o{font-weight:700;font-size:15.5px}
+.ex-r{font-size:13.5px}.ex-r i{font-style:normal;opacity:.6;margin-left:8px}
+.ex-n{font-size:13px;opacity:.75;line-height:1.6}
+.dz-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+.dz-nav a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}.dz-nav a:hover{border-bottom-color:var(--gold)}
+.dz-s{scroll-margin-top:80px}
+.dz-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dz-g figure{margin:0}.dz-g img{aspect-ratio:612/792;object-fit:cover}
+.dz-g-sq{grid-template-columns:repeat(4,1fr)}.dz-g-sq img{aspect-ratio:1/1;object-fit:cover}
+.dz-g figcaption{font-size:13px;margin-top:6px;opacity:.8}
+.dz-f{font-size:12.5px;opacity:.6;margin:40px 0 0}
+@media (max-width:820px){.mcs,.exs{grid-template-columns:1fr}.dms{grid-template-columns:1fr 1fr}.dz-g{grid-template-columns:1fr 1fr}.dz-g-sq{grid-template-columns:1fr 1fr}.dz-tz-g{grid-template-columns:1fr 1fr;grid-auto-rows:140px}}
+@media (max-width:520px){.dms{grid-template-columns:1fr}}
 :root{--gold:#e0ad3a;--gold-d:#a87b22;--night:#15140f;--night-2:#24221c;--cream:#f3efe6;--dim:#b3ad9f}
 html:has(.hx,.cx),body:has(.hx,.cx){overflow-x:clip}
 body:has(.hx,.cx) .bar{background:var(--night);border-bottom-color:#2a2822}
@@ -606,7 +650,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   
   <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">檢索</th><td>中文字元 bigram BM25 ＋ fastembed 多語言 embedding，以 Reciprocal Rank Fusion 合併；可依日期、類別、地區篩選</td></tr><tr><th scope="row">生成</th><td>每筆優惠當一份 document 開啟 citations，Claude 回答時逐段標出出處，轉成 [1][2] 註腳與新聞網址</td></tr><tr><th scope="row">評估</th><td>30 題規則標註評估集，比較 hit@5、precision@5、MRR</td></tr><tr><th scope="row">整合</th><td>MCP server 提供 search_offers、get_offer、list_categories 三個工具</td></tr><tr><th scope="row">品質</th><td>13 個單元測試，用假的 API 回應，不連網</td></tr></tbody></table></div><a class="cta" href="https://github.com/afortunadofu-bot/tw-deals/tree/main/rag"><span class="zh">看程式與說明 →</span><span class="en">Code and write-up →</span></a><div class="links"><p class="links-h"><span class="zh">連結</span><span class="en">Links</span></p><ul><li><a href="https://github.com/afortunadofu-bot/tw-deals/tree/main/rag"><span class="zh">程式與說明（GitHub）</span><span class="en">Code and README (GitHub)</span></a></li><li><a href="https://tw-deals.pages.dev/"><span class="zh">好康地圖（資料來源）</span><span class="en">The deals map</span></a></li></ul></div><div class="tags"><span class="tag"><span class="zh">資料分析</span><span class="en">Data &amp; Analysis</span></span><span class="tag"><span class="zh">產品與成長</span><span class="en">Product &amp; Growth</span></span></div></div>
 </main>
-<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-venues.html"><span class="pn-k">← PREV</span><span class="zh">用 21,209 家店的位置，自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a><a class="pn pn-r" href="a-gtm.html"><span class="pn-k">NEXT →</span><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></div></nav>
+<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-venues.html"><span class="pn-k">← PREV</span><span class="zh">用 21,209 家店的位置，自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a></div></nav>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -662,6 +706,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
     <a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a>　·
+    <a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
