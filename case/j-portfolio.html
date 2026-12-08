@@ -107,7 +107,7 @@ a{color:inherit}
 .burger span{display:block;width:18px;height:1.5px;background:var(--ink-2);transition:transform .2s}
 .burger.on span:first-child{transform:translateY(3.2px) rotate(45deg)}
 .burger.on span:last-child{transform:translateY(-3.2px) rotate(-45deg)}
-.menu{position:fixed;inset:49px 0 0;background:var(--page);z-index:19;overflow:auto}
+.menu{position:fixed;inset:0;padding-top:49px;background:var(--page);z-index:17;overflow:auto}.menu-x{position:absolute;top:62px;right:max(20px,calc((100vw - 1100px)/2));background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink-2);cursor:pointer}.menu-x:hover{border-color:var(--accent);color:var(--accent)}
 .menu-in{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding-top:54px;padding-bottom:54px}
 .menu-h{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   margin:0 0 18px;font-weight:600}
@@ -414,6 +414,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   </div>
 </header>
 <div class="menu" id="menu" hidden>
+  <button type="button" class="menu-x" id="menuX"><span class="zh">關閉 ×</span><span class="en">Close ×</span></button>
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
@@ -426,20 +427,44 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
         <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
         <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
         <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
-        <li><a href="../index.html#rest"><span class="zh">其他做過的事</span><span class="en">Everything else</span></a></li>
+        <li><a href="../index.html#rest"><span class="zh">其他案例與作品</span><span class="en">More work</span></a></li>
         <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
-        <li><a href="../index.html#cv"><span class="zh">履歷</span><span class="en">Résumé</span></a></li>
         <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
-        <li><a href="../index.html#think"><span class="zh">怎麼想事情</span><span class="en">How I think</span></a></li>
         <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
         <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
-        <li><a href="../index.html#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
+        <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
     </div>
   </div>
 </div>
 
 <style>
+.rows details.row{padding:0}
+details.row>summary{padding:14px 44px 14px 0}
+.rows .row-x{top:50%;margin-top:-14px}
+.row-m{align-items:center}
+.row-pg{font-size:11.5px;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-d);margin-right:auto;white-space:nowrap}
+.row-sub{margin:0 0 6px;font-size:14px;opacity:.7}
+.row-res{margin:0 0 12px;font-weight:600;font-size:15px;line-height:1.7}
+.row-go{margin:0 0 14px}.row-go a{color:var(--gold-d);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.rows:not(.all) .row-more{display:none}
+.rows-more{margin:16px 0 0;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink-2)}
+.rows-more:hover{border-color:var(--gold);color:var(--gold-d)}
+.exs-h{margin:56px 0 16px;font-size:15px;letter-spacing:.08em;color:var(--gold)}
+.dk .exs li{border-color:#3a372f}.dk .ex-k{color:var(--gold)}.dk .ex-o{color:var(--cream)}.dk .ex-r,.dk .ex-n{color:var(--dim)}
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.ct h2{margin:0 0 18px}
+.ct-mail{display:inline-block;font-family:var(--serif);font-size:clamp(22px,3vw,30px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;word-break:break-all}
+.ct-m{margin:14px 0 22px;font-size:14.5px;color:var(--muted)}.ct-m span{margin:0 8px}.ct-m a{color:inherit}
+.ct-k{font-size:12px;letter-spacing:.12em;color:var(--gold-d);margin:6px 0 10px;text-transform:uppercase}
+.ap2{border-top:1px solid var(--line)}.ap2:last-child{border-bottom:1px solid var(--line)}
+.ap2 summary{list-style:none;cursor:pointer;padding:13px 28px 13px 0;font-weight:600;font-size:15.5px;position:relative}
+.ap2 summary::-webkit-details-marker{display:none}
+.ap2 summary::after{content:"+";position:absolute;right:4px;top:11px;color:var(--gold-d);font-weight:400;font-size:18px}
+.ap2[open] summary::after{content:"−"}
+.ap2 p{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+.dz-g-sq img[src*="rs-"]{object-fit:contain;background:#111}
+@media (max-width:820px){.ct{grid-template-columns:1fr;gap:30px}}
 .mcs-h{margin:46px 0 14px;font-size:13px;letter-spacing:.08em;color:var(--dim)}
 .mcs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .mc{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
@@ -858,7 +883,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     if (open) { var a = menu.querySelector("a"); if (a) a.focus(); }
   }
   burger.addEventListener("click", function () { setMenu(menu.hidden); });
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a") || e.target === menu) setMenu(false); });
+  document.getElementById("menuX").addEventListener("click", function () { setMenu(false); burger.focus(); });
   addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
   });
@@ -878,6 +904,12 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     var hit = document.getElementById(location.hash.slice(1));
     if (hit && hit.tagName === "DETAILS") hit.open = true;
   }
+  var moreBtn = document.querySelector(".rows-more"), rowsBox = document.querySelector(".rows");
+  if (moreBtn) moreBtn.addEventListener("click", function () { rowsBox.classList.add("all"); moreBtn.hidden = true; });
+  chips.forEach(function (c) { c.addEventListener("click", function () {
+    if (c.dataset.cap !== "all" && rowsBox) { rowsBox.classList.add("all"); if (moreBtn) moreBtn.hidden = true; }
+  }); });
+  if (location.hash.indexOf("#r-") === 0 && rowsBox) rowsBox.classList.add("all");
   var allBtn = document.querySelector(".rows-all");
   function shown() { return [].filter.call(rows, function (r) { return !r.hidden; }); }
   function syncAll() {
