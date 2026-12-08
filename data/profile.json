@@ -2333,7 +2333,9 @@
    "note": {
     "zh": "台灣生日優惠整理站，使用者一起回報哪些優惠真的能用。",
     "en": "Taiwan birthday deals, with users reporting what actually works."
-   }
+   },
+   "frame": "browser",
+   "long": "img/demo/birthday-long.jpg"
   },
   {
    "img": "img/demo/twdeals.jpg",
@@ -2343,7 +2345,9 @@
    "note": {
     "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
     "en": "New deals crawled daily, sorted by moments like breakfast or last day."
-   }
+   },
+   "frame": "browser",
+   "long": "img/demo/twdeals-long.jpg"
   },
   {
    "img": "img/demo/bandary.jpg",
@@ -2353,7 +2357,15 @@
    "note": {
     "zh": "記錄看過的演出：票根、照片、歌單放在同一頁。Google Play 上架中。",
     "en": "A log of gigs you've seen: tickets, photos, setlists. On Google Play."
-   }
+   },
+   "frame": "phone",
+   "shots": [
+    "img/ui/bd-01.jpg",
+    "img/ui/bd-02.jpg",
+    "img/ui/bd-03.jpg",
+    "img/ui/bd-04.jpg",
+    "img/ui/bd-05.jpg"
+   ]
   },
   {
    "img": "img/demo/relatestats.jpg",
@@ -2363,7 +2375,17 @@
    "note": {
     "zh": "算你把時間花在誰身上；沒有網路權限，資料不離開手機。",
     "en": "Who you spend your attention on; no network permission, data stays on the phone."
-   }
+   },
+   "frame": "phone",
+   "shots": [
+    "img/ui/rs-01.jpg",
+    "img/ui/rs-02.jpg",
+    "img/ui/rs-03.jpg",
+    "img/ui/rs-04.jpg",
+    "img/ui/rs-05.jpg",
+    "img/ui/rs-06.jpg",
+    "img/ui/rs-07.jpg"
+   ]
   },
   {
    "img": "img/demo/costline.jpg",
@@ -2373,7 +2395,8 @@
    "note": {
     "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
     "en": "How far each holding is from your cost basis, with an intraday sparkline."
-   }
+   },
+   "frame": "browser"
   },
   {
    "img": "img/demo/helper-demo.jpg",
@@ -2383,7 +2406,9 @@
    "note": {
     "zh": "預算、已花、完成比例放在一起看，哪個項目超支會先跳出來。",
     "en": "Budget, spend and progress side by side; overruns surface first."
-   }
+   },
+   "frame": "browser",
+   "embed": "https://engineering-helper-tw.netlify.app/demo/?demo"
   },
   {
    "img": "img/demo/ops-demo.jpg",
@@ -2393,7 +2418,9 @@
    "note": {
     "zh": "輸入存款和收付款日期，算出哪一週錢會不夠。",
     "en": "Enter cash and due dates; it shows which week runs short."
-   }
+   },
+   "frame": "browser",
+   "embed": "https://ops-helper-tw.netlify.app/demo/?demo"
   },
   {
    "img": "img/demo/helper.jpg",
@@ -2403,7 +2430,9 @@
    "note": {
     "zh": "工程文書代辦的接案網站：送審、計價、成本報表。",
     "en": "A freelance site for submittals, billing and cost reports."
-   }
+   },
+   "frame": "browser",
+   "embed": "https://engineering-helper-tw.netlify.app/"
   },
   {
    "img": "img/demo/brand.jpg",
@@ -2413,7 +2442,9 @@
    "note": {
     "zh": "我自己做的 app 和網站都放在這個品牌底下。",
     "en": "The brand my own apps and sites live under."
-   }
+   },
+   "frame": "browser",
+   "embed": "https://afortunadofu-bot.github.io/celinefubrandpage/"
   }
  ],
  "resume": {
