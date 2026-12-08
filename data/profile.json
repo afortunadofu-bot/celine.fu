@@ -2315,6 +2315,36 @@
    }
   },
   {
+   "img": "img/demo/bandary.jpg",
+   "href": "https://play.google.com/store/apps/details?id=com.bandary.app",
+   "zh": "Bandary 聽團曆",
+   "en": "Bandary",
+   "note": {
+    "zh": "記錄看過的演出：票根、照片、歌單放在同一頁。Google Play 上架中。",
+    "en": "A log of gigs you've seen: tickets, photos, setlists. On Google Play."
+   }
+  },
+  {
+   "img": "img/demo/relatestats.jpg",
+   "href": "https://play.google.com/store/apps/details?id=com.relatestats.app",
+   "zh": "RelateStats 社交時間統計",
+   "en": "RelateStats",
+   "note": {
+    "zh": "算你把時間花在誰身上；沒有網路權限，資料不離開手機。",
+    "en": "Who you spend your attention on; no network permission, data stays on the phone."
+   }
+  },
+  {
+   "img": "img/demo/costline.jpg",
+   "href": "https://chromewebstore.google.com/search/Costline",
+   "zh": "Costline（Chrome 擴充）",
+   "en": "Costline (Chrome extension)",
+   "note": {
+    "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
+    "en": "How far each holding is from your cost basis, with an intraday sparkline."
+   }
+  },
+  {
    "img": "img/demo/helper-demo.jpg",
    "href": "https://engineering-helper-tw.netlify.app/demo/?demo",
    "zh": "工程成本控管（試用版）",
@@ -2360,6 +2390,23 @@
   "en": "files/celine-fu-resume-en.pdf"
  },
  "extras": [
+  {
+   "kind": {
+    "zh": "社團",
+    "en": "Club"
+   },
+   "period": "2024 — 2025",
+   "zh": "國立清華大學梅竹工作會",
+   "en": "NTHU Meichu Games Committee",
+   "role": {
+    "zh": "活動策畫總召 · 行銷長",
+    "en": "Campaign director · Head of marketing"
+   },
+   "note": {
+    "zh": "辦梅竹賽宣傳活動、梅竹音樂祭和校園酒精路跑，也做周邊商品和宣傳。",
+    "en": "Ran Meichu Games promotion, the Meichu Music Festival and a campus fun run; made merchandise and campaigns."
+   }
+  },
   {
    "kind": {
     "zh": "社團",
@@ -2443,6 +2490,23 @@
    "note": {
     "zh": "協助藝術裝置展演現場、觀眾導覽和排隊動線。",
     "en": "Supported installations, visitor guidance and queues."
+   }
+  },
+  {
+   "kind": {
+    "zh": "社團",
+    "en": "Club"
+   },
+   "period": "2022",
+   "zh": "玻璃工藝社",
+   "en": "NTHU Glass Craft Club",
+   "role": {
+    "zh": "副社長 · 財務",
+    "en": "Vice president · Treasurer"
+   },
+   "note": {
+    "zh": "管社費，規劃社課、找社課老師。",
+    "en": "Managed club funds, planned classes and hired instructors."
    }
   }
  ],
@@ -2528,6 +2592,16 @@
       "img": "img/design/b-header.jpg",
       "zh": "Google Play 開發者頁首圖",
       "en": "Google Play developer header"
+     },
+     {
+      "img": "img/design/rs-night.jpg",
+      "zh": "RelateStats 商店主視覺提案：夜空版",
+      "en": "RelateStats store art, night set"
+     },
+     {
+      "img": "img/design/rs-romantic.jpg",
+      "zh": "RelateStats 商店主視覺提案：浪漫版",
+      "en": "RelateStats store art, romantic set"
      },
      {
       "img": "img/design/b-t1.jpg",
