@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>案例｜優惠問答機器人：只照真的新聞回答，不亂編</title>
+<title>案例｜優惠問答機器人：只根據新聞回答</title>
 <meta name="description" content="從 588 筆優惠裡回答「這週台北有什麼百貨滿額送」這種問題，每句話都附新聞出處；30 題測試有 93% 找得到正確優惠。">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../img/icon-32.png" sizes="32x32">
@@ -473,7 +473,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></li><li><a href="../index.html#rest"><span class="zh">其他案例與作品 →</span><span class="en">More work →</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：先統一範本再自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></li><li><a href="../index.html#rest"><span class="zh">其他案例與作品 →</span><span class="en">More work →</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
@@ -831,7 +831,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <div class="cx-in">
     <a class="back" href="../index.html#featured"><span class="zh">← 回所有案例</span><span class="en">← All cases</span></a>
     <p class="cx-k"><span class="zh">AI 應用 · 小數據所</span><span class="en">AI application · Small Data Lab</span><span class="kdot">·</span>2026.12</p>
-    <h1 class="cx-h"><span class="zh">優惠問答機器人：只照真的新聞回答，不亂編</span><span class="en">A deals Q&amp;A bot that answers only from real news, never makes one up</span></h1>
+    <h1 class="cx-h"><span class="zh">優惠問答機器人：只根據新聞回答</span><span class="en">A deals Q&amp;A bot that answers only from real news, never makes one up</span></h1>
     <p class="cx-l"><span class="zh">從 588 筆優惠裡回答「這週台北有什麼百貨滿額送」這種問題，每句話都附新聞出處；30 題測試有 93% 找得到正確優惠。</span><span class="en">Answers questions like “any department-store spend-and-get deals in Taipei this week?” from 588 offers, citing a news source for every line; 93% of 30 test questions found the right offer.</span></p>
     <div class="cx-big"><span class="cx-v"><span data-n="93">93</span>%</span><span class="zh cx-bl">的測試問題，前 5 筆就找到正確優惠</span><span class="en cx-bl">of test questions found the right offer in the top 5</span></div>
   </div>
@@ -846,7 +846,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="588">588</span></span><span class="zh nb-l">筆去重後的爬取優惠</span><span class="en nb-l">deduplicated crawled offers</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">種檢索方法實測比較</span><span class="en nb-l">retrieval methods compared</span></div><div class="nb-c"><span class="nb-v"><span data-n="13">13</span></span><span class="zh nb-l">個測試，不連網、不呼叫 AI</span><span class="en nb-l">offline tests, no API calls</span></div></div><p class="cz-rl"><span class="zh">命令列問答附註腳與新聞網址；同一套搜尋包成 MCP server，Claude Code 等 AI 助理可以直接呼叫，那一端不需要 API 金鑰。</span><span class="en">A command-line Q&amp;A with footnoted sources, and the same search exposed as an MCP server that assistants such as Claude Code can call without an API key.</span></p></section>
   <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">檢索</th><td>中文字元 bigram BM25 ＋ fastembed 多語言 embedding，以 Reciprocal Rank Fusion 合併；可依日期、類別、地區篩選</td></tr><tr><th scope="row">生成</th><td>每筆優惠當一份 document 開啟 citations，Claude 回答時逐段標出出處，轉成 [1][2] 註腳與新聞網址</td></tr><tr><th scope="row">評估</th><td>30 題規則標註評估集，比較 hit@5、precision@5、MRR</td></tr><tr><th scope="row">整合</th><td>MCP server 提供 search_offers、get_offer、list_categories 三個工具</td></tr><tr><th scope="row">品質</th><td>13 個單元測試，用假的 API 回應，不連網</td></tr></tbody></table></div><a class="cta" href="https://github.com/afortunadofu-bot/tw-deals/tree/main/rag"><span class="zh">看程式與說明 →</span><span class="en">Code and write-up →</span></a><div class="links"><p class="links-h"><span class="zh">連結</span><span class="en">Links</span></p><ul><li><a href="https://github.com/afortunadofu-bot/tw-deals/tree/main/rag"><span class="zh">程式與說明（GitHub）</span><span class="en">Code and README (GitHub)</span></a></li><li><a href="https://tw-deals.pages.dev/"><span class="zh">好康地圖（資料來源）</span><span class="en">The deals map</span></a></li></ul></div></div>
 </main>
-<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-venues.html"><span class="pn-k">← PREV</span><span class="zh">用 21,209 家店的位置，自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a></div></nav>
+<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-venues.html"><span class="pn-k">← PREV</span><span class="zh">用 21,209 家店的位置自動找出商圈</span><span class="en">Finding shopping districts from 21,209 store locations</span></a></div></nav>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
