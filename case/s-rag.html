@@ -529,7 +529,28 @@ details.row>summary{padding:14px 44px 14px 0}
 .mc-l{font-size:13px;opacity:.75}
 .mc .fc-go{margin-top:auto}
 .dms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.th-pr{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 22px;background:var(--ink);border-radius:10px;overflow:hidden}
+.th-pr-i{padding:28px 26px 26px;border-right:1px solid rgba(255,255,255,.12)}.th-pr-i:last-child{border-right:0}
+.th-pv{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(32px,3.8vw,48px);line-height:1.1;color:var(--gold);margin:0 0 10px;white-space:nowrap}
+.th-pl{font-size:13.5px;line-height:1.7;color:rgba(244,239,228,.82)}
+.th-src{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:60em}.th-src a{color:var(--muted);margin-right:10px}
+@media (max-width:820px){.th-pr{grid-template-columns:1fr}.th-pr-i{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
 .th-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rf{margin:0 0 34px}.rf .figwrap{overflow-x:auto}.rf svg{display:block;width:100%;height:auto}.rf .swipe{display:none}
+@media (max-width:820px){.rf svg{min-width:760px}.rf .swipe{display:block}}
+.rf-h{font-size:15px;font-weight:700;fill:var(--ink)}
+.rf-ph{fill:#15140f}
+.rf-a{font-size:12.5px;fill:var(--gold-d);font-weight:600}
+.rf-l{stroke:var(--muted);stroke-width:1.6;fill:none}.rf-d{stroke-dasharray:5 5}
+.rf-mk{fill:var(--muted)}
+.rf-b{fill:var(--card,#fff);stroke:var(--line);stroke-width:1.2}.rf-b2{stroke:var(--gold);stroke-width:1.6}
+.rf-bt{font-size:15px;font-weight:700;fill:var(--ink)}.rf-bs{font-size:12.5px;fill:var(--muted)}
+.rf figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.th-lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff)}
+.th-lab-i figure{margin:0}.th-lab-i img{width:100%;border-radius:6px;display:block;border:1px solid var(--line)}
+.th-lab h3{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:21px;color:var(--ink)}
+.th-lab p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+@media (max-width:820px){.th-lab{grid-template-columns:1fr}}
 .th-c{border:1px solid var(--line);border-radius:10px;padding:26px 26px 22px;background:var(--card,#fff)}
 .th-p{margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:var(--muted)}
 .th-c h3{margin:0 0 18px;font-family:var(--serif);font-weight:900;font-size:21px;color:var(--ink)}
@@ -817,7 +838,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 </section>
 <main class="wrap case" id="main">
   <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">小數據所</span><span class="en">Small Data Lab</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">獨立開發 · 自有產品</span><span class="en">Solo build · own products</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2026.12</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">資料分析</span><span class="en">Data &amp; Analysis</span></span><span class="tag"><span class="zh">產品與成長</span><span class="en">Product &amp; Growth</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk">RAG</span><span class="sk">LLM 應用</span><span class="sk">Claude API</span><span class="sk">MCP</span><span class="sk">BM25</span><span class="sk">Embedding</span><span class="sk">Python</span><span class="sk">模型評估</span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd>檢索、生成、評估、整合、品質</dd></div></dl></section>
-  
+  <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">好康地圖每天用爬蟲從新聞抓新的優惠，交給 Claude 整理成固定欄位，審核後上架；去重後的優惠有 588 筆。</span><span class="en">Taiwan Deals Map crawls news for new deals every day, has Claude structure them into fixed fields, and publishes them after review; 588 deals after de-duplication.</span></p></div></section>
   <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n3"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">清單越來越長</span><span class="en">An ever-growing list</span></h3><p><span class="zh">每天都爬進新的優惠。</span><span class="en">New deals are scraped in every day.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">使用者想直接問</span><span class="en">Users want to ask, not scroll</span></h3><p><span class="zh">例如「這週台北有什麼百貨滿額送」。</span><span class="en">e.g. &quot;which Taipei department stores have spend-and-get deals this week?&quot;</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">AI 會亂編</span><span class="en">AI makes things up</span></h3><p><span class="zh">直接讓 AI 回答，容易編出不存在的優惠。</span><span class="en">Letting AI answer directly invents deals that do not exist.</span></p></li></ol></section>
   <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼做</span><span class="en">Approach</span></h3><p><span class="zh">先檢索再回答。中文沒有空格，關鍵字搜尋改成切單字加相鄰兩字（BM25）；再用本機的多語言模型把每筆優惠轉成向量，補上「生日」對「壽星」這種換句話說。兩邊名次用 RRF 合併。Claude 只看檢索到的優惠，每段話都要標出依據哪一則新聞。</span><span class="en">Retrieve first, then answer. Chinese has no spaces, so keyword search runs BM25 over single characters and character pairs; a local multilingual embedding model covers paraphrases such as 生日 vs 壽星. The two rankings are merged with RRF. Claude sees only the retrieved offers and must cite the article behind each claim.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">怎麼驗證</span><span class="en">Evaluation</span></h3><p><span class="zh">寫 30 題故意換句話說的問題，每題的正確答案用規則定義（例如內文含「壽星」或「生日」），所以隨時可以重跑。比較關鍵字、向量、混合三種方法的命中率、精確率與 MRR。</span><span class="en">Thirty deliberately paraphrased questions, each with its correct offers defined by a rule rather than hand-picked, so the eval is reproducible. Compared keyword, embedding and hybrid retrieval on hit rate, precision and MRR.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 3</span><h3><span class="zh">發現</span><span class="en">What it showed</span></h3><p><span class="zh">優惠標題短、充滿品牌名和數字，關鍵字搜尋本來就強（93%），只用向量只有 80%。換成較大的向量模型反而掉到 70%，所以保留小模型。混合法救回關鍵字漏掉的換句話說，總分持平。</span><span class="en">Short titles full of brand names and numbers favour keyword search (93%); embeddings alone reached 80%, and a larger embedding model dropped to 70%, so the smaller one stays. Hybrid recovered the paraphrases keyword search missed, for the same overall score.</span></p><div class="cz-media"><div class="shots shots-1"><figure><img src="../img/rag-eval.svg" alt="四種檢索設定的命中率" loading="lazy"><figcaption><span class="zh">四種檢索設定的命中率</span><span class="en">Hit rate for four retrieval setups</span></figcaption></figure></div></div></li></ol></section>
   
