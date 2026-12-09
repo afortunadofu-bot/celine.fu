@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-title-zh="案例｜量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位" data-title-en="Fundraising for a quant start-up: 364 first calls picked from 3,303 investors | Fu Sheng-Lan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>案例｜量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</title>
+<title>Fundraising for a quant start-up: 364 first calls picked from 3,303 investors | Fu Sheng-Lan</title>
 <meta name="description" content="團隊第一次知道要先找誰、給他看什麼：一份分級的投資人名單，還有白皮書和簡報。">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../img/icon-32.png" sizes="32x32">
@@ -962,6 +962,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   // 預設英文；只有自己按過語言才記住（換新的 key，舊的「中文」記錄不再沿用）
   function setLang(l, save) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
+    var tt = root.getAttribute(l === "en" ? "data-title-en" : "data-title-zh"); if (tt) document.title = tt;
     if (save) try { localStorage.setItem("fsl-lang2", l); } catch (e) {}
     document.querySelectorAll(".lang").forEach(function (b) {
       b.classList.toggle("on", b.dataset.set === l);
@@ -1254,6 +1255,7 @@ html.egg-disco body{animation:eggDisco .25s linear 8}
   var title0 = document.title, back;
   document.addEventListener("visibilitychange", function () {
     clearTimeout(back);
+    if (document.hidden) { title0 = document.title; }
     if (document.hidden) document.title = en() ? "The work is still here…" : "作品還在這裡等你⋯";
     else { document.title = en() ? "You're back!" : "你回來了！"; back = setTimeout(function () { document.title = title0; }, 1800); }
   });
