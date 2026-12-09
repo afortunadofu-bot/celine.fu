@@ -3190,16 +3190,103 @@
      "zh": "創新創業學程、藝術學程、音樂科技與健康學程",
      "en": "Innovation & Entrepreneurship, Arts, Music Technology & Health"
     }
+   }
+  ]
+ },
+ "threads": {
+  "title": {
+   "zh": "Threads 個人帳號的流量",
+   "en": "Traffic on my own Threads account"
+  },
+  "note": {
+   "zh": "帳號 @lavender_0806 是我自己經營的。產品上線時寫介紹貼文把人帶去用，平常的貼文也有流量。數字都來自 Threads 的洞察報告。",
+   "en": "I run @lavender_0806 myself. Launch posts send people to the product; everyday posts draw their own audience. All figures are from Threads Insights."
+  },
+  "href": "https://www.threads.com/@lavender_0806",
+  "cols": [
+   {
+    "zh": "帶產品：壽星日上線那三個月",
+    "en": "Launch posts: Birthday Deals, first three months",
+    "period": "2026.07.03 — 09.30",
+    "stats": [
+     {
+      "v": "132 萬",
+      "zh": "次瀏覽（90 天）",
+      "en": "views in 90 days"
+     },
+     {
+      "v": "59.4 萬",
+      "zh": "人看過",
+      "en": "viewers"
+     }
+    ],
+    "items": [
+     {
+      "zh": "「因為超討厭每次生日想換優惠⋯」26.2 萬次瀏覽、1.1 萬讚",
+      "en": "Birthday-deals launch post: 262K views, 11K likes"
+     },
+     {
+      "zh": "「每次過生日想找優惠都要在 Ocard、Threads 一間⋯」24 萬次瀏覽",
+      "en": "Second launch post: 240K views"
+     },
+     {
+      "zh": "「十月壽星看這篇就好」7.3 萬次瀏覽、2,070 次分享",
+      "en": "\"October birthdays, read this\": 73K views, 2,070 shares"
+     }
+    ]
    },
    {
-    "k": {
-     "zh": "上課語言",
-     "en": "Language"
-    },
-    "v": {
-     "zh": "系上過半必選修是全英語授課",
-     "en": "Over half of my department courses were taught in English"
-    }
+    "zh": "平常的貼文",
+    "en": "Everyday posts",
+    "period": "2026.09.07 — 12.05",
+    "stats": [
+     {
+      "v": "281 萬",
+      "zh": "次瀏覽（90 天）",
+      "en": "views in 90 days"
+     },
+     {
+      "v": "141 萬",
+      "zh": "人看過",
+      "en": "viewers"
+     }
+    ],
+    "items": [
+     {
+      "zh": "「台大開放式課程真的很好看」310 萬次瀏覽、6.38 萬讚、3.5 萬次分享",
+      "en": "NTU OpenCourseWare post: 3.1M views, 63.8K likes, 35K shares"
+     },
+     {
+      "zh": "「你的動態裡好久沒有提及你的快樂」90.5 萬次瀏覽、7.21 萬讚",
+      "en": "\"Your feed hasn't mentioned your happiness in a while\": 905K views, 72.1K likes"
+     },
+     {
+      "zh": "幾篇被「脆爆文實驗室」收錄",
+      "en": "Several posts featured by a Threads viral-post collection"
+     }
+    ]
+   }
+  ],
+  "shots": [
+   {
+    "img": "img/threads/th-summer.jpg",
+    "zh": "7/3–9/30 的洞察報告：壽星日上線那段",
+    "en": "Insights, Jul 3 – Sep 30"
+   },
+   {
+    "img": "img/threads/th-posts.jpg",
+    "zh": "同一段時間瀏覽最多的貼文",
+    "en": "Top posts in that period"
+   },
+   {
+    "img": "img/threads/th-autumn.jpg",
+    "zh": "9/7–12/5 的洞察報告",
+    "en": "Insights, Sep 7 – Dec 5"
+   },
+   {
+    "img": "img/threads/th-ntu.jpg",
+    "zh": "台大開放式課程那篇：310 萬次瀏覽",
+    "en": "The NTU OpenCourseWare post: 3.1M views"
    }
   ]
  }
