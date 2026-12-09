@@ -47,6 +47,55 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .menu-cases a[aria-current="page"]::after{content:"　·　現在這頁";font-family:var(--sans);font-weight:400;
   font-size:12px;color:var(--muted)}
 :root[data-lang="en"] .menu-cases a[aria-current="page"]::after{content:"  ·  you are here"}
+/* 關於我 */
+.ab{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.ab h2{margin:0 0 18px}
+.ab-lede{font-size:16.5px;line-height:1.95;margin:0 0 18px;color:var(--ink-2)}
+.ab-go a{color:var(--gold-d);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.ab-r{display:grid;grid-template-columns:5.5em 1fr;gap:16px 20px;margin:6px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.ab-r dt{font-size:12.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.ab-r dd{margin:0;font-size:15px;line-height:1.75}
+@media (max-width:820px){.ab{grid-template-columns:1fr;gap:22px}}
+/* 連結卡 */
+.lk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.lk{grid-template-columns:1fr 1fr}}
+.lk a{display:grid;grid-template-columns:22px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;
+  padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card,transparent);
+  transition:border-color .2s,transform .2s}
+.lk a:hover{border-color:var(--gold);transform:translateY(-1px)}
+.lk svg{grid-row:span 2;width:20px;height:20px;fill:currentColor}
+.lk svg.ln,.foot-soc svg.ln{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lk svg .dot,.foot-soc svg .dot{fill:currentColor;stroke:none}
+.lk-t{font-weight:600;font-size:14.5px}.lk-s{grid-column:2;font-size:12.5px;color:var(--muted)}
+.lk-go{grid-row:1/span 2;grid-column:3;color:var(--gold-d);font-size:14px}
+.ct-lk{grid-column:1/-1;margin-top:8px}
+.foot-soc{display:flex;gap:14px;margin:0 0 10px}
+.foot-soc a{color:var(--muted);display:inline-flex}.foot-soc a:hover{color:var(--gold-d)}
+.foot-soc svg{width:19px;height:19px;fill:currentColor}
+/* 手機底部膠囊導覽 */
+.pill{display:none}
+@media (max-width:760px){
+  .pill{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:16;
+    gap:2px;padding:5px;border-radius:999px;background:rgba(21,20,15,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 8px 28px rgba(0,0,0,.25);border:1px solid rgba(224,173,58,.28)}
+  .pill a{color:rgba(244,239,228,.75);text-decoration:none;font-size:13.5px;letter-spacing:.06em;padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
+  .pill a.on{background:#e0ad3a;color:#15140f;font-weight:600}
+  .pill a{white-space:nowrap;flex:0 0 auto}
+  .fab{display:none!important}
+  body{padding-bottom:76px}
+}
+/* Loading：每次開瀏覽器第一次進站才出現，最多 1.2 秒 */
+.ld{display:none}
+.ld-on .ld{display:flex;position:fixed;inset:0;z-index:60;background:#15140f;color:#f4efe4;align-items:center;justify-content:center;
+  transition:opacity .45s ease,visibility .45s}
+.ld-on.ld-done .ld{opacity:0;visibility:hidden}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ld-n{font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:.12em}
+.ld-e{font-size:11px;letter-spacing:.4em;color:#e0ad3a}
+.ld-bar{width:180px;height:2px;background:rgba(244,239,228,.15);margin-top:14px;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:100%;background:#e0ad3a;transform-origin:left;transform:scaleX(0);animation:ldbar 1s cubic-bezier(.6,.1,.2,1) forwards}
+.ld-t{font-size:12px;letter-spacing:.2em;opacity:.55;margin-top:4px}
+@keyframes ldbar{to{transform:scaleX(1)}}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
   z-index:17;display:flex;flex-direction:column;gap:10px}
 .fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;
@@ -76,6 +125,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .dkx-s img{display:block;width:100%;height:auto;border:1px solid var(--line);cursor:zoom-in;background:#fff;
   transition:transform .25s,box-shadow .25s}
 .dkx-s img:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.dkx-s img,.lb.lb-aq img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
 .dkx-s figcaption{font:500 11.5px "IBM Plex Mono",monospace;color:var(--muted);margin-top:6px}
 .dkx-b{position:absolute;top:calc(50% - 30px);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);
   background:var(--page);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;
@@ -106,7 +156,7 @@ a{color:inherit}
 .burger span{display:block;width:18px;height:1.5px;background:var(--ink-2);transition:transform .2s}
 .burger.on span:first-child{transform:translateY(3.2px) rotate(45deg)}
 .burger.on span:last-child{transform:translateY(-3.2px) rotate(-45deg)}
-.menu{position:fixed;inset:49px 0 0;background:var(--page);z-index:19;overflow:auto}
+.menu{position:fixed;inset:0;padding-top:49px;background:var(--page);z-index:17;overflow:auto}.menu-x{position:absolute;top:62px;right:max(20px,calc((100vw - 1100px)/2));background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;padding:0;font:inherit;font-size:20px;line-height:1;color:var(--ink-2);cursor:pointer}.menu-x:hover{border-color:var(--accent);color:var(--accent)}
 .menu-in{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding-top:54px;padding-bottom:54px}
 .menu-h{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   margin:0 0 18px;font-weight:600}
@@ -196,7 +246,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .row{padding:17px 0;border-top:1px solid var(--line)}
 .row[hidden]{display:none}
 .row-m{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
-.row-t{font-weight:600;font-size:15.5px}
+.row-n{display:block;font-weight:700;font-size:17px;line-height:1.4;margin-bottom:2px}.row-m:has(.row-n) .row-t{font-weight:500;font-size:14.5px;opacity:.75}.row-t{font-weight:600;font-size:15.5px}
 .row-o{font-size:12.5px;color:var(--muted)}
 .row-r{margin:5px 0 0;color:var(--ink-2);font-size:14.5px;max-width:52em}
 .tl{list-style:none;margin:0;padding:0}
@@ -223,8 +273,35 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .btn{display:inline-block;padding:13px 26px;background:var(--ink);color:var(--page);
   text-decoration:none;font-size:14px;border-radius:2px}
 .btn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line)}
-.cta-blk{padding:26px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
-.cta-blk .btns{margin:18px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;padding:0}
+.duo-c{padding:26px 26px 24px;display:block;color:inherit;text-decoration:none}
+.duo-c h2{font-size:21px;margin:4px 0 8px}
+.duo-c p{margin:0;color:var(--ink-2);font-size:14.5px}
+.duo-k{font-size:11.5px!important;letter-spacing:.1em;color:var(--muted)!important}
+.duo-here{background:var(--card)}
+.duo-nb{background-color:#f6f3ea;
+  background-image:linear-gradient(rgba(168,123,34,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.10) 1px,transparent 1px);
+  background-size:18px 18px;border-left:1px dashed var(--rule)}
+.duo-nb h2,.duo-nb .duo-k{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+.duo-go{display:inline-block;margin-top:16px;font-size:14px;color:var(--accent);
+  border-bottom:1px solid currentColor}
+.duo-nb:hover .duo-go{color:var(--ink)}
+:root[data-theme=dark] .duo-nb{background-color:#1f1d18}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .duo-nb{background-color:#1f1d18}}
+@media (max-width:700px){.duo{grid-template-columns:1fr}.duo-nb{border-left:0;border-top:1px dashed var(--rule)}}
+.nbk{margin:26px 0;padding:18px 20px;border:1px dashed var(--rule);border-radius:3px;
+  background-image:linear-gradient(rgba(168,123,34,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,123,34,.08) 1px,transparent 1px);background-size:18px 18px}
+.row-d .nbk{margin:14px 0 6px;padding:12px 14px}
+.nbk-k{margin:0 0 8px;font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.08em;color:var(--accent)}
+.nbk-l{display:flex;flex-direction:column;gap:2px}
+.nbk-a{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--ink);
+  text-decoration:none;font-size:14.5px;border-bottom:1px solid var(--line)}
+.nbk-a:last-child{border-bottom:0}
+.nbk-a:hover{color:var(--accent)}
+.nbk-go{color:var(--accent)}
 .cl{display:grid;grid-template-columns:auto 1fr;gap:9px 24px;margin:0;font-size:15.5px}
 .cl dt{color:var(--muted);font-size:13px;padding-top:3px}
 .cl dd{margin:0}
@@ -359,11 +436,16 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hns{gap:26px 36px}
 }
 </style>
+<script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 
 </head>
 <body>
 <a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
 <div class="prog" id="prog"></div>
+<div class="ld" id="ld" aria-hidden="true"><div class="ld-in">
+  <span class="ld-n">傅聖嵐</span><span class="ld-e">CELINE FU</span>
+  <span class="ld-bar"><i></i></span><span class="ld-t"><span class="zh">作品整理中</span><span class="en">Loading the work</span></span>
+</div></div>
 <header class="bar">
   <div class="wrap bar-in">
     <a class="bname" href="../index.html"><span class="zh">傅聖嵐</span><span class="en">Fu Sheng-Lan</span></a>
@@ -378,29 +460,164 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   </div>
 </header>
 <div class="menu" id="menu" hidden>
+  <button type="button" class="menu-x" id="menuX" aria-label="關閉選單">×</button>
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a></li><li><a href="../case/j-sourcing.html" aria-current="page"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></li><li><a href="../case/j-cash.html"><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></li><li><a href="../case/j-public.html"><span class="zh">接手十多類機電材料送審，照審查意見重做比較表</span><span class="en">Public-works material submittals, rebuilt around the reviewer&#x27;s comments</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/s-venues.html"><span class="zh">21,209 家店的座標，自動長出商圈</span><span class="en">Clustering 21,209 stores into districts</span></a></li><li><a href="../case/s-rag.html"><span class="zh">用問的查優惠：RAG 問答與 MCP 工具</span><span class="en">Ask the deals: RAG Q&amp;A and an MCP tool</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">從 0 建到 10+ 投資人 pipeline</span><span class="en">Built a 10+ investor pipeline from zero</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a></li><li><a href="../case/j-public.html"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/a-gtm.html"><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a></li><li><a href="../index.html#rest"><span class="zh">其他案例與作品 →</span><span class="en">More work →</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
         <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
-        <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
-        <li><a href="../index.html#rest"><span class="zh">其他做過的事</span><span class="en">Everything else</span></a></li>
-        <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
-        <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
-        <li><a href="../index.html#think"><span class="zh">怎麼想事情</span><span class="en">How I think</span></a></li>
-        <li><a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis portfolio</span></a></li>
-        <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
-        <li><a href="../index.html#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a></li>
+        <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
+        <li><a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a></li>
+        <li><a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a></li>
+        <li><a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a></li>
+        <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
+        <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
     </div>
   </div>
 </div>
 
 <style>
+.rows details.row{padding:0}
+details.row>summary{padding:14px 44px 14px 0}
+.rows .row-x{top:50%;margin-top:-14px}
+.row-m{align-items:center}
+.row-pg{font-family:var(--serif);font-size:15px;line-height:1;color:var(--gold-d);margin-left:-8px;margin-right:auto}
+.row-sub{margin:0 0 6px;font-size:14px;opacity:.7}
+.row-res{margin:0 0 12px;font-weight:600;font-size:15px;line-height:1.7}
+.row-go{margin:0 0 14px}.row-go a{color:var(--gold-d);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold)}
+.rows:not(.all) .row-more{display:none}
+.rows-more{margin:16px 0 0;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink-2)}
+.rows-more:hover{border-color:var(--gold);color:var(--gold-d)}
+.exs-h{margin:56px 0 16px;font-size:15px;letter-spacing:.08em;color:var(--gold)}
+.dk .exs li{border-color:#3a372f}.dk .ex-k{color:var(--gold)}.dk .ex-o{color:var(--cream)}.dk .ex-r,.dk .ex-n{color:var(--dim)}
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.ct h2{margin:0 0 18px}
+.ct-mail{display:inline-block;font-family:var(--serif);font-size:clamp(22px,3vw,30px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;word-break:break-all}
+.ct-m{margin:14px 0 22px;font-size:14.5px;color:var(--muted)}.ct-m span{margin:0 8px}.ct-m a{color:inherit}
+.ct-k{font-size:12px;letter-spacing:.12em;color:var(--gold-d);margin:6px 0 10px;text-transform:uppercase}
+.ap2{border-top:1px solid var(--line)}.ap2:last-child{border-bottom:1px solid var(--line)}
+.ap2 summary{list-style:none;cursor:pointer;padding:13px 28px 13px 0;font-weight:600;font-size:15.5px;position:relative}
+.ap2 summary::-webkit-details-marker{display:none}
+.ap2 summary::after{content:"+";position:absolute;right:4px;top:11px;color:var(--gold-d);font-weight:400;font-size:18px}
+.ap2[open] summary::after{content:"−"}
+.ap2 p{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+.dz-g-sq img[src*="rs-"]{object-fit:contain;background:#111}
+@media (max-width:820px){.ct{grid-template-columns:1fr;gap:30px}}
+.mcs-h{margin:46px 0 14px;font-size:13px;letter-spacing:.08em;color:var(--dim)}
+.mcs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mc{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.mc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mc h3{font-size:16.5px;line-height:1.45;margin:0}
+.mc-big{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mc-big b{font-size:22px;color:var(--gold-d)}
+.mc-l{font-size:13px;opacity:.75}
+.mc .fc-go{margin-top:auto}
+.dms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.th-pr{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 22px;background:var(--ink);border-radius:10px;overflow:hidden}
+.th-pr-i{padding:28px 26px 26px;border-right:1px solid rgba(255,255,255,.12)}.th-pr-i:last-child{border-right:0}
+.th-pv{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(32px,3.8vw,48px);line-height:1.1;color:var(--gold);margin:0 0 10px;white-space:nowrap}
+.th-pl{font-size:13.5px;line-height:1.7;color:rgba(244,239,228,.82)}
+.th-src{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:60em}.th-src a{color:var(--muted);margin-right:10px}
+@media (max-width:820px){.th-pr{grid-template-columns:1fr}.th-pr-i{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}}
+.th-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rf{margin:0 0 34px}.rf .figwrap{overflow-x:auto}.rf svg{display:block;width:100%;height:auto}.rf .swipe{display:none}
+@media (max-width:820px){.rf svg{min-width:760px}.rf .swipe{display:block}}
+.rf-h{font-size:15px;font-weight:700;fill:var(--ink)}
+.rf-ph{fill:#15140f}
+.rf-a{font-size:12.5px;fill:var(--gold-d);font-weight:600}
+.rf-l{stroke:var(--muted);stroke-width:1.6;fill:none}.rf-d{stroke-dasharray:5 5}
+.rf-mk{fill:var(--muted)}
+.rf-b{fill:var(--card,#fff);stroke:var(--line);stroke-width:1.2}.rf-b2{stroke:var(--gold);stroke-width:1.6}
+.rf-bt{font-size:15px;font-weight:700;fill:var(--ink)}.rf-bs{font-size:12.5px;fill:var(--muted)}
+.rf figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.th-lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff)}
+.th-lab-i figure{margin:0}.th-lab-i img{width:100%;border-radius:6px;display:block;border:1px solid var(--line)}
+.th-lab h3{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:21px;color:var(--ink)}
+.th-lab p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+@media (max-width:820px){.th-lab{grid-template-columns:1fr}}
+.th-c{border:1px solid var(--line);border-radius:10px;padding:26px 26px 22px;background:var(--card,#fff)}
+.th-p{margin:0 0 6px;font-size:12px;letter-spacing:.1em;color:var(--muted)}
+.th-c h3{margin:0 0 18px;font-family:var(--serif);font-weight:900;font-size:21px;color:var(--ink)}
+.th-n{display:flex;gap:28px;padding:0 0 18px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.th-v{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--gold-d)}
+.th-l{font-size:13px;color:var(--muted)}
+.th-c ul{margin:0;padding:0 0 0 1.1em;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.th-s{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.th-s figure{margin:0}.th-s img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.th-s figcaption{font-size:12.5px;margin-top:6px;color:var(--muted);line-height:1.5}
+.th-go{display:inline-block;margin-top:18px;color:var(--gold-d);font-weight:600;text-decoration:none}
+@media (max-width:820px){.th-g{grid-template-columns:1fr}.th-s{grid-template-columns:1fr 1fr}}
+.dv{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card,#fff)}
+.dv-stage{position:relative;height:340px;padding:20px 20px 0;display:flex;justify-content:center;align-items:flex-end;
+  background:radial-gradient(120% 90% at 30% 0%,#f3eee2 0%,#e6dece 100%)}
+:root[data-theme="dark"] .dv-stage{background:radial-gradient(120% 90% at 30% 0%,#2a2820 0%,#1c1b16 100%)}
+.bw{width:100%;height:100%;background:#fff;border-radius:9px 9px 0 0;box-shadow:0 14px 34px rgba(40,30,10,.18);display:flex;flex-direction:column;overflow:hidden}
+.bw-bar{height:26px;flex:none;display:flex;align-items:center;gap:5px;padding:0 10px;background:#f1eee7;border-bottom:1px solid #e2ddd1}
+.bw-bar i{width:8px;height:8px;border-radius:50%;background:#d8d1c2}
+.bw-url{margin-left:8px;flex:1;min-width:0;font-size:10.5px;color:#8a8475;background:#fff;border-radius:4px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-view{flex:1;position:relative;overflow:hidden;background:#fff}
+.bw-view iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;display:block;transform:scale(.5);transform-origin:0 0}
+.bw-view>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.bw-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bw-scroll img{width:100%;display:block}
+.dv-phone{align-items:center;padding:16px 0}
+.ph{width:162px;height:306px;border-radius:28px;background:#15140f;padding:7px;box-shadow:0 16px 36px rgba(40,30,10,.28),inset 0 0 0 1px #3a372f}
+.ph-strip{width:100%;height:100%;border-radius:21px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ph-strip::-webkit-scrollbar{display:none}
+.ph-strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:top;scroll-snap-align:start;display:block}
+.dv-hint{position:absolute;top:8px;right:12px;font-size:11px;letter-spacing:.06em;color:var(--muted);opacity:.85}
+.dv-browser .dv-hint{top:2px}
+.dv .dm-t{border-top:1px solid var(--line)}
+.dv .fc-go{margin-top:auto;color:var(--gold-d);text-decoration:none;font-size:13.5px;font-weight:600}
+.dm{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;background:var(--bg,transparent);transition:transform .2s,box-shadow .2s}
+.dm:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.dm-img{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#f4f2ec}
+.dm-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dm-t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dm-t h3{margin:0;font-size:16px}.dm-t p{margin:0;font-size:13.5px;line-height:1.6;opacity:.8}
+.dm-t .fc-go{margin-top:auto}
+.dz-tz{display:block;text-decoration:none;color:inherit}
+.dz-tz-g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin-bottom:14px}
+.dz-tz-g>a{display:block;overflow:hidden;border-radius:4px}
+.dz-tz-g>a:first-child{grid-row:span 2}
+.dz-tz-g figure{margin:0;height:100%}
+.dz-tz-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.dz-tz-g>a:hover img{transform:scale(1.03)}
+.dz-tz-l{display:flex;gap:28px;flex-wrap:wrap;margin:0}
+.dz-tz-g figcaption{display:none}
+.cv-btns{margin:6px 0 26px}
+.exs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.exs li{border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ex-k{font-size:12px;letter-spacing:.08em;color:var(--gold-d)}
+.ex-o{font-weight:700;font-size:15.5px}
+.ex-r{font-size:13.5px}.ex-r i{font-style:normal;opacity:.6;margin-left:8px}
+.ex-n{font-size:13px;opacity:.75;line-height:1.6}
+.dz-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+.dz-nav a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}.dz-nav a:hover{border-bottom-color:var(--gold)}
+.dz-s{scroll-margin-top:80px}
+.dz-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dz-g figure{margin:0}.dz-g img{aspect-ratio:612/792;object-fit:cover}
+.dz-g-sq{grid-template-columns:repeat(4,1fr)}.dz-g-sq img{aspect-ratio:1/1;object-fit:cover}
+.dz-g figcaption{font-size:13px;margin-top:6px;opacity:.8}
+.dz-g.dz-m{display:block;columns:3;column-gap:14px}
+.dz-m figure{break-inside:avoid;margin:0 0 18px}
+.dz-g.dz-m img{aspect-ratio:auto;height:auto;width:100%;object-fit:contain;display:block}
+.dz-f{font-size:12.5px;opacity:.6;margin:40px 0 0}
+.ua{margin:0 0 44px}.ua-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:14px}
+.ua-h h3{margin:0;font-family:var(--serif);font-size:20px}.ua-h p{margin:0;font-size:14px;opacity:.75;max-width:46em}
+.ua-s{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.ua-s figure{flex:0 0 200px;margin:0;scroll-snap-align:start}
+.ua-s img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,.12);display:block;cursor:zoom-in}
+.ua-s figcaption{font-size:12.5px;margin-top:8px;opacity:.7;text-align:center}
+.ua-web{font-family:var(--serif);font-size:20px;margin:8px 0 14px}
+@media (max-width:600px){.ua-s figure{flex-basis:150px}}
+@media (max-width:820px){.mcs,.exs{grid-template-columns:1fr}.dms{grid-template-columns:1fr 1fr}.dz-g{grid-template-columns:1fr 1fr}.dz-g-sq{grid-template-columns:1fr 1fr}.dz-g.dz-m{columns:2}.dz-tz-g{grid-template-columns:1fr 1fr;grid-auto-rows:140px}}
+@media (max-width:520px){.dms{grid-template-columns:1fr}}
 :root{--gold:#e0ad3a;--gold-d:#a87b22;--night:#15140f;--night-2:#24221c;--cream:#f3efe6;--dim:#b3ad9f}
 html:has(.hx,.cx),body:has(.hx,.cx){overflow-x:clip}
 body:has(.hx,.cx) .bar{background:var(--night);border-bottom-color:#2a2822}
@@ -516,6 +733,55 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .case{max-width:900px;padding-top:64px}
 .case .shots,.case .figwrap,.case .doc{margin-bottom:28px}
 .cs-nb{grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0}
+.cz-meta{margin:44px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.cz-meta dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cz-meta dl>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.cz-meta dl>div:nth-last-child(-n+1){border-bottom:0}
+.cz-meta .cz-wide{grid-column:1/-1}
+.cz-meta dt{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 8px}
+.cz-meta dd{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.cz-meta .cz-tags{display:flex;flex-wrap:wrap;gap:6px}
+.cz-meta .cz-tags .tag{margin:0}
+.cz-meta .cz-sk{display:flex;flex-wrap:wrap;gap:6px}
+.cz{margin:84px 0 0}
+.case .cs-figs{margin-top:20px}.cz-res+div{margin-top:56px}
+.cz-hd{display:flex;align-items:baseline;gap:16px;margin:0 0 26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cz-lab{font-size:11.5px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
+.cz-hd h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
+.cz-body h3,.cz-ext h3{font-size:15px;margin:22px 0 6px;color:var(--ink)}
+.cz-body h3:first-child{margin-top:0}
+.cz p{font-size:16.5px;line-height:1.95;color:var(--ink-2);max-width:40em;margin:0}
+.cz-cards{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cz-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cz-c{border:1px solid var(--line);border-radius:6px;padding:22px 22px 24px;background:var(--card,#fff)}
+.cz-cn{display:block;font-family:var(--serif);font-weight:900;font-size:34px;line-height:1;color:var(--gold);margin:0 0 14px}
+.cz-c h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.cz-c p{font-size:14.5px;line-height:1.8}
+.cz-sts{list-style:none;margin:0;padding:0;counter-reset:none}
+.cz-st{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:28px;padding:0 0 46px}
+.cz-st>.cz-sn{grid-row:1/span 3;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--gold-d);padding-top:6px;border-top:2px solid var(--gold);height:max-content}
+.cz-st h3{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink)}
+.cz-st>.cz-media{grid-column:2}
+.cz-media{margin:22px 0 0}
+.cz-media .figwrap,.cz-media .shots{margin:0 0 14px}
+.cz-res{background:var(--ink);color:#f4efe4;padding:42px 40px 44px;border-radius:8px}
+.cz-res .cz-hd{border-color:rgba(255,255,255,.14)}
+.cz-res .cz-hd h2{color:#f4efe4}.cz-res .cz-lab{color:var(--gold)}
+.cz-res .cs-nb{margin:0 0 26px}
+.cz-res .nb-v{color:var(--gold)}
+.cz-res .nb-l{color:rgba(244,239,228,.7)!important}
+.cz-res p{color:rgba(244,239,228,.9)}
+.cz-res .cz-rl{font-size:18px;line-height:1.85}
+.cz-res .cz-ext h3{color:#f4efe4}
+.cz-res figcaption,.cz-res .figcap{color:rgba(244,239,228,.7)}
+@media (max-width:820px){
+  .cz-meta dl{grid-template-columns:1fr 1fr}
+  .cz-cards,.cz-n3{grid-template-columns:1fr}
+  .cz-st{grid-template-columns:minmax(0,1fr)}.cz-st>*{min-width:0}.cz-st>.cz-sn{grid-row:auto;border-top:0;padding:0;margin:0 0 6px}
+  .cz-st>.cz-media{grid-column:1}
+  .cz-res{padding:30px 20px 32px;margin-left:-4px;margin-right:-4px}
+  .cz{margin-top:64px}
+}
 .cs-nb .nb-v{font-size:clamp(30px,3.6vw,46px)}
 .cs-nb .nb-l{font-weight:400;color:var(--muted);font-size:13.5px;max-width:15em}
 .cs-tl{margin:72px 0 40px;padding-left:46px}
@@ -559,11 +825,13 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <h1 class="cx-h"><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></h1>
     <p class="cx-l"><span class="zh">範圍責任在簽約時就界定清楚，不留到施工期才吵。</span><span class="en">Scope ownership was settled at signing instead of during construction.</span></p>
     <div class="cx-big"><span class="cx-v">20+ → 1</span><span class="zh cx-bl">家下包整併成一份執行合約</span><span class="en cx-bl">subcontractors into one contract</span></div>
-    <div class="skills"><span class="skills-h"><span class="zh">用到的技能</span><span class="en">Skills</span></span><span class="sk">採購發包</span><span class="sk">供應商管理</span><span class="sk">議價談判</span><span class="sk">專案成本控管</span><span class="sk">合約管理</span><span class="sk">標單審查</span></div>
   </div>
 </section>
 <main class="wrap case" id="main">
-  <div class="rv"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 230" class="fig" role="img"
+  <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司</span><span class="en">JustXtar Co., Ltd.</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">採購與議價</span><span class="en">Sourcing &amp; Negotiation</span></span><span class="tag"><span class="zh">金流與財務</span><span class="en">Cash flow &amp; Finance</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk">採購發包</span><span class="sk">供應商管理</span><span class="sk">議價談判</span><span class="sk">專案成本控管</span><span class="sk">合約管理</span><span class="sk">標單審查</span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd>標單拆解、評分表、議價、合約</dd></div></dl></section>
+  <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">一件智慧建築案裡的機電工程包，金額 4,000 萬元，是整個案子最大的一包。發包由我負責。</span><span class="en">The MEP package inside a smart-building project — NT$40M, the largest single package in the job. Sourcing was mine to run.</span></p></div></section>
+  <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n4"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">開工三個月才接手</span><span class="en">Brought in three months late</span></h3><p><span class="zh">原本的廠商被換掉才找上我們，時程從第一天就是趕的。</span><span class="en">We replaced the previous vendor three months into construction; the schedule was tight from day one.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">前期行政全部來不及</span><span class="en">No time for the groundwork</span></h3><p><span class="zh">送審、備料、人員報備沒辦法照正常節奏走，後面要用雙倍人力補。</span><span class="en">Submissions, materials and personnel registration fell behind, so later stages needed double staffing.</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">報價範圍重疊又漏接</span><span class="en">Overlaps and gaps</span></h3><p><span class="zh">同一項工作有三家報，另一項沒人報。</span><span class="en">Three bids for one item, none for the next.</span></p></li><li class="cz-c"><span class="cz-cn">04</span><h3><span class="zh">總價看起來合理</span><span class="en">A total that looked fine</span></h3><p><span class="zh">但責任邊界是破的，照這樣發包，施工時每個介面都會吵。</span><span class="en">But the responsibility boundaries were broken; every interface would turn into a dispute on site.</span></p></li></ol></section>
+  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼分析</span><span class="en">Analysis</span></h3><p><span class="zh">先不比總價，把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大多出在各家認定的範圍不一樣，單價差得不多。</span><span class="en">Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices.</span></p><div class="cz-media"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 290" class="fig" role="img" aria-label="同一套工項對照三家廠商有沒有報價，空缺用橫線表示"><text x="24" y="30" class="f-h">同一套工項，逐欄對照誰有報</text><text x="24" y="47" class="f-n">拆完才看得出來，價差大部分來自範圍認定，不是單價</text><text x="272" y="78" class="f-n">廠商 A</text><text x="368" y="78" class="f-n">廠商 B</text><text x="464" y="78" class="f-n">廠商 C</text><text x="24" y="98" class="f-n">配電盤</text><rect x="272" y="88" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="88" width="56" height="12" rx="2" class="f-bar"/><rect x="464" y="88" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="120" class="f-n">管線與配線</text><rect x="272" y="110" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="110" width="56" height="12" rx="2" class="f-bar"/><rect x="464" y="110" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="142" class="f-n">弱電整合</text><rect x="272" y="132" width="56" height="12" rx="2" class="f-bar"/><line x1="368" y1="138" x2="424" y2="138" class="f-rule"/><rect x="464" y="132" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="164" class="f-n">測試與試車</text><rect x="272" y="154" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="154" width="56" height="12" rx="2" class="f-bar"/><line x1="464" y1="160" x2="520" y2="160" class="f-rule"/><text x="24" y="186" class="f-n">輔料</text><line x1="272" y1="182" x2="328" y2="182" class="f-rule"/><rect x="368" y="176" width="56" height="12" rx="2" class="f-bar"/><line x1="464" y1="182" x2="520" y2="182" class="f-rule"/><text x="24" y="208" class="f-n">介面施工</text><line x1="272" y1="204" x2="328" y2="204" class="f-rule"/><line x1="368" y1="204" x2="424" y2="204" class="f-rule"/><rect x="464" y="198" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="230" class="f-n">保固與教育訓練</text><rect x="272" y="220" width="56" height="12" rx="2" class="f-bar"/><line x1="368" y1="226" x2="424" y2="226" class="f-rule"/><line x1="464" y1="226" x2="520" y2="226" class="f-rule"/><text x="24" y="276" class="f-n f-on">橫線＝這家沒報。</text><text x="128" y="276" class="f-n">最低價那家常常是漏得最多那家，所以評分要先把範圍補齊再比</text></svg><p class="figcap">同一套工項逐欄對照誰有報。廠商名稱與工項為示意。</p></div></div></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">解法</span><span class="en">Solution</span></h3><p><span class="zh">議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。</span><span class="en">The sheet became the shared language for negotiation: overlaps were put on the table so vendors knew I could see exactly what each had quoted; scope was then re-cut cleanly and consolidated into one execution contract.</span></p><div class="cz-media"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 230" class="fig" role="img"
   aria-label="二十多份長短不一、互相重疊的報價，收斂成一份範圍清楚的契約">
   <text x="24" y="32" class="f-h">20+ 份報價</text>
   <text x="24" y="48" class="f-n">長度＝各自認定的範圍。彼此重疊，也彼此漏接</text>
@@ -576,14 +844,13 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <rect x="24" y="204" width="356" height="10" rx="2" class="f-bar-on"/>
   <text x="396" y="213" class="f-n">範圍不重疊、責任有歸屬</text>
   <text x="24" y="228" class="f-n"></text>
-</svg><p class="figcap">二十多份報價收斂成一份契約。長度代表各自認定的範圍。</p></div><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><svg viewBox="0 0 720 290" class="fig" role="img" aria-label="同一套工項對照三家廠商有沒有報價，空缺用橫線表示"><text x="24" y="30" class="f-h">同一套工項，逐欄對照誰有報</text><text x="24" y="47" class="f-n">拆完才看得出來，價差大部分來自範圍認定，不是單價</text><text x="272" y="78" class="f-n">廠商 A</text><text x="368" y="78" class="f-n">廠商 B</text><text x="464" y="78" class="f-n">廠商 C</text><text x="24" y="98" class="f-n">配電盤</text><rect x="272" y="88" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="88" width="56" height="12" rx="2" class="f-bar"/><rect x="464" y="88" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="120" class="f-n">管線與配線</text><rect x="272" y="110" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="110" width="56" height="12" rx="2" class="f-bar"/><rect x="464" y="110" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="142" class="f-n">弱電整合</text><rect x="272" y="132" width="56" height="12" rx="2" class="f-bar"/><line x1="368" y1="138" x2="424" y2="138" class="f-rule"/><rect x="464" y="132" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="164" class="f-n">測試與試車</text><rect x="272" y="154" width="56" height="12" rx="2" class="f-bar"/><rect x="368" y="154" width="56" height="12" rx="2" class="f-bar"/><line x1="464" y1="160" x2="520" y2="160" class="f-rule"/><text x="24" y="186" class="f-n">輔料</text><line x1="272" y1="182" x2="328" y2="182" class="f-rule"/><rect x="368" y="176" width="56" height="12" rx="2" class="f-bar"/><line x1="464" y1="182" x2="520" y2="182" class="f-rule"/><text x="24" y="208" class="f-n">介面施工</text><line x1="272" y1="204" x2="328" y2="204" class="f-rule"/><line x1="368" y1="204" x2="424" y2="204" class="f-rule"/><rect x="464" y="198" width="56" height="12" rx="2" class="f-bar"/><text x="24" y="230" class="f-n">保固與教育訓練</text><rect x="272" y="220" width="56" height="12" rx="2" class="f-bar"/><line x1="368" y1="226" x2="424" y2="226" class="f-rule"/><line x1="464" y1="226" x2="520" y2="226" class="f-rule"/><text x="24" y="276" class="f-n f-on">橫線＝這家沒報。</text><text x="128" y="276" class="f-n">最低價那家常常是漏得最多那家，所以評分要先把範圍補齊再比</text></svg><p class="figcap">同一套工項逐欄對照誰有報。廠商名稱與工項為示意。</p></div><figure class="doc"><table class="doc-t"><thead><tr><th>項次</th><th>工程項目</th><th>單位</th><th>數量</th><th>單價</th><th>複價</th></tr></thead><tbody><tr><td>1</td><td>中央監控系統主電腦（基礎）</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>2</td><td>中央監控系統主電腦（進階）</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>3</td><td>22&quot;LCD螢幕</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>4</td><td>24&quot;LCD螢幕</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>5</td><td>55型液晶顯示器(電子佈告欄系統使用)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>6</td><td>24型液晶顯示器(電子佈告欄系統使用)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>7</td><td>Windows NT中文磁碟作業系統</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>8</td><td>不斷電系統(1.5KV UPS)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>9</td><td>系統主機通訊傳輸介面器</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>10</td><td>現場信號傳送控制器(二線式)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>11</td><td>隔離式數位輸入模組（16DI)</td><td>台</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>12</td><td>主動式數位輸出模組(8DO)</td><td>組</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>13</td><td>中央監控系統軟體 smart building system（基礎）⋯</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>13</td><td>【擴充】中央監控系統軟體 smart building system⋯</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr></tbody></table><figcaption><span class="zh">實際標單的前 14 項（全表共 39 項）。單價、複價、經銷價已遮去，評分表比的是「誰報了什麼範圍」。</span><span class="en">The first 14 of 39 line items from the actual tender schedule. Unit, extended and dealer prices are withheld.</span></figcaption></figure></div>
+</svg><p class="figcap">二十多份報價收斂成一份契約。長度代表各自認定的範圍。</p></div></div></li></ol></section>
+  <section class="cs-figs rv"><p class="dkxs-h"><span class="zh">圖和資料</span><span class="en">Charts and data</span></p><figure class="doc"><table class="doc-t"><thead><tr><th>項次</th><th>工程項目</th><th>單位</th><th>數量</th><th>單價</th><th>複價</th></tr></thead><tbody><tr><td>1</td><td>中央監控系統主電腦（基礎）</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>2</td><td>中央監控系統主電腦（進階）</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>3</td><td>22&quot;LCD螢幕</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>4</td><td>24&quot;LCD螢幕</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>5</td><td>55型液晶顯示器(電子佈告欄系統使用)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>6</td><td>24型液晶顯示器(電子佈告欄系統使用)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>7</td><td>Windows NT中文磁碟作業系統</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>8</td><td>不斷電系統(1.5KV UPS)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>9</td><td>系統主機通訊傳輸介面器</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>10</td><td>現場信號傳送控制器(二線式)</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>11</td><td>隔離式數位輸入模組（16DI)</td><td>台</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>12</td><td>主動式數位輸出模組(8DO)</td><td>組</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>13</td><td>中央監控系統軟體 smart building system（基礎）⋯</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr><tr><td>13</td><td>【擴充】中央監控系統軟體 smart building system⋯</td><td>式</td><td>1</td><td>▒▒▒</td><td>▒▒▒</td></tr></tbody></table><figcaption><span class="zh">實際標單的前 14 項（全表共 39 項）。單價、複價、經銷價已遮去，評分表比的是「誰報了什麼範圍」。</span><span class="en">The first 14 of 39 line items from the actual tender schedule. Unit, extended and dealer prices are withheld.</span></figcaption></figure></section>
   
-  <section class="nb cs-nb rv"><div class="nb-c"><span class="nb-v"><span data-n="4000">4,000</span><small class="nb-u">萬</small></span><span class="zh nb-l">標案金額</span><span class="en nb-l">package value</span></div><div class="nb-c"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">家下包報價</span><span class="en nb-l">subcontractor bids</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">份整併後的執行契約</span><span class="en nb-l">consolidated contract</span></div></section>
-  <div class="tlw cs-tl"><span class="tl-rail"></span><span class="tl-fill"></span>
-    <ol class="chain"><li class="tl-i step"><span class="cs-n">01</span><h2><span class="zh">背景</span><span class="en">Context</span></h2><p><span class="zh">一件智慧建築案裡的機電工程包，金額 4,000 萬元，是整個案子最大的一包。發包由我負責。</span><span class="en">The MEP package inside a smart-building project — NT$40M, the largest single package in the job. Sourcing was mine to run.</span></p></li><li class="tl-i step"><span class="cs-n">02</span><h2><span class="zh">接手時的條件</span><span class="en">What I inherited</span></h2><p><span class="zh">這一包是開工三個月之後換廠商，才找上我們。時程從接手那天就是趕的：送審、備料、人員報備這些前期行政作業全部來不及照正常節奏走，等於後面要用雙倍人力補做前面沒做完的事。議價是一邊趕工一邊談的。</span><span class="en">We were brought in three months after construction had started, replacing the previous vendor. The schedule was tight from day one: submissions, material lead times and personnel registration could not follow their normal rhythm, so later stages had to be double-staffed to catch up. The negotiation happened under that pressure, not in calm conditions.</span></p></li><li class="tl-i step"><span class="cs-n">03</span><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">20 家以上的下包各報各的，報價範圍互相重疊也互相漏接。同一項工作有三家報、另一項沒人報，總價看起來合理，但責任邊界是破的。真的照這樣發包，施工時每個介面都會吵。</span><span class="en">20+ subcontractors each quoted their own scope. The scopes overlapped in places and left gaps in others: three bids for the same work, none for the next item. The total looked reasonable, but the responsibility boundaries were broken — every interface would become a dispute on site.</span></p></li><li class="tl-i step"><span class="cs-n">04</span><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">不比總價，先把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大部分來自範圍認定不同，不是單價。</span><span class="en">Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices.</span></p></li><li class="tl-i step"><span class="cs-n">05</span><h2><span class="zh">解法</span><span class="en">Solution</span></h2><p><span class="zh">議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。</span><span class="en">The sheet became the shared language for negotiation: overlaps were put on the table so vendors knew I could see exactly what each had quoted; scope was then re-cut cleanly and consolidated into one execution contract.</span></p></li><li class="tl-i step"><span class="cs-n">06</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">20 家以上的下包整併成單一執行合約，範圍責任歸屬在簽約時就清楚，不留到施工期吵。</span><span class="en">20+ subcontractors consolidated into one execution contract, and scope ownership was unambiguous at signing, not argued during construction.</span></p></li></ol></div>
-  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">標單拆解</th><td>把 20 家以上下包的報價逐項拆成同一套工項，才比得出來誰報了什麼範圍</td></tr><tr><th scope="row">評分框架</th><td>價格之外加上範圍完整度、資格、工期承諾，用同一張表評分</td></tr><tr><th scope="row">議價</th><td>一邊趕工一邊談，整併成單一執行合約，介面責任在簽約時就定清楚</td></tr><tr><th scope="row">合約</th><td>範圍認定寫進合約附件，避免施工期才吵「這算誰的」</td></tr></tbody></table></div><div class="tags"><span class="tag"><span class="zh">採購與議價</span><span class="en">Sourcing &amp; Negotiation</span></span><span class="tag"><span class="zh">金流與財務</span><span class="en">Cash flow &amp; Finance</span></span></div></div>
+  <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="4000">4,000</span><small class="nb-u">萬</small></span><span class="zh nb-l">標案金額</span><span class="en nb-l">package value</span></div><div class="nb-c"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">家下包報價</span><span class="en nb-l">subcontractor bids</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">份整併後的執行契約</span><span class="en nb-l">consolidated contract</span></div></div><p class="cz-rl"><span class="zh">20 家以上的下包整併成單一執行合約，範圍責任歸屬在簽約時就清楚，不留到施工期吵。</span><span class="en">20+ subcontractors consolidated into one execution contract, and scope ownership was unambiguous at signing, not argued during construction.</span></p></section>
+  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">標單拆解</th><td>把 20 家以上下包的報價逐項拆成同一套工項，才比得出來誰報了什麼範圍</td></tr><tr><th scope="row">評分表</th><td>價格之外加上範圍完整度、資格、工期承諾，用同一張表評分</td></tr><tr><th scope="row">議價</th><td>一邊趕工一邊談，整併成單一執行合約，介面責任在簽約時就定清楚</td></tr><tr><th scope="row">合約</th><td>範圍認定寫進合約附件，避免施工期才吵「這算誰的」</td></tr></tbody></table></div></div>
 </main>
-<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="j-portfolio.html"><span class="pn-k">← PREV</span><span class="zh">20 件專案、9,000 萬元的組合管理</span><span class="en">A 20-project, NT$90M portfolio</span></a><a class="pn pn-r" href="j-cash.html"><span class="pn-k">NEXT →</span><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></div></nav>
+<nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="a-gtm.html"><span class="pn-k">← PREV</span><span class="zh">量化交易新創募資：從 3,303 筆投資人資料挑出先找的 364 位</span><span class="en">Fundraising for a quant start-up: 364 first calls picked from 3,303 investors</span></a><a class="pn pn-r" href="j-cash.html"><span class="pn-k">NEXT →</span><span class="zh">公司第一套跨專案金流與排程管控</span><span class="en">The company&#x27;s first portfolio-wide control layer</span></a></div></nav>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -627,6 +894,12 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   addEventListener('scroll', tl, {passive: true}); addEventListener('resize', tl);
 })();
 </script>
+<nav class="pill" aria-label="快速導覽">
+  <a href="../index.html#featured" data-s="featured"><span class="zh">案例</span><span class="en">Cases</span></a>
+  <a href="../index.html#demos" data-s="demos"><span class="zh">作品</span><span class="en">Work</span></a>
+  <a href="../index.html#about" data-s="about"><span class="zh">關於</span><span class="en">About</span></a>
+  <a href="../index.html#contact" data-s="contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
+</nav>
 <div class="fab" aria-label="捲動">
   <button type="button" id="toTop" title="回到最上面" aria-label="回到最上面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
   <button type="button" id="toEnd" title="到最下面" aria-label="到最下面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
@@ -638,15 +911,50 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
-    <a href="../work/"><span class="zh">分析作品集</span><span class="en">Analysis</span></a>　·
+    <a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a>　·
+    <a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a>　·
+    <a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
+  <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
-     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-07</p>
+     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-09</p>
 </footer>
 <script>
 (function () {
   var root = document.documentElement;
+  // Loading：載入完或 1.2 秒就收起來
+  if (root.classList.contains("ld-on")) {
+    var t0 = Date.now(), done = function () {
+      if (root.classList.contains("ld-done")) return;
+      setTimeout(function () { root.classList.add("ld-done");
+        setTimeout(function () { root.classList.remove("ld-on", "ld-done"); }, 500); }, Math.max(0, 900 - (Date.now() - t0)));
+      try { sessionStorage.setItem("fsl-ld", "1"); } catch (e) {}
+    };
+    addEventListener("load", done); setTimeout(done, 1200);
+  }
+  // 手機框：每 3 秒換下一張畫面
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    document.querySelectorAll(".ph-strip").forEach(function (st) {
+      var vis = false, hold = false;
+      new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(st);
+      ["pointerenter", "touchstart", "focus"].forEach(function (ev) { st.addEventListener(ev, function () { hold = true; }, { passive: true }); });
+      st.addEventListener("pointerleave", function () { hold = false; });
+      setInterval(function () {
+        if (!vis || hold) return;
+        var w = st.clientWidth, n = Math.round(st.scrollLeft / w) + 1;
+        st.scrollTo({ left: (n * w >= st.scrollWidth - 2) ? 0 : n * w, behavior: "smooth" });
+      }, 3000);
+    });
+  }
+  // 底部膠囊：跟著捲到哪一區亮起來
+  var pills = document.querySelectorAll(".pill a[data-s]");
+  if (pills.length && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) pills.forEach(function (a) { a.classList.toggle("on", a.dataset.s === e.target.id); }); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    pills.forEach(function (a) { var el = document.getElementById(a.dataset.s); if (el) io.observe(el); });
+  }
   function setLang(l) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
     try { localStorage.setItem("fsl-lang", l); } catch (e) {}
@@ -668,16 +976,26 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   });
   // 數字只在作品集算一次，這裡 fetch 蓋上去；抓不到就留 JSON 裡的值
   var cells = document.querySelectorAll("[data-live]");
+  function putLive(s) {
+    cells.forEach(function (el) {
+      var k = el.getAttribute("data-live"), v = s[k];
+      if (v == null) return;
+      el.textContent = (k === "success_rate") ? v + "%" : Number(v).toLocaleString("en-US");
+    });
+  }
   if (cells.length && typeof fetch === "function") {
     fetch("../work/stats.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(0); })
-      .then(function (s) {
-        cells.forEach(function (el) {
-          var k = el.getAttribute("data-live"), v = s[k];
-          if (v == null) return;
-          el.textContent = (k === "success_rate") ? v + "%" : Number(v).toLocaleString("en-US");
-        });
-      }).catch(function () {});
+      .then(putLive).catch(function () {});
+    // 壽星日的瀏覽人次直接問它的邊緣快取（Cloudflare 存 30 分鐘、允許跨站），不打資料庫
+    if (document.querySelector('[data-live="pageviews"],[data-live="visitors"]')) {
+      fetch("https://birthdaydeals-api.celine-fu-work.workers.dev/stats")
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(0); })
+        .then(function (j) {
+          var d = j && j.data;
+          if (d) putLive({ pageviews: d.pageview_count, visitors: d.visitor_count });
+        }).catch(function () {});
+    }
   }
   var prog = document.getElementById("prog");
   function onScroll() {
@@ -721,8 +1039,15 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     lb.hidden = true; document.body.style.overflow = "";
     if (grp[at]) grp[at].focus({ preventScroll: true });
   }
+  // 簡報與白皮書的頁面：不給右鍵另存、不給拖出去（圖本身也壓了浮水印，擋不住截圖但轉出去看得出來源）
+  function noSave(e) {
+    if (e.target.closest && e.target.closest(".dkx-s, .lb.lb-aq")) e.preventDefault();
+  }
+  document.addEventListener("contextmenu", noSave);
+  document.addEventListener("dragstart", noSave);
   document.querySelectorAll(".shots img, .dkx-s img").forEach(function (im) {
     im.tabIndex = 0; im.setAttribute("role", "button");
+    im.addEventListener("click", function () { lb.classList.toggle("lb-aq", !!im.closest(".dkx-s")); });
     im.setAttribute("aria-label", "放大：" + (im.alt || "圖片"));
     function open() {
       grp = [].slice.call(im.closest(".shots, .dkx-s").querySelectorAll("img"));
@@ -773,7 +1098,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     if (open) { var a = menu.querySelector("a"); if (a) a.focus(); }
   }
   burger.addEventListener("click", function () { setMenu(menu.hidden); });
-  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a") || e.target === menu) setMenu(false); });
+  document.getElementById("menuX").addEventListener("click", function () { setMenu(false); burger.focus(); });
   addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
   });
@@ -789,6 +1115,16 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
       syncAll();
     });
   });
+  if (location.hash.indexOf("#r-") === 0) {
+    var hit = document.getElementById(location.hash.slice(1));
+    if (hit && hit.tagName === "DETAILS") hit.open = true;
+  }
+  var moreBtn = document.querySelector(".rows-more"), rowsBox = document.querySelector(".rows");
+  if (moreBtn) moreBtn.addEventListener("click", function () { rowsBox.classList.add("all"); moreBtn.hidden = true; });
+  chips.forEach(function (c) { c.addEventListener("click", function () {
+    if (c.dataset.cap !== "all" && rowsBox) { rowsBox.classList.add("all"); if (moreBtn) moreBtn.hidden = true; }
+  }); });
+  if (location.hash.indexOf("#r-") === 0 && rowsBox) rowsBox.classList.add("all");
   var allBtn = document.querySelector(".rows-all");
   function shown() { return [].filter.call(rows, function (r) { return !r.hidden; }); }
   function syncAll() {
@@ -806,6 +1142,35 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     });
     rows.forEach(function (r) { r.addEventListener("toggle", syncAll); });
   }
+})();
+</script>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
 })();
 </script>
 </body></html>
