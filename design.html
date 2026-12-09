@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>設計與攝影｜傅聖嵐</title>
-<meta name="description" content="傅聖嵐的平面設計、品牌視覺、網站介面與攝影作品。">
+<title>設計｜傅聖嵐</title>
+<meta name="description" content="傅聖嵐的平面設計、app 介面與網站。">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -478,14 +478,11 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
         <li><a href="index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
-        <li><a href="index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
         <li><a href="index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
-        <li><a href="design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
-        <li><a href="index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
-        <li><a href="index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
-        <li><a href="index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
+        <li><a href="design.html"><span class="zh">設計</span><span class="en">Design</span></a></li>
+        <li><a href="photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a></li>
         <li><a href="work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
-        <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
+        <li><a href="index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
     </div>
@@ -572,7 +569,7 @@ details.row>summary{padding:14px 44px 14px 0}
 .bw-bar i{width:8px;height:8px;border-radius:50%;background:#d8d1c2}
 .bw-url{margin-left:8px;flex:1;min-width:0;font-size:10.5px;color:#8a8475;background:#fff;border-radius:4px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bw-view{flex:1;position:relative;overflow:hidden;background:#fff}
-.bw-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.bw-view iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;display:block;transform:scale(.5);transform-origin:0 0}
 .bw-view>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .bw-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .bw-scroll img{width:100%;display:block}
@@ -594,10 +591,12 @@ details.row>summary{padding:14px 44px 14px 0}
 .dm-t .fc-go{margin-top:auto}
 .dz-tz{display:block;text-decoration:none;color:inherit}
 .dz-tz-g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin-bottom:14px}
-.dz-tz-g figure{margin:0;overflow:hidden;border-radius:4px}
-.dz-tz-g figure:first-child{grid-row:span 2}
+.dz-tz-g>a{display:block;overflow:hidden;border-radius:4px}
+.dz-tz-g>a:first-child{grid-row:span 2}
+.dz-tz-g figure{margin:0;height:100%}
 .dz-tz-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.dz-tz:hover img{transform:scale(1.03)}
+.dz-tz-g>a:hover img{transform:scale(1.03)}
+.dz-tz-l{display:flex;gap:28px;flex-wrap:wrap;margin:0}
 .dz-tz-g figcaption{display:none}
 .cv-btns{margin:6px 0 26px}
 .exs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -830,23 +829,22 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <section class="cx">
   <div class="cx-in">
     <a class="back" href="index.html#design-teaser"><span class="zh">← 回首頁</span><span class="en">← Home</span></a>
-    <p class="cx-k"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></p>
+    <p class="cx-k"><span class="zh">設計</span><span class="en">Design</span></p>
     <h1 class="cx-h"><span class="zh">除了表格和數字，我也做畫面</span><span class="en">Besides spreadsheets, I make things look right</span></h1>
-    <p class="cx-l"><span class="zh">學生時期幫社團、課程和營隊做簡報、海報和社群貼文，也接活動和人像攝影；現在自己的 app 和網站，icon、商店圖和介面也都是自己做。</span>
-      <span class="en">Decks, posters and social posts for clubs, courses and camps, plus event and portrait photography. Today I design the icons, store graphics and interfaces for my own apps and sites.</span></p>
+    <p class="cx-l"><span class="zh">學生時期幫社團、課程和營隊做簡報、海報和社群貼文；現在自己的 app 和網站，介面和上架圖也是自己做。照片在<a href="photo.html">攝影</a>那一頁。</span>
+      <span class="en">Decks, posters and social posts for clubs, courses and camps. Today I design the interfaces and store graphics for my own apps and sites. Photos are on the <a href="photo.html">photography</a> page.</span></p>
     <div class="skills"><span class="skills-h"><span class="zh">會的</span><span class="en">Skills</span></span><span class="sk">簡報設計</span><span class="sk">海報與文宣</span><span class="sk">社群貼文設計</span><span class="sk">書面排版</span><span class="sk">品牌視覺</span><span class="sk">網頁介面</span><span class="sk">活動攝影</span><span class="sk">舞台攝影</span><span class="sk">人像攝影</span></div>
-    <p class="dz-nav"><a href="#book"><span class="zh">整本翻閱</span><span class="en">The book</span></a><a href="#graphic"><span class="zh">平面設計</span><span class="en">Graphic design</span></a><a href="#brand"><span class="zh">產品與品牌視覺</span><span class="en">Product and brand visuals</span></a><a href="#photo"><span class="zh">攝影</span><span class="en">Photography</span></a><a href="#ui"><span class="zh">介面設計</span><span class="en">UI design</span></a></p>
+    <p class="dz-nav"><a href="#book"><span class="zh">平面設計</span><span class="en">Graphic design</span></a><a href="#ui"><span class="zh">介面設計</span><span class="en">UI design</span></a></p>
   </div>
 </section>
 <main class="wrap case dz" id="main">
-  <section class="blk dz-s" id="book"><div class="bh"><h2><span class="zh">整本作品集，翻著看</span><span class="en">The whole portfolio, page by page</span></h2>
-    <p class="bn"><span class="zh">19 頁的設計與攝影作品集。點右頁往後翻、點左頁往前翻，也可以用鍵盤左右鍵。營隊的獎狀和營手冊在第 9 頁。</span><span class="en">The 19-page design and photography book. Click the right page to go forward, the left to go back, or use the arrow keys. The camp handbook is on page 9.</span></p></div>
-    <div class="fb" id="fb" tabindex="0" role="region" aria-roledescription="翻頁冊子" aria-label="設計攝影作品集，可以用左右鍵翻頁">
+  <section class="blk dz-s" id="book"><div class="bh"><h2><span class="zh">平面設計，翻著看</span><span class="en">Graphic design, page by page</span></h2>
+    <p class="bn"><span class="zh">簡報、粉專貼文、海報和營隊手冊，共 8 頁。點右頁往後翻、點左頁往前翻，也可以按鍵盤左右鍵。</span><span class="en">Decks, social posts, posters and a camp handbook, 8 pages. Click the right page to go forward, the left to go back, or use the arrow keys.</span></p></div>
+    <div class="fb" id="fb" tabindex="0" role="region" aria-roledescription="翻頁冊子" aria-label="平面設計作品，可以用左右鍵翻頁">
       <div class="fb-book"><button type="button" class="fb-pg fb-l" aria-label="上一頁"></button><button type="button" class="fb-pg fb-r" aria-label="下一頁"></button><div class="fb-leaf" aria-hidden="true"><i class="fb-f"></i><i class="fb-b"></i></div></div>
-      <div class="fb-ctl"><button type="button" class="fb-prev" aria-label="上一頁">←</button><span class="fb-no" aria-live="polite"></span><button type="button" class="fb-next" aria-label="下一頁">→</button>
-        <button type="button" class="fb-jump" data-p="9"><span class="zh">翻到營手冊</span><span class="en">Camp handbook</span></button></div>
+      <div class="fb-ctl"><button type="button" class="fb-prev" aria-label="上一頁">←</button><span class="fb-no" aria-live="polite"></span><button type="button" class="fb-next" aria-label="下一頁">→</button></div>
     </div></section>
-  <section class="blk dz-s" id="graphic"><div class="bh"><h2><span class="zh">平面設計</span><span class="en">Graphic design</span></h2><p class="bn"><span class="zh">簡報、海報、粉專貼文和手冊，多半是學生時期幫社團、課程和營隊做的。</span><span class="en">Decks, posters, social posts and booklets, mostly for clubs, courses and camps.</span></p></div><div class="shots dz-g dz-m"><figure><img src="img/design/p02.jpg" alt="獨立歌手專訪簡報" loading="lazy"><figcaption><span class="zh">獨立歌手專訪簡報</span><span class="en">Indie singer interview deck</span></figcaption></figure><figure><img src="img/design/p03.jpg" alt="獨立歌手專訪簡報（續）" loading="lazy"><figcaption><span class="zh">獨立歌手專訪簡報（續）</span><span class="en">Indie singer interview deck, cont.</span></figcaption></figure><figure><img src="img/design/p04.jpg" alt="歌劇欣賞課堂報告簡報" loading="lazy"><figcaption><span class="zh">歌劇欣賞課堂報告簡報</span><span class="en">Opera appreciation class deck</span></figcaption></figure><figure><img src="img/design/p05.jpg" alt="潛力新苗探索成長營粉專貼文" loading="lazy"><figcaption><span class="zh">潛力新苗探索成長營粉專貼文</span><span class="en">Youth camp social posts</span></figcaption></figure><figure><img src="img/design/p06.jpg" alt="藝術治療活動海報" loading="lazy"><figcaption><span class="zh">藝術治療活動海報</span><span class="en">Art therapy event poster</span></figcaption></figure><figure><img src="img/design/p07.jpg" alt="清大經濟系學會粉專貼文" loading="lazy"><figcaption><span class="zh">清大經濟系學會粉專貼文</span><span class="en">NTHU Economics association posts</span></figcaption></figure><figure><img src="img/design/p08.jpg" alt="Explore Your Possibilities 期末書面報告排版" loading="lazy"><figcaption><span class="zh">Explore Your Possibilities 期末書面報告排版</span><span class="en">Explore Your Possibilities report layout</span></figcaption></figure><figure><img src="img/design/p09.jpg" alt="潛力新苗探索成長營獎狀與營手冊" loading="lazy"><figcaption><span class="zh">潛力新苗探索成長營獎狀與營手冊</span><span class="en">Youth camp certificates and booklet</span></figcaption></figure></div></section><section class="blk dz-s" id="brand"><div class="bh"><h2><span class="zh">產品與品牌視覺</span><span class="en">Product and brand visuals</span></h2><p class="bn"><span class="zh">自己做的 app 要上架、要經營 Threads，icon、商店頁首圖和每週的資料圖卡都自己做。</span><span class="en">Icons, store headers and weekly data cards for my own apps and Threads account.</span></p></div><div class="shots dz-g dz-g-sq"><figure><img src="img/design/b-icon.jpg" alt="小數據所品牌 icon" loading="lazy"><figcaption><span class="zh">小數據所品牌 icon</span><span class="en">Small Data Lab icon</span></figcaption></figure><figure><img src="img/design/b-header.jpg" alt="Google Play 開發者頁首圖" loading="lazy"><figcaption><span class="zh">Google Play 開發者頁首圖</span><span class="en">Google Play developer header</span></figcaption></figure><figure><img src="img/design/b-t1.jpg" alt="Threads 開帳號貼文" loading="lazy"><figcaption><span class="zh">Threads 開帳號貼文</span><span class="en">Threads launch post</span></figcaption></figure><figure><img src="img/design/b-t2.jpg" alt="Threads 痛點貼文" loading="lazy"><figcaption><span class="zh">Threads 痛點貼文</span><span class="en">Threads pain-point post</span></figcaption></figure><figure><img src="img/design/b-t3.jpg" alt="壽星日數字圖卡" loading="lazy"><figcaption><span class="zh">壽星日數字圖卡</span><span class="en">Birthday Deals stat card</span></figcaption></figure><figure><img src="img/design/b-t4.jpg" alt="收藏排行長條圖卡" loading="lazy"><figcaption><span class="zh">收藏排行長條圖卡</span><span class="en">Most-saved bar chart card</span></figcaption></figure><figure><img src="img/design/b-t5.jpg" alt="資料小發現圖卡" loading="lazy"><figcaption><span class="zh">資料小發現圖卡</span><span class="en">Data finding card</span></figcaption></figure><figure><img src="img/design/b-t6.jpg" alt="互動問答圖卡" loading="lazy"><figcaption><span class="zh">互動問答圖卡</span><span class="en">Poll card</span></figcaption></figure></div></section><section class="blk dz-s" id="photo"><div class="bh"><h2><span class="zh">攝影</span><span class="en">Photography</span></h2><p class="bn"><span class="zh">活動、舞台、劇照和人像接案。</span><span class="en">Events, stage, film stills and portrait commissions.</span></p></div><div class="shots dz-g dz-m"><figure><img src="img/design/p11.jpg" alt="清大第 24 屆畢業歌 MV 劇照與側拍" loading="lazy"><figcaption><span class="zh">清大第 24 屆畢業歌 MV 劇照與側拍</span><span class="en">NTHU 24th graduation song MV stills</span></figcaption></figure><figure><img src="img/design/p12.jpg" alt="清大人文社會學院第十五屆公演劇照" loading="lazy"><figcaption><span class="zh">清大人文社會學院第十五屆公演劇照</span><span class="en">NTHU College of Humanities play stills</span></figcaption></figure><figure><img src="img/design/p13.jpg" alt="人像攝影接案" loading="lazy"><figcaption><span class="zh">人像攝影接案</span><span class="en">Portrait commissions</span></figcaption></figure><figure><img src="img/design/p14.jpg" alt="梅竹音樂祭：學生與藝人演出" loading="lazy"><figcaption><span class="zh">梅竹音樂祭：學生與藝人演出</span><span class="en">Meichu Music Festival performances</span></figcaption></figure><figure><img src="img/design/p15.jpg" alt="清大韓舞社成發舞台攝影" loading="lazy"><figcaption><span class="zh">清大韓舞社成發舞台攝影</span><span class="en">NTHU K-pop dance club showcase</span></figcaption></figure><figure><img src="img/design/p16.jpg" alt="甲辰梅竹 2024 Meichu Games 運動賽事" loading="lazy"><figcaption><span class="zh">甲辰梅竹 2024 Meichu Games 運動賽事</span><span class="en">2024 Meichu Games sports</span></figcaption></figure><figure><img src="img/design/p17.jpg" alt="光影與空間" loading="lazy"><figcaption><span class="zh">光影與空間</span><span class="en">Light and space</span></figcaption></figure><figure><img src="img/design/p18.jpg" alt="九降風音樂節" loading="lazy"><figcaption><span class="zh">九降風音樂節</span><span class="en">Kiu-kong-hong music festival</span></figcaption></figure><figure><img src="img/design/p19.jpg" alt="風景" loading="lazy"><figcaption><span class="zh">風景</span><span class="en">Landscapes</span></figcaption></figure></div></section>
+  
   <section class="blk dz-s" id="ui"><div class="bh"><h2><span class="zh">介面設計</span><span class="en">UI design</span></h2>
     <p class="bn"><span class="zh">自己做的 app 和網站，從資訊架構、畫面到上架用的截圖都是自己設計、自己寫的。手機畫面可以左右滑，網站點了直接打開。</span><span class="en">My own apps and sites, from information architecture to store screenshots. Swipe the phone screens; the sites open live.</span></p></div>
     <div class="ua"><div class="ua-h"><h3><span class="zh">RelateStats 社交時間統計</span><span class="en">RelateStats</span></h3><p><span class="zh">七個分頁：總覽、每日報告、排行、關係分布、聯絡人、趨勢、隱私。資訊架構、畫面和商店截圖都是自己做的。</span><span class="en">Seven screens, from weekly overview to privacy. Information architecture, UI and store screenshots by me.</span></p></div><div class="shots ua-s"><figure><img src="img/ui/rs-01.jpg" alt="RelateStats 社交時間統計：一週總覽" loading="lazy"><figcaption><span class="zh">一週總覽</span><span class="en">Weekly overview</span></figcaption></figure><figure><img src="img/ui/rs-02.jpg" alt="RelateStats 社交時間統計：每日報告" loading="lazy"><figcaption><span class="zh">每日報告</span><span class="en">Daily report</span></figcaption></figure><figure><img src="img/ui/rs-03.jpg" alt="RelateStats 社交時間統計：排行" loading="lazy"><figcaption><span class="zh">排行</span><span class="en">Ranking</span></figcaption></figure><figure><img src="img/ui/rs-04.jpg" alt="RelateStats 社交時間統計：關係分布" loading="lazy"><figcaption><span class="zh">關係分布</span><span class="en">Relationship mix</span></figcaption></figure><figure><img src="img/ui/rs-05.jpg" alt="RelateStats 社交時間統計：聯絡人" loading="lazy"><figcaption><span class="zh">聯絡人</span><span class="en">Contacts</span></figcaption></figure><figure><img src="img/ui/rs-06.jpg" alt="RelateStats 社交時間統計：趨勢分析" loading="lazy"><figcaption><span class="zh">趨勢分析</span><span class="en">Trends</span></figcaption></figure><figure><img src="img/ui/rs-07.jpg" alt="RelateStats 社交時間統計：隱私" loading="lazy"><figcaption><span class="zh">隱私</span><span class="en">Privacy</span></figcaption></figure></div></div><div class="ua"><div class="ua-h"><h3><span class="zh">Bandary 聽團歷</span><span class="en">Bandary</span></h3><p><span class="zh">把看過的演出、票根和照片收在一起，再用行事曆和統計回頭看。</span><span class="en">Shows, tickets and photos in one place, with a calendar and stats to look back on.</span></p></div><div class="shots ua-s"><figure><img src="img/ui/bd-01.jpg" alt="Bandary 聽團歷：演唱會清單" loading="lazy"><figcaption><span class="zh">演唱會清單</span><span class="en">Shows</span></figcaption></figure><figure><img src="img/ui/bd-02.jpg" alt="Bandary 聽團歷：演出詳情" loading="lazy"><figcaption><span class="zh">演出詳情</span><span class="en">Show detail</span></figcaption></figure><figure><img src="img/ui/bd-03.jpg" alt="Bandary 聽團歷：行事曆" loading="lazy"><figcaption><span class="zh">行事曆</span><span class="en">Calendar</span></figcaption></figure><figure><img src="img/ui/bd-04.jpg" alt="Bandary 聽團歷：觀演統計" loading="lazy"><figcaption><span class="zh">觀演統計</span><span class="en">Stats</span></figcaption></figure><figure><img src="img/ui/bd-05.jpg" alt="Bandary 聽團歷：活動" loading="lazy"><figcaption><span class="zh">活動</span><span class="en">Events</span></figcaption></figure></div></div>
@@ -888,31 +886,33 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .fb-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
 .fb-ctl button{border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);border-radius:999px;height:38px;min-width:38px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px}
 .fb-ctl button:disabled{opacity:.35;cursor:default}
-.fb-no{font-size:13px;color:var(--muted);min-width:8em;text-align:center}
+.fb-no{font-size:13px;color:var(--muted);min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.fb-book{aspect-ratio:612/792;grid-template-columns:1fr;max-width:420px}.fb-l{display:none}.fb-r{border-radius:6px}.fb-leaf{left:0;width:100%}}
 </style>
 <script>
 (function () {
   var root = document.getElementById("fb"); if (!root) return;
-  var N = 19, pages = [];
-  for (var i = 1; i <= N; i++) pages.push("img/design/p" + (i < 10 ? "0" : "") + i + ".jpg");
+  var pages = [];  // 作品集 PDF 第 2–9 頁是平面設計（第 1 頁封面不放，10 頁以後是攝影）
+  for (var i = 2; i <= 9; i++) pages.push("img/design/p0" + i + ".jpg");
+  var N = pages.length;
   pages.forEach(function (u) { var im = new Image(); im.src = u; });
   var L = root.querySelector(".fb-l"), R = root.querySelector(".fb-r"), leaf = root.querySelector(".fb-leaf"),
       F = leaf.querySelector(".fb-f"), B = leaf.querySelector(".fb-b"), no = root.querySelector(".fb-no"),
       prev = root.querySelector(".fb-prev"), next = root.querySelector(".fb-next");
   var mq = matchMedia("(max-width:700px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
-  var cur = 1, busy = false; // 雙頁時 cur 是右頁（1、3、5⋯），單頁時就是那一頁
+  var busy = false, cur = mq.matches ? 1 : 2; // 雙頁時 cur 是右頁（2、4、6⋯），左頁是 cur-1；單頁時就是那一頁
   function url(n) { return n >= 1 && n <= N ? 'url("' + pages[n - 1] + '")' : ""; }
   function set(el, n) { el.style.backgroundImage = url(n); el.classList.toggle("blank", !url(n)); }
   function step() { return mq.matches ? 1 : 2; }
-  function last() { return mq.matches ? N : (N % 2 ? N : N + 1); }
+  function first() { return mq.matches ? 1 : 2; }
+  function last() { return mq.matches ? N : (N % 2 ? N + 1 : N); }
   function paint() {
     if (mq.matches) { set(R, cur); no.textContent = cur + " / " + N; }
     else { set(L, cur - 1); set(R, cur); no.textContent = (cur - 1 >= 1 ? (cur - 1) + "–" : "") + Math.min(cur, N) + " / " + N; }
-    prev.disabled = cur <= 1; next.disabled = cur >= last();
+    prev.disabled = cur <= first(); next.disabled = cur >= last();
   }
   function go(to, dir) {
-    if (busy || to < 1 || to > last() || to === cur) return;
+    if (busy || to < first() || to > last() || to === cur) return;
     if (still.matches) { cur = to; paint(); return; }
     busy = true;
     if (dir > 0) {
@@ -931,9 +931,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   R.addEventListener("click", fwd); L.addEventListener("click", back);
   next.addEventListener("click", fwd); prev.addEventListener("click", back);
   root.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { fwd(); e.preventDefault(); } if (e.key === "ArrowLeft") { back(); e.preventDefault(); } });
-  root.querySelector(".fb-jump").addEventListener("click", function () {
-    var p = +this.dataset.p; var t = mq.matches ? p : (p % 2 ? p : p + 1); go(t, t > cur ? 1 : -1); });
-  mq.addEventListener("change", function () { if (!mq.matches && cur % 2 === 0) cur += 1; paint(); });
+  mq.addEventListener("change", function () { if (!mq.matches && cur % 2) cur += 1; paint(); });
   paint();
 })();
 </script>
@@ -998,7 +996,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <p class="foot-links">
     <a href="index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
     <a href="work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a>　·
-    <a href="design.html"><span class="zh">設計與攝影</span><span class="en">Design</span></a>　·
+    <a href="design.html"><span class="zh">設計</span><span class="en">Design</span></a>　·
+    <a href="photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>

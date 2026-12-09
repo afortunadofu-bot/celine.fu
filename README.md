@@ -36,6 +36,17 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　Threads 改放私人作品庫、設計和攝影分開、選單精簡、聯絡區小互動
+
+- Threads 流量那一塊從首頁拿掉，改放在私人作品庫（`build_archive.py` 呼叫 `build_profile.threads_block`）。資料從 `data/profile.json` 搬到本機 `履歷/threads.json`，截圖移出這個 repo（刪 `img/threads/`）。
+- 作品庫開頭的說明多一欄「有什麼」；圖片全部放資料夾最上層（`img-threads-xxx.jpg`），因為上傳 Cloudflare 時子資料夾會被攤平。
+- 設計頁只放平面設計：翻頁冊子改成作品集 PDF 第 2–9 頁（封面有照片，拿掉），桌機一打開就是兩頁攤開；拿掉「翻到營手冊」按鈕。小數據所的品牌圖卡那一區拿掉。
+- 新增攝影頁 `photo.html`：從作品集 PDF 攝影頁取出 61 張單張照片（`img/photo/`），打亂順序、兩欄大圖，點了可以放大。首頁「設計與攝影」預覽分成「看設計」「看攝影」兩個入口。
+- 「可以點開的作品」裡的網站框改成用兩倍寬度顯示再縮小，不再擠成手機版、出現橫向捲軸。
+- 選單從 10 項併成 7 項：首頁、可以點開的作品、設計、攝影、分析筆記、關於我、聯絡與履歷（精選案例在選單左欄、小數據所在聯絡區）。
+- 聯絡區加兩顆沒用的按鈕：滑鼠靠近就跑走的「寄信給我」（跑 5 次就放棄；鍵盤和手機照常寄信）、按了只會回嘴的「不要按」。減少動態效果的設定下不動。
+- 幾句太像 AI 的說明改寫（「三層深度」「深度訪談」「通往完整版」等）。
+
 ### 2026-12-09　改版第四階段：完整經歷搬成獨立網站，首頁加隱藏入口
 
 - 「做過的每一件事」從這個 repo 移走（刪掉 `archive/index.html` 和 `img/archive/`），改成獨立網站：`analysis/build_archive.py` 產出到本機 `9私/celine-archive/`，整個資料夾上傳 Cloudflare Pages（專案名稱 `celine-archive`）。附 `_headers`（noindex、不送 referrer）和 `robots.txt`（全部不收錄）。
