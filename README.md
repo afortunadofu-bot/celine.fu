@@ -36,6 +36,12 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　改版第五階段：文章區
+
+- 新增 `blog/`：六篇自己寫的實務文章（工務幫手的材料送審、估驗計價、工程資金流量；營運幫手的現金流預測、報價單、補貨點），從本機 `副業/` 的原稿抽出內文，套成這個網站的樣式，每篇最後附原文連結；下面再列八份分析筆記。
+- 選單和頁尾的「分析筆記」換成「文章」（分析筆記在文章頁裡）。
+- 由 `build_profile.py` 的 `blog_pages()` 產生；原稿改了重跑 `--live` 就會更新。
+
 ### 2026-12-09　Threads 改放私人作品庫、設計和攝影分開、選單精簡、聯絡區小互動
 
 - Threads 流量那一塊從首頁拿掉，改放在私人作品庫（`build_archive.py` 呼叫 `build_profile.threads_block`）。資料從 `data/profile.json` 搬到本機 `履歷/threads.json`，截圖移出這個 repo（刪 `img/threads/`）。
