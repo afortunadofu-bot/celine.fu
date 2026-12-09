@@ -478,14 +478,11 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
         <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
-        <li><a href="../index.html#featured"><span class="zh">精選案例</span><span class="en">Selected cases</span></a></li>
         <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
-        <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
-        <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
-        <li><a href="../index.html#where"><span class="zh">待過的地方</span><span class="en">Where</span></a></li>
-        <li><a href="../index.html#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
+        <li><a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a></li>
+        <li><a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a></li>
         <li><a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a></li>
-        <li><a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a></li>
+        <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
     </div>
@@ -572,7 +569,7 @@ details.row>summary{padding:14px 44px 14px 0}
 .bw-bar i{width:8px;height:8px;border-radius:50%;background:#d8d1c2}
 .bw-url{margin-left:8px;flex:1;min-width:0;font-size:10.5px;color:#8a8475;background:#fff;border-radius:4px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bw-view{flex:1;position:relative;overflow:hidden;background:#fff}
-.bw-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.bw-view iframe{position:absolute;left:0;top:0;width:200%;height:200%;border:0;display:block;transform:scale(.5);transform-origin:0 0}
 .bw-view>img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .bw-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .bw-scroll img{width:100%;display:block}
@@ -594,10 +591,12 @@ details.row>summary{padding:14px 44px 14px 0}
 .dm-t .fc-go{margin-top:auto}
 .dz-tz{display:block;text-decoration:none;color:inherit}
 .dz-tz-g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:170px;gap:10px;margin-bottom:14px}
-.dz-tz-g figure{margin:0;overflow:hidden;border-radius:4px}
-.dz-tz-g figure:first-child{grid-row:span 2}
+.dz-tz-g>a{display:block;overflow:hidden;border-radius:4px}
+.dz-tz-g>a:first-child{grid-row:span 2}
+.dz-tz-g figure{margin:0;height:100%}
 .dz-tz-g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.dz-tz:hover img{transform:scale(1.03)}
+.dz-tz-g>a:hover img{transform:scale(1.03)}
+.dz-tz-l{display:flex;gap:28px;flex-wrap:wrap;margin:0}
 .dz-tz-g figcaption{display:none}
 .cv-btns{margin:6px 0 26px}
 .exs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -908,7 +907,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
     <a href="../work/"><span class="zh">分析筆記</span><span class="en">Analysis notes</span></a>　·
-    <a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design</span></a>　·
+    <a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a>　·
+    <a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a>　·
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
