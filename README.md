@@ -36,6 +36,10 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　作品庫：Threads 廣告等值改正
+
+- 回頭查證引用來源：Throk 的數字和頁面一致；CPM 原本寫 NT$50–150 是錯的，玩構科技的台灣 IG 平均是 NT$100–300，廣告等值改成 NT$28–84 萬，來源說明一起改。
+
 ### 2026-12-09　作品庫不用 Cloudflare：整頁加密放在 vault/
 
 - 「做過的每一件事」改放 `vault/index.html`：整頁連同圖片（內嵌）用暗號加密（PBKDF2-SHA256 25 萬次＋AES-GCM），repo 和網址裡只有密文，暗號對了才在瀏覽器裡解開。由 `build_archive.py` 的 `write_vault()` 產生。
