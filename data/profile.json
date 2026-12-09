@@ -71,7 +71,8 @@
    "note": {
     "zh": "20 家以上下包整併成單一執行合約",
     "en": "20+ subcontractors into one contract"
-   }
+   },
+   "value_en": "NT$40M"
   },
   {
    "value": "4",
@@ -262,13 +263,15 @@
    "big": {
     "v": "9,000 萬",
     "zh": "我負責的案子，約占公司 2026 年業績六成",
-    "en": "from my projects, about 60% of 2026 company revenue"
+    "en": "from my projects, about 60% of 2026 company revenue",
+    "v_en": "NT$90M"
    },
    "stats": [
     {
      "v": "1.4 億",
      "zh": "公司 2026 年業績（約）",
-     "en": "company revenue in 2026 (approx.)"
+     "en": "company revenue in 2026 (approx.)",
+     "v_en": "NT$140M"
     },
     {
      "v": "6",
@@ -347,29 +350,40 @@
    "tools": [
     {
      "k": "業務",
-     "v": "第一件機電案跟業主的往來由我對口"
+     "v": "第一件機電案跟業主的往來由我對口",
+     "k_en": "Client side",
+     "v_en": "I was the client contact on the first MEP project"
     },
     {
      "k": "採購發包",
-     "v": "下包報價逐項比對、議價、整併成執行合約"
+     "v": "下包報價逐項比對、議價、整併成執行合約",
+     "k_en": "Procurement",
+     "v_en": "Compared subcontractor quotes line by line, negotiated, merged them into one contract"
     },
     {
      "k": "專案管理",
-     "v": "20 件以上同時在跑，每案拆成「我方可控」和「他方決定」，他方決定的集中成一張風險清單"
+     "v": "20 件以上同時在跑，每案拆成「我方可控」和「他方決定」，他方決定的集中成一張風險清單",
+     "k_en": "Project management",
+     "v_en": "20+ projects at once. Each split into what we control and what others decide; the second kind goes on one risk list"
     },
     {
      "k": "成本與財務",
-     "v": "已發包／已計價／已收款逐月對照，請款與現金流預估"
+     "v": "已發包／已計價／已收款逐月對照，請款與現金流預估",
+     "k_en": "Cost and finance",
+     "v_en": "Monthly view of contracted, billed and collected; invoicing and cash-flow forecasts"
     },
     {
      "k": "工程文件",
-     "v": "材料送審、規範比較表、送審書"
+     "v": "材料送審、規範比較表、送審書",
+     "k_en": "Engineering documents",
+     "v_en": "Material submittals, spec comparison tables, submittal packages"
     }
    ],
    "figures": [
     {
      "kind": "risk",
-     "cap": "二十多件案子的節點分兩類，他方決定的集中成一張風險清單。示意圖，不是實際專案數字。"
+     "cap": "二十多件案子的節點分兩類，他方決定的集中成一張風險清單。示意圖，不是實際專案數字。",
+     "cap_en": "Milestones across 20+ projects fall into two kinds; the ones others decide go on one risk list. Illustrative, not real project figures."
     }
    ],
    "challenges": [
@@ -456,7 +470,8 @@
     {
      "v": "4,000 萬",
      "zh": "標案金額",
-     "en": "package value"
+     "en": "package value",
+     "v_en": "NT$40M"
     },
     {
      "v": "20+",
@@ -682,29 +697,39 @@
    "tools": [
     {
      "k": "標單拆解",
-     "v": "把 20 家以上下包的報價逐項拆成同一套工項，才比得出來誰報了什麼範圍"
+     "v": "把 20 家以上下包的報價逐項拆成同一套工項，才比得出來誰報了什麼範圍",
+     "k_en": "Bid breakdown",
+     "v_en": "Split 20+ subcontractor quotes into one common set of line items so scope could be compared"
     },
     {
      "k": "評分表",
-     "v": "價格之外加上範圍完整度、資格、工期承諾，用同一張表評分"
+     "v": "價格之外加上範圍完整度、資格、工期承諾，用同一張表評分",
+     "k_en": "Scoring sheet",
+     "v_en": "Price plus scope coverage, qualifications and schedule commitment, scored on one sheet"
     },
     {
      "k": "議價",
-     "v": "一邊趕工一邊談，整併成單一執行合約，介面責任在簽約時就定清楚"
+     "v": "一邊趕工一邊談，整併成單一執行合約，介面責任在簽約時就定清楚",
+     "k_en": "Negotiation",
+     "v_en": "Negotiated while work was under way; merged into one contract with interface responsibilities fixed at signing"
     },
     {
      "k": "合約",
-     "v": "範圍認定寫進合約附件，避免施工期才吵「這算誰的」"
+     "v": "範圍認定寫進合約附件，避免施工期才吵「這算誰的」",
+     "k_en": "Contract",
+     "v_en": "Scope written into the contract annex so \"whose job is this\" is settled before construction"
     }
    ],
    "figures": [
     {
      "kind": "flow",
-     "cap": "二十多份報價收斂成一份契約。長度代表各自認定的範圍。"
+     "cap": "二十多份報價收斂成一份契約。長度代表各自認定的範圍。",
+     "cap_en": "20+ quotes narrowed into one contract. Bar length shows the scope each bidder assumed."
     },
     {
      "kind": "score",
-     "cap": "同一套工項逐欄對照誰有報。廠商名稱與工項為示意。"
+     "cap": "同一套工項逐欄對照誰有報。廠商名稱與工項為示意。",
+     "cap_en": "One set of line items, checked column by column for who quoted what. Vendor names and items are illustrative."
     }
    ],
    "challenges": [
@@ -785,7 +810,8 @@
    "big": {
     "v": "9 本",
     "zh": "桃園案已核定（共 19 本）",
-    "en": "approved on the Taoyuan project (of 19)"
+    "en": "approved on the Taoyuan project (of 19)",
+    "v_en": "9"
    },
    "stats": [
     {
@@ -881,19 +907,27 @@
    "tools": [
     {
      "k": "統一範本",
-     "v": "規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份"
+     "v": "規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份",
+     "k_en": "One template",
+     "v_en": "Spec clause, bid catalogue and submitted model side by side; every vendor uses the same file"
     },
     {
      "k": "自動產出",
-     "v": "放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書"
+     "v": "放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書",
+     "k_en": "Generated output",
+     "v_en": "Feed in the bid list, vendor catalogues and specs; get the comparison table, quantity schedule and submittal package"
     },
     {
      "k": "退件清單",
-     "v": "每次的退件意見逐條記下、對回規範條文，送出前先自己檢查"
+     "v": "每次的退件意見逐條記下、對回規範條文，送出前先自己檢查",
+     "k_en": "Rejection log",
+     "v_en": "Every rejection comment logged and mapped to a spec clause, then checked before the next submission"
     },
     {
      "k": "公部門溝通",
-     "v": "送審、補件、審查會議的往返紀錄留檔，期限自己盯"
+     "v": "送審、補件、審查會議的往返紀錄留檔，期限自己盯",
+     "k_en": "Agency liaison",
+     "v_en": "Records of submissions, resubmissions and review meetings kept on file; I track the deadlines"
     }
    ],
    "challenges": [
@@ -965,7 +999,8 @@
    "big": {
     "v": "提前一週",
     "zh": "內部期限比合約里程碑早",
-    "en": "internal deadlines vs. contract milestones"
+    "en": "internal deadlines vs. contract milestones",
+    "v_en": "1 week early"
    },
    "stats": [
     {
@@ -1081,25 +1116,34 @@
    "tools": [
     {
      "k": "現金流",
-     "v": "每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表"
+     "v": "每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表",
+     "k_en": "Cash flow",
+     "v_en": "Contracted, billed and collected for every project, plus payment schedules, in one monthly report"
     },
     {
      "k": "跨案對照",
-     "v": "全部專案共用一組專案編號，管理層與各專案看的是同一份數字"
+     "v": "全部專案共用一組專案編號，管理層與各專案看的是同一份數字",
+     "k_en": "Cross-project view",
+     "v_en": "One project numbering for everything, so management and each project see the same figures"
     },
     {
      "k": "風險",
-     "v": "把墊款區間標出來：收款與付款的時間差落在哪幾個月"
+     "v": "把墊款區間標出來：收款與付款的時間差落在哪幾個月",
+     "k_en": "Risk",
+     "v_en": "Marks the months where we pay out before we get paid"
     },
     {
      "k": "工具",
-     "v": "Excel 建模（多情境參數）· 管理報表格式"
+     "v": "Excel 建模（多情境參數）· 管理報表格式",
+     "k_en": "Tools",
+     "v_en": "Excel model with scenario inputs · management report format"
     }
    ],
    "figures": [
     {
      "kind": "cash",
-     "cap": "同一筆錢的三個狀態，卡在哪一段決定要找誰。"
+     "cap": "同一筆錢的三個狀態，卡在哪一段決定要找誰。",
+     "cap_en": "Three states of the same money. Where it is stuck decides who to call."
     }
    ],
    "challenges": [
@@ -1264,33 +1308,45 @@
    "tools": [
     {
      "k": "爬蟲與合併",
-     "v": "OpenVC、DocSend、Mercury、歐洲科技創投四個來源，統一成國家、階段、金額、產業同一套欄位，共 3,303 筆"
+     "v": "OpenVC、DocSend、Mercury、歐洲科技創投四個來源，統一成國家、階段、金額、產業同一套欄位，共 3,303 筆",
+     "k_en": "Scraping and merging",
+     "v_en": "Four sources (OpenVC, DocSend, Mercury, a European tech VC list) unified into country, stage, ticket and sector: 3,303 records"
     },
     {
      "k": "分群與打分",
-     "v": "產業描述轉成文字特徵，加上金額與階段做 KMeans 分群；再依種子輪、100 萬美元票、量化／金融科技經驗打分"
+     "v": "產業描述轉成文字特徵，加上金額與階段做 KMeans 分群；再依種子輪、100 萬美元票、量化／金融科技經驗打分",
+     "k_en": "Clustering and scoring",
+     "v_en": "Sector descriptions turned into text features, plus ticket and stage, for KMeans; then scored on seed stage, US$1M tickets and quant/fintech experience"
     },
     {
      "k": "聯繫分級",
-     "v": "Tier 1 364 位、Tier 2 1,117 位、Tier 3 1,818 位；第一波 300 位"
+     "v": "Tier 1 364 位、Tier 2 1,117 位、Tier 3 1,818 位；第一波 300 位",
+     "k_en": "Outreach tiers",
+     "v_en": "Tier 1: 364, Tier 2: 1,117, Tier 3: 1,818; first wave of 300"
     },
     {
      "k": "募資文件",
-     "v": "37 頁白皮書與簡報，一份文件分三層給三種讀者"
+     "v": "37 頁白皮書與簡報，一份文件分三層給三種讀者",
+     "k_en": "Fundraising documents",
+     "v_en": "37-page white paper and deck, one document in three layers for three readers"
     },
     {
      "k": "投資人追蹤",
-     "v": "三個洽談階段加上成交機率分數"
+     "v": "三個洽談階段加上成交機率分數",
+     "k_en": "Investor tracking",
+     "v_en": "Three conversation stages plus a likelihood score"
     }
    ],
    "figures": [
     {
      "kind": "tiers",
-     "cap": "一份白皮書分三層，服務三種讀者。"
+     "cap": "一份白皮書分三層，服務三種讀者。",
+     "cap_en": "One white paper in three layers for three kinds of reader."
     },
     {
      "kind": "funnel",
-     "cap": "3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。寬度為示意。"
+     "cap": "3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。寬度為示意。",
+     "cap_en": "3,303 records filtered to a first wave of 300, then 10+ in active follow-up. Widths are illustrative."
     }
    ],
    "decks": [
@@ -1894,23 +1950,33 @@
    "tools": [
     {
      "k": "資料庫",
-     "v": "自己設計 schema 與事件表，SQLite 分析庫另外建，ETL 用標準庫寫"
+     "v": "自己設計 schema 與事件表，SQLite 分析庫另外建，ETL 用標準庫寫",
+     "k_en": "Database",
+     "v_en": "Designed the schema and event tables myself; separate SQLite analysis store; ETL in the standard library"
     },
     {
      "k": "SQL",
-     "v": "十一題查詢全部用 CTE 與 window function，median／quartile／ntile／累計／pivot／Pearson 自己實作"
+     "v": "十一題查詢全部用 CTE 與 window function，median／quartile／ntile／累計／pivot／Pearson 自己實作",
+     "k_en": "SQL",
+     "v_en": "Eleven queries, all CTEs and window functions; median, quartiles, ntile, running totals, pivot and Pearson written by hand"
     },
     {
      "k": "指標設計",
-     "v": "供給、需求、品質、成本四組指標，每一組都要能導向一個決定"
+     "v": "供給、需求、品質、成本四組指標，每一組都要能導向一個決定",
+     "k_en": "Metrics",
+     "v_en": "Four groups (supply, demand, quality, cost), each tied to a decision"
     },
     {
      "k": "資料治理",
-     "v": "來源分級（官方／媒體／部落格／社群）、複查延遲、過期自動下架規則"
+     "v": "來源分級（官方／媒體／部落格／社群）、複查延遲、過期自動下架規則",
+     "k_en": "Data governance",
+     "v_en": "Source tiers (official, media, blog, social), re-check delays, automatic expiry"
     },
     {
      "k": "技術架構",
-     "v": "Supabase（PostgreSQL，讀寫權限用 RLS policy 分開）· Cloudflare Workers 當前台 · Capacitor 包成 Android · GA4 與自己寫的事件表並行，前者看流量、後者看站內行為 · sitemap、結構化資料與 Search Console 都設好"
+     "v": "Supabase（PostgreSQL，讀寫權限用 RLS policy 分開）· Cloudflare Workers 當前台 · Capacitor 包成 Android · GA4 與自己寫的事件表並行，前者看流量、後者看站內行為 · sitemap、結構化資料與 Search Console 都設好",
+     "k_en": "Stack",
+     "v_en": "Supabase (PostgreSQL, read/write split with RLS policies) · Cloudflare Workers front end · Capacitor for Android · GA4 for traffic alongside my own event table for on-site behaviour · sitemap, structured data and Search Console set up"
     }
    ],
    "challenges": [
@@ -2188,23 +2254,33 @@
    "tools": [
     {
      "k": "分群",
-     "v": "DBSCAN + haversine 球面距離，參數掃過一輪再挑操作點"
+     "v": "DBSCAN + haversine 球面距離，參數掃過一輪再挑操作點",
+     "k_en": "Clustering",
+     "v_en": "DBSCAN with haversine distance; swept the parameters before picking an operating point"
     },
     {
      "k": "效能",
-     "v": "BallTree 空間索引：21,209 個點從 55.5 秒降到 2.6 秒"
+     "v": "BallTree 空間索引：21,209 個點從 55.5 秒降到 2.6 秒",
+     "k_en": "Performance",
+     "v_en": "BallTree spatial index: 21,209 points from 55.5 s down to 2.6 s"
     },
     {
      "k": "評估",
-     "v": "拿 148 個人工圈的商圈當對照組算 recall 與 silhouette"
+     "v": "拿 148 個人工圈的商圈當對照組算 recall 與 silhouette",
+     "k_en": "Evaluation",
+     "v_en": "Recall and silhouette against 148 hand-drawn districts"
     },
     {
      "k": "領域規則",
-     "v": "一群至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈"
+     "v": "一群至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈",
+     "k_en": "Domain rules",
+     "v_en": "At least three different brands per cluster, to drop fake districts like five shops of one chain on a street"
     },
     {
      "k": "資料來源",
-     "v": "自己寫的爬蟲抓店家、去重後做地理編碼；另外接 OpenStreetMap（ODbL）補點位，成果存在 Cloudflare D1"
+     "v": "自己寫的爬蟲抓店家、去重後做地理編碼；另外接 OpenStreetMap（ODbL）補點位，成果存在 Cloudflare D1",
+     "k_en": "Data",
+     "v_en": "My own scraper, deduplicated and geocoded; OpenStreetMap (ODbL) to fill gaps; results stored in Cloudflare D1"
     }
    ],
    "challenges": [
@@ -2393,23 +2469,33 @@
    "tools": [
     {
      "k": "檢索",
-     "v": "中文字元 bigram BM25 ＋ fastembed 多語言 embedding，以 Reciprocal Rank Fusion 合併；可依日期、類別、地區篩選"
+     "v": "中文字元 bigram BM25 ＋ fastembed 多語言 embedding，以 Reciprocal Rank Fusion 合併；可依日期、類別、地區篩選",
+     "k_en": "Retrieval",
+     "v_en": "Chinese character-bigram BM25 plus fastembed multilingual embeddings, merged with Reciprocal Rank Fusion; filters for date, category and region"
     },
     {
      "k": "生成",
-     "v": "每筆優惠當一份 document 開啟 citations，Claude 回答時逐段標出出處，轉成 [1][2] 註腳與新聞網址"
+     "v": "每筆優惠當一份 document 開啟 citations，Claude 回答時逐段標出出處，轉成 [1][2] 註腳與新聞網址",
+     "k_en": "Generation",
+     "v_en": "Each offer is a document with citations on; Claude cites sources per passage, shown as [1][2] footnotes with the news link"
     },
     {
      "k": "評估",
-     "v": "30 題規則標註評估集，比較 hit@5、precision@5、MRR"
+     "v": "30 題規則標註評估集，比較 hit@5、precision@5、MRR",
+     "k_en": "Evaluation",
+     "v_en": "30 labelled test questions comparing hit@5, precision@5 and MRR"
     },
     {
      "k": "整合",
-     "v": "MCP server 提供 search_offers、get_offer、list_categories 三個工具"
+     "v": "MCP server 提供 search_offers、get_offer、list_categories 三個工具",
+     "k_en": "Integration",
+     "v_en": "MCP server with three tools: search_offers, get_offer, list_categories"
     },
     {
      "k": "品質",
-     "v": "13 個單元測試，用假的 API 回應，不連網"
+     "v": "13 個單元測試，用假的 API 回應，不連網",
+     "k_en": "Quality",
+     "v_en": "13 unit tests with mocked API responses, no network"
     }
    ],
    "challenges": [
@@ -2597,23 +2683,33 @@
    "tools": [
     {
      "k": "職務拆解",
-     "v": "工地主任與工務行政各拆成十幾個工項，逐項估每月工時"
+     "v": "工地主任與工務行政各拆成十幾個工項，逐項估每月工時",
+     "k_en": "Role breakdown",
+     "v_en": "Site manager and site admin each split into a dozen-plus tasks, hours estimated per task per month"
     },
     {
      "k": "工時模型",
-     "v": "一人月以 150 小時計（名目 176 扣掉交通、等待、會議與請假）"
+     "v": "一人月以 150 小時計（名目 176 扣掉交通、等待、會議與請假）",
+     "k_en": "Hours model",
+     "v_en": "150 hours per person-month (176 nominal minus travel, waiting, meetings and leave)"
     },
     {
      "k": "法規門檻",
-     "v": "工地主任、專任工程人員、品管、職安的強制配置另外做成對照表"
+     "v": "工地主任、專任工程人員、品管、職安的強制配置另外做成對照表",
+     "k_en": "Legal minimums",
+     "v_en": "Required site manager, engineer, QC and safety staffing in a separate table"
     },
     {
      "k": "尖峰對照",
-     "v": "現場人力尖峰在結構期、行政文件尖峰在裝修期，兩條曲線分開排"
+     "v": "現場人力尖峰在結構期、行政文件尖峰在裝修期，兩條曲線分開排",
+     "k_en": "Peaks",
+     "v_en": "Site labour peaks during structure, paperwork peaks during fit-out; planned as two curves"
     },
     {
      "k": "駐點或遠端",
-     "v": "每個職位標出要不要天天在現場，遠端能做的工項另外算"
+     "v": "每個職位標出要不要天天在現場，遠端能做的工項另外算",
+     "k_en": "On site or remote",
+     "v_en": "Each role marked for daily site presence; remote-friendly tasks counted separately"
     }
    ],
    "name": {

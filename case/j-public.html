@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
   border-radius:3px;padding:26px;transition:border-color .18s}
 .fc:hover{border-color:var(--rule)}
 .fc-flip .fc-img{order:2}
-.fc-img img{width:100%;height:190px;object-fit:cover;object-position:top;
+.fc-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;
   border-radius:2px;display:block;background:var(--page)}
 .fc-fig{display:flex;align-items:center}
 .fc-fig .fig{width:100%;height:auto}
@@ -429,7 +429,6 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .lang,.theme-btn{min-width:40px;min-height:40px}
   .fc{grid-template-columns:1fr;gap:18px}
   .fc-flip .fc-img{order:0}
-  .fc-img img{height:150px}
   .shots-3,.shots-2,.shots-1{grid-template-columns:minmax(0,100%)}
   .tl li{grid-template-columns:1fr}
   .tl-r,.tl-n{grid-column:1}
@@ -478,11 +477,9 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
-        <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
         <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
-        <li><a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a></li>
-        <li><a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a></li>
-        <li><a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a></li>
+        <li><a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a></li>
+        <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
         <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
@@ -833,18 +830,18 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <p class="cx-k"><span class="zh">公部門送審 · 集星資通</span><span class="en">Public sector · JustXtar</span><span class="kdot">·</span>2025.11 —</p>
     <h1 class="cx-h"><span class="zh">兩個案場的材料送審：先統一範本再自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></h1>
     <p class="cx-l"><span class="zh">桃園案 19 本送審，到 12 月 7 日已核定 9 本。</span><span class="en">Taoyuan project: 9 of 19 submittals approved as of 7 December.</span></p>
-    <div class="cx-big"><span class="cx-v"><span data-n="9">9</span><small class="nb-u">本</small></span><span class="zh cx-bl">桃園案已核定（共 19 本）</span><span class="en cx-bl">approved on the Taoyuan project (of 19)</span></div>
+    <div class="cx-big"><span class="cx-v"><span class="zh"><span data-n="9">9</span><small class="nb-u">本</small></span><span class="en">9</span></span><span class="zh cx-bl">桃園案已核定（共 19 本）</span><span class="en cx-bl">approved on the Taoyuan project (of 19)</span></div>
   </div>
 </section>
 <main class="wrap case" id="main">
-  <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司 Justxtar</span><span class="en">Justxtar</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">公部門法遵</span><span class="en">Public sector</span></span><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk">公部門標案</span><span class="sk">技術文件審查</span><span class="sk">法規遵循</span><span class="sk">自動化流程</span><span class="sk">政府機關溝通</span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd>統一範本、自動產出、退件清單、公部門溝通</dd></div></dl></section>
+  <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司 Justxtar</span><span class="en">Justxtar</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">公部門法遵</span><span class="en">Public sector</span></span><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk"><span class="zh">公部門標案</span><span class="en">Public tenders</span></span><span class="sk"><span class="zh">技術文件審查</span><span class="en">Technical document review</span></span><span class="sk"><span class="zh">法規遵循</span><span class="en">Regulatory compliance</span></span><span class="sk"><span class="zh">自動化流程</span><span class="en">Workflow automation</span></span><span class="sk"><span class="zh">政府機關溝通</span><span class="en">Government liaison</span></span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd><span class="zh">統一範本、自動產出、退件清單、公部門溝通</span><span class="en">One template, Generated output, Rejection log, Agency liaison</span></dd></div></dl></section>
   <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。桃園案是 2026 年 7 月接手的。</span><span class="en">I write the material submittals for two sites: 19 for a Taoyuan public-works project and 1 for a Taipower building parking system. I took over the Taoyuan set in July 2026.</span></p></div></section>
   <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n3"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">退件不講原因</span><span class="en">Rejections without reasons</span></h3><p><span class="zh">甲方一直退件，每次退回來的理由都不一樣。</span><span class="en">The client kept rejecting submissions, with a different reason every time.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">沒有範本</span><span class="en">No template</span></h3><p><span class="zh">各家廠商送來的資料格式都不同，每一本都要從頭整理。</span><span class="en">Every vendor sent data in a different format; each volume started from scratch.</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">一共 20 本</span><span class="en">Twenty volumes</span></h3><p><span class="zh">桃園一件公共工程 19 本，台電大樓停車場系統 1 本。</span><span class="en">19 for a Taoyuan public works project, 1 for a Taipower parking system.</span></p></li></ol></section>
   <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼分析</span><span class="en">Analysis</span></h3><p><span class="zh">退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。</span><span class="en">Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">解法</span><span class="en">Solution</span></h3><p><span class="zh">做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。</span><span class="en">One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter.</span></p><div class="cz-media"><div class="shots shots-1"><figure><img src="../img/jx-spec.jpg" alt="重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條" loading="lazy"><figcaption><span class="zh">重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條</span><span class="en">The rebuilt specification-comparison package: highlight = contract requirement, red = clause number</span></figcaption></figure></div></div></li></ol></section>
   
   
   <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="19">19</span></span><span class="zh nb-l">本桃園案送審</span><span class="en nb-l">Taoyuan submittals</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">本台電大樓停車場系統送審</span><span class="en nb-l">Taipower parking-system submittal</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">套統一範本，自動產出</span><span class="en nb-l">template, generated automatically</span></div></div><p class="cz-rl"><span class="zh">範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。</span><span class="en">With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December.</span></p></section>
-  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">統一範本</th><td>規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份</td></tr><tr><th scope="row">自動產出</th><td>放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書</td></tr><tr><th scope="row">退件清單</th><td>每次的退件意見逐條記下、對回規範條文，送出前先自己檢查</td></tr><tr><th scope="row">公部門溝通</th><td>送審、補件、審查會議的往返紀錄留檔，期限自己盯</td></tr></tbody></table></div></div>
+  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row"><span class="zh">統一範本</span><span class="en">One template</span></th><td><span class="zh">規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份</span><span class="en">Spec clause, bid catalogue and submitted model side by side; every vendor uses the same file</span></td></tr><tr><th scope="row"><span class="zh">自動產出</span><span class="en">Generated output</span></th><td><span class="zh">放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書</span><span class="en">Feed in the bid list, vendor catalogues and specs; get the comparison table, quantity schedule and submittal package</span></td></tr><tr><th scope="row"><span class="zh">退件清單</span><span class="en">Rejection log</span></th><td><span class="zh">每次的退件意見逐條記下、對回規範條文，送出前先自己檢查</span><span class="en">Every rejection comment logged and mapped to a spec clause, then checked before the next submission</span></td></tr><tr><th scope="row"><span class="zh">公部門溝通</span><span class="en">Agency liaison</span></th><td><span class="zh">送審、補件、審查會議的往返紀錄留檔，期限自己盯</span><span class="en">Records of submissions, resubmissions and review meetings kept on file; I track the deadlines</span></td></tr></tbody></table></div></div>
 </main>
 <nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="j-portfolio.html"><span class="pn-k">← PREV</span><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a><a class="pn pn-r" href="s-birthday.html"><span class="pn-k">NEXT →</span><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></div></nav>
 <script>
@@ -907,10 +904,9 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
-    <a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a>　·
-    <a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a>　·
-    <a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a>　·
-    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
+    <a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a>　·
+    <a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a>　·
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/"><span class="zh">小數據所</span><span class="en">Small Data Lab</span></a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
@@ -951,16 +947,17 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     }, { rootMargin: "-45% 0px -50% 0px" });
     pills.forEach(function (a) { var el = document.getElementById(a.dataset.s); if (el) io.observe(el); });
   }
-  function setLang(l) {
+  // 預設英文；只有自己按過語言才記住（換新的 key，舊的「中文」記錄不再沿用）
+  function setLang(l, save) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
-    try { localStorage.setItem("fsl-lang", l); } catch (e) {}
+    if (save) try { localStorage.setItem("fsl-lang2", l); } catch (e) {}
     document.querySelectorAll(".lang").forEach(function (b) {
       b.classList.toggle("on", b.dataset.set === l);
     });
   }
-  try { setLang(localStorage.getItem("fsl-lang") || "zh"); } catch (e) { setLang("zh"); }
+  try { setLang(localStorage.getItem("fsl-lang2") || "en"); } catch (e) { setLang("en"); }
   document.querySelectorAll(".lang").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.set); });
+    b.addEventListener("click", function () { setLang(b.dataset.set, true); });
   });
   var tg = document.querySelector(".tog");
   try { var s = localStorage.getItem("sdl-theme"); if (s) root.dataset.theme = s; } catch (e) {}

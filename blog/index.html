@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hant" data-lang="zh">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>文章｜傅聖嵐</title>
-<meta name="description" content="傅聖嵐寫的工程、營運實務文章和產品分析筆記。">
+<title>分析筆記與文章｜傅聖嵐</title>
+<meta name="description" content="傅聖嵐的產品分析筆記（附查詢和程式），以及工程、營運實務文章。">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
   border-radius:3px;padding:26px;transition:border-color .18s}
 .fc:hover{border-color:var(--rule)}
 .fc-flip .fc-img{order:2}
-.fc-img img{width:100%;height:190px;object-fit:cover;object-position:top;
+.fc-img img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;
   border-radius:2px;display:block;background:var(--page)}
 .fc-fig{display:flex;align-items:center}
 .fc-fig .fig{width:100%;height:auto}
@@ -429,7 +429,6 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .lang,.theme-btn{min-width:40px;min-height:40px}
   .fc{grid-template-columns:1fr;gap:18px}
   .fc-flip .fc-img{order:0}
-  .fc-img img{height:150px}
   .shots-3,.shots-2,.shots-1{grid-template-columns:minmax(0,100%)}
   .tl li{grid-template-columns:1fr}
   .tl-r,.tl-n{grid-column:1}
@@ -478,11 +477,9 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
       <ul class="menu-list">
-        <li><a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a></li>
         <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
-        <li><a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a></li>
-        <li><a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a></li>
-        <li><a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a></li>
+        <li><a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a></li>
+        <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
         <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
@@ -851,14 +848,14 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 </style>
 <section class="cx"><div class="cx-in">
   <a class="back" href="../index.html"><span class="zh">← 回首頁</span><span class="en">← Home</span></a>
-  <p class="cx-k"><span class="zh">文章</span><span class="en">Writing</span></p>
+  <p class="cx-k"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></p>
   <h1 class="cx-h"><span class="zh">寫下來的東西</span><span class="en">Things I wrote down</span></h1>
-  <p class="cx-l"><span class="zh">上半是寫給同行看的工程和營運教學文，下半是我自己產品的分析筆記。</span>
-    <span class="en">Two kinds: how-tos on construction and small-business operations from my day job, and analysis notes on the products I built.</span></p>
+  <p class="cx-l"><span class="zh">上面是我產品的分析筆記，查詢和程式都附在裡面。下面是寫給同行看的工程和營運教學文。</span>
+    <span class="en">Analysis notes on the products I built, with the queries and code, come first. Below are how-tos on construction and small-business operations, written in Chinese.</span></p>
 </div></section>
 <main class="wrap case" id="main">
-  <p class="bl-sec">實務文章 · 6 篇</p><ul class="bl-list"><li><a href="material-submittal.html"><span class="bl-k">工程實務<br>2026.12.02</span><span><h3>材料設備送審怎麼做？流程、文件清單與最常被退件的原因</h3><p>材料設備送審（Submittal）從規範比對、送審書製作到監造審查的完整流程，附文件清單與 8 個常見退件原因，第一次做送審也能照著準備。</p></span></a></li><li><a href="progress-billing.html"><span class="bl-k">工程實務<br>2026.12.02</span><span><h3>估驗計價怎麼算？前期累計、本期估驗、保留款一次看懂（附數字範例）</h3><p>用一個 1,000 萬的工程範例，說明估驗計價的累計算法、保留款怎麼扣、本期實領多少，以及最容易算錯的 5 個地方。</p></span></a></li><li><a href="construction-cash-flow.html"><span class="bl-k">工程實務<br>2026.12.02</span><span><h3>工程資金流量表怎麼做？提早三個月知道哪一週會缺錢</h3><p>工程款通常是先墊後收：材料、工資先付，估驗款晚一兩個月才進來。這篇教你用資金流量表抓出缺錢的那一週，並列出常見的改善方法。</p></span></a></li><li><a href="cash-flow-forecast.html"><span class="bl-k">小公司營運<br>2026.12.02</span><span><h3>一人公司怎麼做現金流預測？13 週資金表做法與範例</h3><p>接案收入不固定、客戶付款又慢，一人公司最怕突然沒錢。這篇教你用 13 週現金流量預測，提早看到哪一週會不夠，並附可直接試用的免費工具。</p></span></a></li><li><a href="quotation-template.html"><span class="bl-k">小公司營運<br>2026.12.02</span><span><h3>報價單怎麼寫才不會收不到錢？付款、範圍、時程三種風險與必寫條款</h3><p>很多尾款收不到，問題出在報價單。整理一人公司、工作室報價單一定要寫的 7 個欄位：付款條件、修改次數、有效期限、含稅與否等，附檢查清單。</p></span></a></li><li><a href="reorder-point.html"><span class="bl-k">小公司營運<br>2026.12.02</span><span><h3>小品牌庫存什麼時候該補貨？補貨點與訂購量的簡單算法</h3><p>賣完才補貨會斷貨，補太多又把錢壓在倉庫。用一個手工皂品牌的例子，教你算補貨點（Reorder Point）與建議訂購量，只要會加減乘除就能用。</p></span></a></li></ul>
-  <p class="bl-sec">分析筆記 · 附查詢和程式</p><ul class="bl-list"><li><a href="../work/birthday-deals.html"><span class="bl-k">分析筆記</span><span><h3>壽星日：指標表、成本拆解</h3></span></a></li><li><a href="../work/sql-report.html"><span class="bl-k">分析筆記</span><span><h3>SQL 十一題和查詢</h3></span></a></li><li><a href="../work/venue-clusters.html"><span class="bl-k">分析筆記</span><span><h3>DBSCAN 參數掃描、跟人工商圈對照</h3></span></a></li><li><a href="../work/ml-autofill.html"><span class="bl-k">分析筆記</span><span><h3>交叉驗證、混淆矩陣、消融實驗</h3></span></a></li><li><a href="../work/billing-forecast.html"><span class="bl-k">分析筆記</span><span><h3>現金流模型、23 家下包毛利</h3></span></a></li><li><a href="../work/staffing-model.html"><span class="bl-k">分析筆記</span><span><h3>工時試算（數字可以自己改）</h3></span></a></li><li><a href="../work/bandary.html"><span class="bl-k">分析筆記</span><span><h3>Bandary：指標怎麼定</h3></span></a></li><li><a href="../work/relatestats.html"><span class="bl-k">分析筆記</span><span><h3>RelateStats：沒有遙測怎麼衡量</h3></span></a></li></ul>
+  <p class="bl-sec"><span class="zh">分析筆記 · 附查詢和程式</span><span class="en">Analysis notes · with queries and code</span></p><ul class="bl-list"><li><a href="../work/birthday-deals.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">壽星日：指標表、成本拆解</span><span class="en">Birthday Deals: metrics, cost breakdown</span></h3></span></a></li><li><a href="../work/sql-report.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">SQL 十一題和查詢</span><span class="en">11 SQL questions with queries</span></h3></span></a></li><li><a href="../work/venue-clusters.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">DBSCAN 參數掃描、跟人工商圈對照</span><span class="en">DBSCAN grid search vs hand-made zones</span></h3></span></a></li><li><a href="../work/ml-autofill.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">交叉驗證、混淆矩陣、消融實驗</span><span class="en">Cross-validation, confusion matrix, ablations</span></h3></span></a></li><li><a href="../work/billing-forecast.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">現金流模型、23 家下包毛利</span><span class="en">Cash-flow model, margins of 23 subcontractors</span></h3></span></a></li><li><a href="../work/staffing-model.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">工時試算（數字可以自己改）</span><span class="en">Hours model you can edit</span></h3></span></a></li><li><a href="../work/bandary.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">Bandary：指標怎麼定</span><span class="en">Bandary: choosing metrics</span></h3></span></a></li><li><a href="../work/relatestats.html"><span class="bl-k"><span class="zh">程式與分析</span><span class="en">Code &amp; analysis</span></span><span><h3><span class="zh">RelateStats：沒有遙測怎麼衡量</span><span class="en">RelateStats: measuring without telemetry</span></h3></span></a></li></ul>
+  <p class="bl-sec"><span class="zh">實務文章 · 6 篇</span><span class="en">Articles · 6 (in Chinese)</span></p><ul class="bl-list"><li><a href="material-submittal.html"><span class="bl-k"><span class="zh">工程實務</span><span class="en">Construction</span><br>2026.12.02</span><span><h3>材料設備送審怎麼做？流程、文件清單與最常被退件的原因</h3><p>材料設備送審（Submittal）從規範比對、送審書製作到監造審查的完整流程，附文件清單與 8 個常見退件原因，第一次做送審也能照著準備。</p></span></a></li><li><a href="progress-billing.html"><span class="bl-k"><span class="zh">工程實務</span><span class="en">Construction</span><br>2026.12.02</span><span><h3>估驗計價怎麼算？前期累計、本期估驗、保留款一次看懂（附數字範例）</h3><p>用一個 1,000 萬的工程範例，說明估驗計價的累計算法、保留款怎麼扣、本期實領多少，以及最容易算錯的 5 個地方。</p></span></a></li><li><a href="construction-cash-flow.html"><span class="bl-k"><span class="zh">工程實務</span><span class="en">Construction</span><br>2026.12.02</span><span><h3>工程資金流量表怎麼做？提早三個月知道哪一週會缺錢</h3><p>工程款通常是先墊後收：材料、工資先付，估驗款晚一兩個月才進來。這篇教你用資金流量表抓出缺錢的那一週，並列出常見的改善方法。</p></span></a></li><li><a href="cash-flow-forecast.html"><span class="bl-k"><span class="zh">小公司營運</span><span class="en">Small business</span><br>2026.12.02</span><span><h3>一人公司怎麼做現金流預測？13 週資金表做法與範例</h3><p>接案收入不固定、客戶付款又慢，一人公司最怕突然沒錢。這篇教你用 13 週現金流量預測，提早看到哪一週會不夠，並附可直接試用的免費工具。</p></span></a></li><li><a href="quotation-template.html"><span class="bl-k"><span class="zh">小公司營運</span><span class="en">Small business</span><br>2026.12.02</span><span><h3>報價單怎麼寫才不會收不到錢？付款、範圍、時程三種風險與必寫條款</h3><p>很多尾款收不到，問題出在報價單。整理一人公司、工作室報價單一定要寫的 7 個欄位：付款條件、修改次數、有效期限、含稅與否等，附檢查清單。</p></span></a></li><li><a href="reorder-point.html"><span class="bl-k"><span class="zh">小公司營運</span><span class="en">Small business</span><br>2026.12.02</span><span><h3>小品牌庫存什麼時候該補貨？補貨點與訂購量的簡單算法</h3><p>賣完才補貨會斷貨，補太多又把錢壓在倉庫。用一個手工皂品牌的例子，教你算補貨點（Reorder Point）與建議訂購量，只要會加減乘除就能用。</p></span></a></li></ul>
 </main>
 <script>
 (function(){
@@ -920,10 +917,9 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <footer class="wrap foot" id="end">
   <p class="foot-links">
     <a href="../index.html"><span class="zh">首頁</span><span class="en">Home</span></a>　·
-    <a href="../blog/"><span class="zh">文章</span><span class="en">Writing</span></a>　·
-    <a href="../design.html"><span class="zh">設計</span><span class="en">Design</span></a>　·
-    <a href="../photo.html"><span class="zh">攝影</span><span class="en">Photography</span></a>　·
-    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所</a>
+    <a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a>　·
+    <a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a>　·
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/"><span class="zh">小數據所</span><span class="en">Small Data Lab</span></a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
@@ -964,16 +960,17 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     }, { rootMargin: "-45% 0px -50% 0px" });
     pills.forEach(function (a) { var el = document.getElementById(a.dataset.s); if (el) io.observe(el); });
   }
-  function setLang(l) {
+  // 預設英文；只有自己按過語言才記住（換新的 key，舊的「中文」記錄不再沿用）
+  function setLang(l, save) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
-    try { localStorage.setItem("fsl-lang", l); } catch (e) {}
+    if (save) try { localStorage.setItem("fsl-lang2", l); } catch (e) {}
     document.querySelectorAll(".lang").forEach(function (b) {
       b.classList.toggle("on", b.dataset.set === l);
     });
   }
-  try { setLang(localStorage.getItem("fsl-lang") || "zh"); } catch (e) { setLang("zh"); }
+  try { setLang(localStorage.getItem("fsl-lang2") || "en"); } catch (e) { setLang("en"); }
   document.querySelectorAll(".lang").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.set); });
+    b.addEventListener("click", function () { setLang(b.dataset.set, true); });
   });
   var tg = document.querySelector(".tog");
   try { var s = localStorage.getItem("sdl-theme"); if (s) root.dataset.theme = s; } catch (e) {}
