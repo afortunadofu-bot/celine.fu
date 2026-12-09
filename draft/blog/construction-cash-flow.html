@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-title-zh="工程資金流量表怎麼做？提早三個月知道哪一週會缺錢｜傅聖嵐" data-title-en="工程資金流量表怎麼做？提早三個月知道哪一週會缺錢 (in Chinese) | Fu Sheng-Lan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程資金流量表怎麼做？提早三個月知道哪一週會缺錢｜傅聖嵐</title>
+<title>工程資金流量表怎麼做？提早三個月知道哪一週會缺錢 (in Chinese) | Fu Sheng-Lan</title>
 <meta name="description" content="工程款通常是先墊後收：材料、工資先付，估驗款晚一兩個月才進來。這篇教你用資金流量表抓出缺錢的那一週，並列出常見的改善方法。">
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="../img/icon-32.png" sizes="32x32">
@@ -991,6 +991,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   // 預設英文；只有自己按過語言才記住（換新的 key，舊的「中文」記錄不再沿用）
   function setLang(l, save) {
     root.dataset.lang = l; root.lang = (l === "en") ? "en" : "zh-Hant";
+    var tt = root.getAttribute(l === "en" ? "data-title-en" : "data-title-zh"); if (tt) document.title = tt;
     if (save) try { localStorage.setItem("fsl-lang2", l); } catch (e) {}
     document.querySelectorAll(".lang").forEach(function (b) {
       b.classList.toggle("on", b.dataset.set === l);
@@ -1283,6 +1284,7 @@ html.egg-disco body{animation:eggDisco .25s linear 8}
   var title0 = document.title, back;
   document.addEventListener("visibilitychange", function () {
     clearTimeout(back);
+    if (document.hidden) { title0 = document.title; }
     if (document.hidden) document.title = en() ? "The work is still here…" : "作品還在這裡等你⋯";
     else { document.title = en() ? "You're back!" : "你回來了！"; back = setTimeout(function () { document.title = title0; }, 1800); }
   });
