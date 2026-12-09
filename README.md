@@ -36,6 +36,12 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　作品庫不用 Cloudflare：整頁加密放在 vault/
+
+- 「做過的每一件事」改放 `vault/index.html`：整頁連同圖片（內嵌）用暗號加密（PBKDF2-SHA256 25 萬次＋AES-GCM），repo 和網址裡只有密文，暗號對了才在瀏覽器裡解開。由 `build_archive.py` 的 `write_vault()` 產生。
+- 首頁照片的暗號入口：暗號對了把暗號暫存在這個分頁（sessionStorage），跳到 vault 自動解開；直接打開 vault 網址的人也會看到輸入暗號的畫面。
+- 加密前的作品庫內容（Threads 資料、圖片）仍只在本機；不再需要上傳 Cloudflare。
+
 ### 2026-12-09　文章來源連結、暗號入口連不到時的處理
 
 - 文章頁最後的來源連結改指向工務幫手、營運幫手的首頁（兩站的文章頁還沒上線，原本的連結會 404）。
