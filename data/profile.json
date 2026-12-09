@@ -1751,6 +1751,21 @@
      "src": "../img/bd-02.jpg",
      "zh": "一筆優惠的完整欄位：同行需求、本人出示、使用條件、期限、需提前多久，加上使用者回報算出來的平均花費與成功率",
      "en": "One offer's full field set, plus the average spend and success rate computed from user reports"
+    },
+    {
+     "src": "../img/bd-nps.jpg",
+     "zh": "站內問卷 478 份：平均滿意度 4.6／5，NPS 60（推薦者 68%、批評者 8%）",
+     "en": "478 in-site survey responses: 4.6/5 satisfaction, NPS 60"
+    },
+    {
+     "src": "../img/bd-voice.jpg",
+     "zh": "問卷裡使用者留的話（會員名稱已遮）",
+     "en": "What users wrote in the survey (names masked)"
+    },
+    {
+     "src": "../img/bd-dash.jpg",
+     "zh": "後台站台儀表板：全部時間的瀏覽、會員與使用回報",
+     "en": "Admin dashboard: all-time views, members and usage reports"
     }
    ],
    "chain": [
@@ -1822,7 +1837,12 @@
       "zh": "累計超過 30 萬次瀏覽、14.9 萬個裝置來看過；11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
       "en": "300,000+ page views from 149,000 devices; 11,205 saves, 4,784 usage reports, 98% redemption success. All on free tiers; after one bandwidth overrun I cut daily usage by 25%."
      },
-     "sec": "res"
+     "sec": "res",
+     "media": [
+      "img:2",
+      "img:3",
+      "img:4"
+     ]
     }
    ],
    "cta": {
@@ -2062,6 +2082,17 @@
    "chain": [
     {
      "k": {
+      "zh": "背景",
+      "en": "Context"
+     },
+     "v": {
+      "zh": "好康地圖是從壽星日分出來的新站，整理全台灣有檔期的優惠，每天用爬蟲更新、過期自動下架，並在地圖上顯示附近有哪些優惠。壽星日那邊已經有 148 個人工圈出來的商圈，名字、中心點、半徑都是一個一個手工定的。",
+      "en": "Taiwan Deals Map spun off from Birthday Deals: it collects time-limited deals across Taiwan, updates them daily by crawler, removes expired ones automatically, and shows what is nearby on a map. Birthday Deals already had 148 hand-drawn districts, each name, centre and radius set by hand."
+     },
+     "sec": "bg"
+    },
+    {
+     "k": {
       "zh": "問題",
       "en": "Problem"
      },
@@ -2262,6 +2293,17 @@
     }
    ],
    "chain": [
+    {
+     "k": {
+      "zh": "背景",
+      "en": "Context"
+     },
+     "v": {
+      "zh": "好康地圖每天用爬蟲從新聞抓新的優惠，交給 Claude 整理成固定欄位，審核後上架；去重後的優惠有 588 筆。",
+      "en": "Taiwan Deals Map crawls news for new deals every day, has Claude structure them into fixed fields, and publishes them after review; 588 deals after de-duplication."
+     },
+     "sec": "bg"
+    },
     {
      "k": {
       "zh": "問題",
@@ -3195,8 +3237,8 @@
  },
  "threads": {
   "title": {
-   "zh": "Threads 個人帳號的流量",
-   "en": "Traffic on my own Threads account"
+   "zh": "Threads 流量：三篇破萬讚，PR 99.8",
+   "en": "Threads reach: three posts past 10K likes, top 0.2%"
   },
   "note": {
    "zh": "帳號 @lavender_0806 是我自己經營的。產品上線時寫介紹貼文把人帶去用，平常的貼文也有流量。數字都來自 Threads 的洞察報告。",
@@ -3259,10 +3301,6 @@
      {
       "zh": "「你的動態裡好久沒有提及你的快樂」90.5 萬次瀏覽、7.21 萬讚",
       "en": "\"Your feed hasn't mentioned your happiness in a while\": 905K views, 72.1K likes"
-     },
-     {
-      "zh": "幾篇被「脆爆文實驗室」收錄",
-      "en": "Several posts featured by a Threads viral-post collection"
      }
     ]
    }
@@ -3288,6 +3326,46 @@
     "zh": "台大開放式課程那篇：310 萬次瀏覽",
     "en": "The NTU OpenCourseWare post: 3.1M views"
    }
-  ]
+  ],
+  "pr": [
+   {
+    "v": "PR 99.8",
+    "zh": "三篇貼文超過 1 萬讚。台灣 Threads 貼文只有 0.14% 做得到",
+    "en": "Three posts over 10K likes; only 0.14% of Taiwan Threads posts get there"
+   },
+   {
+    "v": "1 萬倍",
+    "zh": "單篇 310 萬次瀏覽，是一般貼文中位數（約 300 次）的 1 萬倍",
+    "en": "3.1M views on one post, 10,000× the median post (~300)"
+   },
+   {
+    "v": "NT$14–42 萬",
+    "zh": "近 90 天 281 萬次瀏覽，用 FB／IG 廣告每千次曝光 NT$50–150 換算的廣告等值",
+    "en": "Ad-equivalent of 2.81M views in 90 days at a NT$50–150 CPM"
+   }
+  ],
+  "src": {
+   "zh": "基準：Throk〈脆的瀏覽次數、讚數多少算正常？2026 Threads 實測〉，2026 年 7–9 月約 3,000 篇台灣 Threads 公開貼文抽樣；CPM 區間取自台灣行銷業者公開估計。都是第三方估計，不是 Meta 官方數字。",
+   "en": "Benchmarks: Throk's 2026 sample of ~3,000 public Taiwan Threads posts; CPM range from published Taiwan agency estimates. Third-party estimates, not Meta figures.",
+   "links": [
+    {
+     "zh": "Throk 實測",
+     "href": "https://www.throk.ai/blog/threads-views-likes-benchmarks"
+    },
+    {
+     "zh": "CPM 參考",
+     "href": "https://wangotech.com/seo/instagram-ads/"
+    }
+   ]
+  },
+  "lab": {
+   "img": "img/threads/viral-lab.jpg",
+   "zh": "脆爆文實驗室：把流量拆開來看",
+   "en": "Threads Viral Lab: taking reach apart",
+   "note": {
+    "zh": "自己做的小工具。參考 QSearch 3,600 萬則貼文的研究和 Meta 公開的排序說明，把爆文拆成六個維度：留言誘因、前兩行鉤子、情緒強度、台灣內圈感、反差、長度。樣本銀行放的是我自己發過、有實際數據的貼文，累積到 8 篇以上就用真實數據重算每個維度的權重；另外有評分器和草稿產生器。",
+    "en": "A tool I built. Based on QSearch's study of 36M posts and Meta's published ranking notes, it scores posts on six dimensions: reply prompts, the two-line hook, emotional charge, Taiwanese in-group feel, surprise and length. The sample bank holds my own posts with real numbers; past 8 samples it re-weights the dimensions from that data. It also has a scorer and a draft generator."
+   }
+  }
  }
 }
