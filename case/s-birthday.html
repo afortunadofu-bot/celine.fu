@@ -81,7 +81,8 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
   .pill a{color:rgba(244,239,228,.75);text-decoration:none;font-size:13.5px;letter-spacing:.06em;padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
   .pill a.on{background:#e0ad3a;color:#15140f;font-weight:600}
   .pill a{white-space:nowrap;flex:0 0 auto}
-  .fab{display:none!important}
+  .fab{bottom:calc(78px + env(safe-area-inset-bottom))!important;right:12px!important}
+  .fab button{width:42px!important;height:42px!important}
   body{padding-bottom:76px}
 }
 /* Loading：每次開瀏覽器第一次進站才出現，最多 1.2 秒 */
