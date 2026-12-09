@@ -734,7 +734,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
         <a class="btn ghost" href="https://afortunadofu-bot.github.io/celinefubrandpage/">小數據所 →</a>
       </div>
     </div>
-    <div class="hx-p"><img src="img/me-hero.jpg" alt="傅聖嵐" width="880" height="1100"></div>
+    <div class="hx-p" id="hxP"><img src="img/me-hero.jpg" alt="傅聖嵐" width="880" height="1100"></div>
   </div>
 </section>
 <div class="mq" aria-hidden="true"><div class="mq-t"><span>SOURCING &amp; NEGOTIATION</span><span>RISK &amp; CONTROLS</span><span>CASH FLOW &amp; FINANCE</span><span>DATA &amp; ANALYSIS</span><span>DELIVERY</span><span>PUBLIC SECTOR</span><span>CROSS-BORDER</span><span>PRODUCT &amp; GROWTH</span><span>SOURCING &amp; NEGOTIATION</span><span>RISK &amp; CONTROLS</span><span>CASH FLOW &amp; FINANCE</span><span>DATA &amp; ANALYSIS</span><span>DELIVERY</span><span>PUBLIC SECTOR</span><span>CROSS-BORDER</span><span>PRODUCT &amp; GROWTH</span></div></div>
@@ -922,6 +922,64 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   }
   tl(); if (reduce) return;
   addEventListener('scroll', tl, {passive: true}); addEventListener('resize', tl);
+})();
+</script>
+<dialog class="gate" id="gate" aria-labelledby="gateT">
+  <form method="dialog" class="gate-f">
+    <p class="gate-k">ARCHIVE</p>
+    <h2 id="gateT">你找到了一個小地方</h2>
+    <p class="gate-n">這裡通往完整版的經歷紀錄。輸入暗號就能進去。</p>
+    <label for="gateIn" class="gate-l">暗號</label>
+    <input id="gateIn" type="password" autocomplete="off" required>
+    <p class="gate-e" id="gateE" role="alert"></p>
+    <div class="gate-b"><button type="submit" value="ok" class="gate-go">進去</button><button type="button" class="gate-x" id="gateX">算了</button></div>
+  </form>
+</dialog>
+<style>
+.gate{border:0;padding:0;border-radius:12px;max-width:380px;width:calc(100% - 32px);background:#15140f;color:#f4efe4;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.gate::backdrop{background:rgba(10,9,6,.6);backdrop-filter:blur(3px)}
+.gate-f{padding:30px 28px 26px}
+.gate-k{margin:0 0 8px;font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.gate h2{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:24px}
+.gate-n{margin:0 0 18px;font-size:14px;line-height:1.8;color:rgba(244,239,228,.75)}
+.gate-l{display:block;font-size:12px;letter-spacing:.1em;color:rgba(244,239,228,.6);margin:0 0 6px}
+.gate input{width:100%;box-sizing:border-box;height:44px;border-radius:8px;border:1px solid #3a372f;background:#211f18;color:#f4efe4;padding:0 12px;font:inherit;font-size:16px}
+.gate input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.gate-e{min-height:1.5em;margin:8px 0 0;font-size:13px;color:#f0a37a}
+.gate-b{display:flex;gap:10px;margin-top:10px}
+.gate-b button{height:42px;border-radius:999px;padding:0 20px;font:inherit;font-size:14px;cursor:pointer}
+.gate-go{background:var(--gold);color:#15140f;border:0;font-weight:700}
+.gate-x{background:transparent;color:#f4efe4;border:1px solid #3a372f}
+.gate.shake .gate-f{animation:gsh .35s}
+@keyframes gsh{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#hxP.tap img{transform:scale(.985);transition:transform .12s}
+</style>
+<script>
+(function () {
+  var B = "50buKgwksmlC9x/LdnuaPI0XAnGmiPBELZd382UuqFNXVhXqVubtICzna8zE3O5ioKsBQvHQBdOYMouvBMdaSQZFDh5ZeROxoDPQvAw=";
+  var ph = document.getElementById("hxP"), dlg = document.getElementById("gate");
+  if (!ph || !dlg || !window.crypto || !crypto.subtle || !dlg.showModal) return;
+  var n = 0, t0 = 0;
+  ph.addEventListener("click", function () {
+    var now = Date.now(); if (now - t0 > 2500) n = 0; t0 = now; n++;
+    ph.classList.add("tap"); setTimeout(function () { ph.classList.remove("tap"); }, 120);
+    if (n >= 5) { n = 0; document.getElementById("gateE").textContent = ""; dlg.showModal(); document.getElementById("gateIn").focus(); }
+  });
+  document.getElementById("gateX").addEventListener("click", function () { dlg.close(); });
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  dlg.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = document.getElementById("gateIn").value.trim(), raw = b64(B);
+    var salt = raw.slice(0, 16), iv = raw.slice(16, 28), ct = raw.slice(28);
+    crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"])
+      .then(function (k) { return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 250000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); })
+      .then(function (buf) { location.href = new TextDecoder().decode(buf); })
+      .catch(function () {
+        document.getElementById("gateE").textContent = "不對喔，再想想。";
+        dlg.classList.remove("shake"); void dlg.offsetWidth; dlg.classList.add("shake");
+      });
+  });
 })();
 </script>
 <nav class="pill" aria-label="快速導覽">

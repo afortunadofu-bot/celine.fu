@@ -36,6 +36,14 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　改版第四階段：完整經歷搬成獨立網站，首頁加隱藏入口
+
+- 「做過的每一件事」從這個 repo 移走（刪掉 `archive/index.html` 和 `img/archive/`），改成獨立網站：`analysis/build_archive.py` 產出到本機 `9私/celine-archive/`，整個資料夾上傳 Cloudflare Pages（專案名稱 `celine-archive`）。附 `_headers`（noindex、不送 referrer）和 `robots.txt`（全部不收錄）。
+- 獨立網站開頭加「這是什麼／怎麼排／怎麼看」三欄，第一次看的人知道這是誰的、跟作品集什麼關係、怎麼篩選。連回作品集的連結都改成完整網址。
+- 首頁隱藏入口：2.5 秒內連點首頁照片 5 下，跳出輸入暗號的小視窗。暗號對了才在瀏覽器裡解出網址再跳過去；網址用 PBKDF2-SHA256（25 萬次）＋AES-GCM 加密，原始碼和 F12 只看得到密文。暗號錯會晃一下。
+- 暗號和網址放在本機 `履歷/archive_pass.txt`、`archive_url.txt`，不在任何 repo 裡；換暗號或網址後重跑 `build_profile.py --live` 就會重新加密。
+- 注意：舊的 archive 頁還在 git 歷史裡，從 GitHub 的舊版本仍然找得到。
+
 ### 2026-12-09　Threads 加 PR 值、作品集翻頁冊子、RelateStats 功能連動圖、案例補圖
 
 - Threads 區塊最上面加一條深色數字帶：PR 99.8（三篇貼文破萬讚，台灣 Threads 貼文只有 0.14% 做得到）、單篇 310 萬次瀏覽是一般貼文中位數的 1 萬倍、近 90 天 281 萬次瀏覽換算廣告等值 NT$14–42 萬。基準來自 Throk 2026 年約 3,000 篇台灣 Threads 貼文抽樣與台灣業者公開的 CPM 區間，頁面上附出處。
