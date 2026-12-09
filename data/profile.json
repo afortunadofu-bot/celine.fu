@@ -427,7 +427,7 @@
     "en": "Consolidated 20+ subcontractors into one execution contract"
    },
    "result": {
-    "zh": "範圍責任在簽約時就界定清楚，不留到施工期才吵。",
+    "zh": "誰負責什麼，簽約時就寫清楚，不留到施工才吵。",
     "en": "Scope ownership was settled at signing instead of during construction."
    },
    "s": {
@@ -758,7 +758,7 @@
     "delivery"
    ],
    "title": {
-    "zh": "兩個案場的材料送審：統一範本，再做成自動產出",
+    "zh": "兩個案場的材料送審：先統一範本再自動產出",
     "en": "Material submittals for two sites: one template, then generated automatically"
    },
    "result": {
@@ -1136,7 +1136,7 @@
     "en": "Fundraising for a quant start-up: 364 first calls picked from 3,303 investors"
    },
    "result": {
-    "zh": "團隊第一次有了要找誰、拿什麼給他看：分級的投資人名單，加上白皮書和簡報。",
+    "zh": "團隊第一次知道要先找誰、給他看什麼：一份分級的投資人名單，還有白皮書和簡報。",
     "en": "For the first time the team knew who to approach and what to show them: a tiered investor list plus a white paper and deck."
    },
    "s": {
@@ -1936,7 +1936,7 @@
     },
     {
      "k": {
-      "zh": "要用才找，來不及",
+      "zh": "要用時才找已經來不及",
       "en": "Found too late"
      },
      "v": {
@@ -2020,7 +2020,7 @@
     "data"
    ],
    "title": {
-    "zh": "用 21,209 家店的位置，自動找出商圈",
+    "zh": "用 21,209 家店的位置自動找出商圈",
     "en": "Finding shopping districts from 21,209 store locations"
    },
    "result": {
@@ -2239,7 +2239,7 @@
     "product"
    ],
    "title": {
-    "zh": "優惠問答機器人：只照真的新聞回答，不亂編",
+    "zh": "優惠問答機器人：只根據新聞回答",
     "en": "A deals Q&A bot that answers only from real news, never makes one up"
    },
    "result": {
