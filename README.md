@@ -36,6 +36,10 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-09　作品庫篩選分類從 9 個併成 4 個
+
+- 工作／作品（做出來的東西、設計與攝影、寫作與編輯）／獲獎與學業／社團與志工，加上「全部」。卡片上的小標籤仍是總表原本的類別。
+
 ### 2026-12-09　Costline 換新商店圖、手機版加回上下按鈕、寄信按鈕不再跑走、作品庫 Threads 移到最後
 
 - Costline 的作品框圖片換成新版商店截圖（`stock costline/store_shots_v4/shot1.png`），作品庫裡的 Costline 圖也一起換。
