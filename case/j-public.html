@@ -708,6 +708,55 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .case{max-width:900px;padding-top:64px}
 .case .shots,.case .figwrap,.case .doc{margin-bottom:28px}
 .cs-nb{grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 0}
+.cz-meta{margin:44px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.cz-meta dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cz-meta dl>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.cz-meta dl>div:nth-last-child(-n+1){border-bottom:0}
+.cz-meta .cz-wide{grid-column:1/-1}
+.cz-meta dt{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 8px}
+.cz-meta dd{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.cz-meta .cz-tags{display:flex;flex-wrap:wrap;gap:6px}
+.cz-meta .cz-tags .tag{margin:0}
+.cz-meta .cz-sk{display:flex;flex-wrap:wrap;gap:6px}
+.cz{margin:84px 0 0}
+.case .cs-figs{margin-top:20px}.cz-res+div{margin-top:56px}
+.cz-hd{display:flex;align-items:baseline;gap:16px;margin:0 0 26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cz-lab{font-size:11.5px;letter-spacing:.2em;color:var(--gold-d);font-weight:700}
+.cz-hd h2{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(24px,2.6vw,30px);color:var(--ink)}
+.cz-body h3,.cz-ext h3{font-size:15px;margin:22px 0 6px;color:var(--ink)}
+.cz-body h3:first-child{margin-top:0}
+.cz p{font-size:16.5px;line-height:1.95;color:var(--ink-2);max-width:40em;margin:0}
+.cz-cards{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cz-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cz-c{border:1px solid var(--line);border-radius:6px;padding:22px 22px 24px;background:var(--card,#fff)}
+.cz-cn{display:block;font-family:var(--serif);font-weight:900;font-size:34px;line-height:1;color:var(--gold);margin:0 0 14px}
+.cz-c h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.cz-c p{font-size:14.5px;line-height:1.8}
+.cz-sts{list-style:none;margin:0;padding:0;counter-reset:none}
+.cz-st{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:28px;padding:0 0 46px}
+.cz-st>.cz-sn{grid-row:1/span 3;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--gold-d);padding-top:6px;border-top:2px solid var(--gold);height:max-content}
+.cz-st h3{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:22px;color:var(--ink)}
+.cz-st>.cz-media{grid-column:2}
+.cz-media{margin:22px 0 0}
+.cz-media .figwrap,.cz-media .shots{margin:0 0 14px}
+.cz-res{background:var(--ink);color:#f4efe4;padding:42px 40px 44px;border-radius:8px}
+.cz-res .cz-hd{border-color:rgba(255,255,255,.14)}
+.cz-res .cz-hd h2{color:#f4efe4}.cz-res .cz-lab{color:var(--gold)}
+.cz-res .cs-nb{margin:0 0 26px}
+.cz-res .nb-v{color:var(--gold)}
+.cz-res .nb-l{color:rgba(244,239,228,.7)!important}
+.cz-res p{color:rgba(244,239,228,.9)}
+.cz-res .cz-rl{font-size:18px;line-height:1.85}
+.cz-res .cz-ext h3{color:#f4efe4}
+.cz-res figcaption,.cz-res .figcap{color:rgba(244,239,228,.7)}
+@media (max-width:820px){
+  .cz-meta dl{grid-template-columns:1fr 1fr}
+  .cz-cards,.cz-n3{grid-template-columns:1fr}
+  .cz-st{grid-template-columns:minmax(0,1fr)}.cz-st>*{min-width:0}.cz-st>.cz-sn{grid-row:auto;border-top:0;padding:0;margin:0 0 6px}
+  .cz-st>.cz-media{grid-column:1}
+  .cz-res{padding:30px 20px 32px;margin-left:-4px;margin-right:-4px}
+  .cz{margin-top:64px}
+}
 .cs-nb .nb-v{font-size:clamp(30px,3.6vw,46px)}
 .cs-nb .nb-l{font-weight:400;color:var(--muted);font-size:13.5px;max-width:15em}
 .cs-tl{margin:72px 0 40px;padding-left:46px}
@@ -751,16 +800,17 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <h1 class="cx-h"><span class="zh">兩個案場的材料送審：統一範本，再做成自動產出</span><span class="en">Material submittals for two sites: one template, then generated automatically</span></h1>
     <p class="cx-l"><span class="zh">桃園案 19 本送審，到 12 月 7 日已核定 9 本。</span><span class="en">Taoyuan project: 9 of 19 submittals approved as of 7 December.</span></p>
     <div class="cx-big"><span class="cx-v"><span data-n="9">9</span><small class="nb-u">本</small></span><span class="zh cx-bl">桃園案已核定（共 19 本）</span><span class="en cx-bl">approved on the Taoyuan project (of 19)</span></div>
-    <div class="skills"><span class="skills-h"><span class="zh">用到的技能</span><span class="en">Skills</span></span><span class="sk">公部門標案</span><span class="sk">技術文件審查</span><span class="sk">法規遵循</span><span class="sk">自動化流程</span><span class="sk">政府機關溝通</span></div>
   </div>
 </section>
 <main class="wrap case" id="main">
-  <section class="nb cs-nb rv"><div class="nb-c"><span class="nb-v"><span data-n="19">19</span></span><span class="zh nb-l">本桃園案送審</span><span class="en nb-l">Taoyuan submittals</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">本台電大樓停車場系統送審</span><span class="en nb-l">Taipower parking-system submittal</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">套統一範本，自動產出</span><span class="en nb-l">template, generated automatically</span></div></section>
-  <div class="tlw cs-tl"><span class="tl-rail"></span><span class="tl-fill"></span>
-    <ol class="chain"><li class="tl-i step"><span class="cs-n">01</span><h2><span class="zh">背景</span><span class="en">Context</span></h2><p><span class="zh">兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。桃園案是 2026 年 7 月接手的。</span><span class="en">I write the material submittals for two sites: 19 for a Taoyuan public-works project and 1 for a Taipower building parking system. I took over the Taoyuan set in July 2026.</span></p></li><li class="tl-i step"><span class="cs-n">02</span><h2><span class="zh">問題</span><span class="en">Problem</span></h2><p><span class="zh">一開始甲方一直退件，但不講清楚哪裡不行，每次退回來的理由都不一樣。原本也沒有範本，各家廠商送來的資料格式都不同，每一本都要從頭整理。</span><span class="en">At first the client kept returning submittals without saying what was wrong, with a different reason each time. There was no template either, so every vendor&#x27;s material came in a different format and each book had to be rebuilt from scratch.</span></p></li><li class="tl-i step"><span class="cs-n">03</span><h2><span class="zh">怎麼分析</span><span class="en">Analysis</span></h2><p><span class="zh">退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。</span><span class="en">Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out.</span></p></li><li class="tl-i step"><span class="cs-n">04</span><h2><span class="zh">解法</span><span class="en">Solution</span></h2><p><span class="zh">做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。</span><span class="en">One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter.</span></p></li><li class="tl-i step"><span class="cs-n">05</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2><p><span class="zh">範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。</span><span class="en">With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December.</span></p></li></ol></div>
-  <section class="cs-figs rv"><p class="dkxs-h"><span class="zh">圖和資料</span><span class="en">Charts and data</span></p><div class="shots shots-1"><figure><img src="../img/jx-spec.jpg" alt="重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條" loading="lazy"><figcaption><span class="zh">重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條</span><span class="en">The rebuilt specification-comparison package: highlight = contract requirement, red = clause number</span></figcaption></figure></div></section>
+  <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司</span><span class="en">JustXtar Co., Ltd.</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">公部門法遵</span><span class="en">Public sector</span></span><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk">公部門標案</span><span class="sk">技術文件審查</span><span class="sk">法規遵循</span><span class="sk">自動化流程</span><span class="sk">政府機關溝通</span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd>統一範本、自動產出、退件清單、公部門溝通</dd></div></dl></section>
+  <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。桃園案是 2026 年 7 月接手的。</span><span class="en">I write the material submittals for two sites: 19 for a Taoyuan public-works project and 1 for a Taipower building parking system. I took over the Taoyuan set in July 2026.</span></p></div></section>
+  <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n3"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">退件不講原因</span><span class="en">Rejections without reasons</span></h3><p><span class="zh">甲方一直退件，每次退回來的理由都不一樣。</span><span class="en">The client kept rejecting submissions, with a different reason every time.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">沒有範本</span><span class="en">No template</span></h3><p><span class="zh">各家廠商送來的資料格式都不同，每一本都要從頭整理。</span><span class="en">Every vendor sent data in a different format; each volume started from scratch.</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">一共 20 本</span><span class="en">Twenty volumes</span></h3><p><span class="zh">桃園一件公共工程 19 本，台電大樓停車場系統 1 本。</span><span class="en">19 for a Taoyuan public works project, 1 for a Taipower parking system.</span></p></li></ol></section>
+  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼分析</span><span class="en">Analysis</span></h3><p><span class="zh">退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。</span><span class="en">Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">解法</span><span class="en">Solution</span></h3><p><span class="zh">做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。</span><span class="en">One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter.</span></p><div class="cz-media"><div class="shots shots-1"><figure><img src="../img/jx-spec.jpg" alt="重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條" loading="lazy"><figcaption><span class="zh">重建後的規範比較文件：螢光標記＝契約規範要求的內容，紅字＝規範條號，一頁對得上一條</span><span class="en">The rebuilt specification-comparison package: highlight = contract requirement, red = clause number</span></figcaption></figure></div></div></li></ol></section>
   
-  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">統一範本</th><td>規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份</td></tr><tr><th scope="row">自動產出</th><td>放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書</td></tr><tr><th scope="row">退件清單</th><td>每次的退件意見逐條記下、對回規範條文，送出前先自己檢查</td></tr><tr><th scope="row">公部門溝通</th><td>送審、補件、審查會議的往返紀錄留檔，期限自己盯</td></tr></tbody></table></div><div class="tags"><span class="tag"><span class="zh">公部門法遵</span><span class="en">Public sector</span></span><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span></div></div>
+  
+  <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="19">19</span></span><span class="zh nb-l">本桃園案送審</span><span class="en nb-l">Taoyuan submittals</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">本台電大樓停車場系統送審</span><span class="en nb-l">Taipower parking-system submittal</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">套統一範本，自動產出</span><span class="en nb-l">template, generated automatically</span></div></div><p class="cz-rl"><span class="zh">範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。</span><span class="en">With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December.</span></p></section>
+  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row">統一範本</th><td>規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份</td></tr><tr><th scope="row">自動產出</th><td>放進標單、廠商型錄、施工規範，產出規範比較表、契約數量表和送審書</td></tr><tr><th scope="row">退件清單</th><td>每次的退件意見逐條記下、對回規範條文，送出前先自己檢查</td></tr><tr><th scope="row">公部門溝通</th><td>送審、補件、審查會議的往返紀錄留檔，期限自己盯</td></tr></tbody></table></div></div>
 </main>
 <nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="j-portfolio.html"><span class="pn-k">← PREV</span><span class="zh">軟體公司轉做機電工程：第一件、也是最大的機電案由我負責</span><span class="en">A software company moves into MEP engineering: I ran its first and largest MEP project</span></a><a class="pn pn-r" href="s-birthday.html"><span class="pn-k">NEXT →</span><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a></div></nav>
 <script>
@@ -829,7 +879,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
-     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-08</p>
+     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-09</p>
 </footer>
 <script>
 (function () {

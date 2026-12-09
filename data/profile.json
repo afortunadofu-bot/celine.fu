@@ -290,7 +290,8 @@
      "v": {
       "zh": "集星資通原本是做軟體的新創，後來開始轉做智慧建築、智慧工廠、公部門物聯網這類機電整合案。軟體案跟機電案是兩種生意：機電案要發包給下包、要送審、要跟著工程進度請款，公司以前都沒做過。",
       "en": "JustXtar started as a software company and began moving into MEP systems integration: smart buildings, smart factories, public-sector IoT. MEP work is a different business: subcontracting, submittals, progress billing. The company had never done any of it."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -300,7 +301,11 @@
      "v": {
       "zh": "公司第一件機電案，也是最大的一件，由我負責。業務、採購發包、專案管理、成本控管、財務規劃、工程文件，都是我在做。後來接的案子越來越多，同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。",
       "en": "The company's first MEP project, also its largest, was mine: sales, procurement, project management, cost control, financial planning and engineering paperwork. More projects followed; at any time 20+ were running, from NT$300K to NT$40M each."
-     }
+     },
+     "sec": "bg",
+     "media": [
+      "img:0"
+     ]
     },
     {
      "k": {
@@ -310,7 +315,8 @@
      "v": {
       "zh": "每案 5 到 20 家下包，加上公家審查單位。二十件案子的風險跟相依關係散在各自的進度表裡，沒有人看得到全部。",
       "en": "Each project had 5 to 20 subcontractors plus government reviewers. The risks and dependencies across twenty projects sat in separate schedules, and nobody could see all of them."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -320,7 +326,11 @@
      "v": {
       "zh": "把每一案拆成「我方可控」和「他方決定」兩類節點。可控的自己排；他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，盯住這些就好。",
       "en": "I split every project into nodes we control and nodes others decide. The first I scheduled myself; the second (approvals, client awards, vendor lead times) went onto one risk list. Across twenty projects that came to a dozen or so items to watch."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:0"
+     ]
     },
     {
      "k": {
@@ -330,7 +340,8 @@
      "v": {
       "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元，大約六成。兩件 4,000 萬元的案子從開案跟到交付。",
       "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. Two NT$40M projects held from kickoff to delivery."
-     }
+     },
+     "sec": "res"
     }
    ],
    "tools": [
@@ -359,6 +370,48 @@
     {
      "kind": "risk",
      "cap": "二十多件案子的節點分兩類，他方決定的集中成一張風險清單。示意圖，不是實際專案數字。"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "公司沒做過機電案",
+      "en": "A first for the company"
+     },
+     "v": {
+      "zh": "發包給下包、送審、跟著工程進度請款，這些公司以前都沒做過。",
+      "en": "Subcontracting, permit submissions and progress billing were all new to the company."
+     }
+    },
+    {
+     "k": {
+      "zh": "二十件同時在跑",
+      "en": "Twenty projects at once"
+     },
+     "v": {
+      "zh": "同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。",
+      "en": "20+ projects running in parallel, from NT$0.3M to NT$40M each."
+     }
+    },
+    {
+     "k": {
+      "zh": "每案 5 到 20 家下包",
+      "en": "5–20 subcontractors per job"
+     },
+     "v": {
+      "zh": "還要加上公家審查單位，每一方都有自己的時程。",
+      "en": "Plus public reviewers, each on their own schedule."
+     }
+    },
+    {
+     "k": {
+      "zh": "沒有人看得到全部",
+      "en": "Nobody could see the whole picture"
+     },
+     "v": {
+      "zh": "風險跟相依關係散在各自的進度表裡。",
+      "en": "Risks and dependencies were scattered across separate schedules."
+     }
     }
    ]
   },
@@ -425,7 +478,8 @@
      "v": {
       "zh": "一件智慧建築案裡的機電工程包，金額 4,000 萬元，是整個案子最大的一包。發包由我負責。",
       "en": "The MEP package inside a smart-building project — NT$40M, the largest single package in the job. Sourcing was mine to run."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -435,7 +489,8 @@
      "v": {
       "zh": "這一包是開工三個月之後換廠商，才找上我們。時程從接手那天就是趕的：送審、備料、人員報備這些前期行政作業全部來不及照正常節奏走，等於後面要用雙倍人力補做前面沒做完的事。議價是一邊趕工一邊談的。",
       "en": "We were brought in three months after construction had started, replacing the previous vendor. The schedule was tight from day one: submissions, material lead times and personnel registration could not follow their normal rhythm, so later stages had to be double-staffed to catch up. The negotiation happened under that pressure, not in calm conditions."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -445,7 +500,8 @@
      "v": {
       "zh": "20 家以上的下包各報各的，報價範圍互相重疊也互相漏接。同一項工作有三家報、另一項沒人報，總價看起來合理，但責任邊界是破的。真的照這樣發包，施工時每個介面都會吵。",
       "en": "20+ subcontractors each quoted their own scope. The scopes overlapped in places and left gaps in others: three bids for the same work, none for the next item. The total looked reasonable, but the responsibility boundaries were broken — every interface would become a dispute on site."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -455,7 +511,11 @@
      "v": {
       "zh": "先不比總價，把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大多出在各家認定的範圍不一樣，單價差得不多。",
       "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:1"
+     ]
     },
     {
      "k": {
@@ -465,7 +525,11 @@
      "v": {
       "zh": "議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。",
       "en": "The sheet became the shared language for negotiation: overlaps were put on the table so vendors knew I could see exactly what each had quoted; scope was then re-cut cleanly and consolidated into one execution contract."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:0"
+     ]
     },
     {
      "k": {
@@ -475,7 +539,8 @@
      "v": {
       "zh": "20 家以上的下包整併成單一執行合約，範圍責任歸屬在簽約時就清楚，不留到施工期吵。",
       "en": "20+ subcontractors consolidated into one execution contract, and scope ownership was unambiguous at signing, not argued during construction."
-     }
+     },
+     "sec": "res"
     }
    ],
    "skills": [
@@ -641,6 +706,48 @@
      "kind": "score",
      "cap": "同一套工項逐欄對照誰有報。廠商名稱與工項為示意。"
     }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "開工三個月才接手",
+      "en": "Brought in three months late"
+     },
+     "v": {
+      "zh": "原本的廠商被換掉才找上我們，時程從第一天就是趕的。",
+      "en": "We replaced the previous vendor three months into construction; the schedule was tight from day one."
+     }
+    },
+    {
+     "k": {
+      "zh": "前期行政全部來不及",
+      "en": "No time for the groundwork"
+     },
+     "v": {
+      "zh": "送審、備料、人員報備沒辦法照正常節奏走，後面要用雙倍人力補。",
+      "en": "Submissions, materials and personnel registration fell behind, so later stages needed double staffing."
+     }
+    },
+    {
+     "k": {
+      "zh": "報價範圍重疊又漏接",
+      "en": "Overlaps and gaps"
+     },
+     "v": {
+      "zh": "同一項工作有三家報，另一項沒人報。",
+      "en": "Three bids for one item, none for the next."
+     }
+    },
+    {
+     "k": {
+      "zh": "總價看起來合理",
+      "en": "A total that looked fine"
+     },
+     "v": {
+      "zh": "但責任邊界是破的，照這樣發包，施工時每個介面都會吵。",
+      "en": "But the responsibility boundaries were broken; every interface would turn into a dispute on site."
+     }
+    }
    ]
   },
   {
@@ -706,7 +813,8 @@
      "v": {
       "zh": "兩個案場的材料送審都由我寫：桃園市一件公共工程 19 本，台電大樓停車場系統 1 本。桃園案是 2026 年 7 月接手的。",
       "en": "I write the material submittals for two sites: 19 for a Taoyuan public-works project and 1 for a Taipower building parking system. I took over the Taoyuan set in July 2026."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -716,7 +824,8 @@
      "v": {
       "zh": "一開始甲方一直退件，但不講清楚哪裡不行，每次退回來的理由都不一樣。原本也沒有範本，各家廠商送來的資料格式都不同，每一本都要從頭整理。",
       "en": "At first the client kept returning submittals without saying what was wrong, with a different reason each time. There was no template either, so every vendor's material came in a different format and each book had to be rebuilt from scratch."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -726,7 +835,8 @@
      "v": {
       "zh": "退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。",
       "en": "Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -736,7 +846,11 @@
      "v": {
       "zh": "做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。",
       "en": "One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "img:0"
+     ]
     },
     {
      "k": {
@@ -746,7 +860,8 @@
      "v": {
       "zh": "範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。",
       "en": "With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December."
-     }
+     },
+     "sec": "res"
     }
    ],
    "skills": [
@@ -779,6 +894,38 @@
     {
      "k": "公部門溝通",
      "v": "送審、補件、審查會議的往返紀錄留檔，期限自己盯"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "退件不講原因",
+      "en": "Rejections without reasons"
+     },
+     "v": {
+      "zh": "甲方一直退件，每次退回來的理由都不一樣。",
+      "en": "The client kept rejecting submissions, with a different reason every time."
+     }
+    },
+    {
+     "k": {
+      "zh": "沒有範本",
+      "en": "No template"
+     },
+     "v": {
+      "zh": "各家廠商送來的資料格式都不同，每一本都要從頭整理。",
+      "en": "Every vendor sent data in a different format; each volume started from scratch."
+     }
+    },
+    {
+     "k": {
+      "zh": "一共 20 本",
+      "en": "Twenty volumes"
+     },
+     "v": {
+      "zh": "桃園一件公共工程 19 本，台電大樓停車場系統 1 本。",
+      "en": "19 for a Taoyuan public works project, 1 for a Taipower parking system."
+     }
     }
    ]
   },
@@ -846,7 +993,8 @@
      "v": {
       "zh": "公司同時在跑 20 件以上的案子，每件都有自己的計價期程與下包付款條件。",
       "en": "20+ concurrent projects, each with its own billing cycle and subcontractor payment terms."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -856,7 +1004,8 @@
      "v": {
       "zh": "沒有一張表看得到所有案子的金流和排程。進度只在每週開會時口頭講，收款落後或相依卡住，往往等到開會才知道。",
       "en": "No portfolio-wide view of cash or schedule. Status lived in a weekly verbal meeting, so late collections and blocked dependencies surfaced only at that meeting."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -866,7 +1015,11 @@
      "v": {
       "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。",
       "en": "I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it — billing is ours, collection is the client's, commitment is sourcing's. Separating the three gave every delay an owner."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:0"
+     ]
     },
     {
      "k": {
@@ -876,7 +1029,8 @@
      "v": {
       "zh": "把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表，全部專案共用一組專案編號，管理層與各專案看的是同一份。",
       "en": "Committed, certified and collected amounts plus payment timing for every project in one monthly report, joined on a single project key so management and project teams read the same source."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -886,7 +1040,8 @@
      "v": {
       "zh": "管理層第一次能在一張表上看到所有專案；團隊自己對照相依關係，不用等每週會議。內部期限固定壓在契約里程碑前一週。",
       "en": "Management gained a single view; teams self-align on dependencies instead of waiting for the meeting. Internal deadlines now sit a week ahead of contractual milestones."
-     }
+     },
+     "sec": "res"
     },
     {
      "k": {
@@ -896,7 +1051,11 @@
      "v": {
       "zh": "後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
       "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project — charted end to end, de-identified and published in the portfolio."
-     }
+     },
+     "sec": "ext",
+     "media": [
+      "img:0"
+     ]
     }
    ],
    "cta": {
@@ -941,6 +1100,28 @@
     {
      "kind": "cash",
      "cap": "同一筆錢的三個狀態，卡在哪一段決定要找誰。"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "沒有一張總表",
+      "en": "No single view"
+     },
+     "v": {
+      "zh": "看不到所有案子的金流和排程。",
+      "en": "No one table showed cash flow and schedules across projects."
+     }
+    },
+    {
+     "k": {
+      "zh": "只在週會口頭講",
+      "en": "Updates only in weekly meetings"
+     },
+     "v": {
+      "zh": "收款落後或相依卡住，往往等到開會才知道。",
+      "en": "Late payments and blocked dependencies surfaced only at the weekly meeting."
+     }
     }
    ]
   },
@@ -1006,7 +1187,8 @@
      "v": {
       "zh": "量化交易新創，模型剛做好我就加入，是第一批負責業務的人。原本的成員都只懂技術，東西做得出來，但對外一份材料都沒有，投資人會議是 0。",
       "en": "A quant-trading start-up. I joined right after the model was built, in the first group doing sales. Everyone else was technical: the product worked, but there was no outward material and no investor meetings."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -1016,7 +1198,8 @@
      "v": {
       "zh": "團隊講得出 Sharpe 跟回撤，但不知道天使投資人和創投在意什麼：這個階段他們投不投、一張票開多少、跟他們手上的投資有沒有關係。也不知道全世界這麼多投資人，該先找誰。",
       "en": "The team could talk Sharpe and drawdown but not what angels and VCs care about: do they invest at this stage, how big a cheque, does it fit what they already hold. And out of thousands of investors, who first?"
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -1026,7 +1209,11 @@
      "v": {
       "zh": "寫爬蟲把 OpenVC、DocSend、Mercury 和歐洲科技創投清單抓下來，合成一張 3,303 筆的表，欄位統一成國家、投資階段、單筆金額上下限、關注產業。再用產業描述的文字特徵加數值欄位做 KMeans 分群，依「投不投種子輪」「開不開得出 100 萬美元的票」「有沒有投過量化或金融科技」打分。",
       "en": "Scraped OpenVC, DocSend, Mercury and a European tech-VC list into one 3,303-row table with the same columns: country, stage, min and max cheque, sectors. Clustered with KMeans on text and numeric features, then scored on seed-stage fit, ability to write a US$1M cheque, and past quant or fintech deals."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:1"
+     ]
     },
     {
      "k": {
@@ -1036,7 +1223,8 @@
      "v": {
       "zh": "Tier 1 是分數前 20%、投種子輪又開得出 100 萬美元的，共 364 位，先打；Tier 2 有 1,117 位，至少投過量化、金融科技、AI 或數據其中一種；其餘 1,818 位放 Tier 3 慢慢接觸。",
       "en": "Tier 1: top 20% by score, seed-stage and able to write US$1M, 364 investors to call first. Tier 2: 1,117 with at least one quant, fintech, AI or data deal. Tier 3: the remaining 1,818, for slower outreach."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1046,7 +1234,11 @@
      "v": {
       "zh": "37 頁白皮書加 Pitch Deck，把量化模型改寫成投資人讀得懂的財務說明。同一份文件分三層：高層看三分鐘的結論、投資經理看標準化的財務指標、做技術盡職調查的看模型細節。",
       "en": "A 37-page white paper and pitch deck that translate the model into an investor's financial story, in three layers: a three-minute conclusion for executives, standard metrics for investment managers, model detail for technical due diligence."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "fig:0"
+     ]
     },
     {
      "k": {
@@ -1056,7 +1248,8 @@
      "v": {
       "zh": "從不知道找誰，變成一份分好級的名單，第一波排了 300 位。10 位以上進入投資人追蹤表，每個人在哪個階段、成交機率多少，都記在同一個地方。",
       "en": "From not knowing who to call to a tiered list with 300 in the first wave. 10+ investors moved into the tracker, with stage and odds recorded in one place."
-     }
+     },
+     "sec": "res"
     }
    ],
    "skills": [
@@ -1184,6 +1377,38 @@
       37
      ],
      "total": 37
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "對外材料是 0",
+      "en": "Nothing to show investors"
+     },
+     "v": {
+      "zh": "東西做得出來，但對外一份材料都沒有，投資人會議是 0。",
+      "en": "The product worked, but there were no external materials and zero investor meetings."
+     }
+    },
+    {
+     "k": {
+      "zh": "講不出投資人在意的事",
+      "en": "Speaking the wrong language"
+     },
+     "v": {
+      "zh": "團隊講得出 Sharpe 跟回撤，但不知道投資人在意這個階段投不投、一張票開多少。",
+      "en": "The team could explain Sharpe and drawdown, not whether an investor does this stage or how big a cheque they write."
+     }
+    },
+    {
+     "k": {
+      "zh": "不知道先找誰",
+      "en": "No idea who to call first"
+     },
+     "v": {
+      "zh": "全世界這麼多投資人，沒有任何優先順序。",
+      "en": "Thousands of investors worldwide and no order to approach them."
+     }
     }
    ]
   },
@@ -1537,7 +1762,8 @@
      "v": {
       "zh": "生日優惠散在各品牌公告、部落格懶人包跟社群貼文裡，而且過期得很快。要用的那一天才去找，通常來不及。",
       "en": "Birthday offers are scattered across brand announcements, blog round-ups and social posts, and they go stale fast. Searching on the day itself is usually too late."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -1547,7 +1773,8 @@
      "v": {
       "zh": "一年只會用一次的人。這決定了整個產品：留存不能看次日留存，要看「隔年還會不會回來」；提醒要提前，因為一半的優惠當天辦來不及。",
       "en": "People who use it once a year. That shapes everything: retention is not day-1 but next-year, and reminders must be early, because half the offers cannot be claimed same-day."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -1557,7 +1784,8 @@
      "v": {
       "zh": "581 筆優惠、22 個縣市、4,700 家對得上的門市；154 個版本、92 支回歸測試；企劃、前後端、資料整理與分析都一個人做。",
       "en": "581 offers, 22 counties, 4,700 matched stores; 154 releases, 92 regression tests; product, front and back end, data and analysis all solo."
-     }
+     },
+     "sec": "bg"
     },
     {
      "k": {
@@ -1567,7 +1795,8 @@
      "v": {
       "zh": "把資料丟進 SQLite 問十一個問題：哪一類最大方、多少優惠其實當天辦來不及、住不同縣市差多少、資料本身有多可信。供給面算完才發現需求跟供給對不上：零售美妝只佔 3.3% 的優惠數，卻吃掉 9.3% 的收藏。",
       "en": "Eleven questions in SQL: which category is most generous, how many offers cannot be claimed same-day, how much location matters, how trustworthy the data is. The supply-demand gap only showed up once both sides were measured: cosmetics is 3.3% of supply but 9.3% of saves."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1577,7 +1806,12 @@
      "v": {
       "zh": "過期自動下架（靠人記得一定會漏）、來源分級顯示在卡片上、提前提醒、下一批優先談美妝與飲料。都是從上面那些數字推出來的。",
       "en": "Auto-expiry by valid_until, source tier shown on each card, early reminders, and cosmetics and drinks first in the next sourcing round. Each one follows from a number above."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "img:0",
+      "img:1"
+     ]
     },
     {
      "k": {
@@ -1587,7 +1821,8 @@
      "v": {
       "zh": "累計超過 30 萬次瀏覽、14.9 萬個裝置來看過；11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
       "en": "300,000+ page views from 149,000 devices; 11,205 saves, 4,784 usage reports, 98% redemption success. All on free tiers; after one bandwidth overrun I cut daily usage by 25%."
-     }
+     },
+     "sec": "res"
     }
    ],
    "cta": {
@@ -1656,6 +1891,38 @@
     {
      "k": "技術架構",
      "v": "Supabase（PostgreSQL，讀寫權限用 RLS policy 分開）· Cloudflare Workers 當前台 · Capacitor 包成 Android · GA4 與自己寫的事件表並行，前者看流量、後者看站內行為 · sitemap、結構化資料與 Search Console 都設好"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "優惠很散",
+      "en": "Scattered"
+     },
+     "v": {
+      "zh": "散在各品牌公告、部落格懶人包跟社群貼文裡。",
+      "en": "Spread across brand notices, blog round-ups and social posts."
+     }
+    },
+    {
+     "k": {
+      "zh": "過期很快",
+      "en": "Short-lived"
+     },
+     "v": {
+      "zh": "整理好的清單，過期得很快。",
+      "en": "Any list goes out of date quickly."
+     }
+    },
+    {
+     "k": {
+      "zh": "要用才找，來不及",
+      "en": "Found too late"
+     },
+     "v": {
+      "zh": "要用的那一天才去找，通常來不及。",
+      "en": "People look on the day itself, which is usually too late."
+     }
     }
    ]
   },
@@ -1801,7 +2068,8 @@
      "v": {
       "zh": "優惠綁在店家上，但使用者問的是「我附近有什麼」。手工圈的 148 個商圈只覆蓋雙北跟幾個大城市，其他縣市等於沒有。",
       "en": "Offers attach to stores, but users ask what is near them. The 148 hand-drawn districts only covered Taipei and a few cities; everywhere else had none."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -1811,7 +2079,8 @@
      "v": {
       "zh": "先定義什麼叫商圈：店夠密，品牌也夠雜。只看密度會把同一條街的五家手搖當成商圈，那其實是展店策略，所以加一條「至少三個不同品牌」。參數掃 12 組，拿人工圈的 148 個商圈當對照組驗收，沒有只看 silhouette 分數。",
       "en": "First define a district: dense enough, and mixed enough. Density alone would call five branches of one chain a district, which is an expansion strategy, not a district, so clusters need at least three distinct brands. Twelve parameter sets, validated against the 148 manual districts rather than against silhouette alone."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1821,7 +2090,8 @@
      "v": {
       "zh": "半徑放大反而對不上：150 公尺拉到 300 公尺，收進的店從 50% 升到 78%，但對上人工的比例從 79.7% 掉到 33.8%。街區被黏成一塊，重心飄走了。",
       "en": "A bigger radius matched worse: from 150m to 300m, store coverage rose from 50% to 78% but the match rate fell from 79.7% to 33.8%, because neighbouring blocks merged and the centroid drifted."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1831,7 +2101,8 @@
      "v": {
       "zh": "對不上的 30 個全是郊區大型購物中心。一棟樓裡五十家店，在地圖上只是一個點，密度法本來就抓不到。所以商圈其實分兩種：街區型和購物中心型，後者要另外處理。",
       "en": "All 30 misses are suburban malls: fifty shops in one building is a single point on the map. There are two kinds of district, not one weak model."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1841,7 +2112,12 @@
      "v": {
       "zh": "台中人工 19 個、自動 203 個；台南 6 對 82。手工做不動的縣市，自動分群補上了。",
       "en": "Taichung: 19 manual versus 203 automatic; Tainan 6 versus 82. Automation filled exactly the gap manual work could not reach."
-     }
+     },
+     "sec": "res",
+     "media": [
+      "img:0",
+      "img:1"
+     ]
     }
    ],
    "cta": {
@@ -1898,6 +2174,28 @@
     {
      "k": "資料來源",
      "v": "自己寫的爬蟲抓店家、去重後做地理編碼；另外接 OpenStreetMap（ODbL）補點位，成果存在 Cloudflare D1"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "使用者問的是「附近」",
+      "en": "Users ask \"what's near me\""
+     },
+     "v": {
+      "zh": "優惠綁在店家上，但使用者想知道的是附近有什麼。",
+      "en": "Deals belong to stores, but users ask what is nearby."
+     }
+    },
+    {
+     "k": {
+      "zh": "手工商圈只有 148 個",
+      "en": "Only 148 hand-drawn districts"
+     },
+     "v": {
+      "zh": "只覆蓋雙北跟幾個大城市，其他縣市等於沒有。",
+      "en": "They covered Taipei and a few big cities; the rest of Taiwan had none."
+     }
     }
    ]
   },
@@ -1972,7 +2270,8 @@
      "v": {
       "zh": "好康地圖每天爬進新的優惠，清單越來越長。使用者想問的是「這週台北有什麼百貨滿額送」，不是自己翻清單；但 AI 直接回答又容易編出不存在的優惠。",
       "en": "The deals map adds new offers every day. Users want to ask a question, not scroll a list, but a model answering on its own tends to invent offers that don't exist."
-     }
+     },
+     "sec": "ch"
     },
     {
      "k": {
@@ -1982,7 +2281,8 @@
      "v": {
       "zh": "先檢索再回答。中文沒有空格，關鍵字搜尋改成切單字加相鄰兩字（BM25）；再用本機的多語言模型把每筆優惠轉成向量，補上「生日」對「壽星」這種換句話說。兩邊名次用 RRF 合併。Claude 只看檢索到的優惠，每段話都要標出依據哪一則新聞。",
       "en": "Retrieve first, then answer. Chinese has no spaces, so keyword search runs BM25 over single characters and character pairs; a local multilingual embedding model covers paraphrases such as 生日 vs 壽星. The two rankings are merged with RRF. Claude sees only the retrieved offers and must cite the article behind each claim."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -1992,7 +2292,8 @@
      "v": {
       "zh": "寫 30 題故意換句話說的問題，每題的正確答案用規則定義（例如內文含「壽星」或「生日」），所以隨時可以重跑。比較關鍵字、向量、混合三種方法的命中率、精確率與 MRR。",
       "en": "Thirty deliberately paraphrased questions, each with its correct offers defined by a rule rather than hand-picked, so the eval is reproducible. Compared keyword, embedding and hybrid retrieval on hit rate, precision and MRR."
-     }
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -2002,7 +2303,11 @@
      "v": {
       "zh": "優惠標題短、充滿品牌名和數字，關鍵字搜尋本來就強（93%），只用向量只有 80%。換成較大的向量模型反而掉到 70%，所以保留小模型。混合法救回關鍵字漏掉的換句話說，總分持平。",
       "en": "Short titles full of brand names and numbers favour keyword search (93%); embeddings alone reached 80%, and a larger embedding model dropped to 70%, so the smaller one stays. Hybrid recovered the paraphrases keyword search missed, for the same overall score."
-     }
+     },
+     "sec": "step",
+     "media": [
+      "img:0"
+     ]
     },
     {
      "k": {
@@ -2012,7 +2317,8 @@
      "v": {
       "zh": "命令列問答附註腳與新聞網址；同一套搜尋包成 MCP server，Claude Code 等 AI 助理可以直接呼叫，那一端不需要 API 金鑰。",
       "en": "A command-line Q&A with footnoted sources, and the same search exposed as an MCP server that assistants such as Claude Code can call without an API key."
-     }
+     },
+     "sec": "res"
     }
    ],
    "cta": {
@@ -2062,6 +2368,38 @@
     {
      "k": "品質",
      "v": "13 個單元測試，用假的 API 回應，不連網"
+    }
+   ],
+   "challenges": [
+    {
+     "k": {
+      "zh": "清單越來越長",
+      "en": "An ever-growing list"
+     },
+     "v": {
+      "zh": "每天都爬進新的優惠。",
+      "en": "New deals are scraped in every day."
+     }
+    },
+    {
+     "k": {
+      "zh": "使用者想直接問",
+      "en": "Users want to ask, not scroll"
+     },
+     "v": {
+      "zh": "例如「這週台北有什麼百貨滿額送」。",
+      "en": "e.g. \"which Taipei department stores have spend-and-get deals this week?\""
+     }
+    },
+    {
+     "k": {
+      "zh": "AI 會亂編",
+      "en": "AI makes things up"
+     },
+     "v": {
+      "zh": "直接讓 AI 回答，容易編出不存在的優惠。",
+      "en": "Letting AI answer directly invents deals that do not exist."
+     }
     }
    ]
   },
