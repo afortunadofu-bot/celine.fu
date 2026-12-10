@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Analysis notes | Birthday Deals</title>
+<meta content="Product analysis of Birthday Deals: metric framework, supply analysis, data governance, cost analysis and a decision log." name="description"/>
+<link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
+<meta content="#15140f" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  color-scheme: light;
+  --page:#faf9f6; --surface:#fcfcfb; --card:#ffffff;
+  --ink:#15140f; --ink-2:#4a4740; --muted:#8a867c;
+  --grid:#e6e3da; --axis:#d8d4c8; --border:#e6e3da; --accent:#8a5a2b;
+  --serif:"Noto Serif TC",Georgia,"Times New Roman",serif;
+  --series-1:#2a78d6; --series-dim:#9ec5f4;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){
+    color-scheme: dark;
+    --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+    --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+    --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+    --series-1:#3987e5; --series-dim:#1c5cab;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+  --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+  --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+  --series-1:#3987e5; --series-dim:#1c5cab;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+.wrap{max-width:880px; margin:0 auto; padding:0 16px}
+.top{padding:34px 0 8px; position:relative}
+.brand{
+  display:inline-block; font-size:13px; letter-spacing:.06em; color:var(--muted);
+  text-decoration:none; margin-bottom:10px;
+}
+.brand:hover{color:var(--ink-2)}
+.top h1{font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+.sub{margin:0 0 12px; color:var(--ink-2); font-size:17px}
+.byline{margin:0; color:var(--muted); font-size:13px}
+.jump{display:flex; flex-wrap:wrap; gap:0 26px; margin:22px 0 0;
+  padding-top:14px; border-top:1px solid var(--border)}
+.jump a{
+  font-size:13px; letter-spacing:.02em; color:var(--muted); text-decoration:none;
+  padding:3px 0; border-bottom:1.5px solid transparent;
+}
+.jump a:hover{color:var(--ink)}
+.jump a.on{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.theme{
+  position:absolute; top:34px; right:16px; width:34px; height:34px;
+  border-radius:999px; border:1px solid var(--border); background:var(--card);
+  color:var(--ink-2); font-size:15px; cursor:pointer;
+}
+main{padding:20px 0 40px}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:28px 28px 22px; margin:18px 0;
+}
+.card.intro{color:var(--ink-2)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:8px}
+.qno{font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:8px}
+.card h2{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.4;
+  margin:0 0 12px; letter-spacing:-.01em}
+.card h3{font-family:var(--serif); font-weight:700; font-size:17px; margin:24px 0 8px}
+.answer{margin:0 0 18px; color:var(--ink-2)}
+.answer b{color:var(--ink)}
+.caption{margin:22px 0 6px; font-size:13px; color:var(--muted)}
+.note{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.lede{font-size:17px; color:var(--ink-2)}
+.hero{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin:4px 0 22px}
+.hero-num{font-family:var(--serif); font-size:52px; font-weight:700; line-height:1;
+  letter-spacing:-.02em}
+.hero-lbl{flex:1 1 280px; color:var(--ink-2); font-size:14px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px; margin:14px 0}
+.stat{border:1px solid var(--border); border-radius:2px; padding:13px 15px}
+.stat-label{font-size:12px; color:var(--muted)}
+.stat-value{font-family:var(--serif); font-size:25px; font-weight:700; line-height:1.3;
+  margin:2px 0}
+.stat-sub{font-size:12px; color:var(--ink-2)}
+.stat[data-tone=warn] .stat-value{color:var(--critical)}
+.stat[data-tone=good] .stat-value{color:var(--good)}
+.pending{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px dashed var(--axis); color:var(--muted); white-space:nowrap;
+}
+.case{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:22px 24px 18px; margin:14px 0;
+}
+.case:hover{border-color:var(--axis)}
+.case-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.case-name{font-family:var(--serif); font-size:20px; font-weight:700}
+.case-status{font-size:12px; color:var(--muted)}
+.case-line{margin:6px 0 10px; color:var(--ink-2)}
+.case-points{margin:0 0 12px; padding-left:20px; color:var(--ink-2); font-size:14px}
+.case-points li{margin-bottom:4px}
+.case-go{font-size:13px; color:var(--accent)}
+table{border-collapse:collapse; width:100%; font-size:13px; margin:6px 0 2px}
+th,td{text-align:left; padding:6px 9px; border-bottom:1px solid var(--border); vertical-align:top}
+thead th{color:var(--muted); font-weight:600; font-size:12px; white-space:nowrap}
+td{color:var(--ink-2)}
+tbody th{font-weight:500; color:var(--ink)}
+table.metrics tbody th{white-space:nowrap}
+table.tools tbody th{white-space:nowrap;vertical-align:top;width:1%;padding-right:18px;
+  font-weight:600;color:var(--ink)}
+table.tools td{color:var(--ink-2);line-height:1.75}
+table.tools tr:first-child th,table.tools tr:first-child td{border-top:1px solid var(--border)}
+table.metrics td:last-child{font-variant-numeric:tabular-nums; white-space:nowrap}
+table.matrix{border-collapse:separate; border-spacing:2px}
+table.matrix td{text-align:center; color:var(--ink); border-radius:3px; border:0}
+table.matrix th{border:0; border-bottom:1px solid var(--border)}
+table.matrix td.on-fill{color:#fff}
+table.data td.num{font-variant-numeric:tabular-nums}
+.timeline{margin:8px 0 0; padding-left:0; list-style:none; counter-reset:none}
+.timeline li{border-left:2px solid var(--grid); padding:0 0 16px 16px; margin:0}
+.timeline li:last-child{padding-bottom:0}
+.tl-head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.tl-ver{
+  font-size:12px; font-variant-numeric:tabular-nums; color:var(--series-1);
+  font-weight:600; white-space:nowrap;
+}
+.tl-what{font-weight:560}
+.tl-why{margin:4px 0 0; color:var(--ink-2); font-size:14px}
+.pill{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px solid var(--border); white-space:nowrap;
+}
+.pill[data-tone=critical]{color:var(--critical); border-color:var(--critical)}
+.pill[data-tone=warning]{color:#8a5a00; border-color:var(--warning)}
+:root[data-theme=dark] .pill[data-tone=warning]{color:var(--warning)}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .pill[data-tone=warning]{color:var(--warning)}
+}
+.pill[data-tone=good]{color:var(--good); border-color:var(--good)}
+.chart{width:100%; height:auto; display:block; margin:2px 0 4px; overflow:visible}
+.chart .grid{stroke:var(--grid); stroke-width:1}
+.chart .axis{stroke:var(--axis); stroke-width:1}
+.chart .bar{fill:var(--series-1)}
+.chart .bar-dim{fill:var(--series-dim)}
+.chart .bar-neg{fill:#e34948}
+:root[data-theme=dark] .chart .bar-neg{fill:#e66767}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .chart .bar-neg{fill:#e66767}
+}
+.chart .dot{fill:var(--series-1); stroke:var(--card); stroke-width:2}
+.chart .row:hover .bar,.chart .row:hover .dot{filter:brightness(1.12)}
+.chart .row:hover .dot{r:6}
+.chart text{font:12px/1 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+.chart .lbl{fill:var(--ink-2)}
+.chart .sublbl,.chart .tick,.chart .axlbl{fill:var(--muted); font-size:11px}
+.chart .tick{font-variant-numeric:tabular-nums}
+.chart .val{fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.chart .anno{fill:var(--ink-2); font-size:11px}
+.chart .refline{stroke:var(--axis); stroke-width:1}
+.chart .reflbl{fill:var(--muted); font-size:11px}
+.foot{margin-top:18px; border-top:1px solid var(--border); padding-top:12px}
+details{margin:6px 0}
+summary{
+  cursor:pointer; font-size:13px; color:var(--ink-2); list-style:none;
+  display:flex; gap:8px; align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸"; color:var(--muted); font-size:11px}
+details[open] summary::before{content:"▾"}
+summary code{font-size:12px; color:var(--muted)}
+pre{
+  background:var(--page); border:1px solid var(--border); border-radius:8px;
+  padding:14px; overflow-x:auto; margin:8px 0 0;
+}
+figure.shot{margin:14px 0 18px}
+figure.shot img{display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px}
+figure.shot figcaption{margin-top:6px; font-size:13px; color:var(--muted)}
+pre code,code{font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+code{color:var(--ink-2)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+ul.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);
+  font-size:14px}
+ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+ul.links a::after{content:" 97";color:var(--muted);font-size:11px}
+ul.plain{margin:0; padding-left:20px; color:var(--ink-2)}
+ul.plain li{margin-bottom:9px}
+ul.plain b{color:var(--ink)}
+.foot-note{color:var(--muted); font-size:12px; padding-bottom:40px}
+.foot-note a{color:var(--ink-2)}
+.site-links{margin:0 0 6px; font-size:13px}
+@media (max-width:760px){
+  /* 圖表縮到 0.41 倍時裡面的字只剩 4.5px，改成維持原寬、讓卡片自己左右捲 */
+  .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart{min-width:720px}
+  .chart-hint{display:block}
+  /* 12px 的中文在手機上太小 */
+  table{font-size:13px}
+  code,.pending,.case-status,.stat-label,.stat-sub,.note,.answer,
+  thead th,.qno,.pill,.tl-ver,.foot,.foot-note,summary code{font-size:12.5px}
+  /* 內文與清單裡的連結在手機上只有 17px 高，點不準 */
+  ul.links a,.card p a,.foot a,.foot-note a,.brand{display:inline-block;padding:7px 0}
+  ul.links li{margin:0}
+  /* 點得到 */
+  .jump a{display:inline-block;padding:10px 0}
+  .card a{text-underline-offset:3px}
+  /* 手機上不要再 nowrap，撐爆版面比換行難看 */
+  thead th, table.metrics tbody th, table.metrics td:last-child,
+  table.tools tbody th{white-space:normal}
+  table.tools tbody th{width:auto; padding-right:12px}
+  table{table-layout:fixed}
+  /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
+  table th, table td{overflow-wrap:break-word}
+  table.metrics th:first-child, table.metrics td:first-child{width:30%}
+  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
+  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
+  .pending{white-space:normal; display:inline; border:0; padding:0;
+    border-radius:0}
+  /* 數字密集的寬表格橫向捲動，不要去推整頁 */
+  table.data, table.matrix{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+}
+@media (max-width:620px){
+  .card{padding:20px 16px 16px}
+  .top h1{font-size:25px}
+  .hero-num{font-size:40px}
+}
+/* ── 筆記本樣式：跟個人網頁同一套金色，但一眼看得出是不同的地方 ── */
+:root{
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace;
+  --page:#f4f1e8; --card:#fffdf8; --accent:#a87b22; --gridline:rgba(168,123,34,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){--page:#12110e; --card:#1a1915; --accent:#e0ad3a;
+    --gridline:rgba(224,173,58,.055)}
+}
+:root[data-theme=dark]{--page:#12110e; --card:#1a1915; --accent:#e0ad3a; --gridline:rgba(224,173,58,.055)}
+body{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),
+  linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:22px 22px}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:9}
+.eyebrow{margin:0 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.eyebrow-dot{margin:0 8px;color:var(--muted)}
+.top h1,.card h2,.card h3,.case-name,.stat-value,.hero-num{font-family:var(--mono);letter-spacing:-.01em}
+.top h1{font-weight:700}
+.ctx{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--axis);border-radius:2px;
+  font-size:14px;color:var(--ink-2);background:var(--card)}
+.ctx a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+main{counter-reset:cell}
+.card{counter-increment:cell;position:relative;border-radius:0;border-left:3px solid var(--accent)}
+.card::before{content:"[" counter(cell) "]";position:absolute;left:-46px;top:30px;
+  font:12px/1 var(--mono);color:var(--muted);width:38px;text-align:right}
+.case{border-radius:0;border-left:3px solid var(--axis)}
+.case:hover{border-left-color:var(--accent)}
+.case-go,.qno,.tl-ver{font-family:var(--mono)}
+.stat{background:var(--card);border-radius:0}
+pre{border-radius:0;border-left:3px solid var(--axis)}
+@media (max-width:980px){.card::before{display:none}}
+</style>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
+</head>
+<body><a class="lang-sw" href="../birthday-deals.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<div class="prog" id="prog"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../">← Fu Sheng-Lan</a>
+<p class="eyebrow">ANALYSIS NOTES</p>
+<h1>Birthday Deals</h1>
+<p class="sub">Birthday offers from brands across Taiwan, with filters, saves and a tally of how much you've saved.</p>
+<p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">Open the live product ↗</a> Launched 2026-08, 154 releases · role: planning, development, analysis · updated 2026-12-08</p>
+<p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
+<nav class="jump"><a href="index.html">Contents</a><a class="on" href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
+<button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
+</div>
+</header>
+<main class="wrap">
+<section class="card">
+<p class="lede">Birthday Deals collects birthday offers from brands across Taiwan. You can filter them, save them and track how much you've saved. It launched in August 2026 and has had 154 releases since. I did the planning, development, data work and analysis on my own.</p>
+<p>This page covers the analysis: which numbers this product should watch, what I actually found and what changed afterwards. Full SQL and charts are in the <a href="sql-report.html">SQL report</a>.</p>
+</section><section class="card"><h2>Which numbers this product should watch</h2><table class="metrics"><thead><tr><th>Metric</th><th>How it's calculated</th><th>Current value / source</th></tr></thead><tbody><tr><th scope="row">Supply: offer count</th><td>Offers in approved status</td><td>581 (2026-11-22)</td></tr><tr><th scope="row">Supply: city coverage</th><td>Offers available per city/county (incl. nationwide chains)</td><td>388 ↔ 67</td></tr><tr><th scope="row">Supply: share usable same-day</th><td>Share with free membership and no advance sign-up</td><td>26%</td></tr><tr><th scope="row">Quality: official-source share</th><td>Share whose best source is the brand itself</td><td>24%</td></tr><tr><th scope="row">Quality: re-check lag</th><td>Today minus last_checked</td><td>16 days</td></tr><tr><th scope="row">Quality: expired but still listed</th><td>validity_type=fixed and valid_until has passed</td><td>5 / 28</td></tr><tr><th scope="row">Demand: usage reports</th><td>"I used it" reports (offer_stats)</td><td>4,784</td></tr><tr><th scope="row">Demand: redemption success</th><td>Successful reports ÷ all reports</td><td>98%</td></tr><tr><th scope="row">Demand: saves</th><td>Times added to a wishlist (wishlist_counts)</td><td>11,205</td></tr><tr><th scope="row">Demand: comments</th><td>Comments under each offer</td><td>109</td></tr><tr><th scope="row">Demand: visits and funnel</th><td>site_events pageview → open → outbound click, deduplicated by session</td><td><span class="pending">Source: on-site event table (admin only)</span></td></tr><tr><th scope="row">Cost: egress</th><td>Bytes Supabase sends out per month</td><td>Exceeded the 5 GB quota last cycle</td></tr><tr><th scope="row">Cost: fixed cost</th><td>Bytes per cache refill × refills per day × data centres</td><td>About 180 KB per refill</td></tr></tbody></table></section><section class="card"><h2>Analysis 1: supply</h2>
+<p>All nine questions are in the <a href="sql-report.html">report</a>. Only the three tied to product decisions are here.</p>
+<h3>Where you live makes a 5.8× difference</h3>
+<p>Someone in Taipei City has 388 offers to choose from. The lowest county has 67, and all of those are nationwide chains, so people there get no local brand offers at all. That's a supply gap. It takes talking to merchants to fix; no algorithm will.</p>
+<svg aria-label="Birthday offers available by city/county" class="chart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 518">
+<line class="grid" x1="84.0" x2="84.0" y1="6" y2="490"></line>
+<text class="tick" text-anchor="middle" x="84.0" y="506">0</text>
+<line class="grid" x1="229.0" x2="229.0" y1="6" y2="490"></line>
+<text class="tick" text-anchor="middle" x="229.0" y="506">100</text>
+<line class="grid" x1="374.0" x2="374.0" y1="6" y2="490"></line>
+<text class="tick" text-anchor="middle" x="374.0" y="506">200</text>
+<line class="grid" x1="519.0" x2="519.0" y1="6" y2="490"></line>
+<text class="tick" text-anchor="middle" x="519.0" y="506">300</text>
+<line class="grid" x1="664.0" x2="664.0" y1="6" y2="490"></line>
+<text class="tick" text-anchor="middle" x="664.0" y="506">400</text>
+<g class="row"><title>Taipei City: 388</title>
+<text class="lbl" text-anchor="end" x="76" y="16">Taipei City</text>
+<path class="bar" d="M84.0,6.0 H642.6 A4,4 0 0 1 646.6,10.0 V15.0 A4,4 0 0 1 642.6,19.0 H84.0 Z"></path>
+<text class="val" x="652.6" y="16">388</text>
+</g>
+<g class="row"><title>Taichung City: 281</title>
+<text class="lbl" text-anchor="end" x="76" y="38">Taichung City</text>
+<path class="bar" d="M84.0,28.0 H487.4 A4,4 0 0 1 491.4,32.0 V37.0 A4,4 0 0 1 487.4,41.0 H84.0 Z"></path>
+<text class="val" x="497.4" y="38">281</text>
+</g>
+<g class="row"><title>New Taipei City: 258</title>
+<text class="lbl" text-anchor="end" x="76" y="60">New Taipei City</text>
+<path class="bar" d="M84.0,50.0 H454.1 A4,4 0 0 1 458.1,54.0 V59.0 A4,4 0 0 1 454.1,63.0 H84.0 Z"></path>
+<text class="val" x="464.1" y="60">258</text>
+</g>
+<g class="row"><title>Kaohsiung City: 248</title>
+<text class="lbl" text-anchor="end" x="76" y="82">Kaohsiung City</text>
+<path class="bar" d="M84.0,72.0 H439.6 A4,4 0 0 1 443.6,76.0 V81.0 A4,4 0 0 1 439.6,85.0 H84.0 Z"></path>
+<text class="val" x="449.6" y="82">248</text>
+</g>
+<g class="row"><title>Taoyuan City: 230</title>
+<text class="lbl" text-anchor="end" x="76" y="104">Taoyuan City</text>
+<path class="bar" d="M84.0,94.0 H413.5 A4,4 0 0 1 417.5,98.0 V103.0 A4,4 0 0 1 413.5,107.0 H84.0 Z"></path>
+<text class="val" x="423.5" y="104">230</text>
+</g>
+<g class="row"><title>Tainan City: 202</title>
+<text class="lbl" text-anchor="end" x="76" y="126">Tainan City</text>
+<path class="bar" d="M84.0,116.0 H372.9 A4,4 0 0 1 376.9,120.0 V125.0 A4,4 0 0 1 372.9,129.0 H84.0 Z"></path>
+<text class="val" x="382.9" y="126">202</text>
+</g>
+<g class="row"><title>Hsinchu City: 167</title>
+<text class="lbl" text-anchor="end" x="76" y="148">Hsinchu City</text>
+<path class="bar" d="M84.0,138.0 H322.1 A4,4 0 0 1 326.1,142.0 V147.0 A4,4 0 0 1 322.1,151.0 H84.0 Z"></path>
+<text class="val" x="332.1" y="148">167</text>
+</g>
+<g class="row"><title>Hsinchu County: 138</title>
+<text class="lbl" text-anchor="end" x="76" y="170">Hsinchu County</text>
+<path class="bar" d="M84.0,160.0 H280.1 A4,4 0 0 1 284.1,164.0 V169.0 A4,4 0 0 1 280.1,173.0 H84.0 Z"></path>
+<text class="val" x="290.1" y="170">138</text>
+</g>
+<g class="row"><title>Changhua County: 119</title>
+<text class="lbl" text-anchor="end" x="76" y="192">Changhua County</text>
+<path class="bar" d="M84.0,182.0 H252.5 A4,4 0 0 1 256.5,186.0 V191.0 A4,4 0 0 1 252.5,195.0 H84.0 Z"></path>
+<text class="val" x="262.5" y="192">119</text>
+</g>
+<g class="row"><title>Chiayi City: 119</title>
+<text class="lbl" text-anchor="end" x="76" y="214">Chiayi City</text>
+<path class="bar" d="M84.0,204.0 H252.5 A4,4 0 0 1 256.5,208.0 V213.0 A4,4 0 0 1 252.5,217.0 H84.0 Z"></path>
+<text class="val" x="262.5" y="214">119</text>
+</g>
+<g class="row"><title>Pingtung County: 116</title>
+<text class="lbl" text-anchor="end" x="76" y="236">Pingtung County</text>
+<path class="bar" d="M84.0,226.0 H248.2 A4,4 0 0 1 252.2,230.0 V235.0 A4,4 0 0 1 248.2,239.0 H84.0 Z"></path>
+<text class="val" x="258.2" y="236">116</text>
+</g>
+<g class="row"><title>Yilan County: 113</title>
+<text class="lbl" text-anchor="end" x="76" y="258">Yilan County</text>
+<path class="bar" d="M84.0,248.0 H243.8 A4,4 0 0 1 247.8,252.0 V257.0 A4,4 0 0 1 243.8,261.0 H84.0 Z"></path>
+<text class="val" x="253.8" y="258">113</text>
+</g>
+<g class="row"><title>Keelung City: 106</title>
+<text class="lbl" text-anchor="end" x="76" y="280">Keelung City</text>
+<path class="bar" d="M84.0,270.0 H233.7 A4,4 0 0 1 237.7,274.0 V279.0 A4,4 0 0 1 233.7,283.0 H84.0 Z"></path>
+<text class="val" x="243.7" y="280">106</text>
+</g>
+<g class="row"><title>Yunlin County: 106</title>
+<text class="lbl" text-anchor="end" x="76" y="302">Yunlin County</text>
+<path class="bar" d="M84.0,292.0 H233.7 A4,4 0 0 1 237.7,296.0 V301.0 A4,4 0 0 1 233.7,305.0 H84.0 Z"></path>
+<text class="val" x="243.7" y="302">106</text>
+</g>
+<g class="row"><title>Miaoli County: 104</title>
+<text class="lbl" text-anchor="end" x="76" y="324">Miaoli County</text>
+<path class="bar" d="M84.0,314.0 H230.8 A4,4 0 0 1 234.8,318.0 V323.0 A4,4 0 0 1 230.8,327.0 H84.0 Z"></path>
+<text class="val" x="240.8" y="324">104</text>
+</g>
+<g class="row"><title>Hualien County: 91</title>
+<text class="lbl" text-anchor="end" x="76" y="346">Hualien County</text>
+<path class="bar" d="M84.0,336.0 H212.0 A4,4 0 0 1 216.0,340.0 V345.0 A4,4 0 0 1 212.0,349.0 H84.0 Z"></path>
+<text class="val" x="222.0" y="346">91</text>
+</g>
+<g class="row"><title>Nantou County: 87</title>
+<text class="lbl" text-anchor="end" x="76" y="368">Nantou County</text>
+<path class="bar" d="M84.0,358.0 H206.2 A4,4 0 0 1 210.2,362.0 V367.0 A4,4 0 0 1 206.2,371.0 H84.0 Z"></path>
+<text class="val" x="216.2" y="368">87</text>
+</g>
+<g class="row"><title>Penghu County: 84</title>
+<text class="lbl" text-anchor="end" x="76" y="390">Penghu County</text>
+<path class="bar" d="M84.0,380.0 H201.8 A4,4 0 0 1 205.8,384.0 V389.0 A4,4 0 0 1 201.8,393.0 H84.0 Z"></path>
+<text class="val" x="211.8" y="390">84</text>
+</g>
+<g class="row"><title>Chiayi County: 81</title>
+<text class="lbl" text-anchor="end" x="76" y="412">Chiayi County</text>
+<path class="bar" d="M84.0,402.0 H197.4 A4,4 0 0 1 201.4,406.0 V411.0 A4,4 0 0 1 197.4,415.0 H84.0 Z"></path>
+<text class="val" x="207.4" y="412">81</text>
+</g>
+<g class="row"><title>Taitung County: 80</title>
+<text class="lbl" text-anchor="end" x="76" y="434">Taitung County</text>
+<path class="bar" d="M84.0,424.0 H196.0 A4,4 0 0 1 200.0,428.0 V433.0 A4,4 0 0 1 196.0,437.0 H84.0 Z"></path>
+<text class="val" x="206.0" y="434">80</text>
+</g>
+<g class="row"><title>Kinmen County: 76</title>
+<text class="lbl" text-anchor="end" x="76" y="456">Kinmen County</text>
+<path class="bar" d="M84.0,446.0 H190.2 A4,4 0 0 1 194.2,450.0 V455.0 A4,4 0 0 1 190.2,459.0 H84.0 Z"></path>
+<text class="val" x="200.2" y="456">76</text>
+</g>
+<g class="row"><title>Lienchiang County: 67</title>
+<text class="lbl" text-anchor="end" x="76" y="478">Lienchiang County</text>
+<path class="bar" d="M84.0,468.0 H177.2 A4,4 0 0 1 181.2,472.0 V477.0 A4,4 0 0 1 177.2,481.0 H84.0 Z"></path>
+<text class="val" x="187.2" y="478">67</text>
+</g>
+<line class="axis" x1="84" x2="84" y1="6" y2="490"></line>
+</svg>
+<h3>Half the offers are too late if you check on the day</h3>
+<p>26% of offers can be claimed the same day you sign up. The rest need advance registration, and for 350 the brand doesn't say how far ahead. For a product people open on the birthday itself, that settles whether to build advance reminders: yes.</p>
+<h3>Only 24% of offers are backed by the brand itself</h3>
+<p>For the rest the best source is a blog roundup or a social post. That's simply what this kind of data looks like, so the product has to own it: source tiers shown on each card, users can report whether an offer worked, and expired offers come down automatically.</p>
+<svg aria-label="Offers by their most reliable source" class="chart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 202">
+<line class="grid" x1="158.0" x2="158.0" y1="6" y2="174"></line>
+<text class="tick" text-anchor="middle" x="158.0" y="190">0</text>
+<line class="grid" x1="284.5" x2="284.5" y1="6" y2="174"></line>
+<text class="tick" text-anchor="middle" x="284.5" y="190">50</text>
+<line class="grid" x1="411.0" x2="411.0" y1="6" y2="174"></line>
+<text class="tick" text-anchor="middle" x="411.0" y="190">100</text>
+<line class="grid" x1="537.5" x2="537.5" y1="6" y2="174"></line>
+<text class="tick" text-anchor="middle" x="537.5" y="190">150</text>
+<line class="grid" x1="664.0" x2="664.0" y1="6" y2="174"></line>
+<text class="tick" text-anchor="middle" x="664.0" y="190">200</text>
+<g class="row"><title>1 Brand official: 141</title>
+<text class="lbl" text-anchor="end" x="150" y="19">1 Brand official</text>
+<path class="bar" d="M158.0,6.0 H510.7 A4,4 0 0 1 514.7,10.0 V18.0 A4,4 0 0 1 510.7,22.0 H158.0 Z"></path>
+<text class="val" x="520.7" y="19">141</text>
+</g>
+<g class="row"><title>2 News media: 3</title>
+<text class="lbl" text-anchor="end" x="150" y="47">2 News media</text>
+<path class="bar" d="M158.0,34.0 H161.6 A4,4 0 0 1 165.6,38.0 V46.0 A4,4 0 0 1 161.6,50.0 H158.0 Z"></path>
+<text class="val" x="171.6" y="47">3</text>
+</g>
+<g class="row"><title>3 Blog roundups: 97</title>
+<text class="lbl" text-anchor="end" x="150" y="75">3 Blog roundups</text>
+<path class="bar" d="M158.0,62.0 H399.4 A4,4 0 0 1 403.4,66.0 V74.0 A4,4 0 0 1 399.4,78.0 H158.0 Z"></path>
+<text class="val" x="409.4" y="75">97</text>
+</g>
+<g class="row"><title>4 Social posts: 130</title>
+<text class="lbl" text-anchor="end" x="150" y="103">4 Social posts</text>
+<path class="bar" d="M158.0,90.0 H482.9 A4,4 0 0 1 486.9,94.0 V102.0 A4,4 0 0 1 482.9,106.0 H158.0 Z"></path>
+<text class="val" x="492.9" y="103">130</text>
+</g>
+<g class="row"><title>Unlabelled: 14</title>
+<text class="lbl" text-anchor="end" x="150" y="131">Unlabelled</text>
+<path class="bar" d="M158.0,118.0 H189.4 A4,4 0 0 1 193.4,122.0 V130.0 A4,4 0 0 1 189.4,134.0 H158.0 Z"></path>
+<text class="val" x="199.4" y="131">14</text>
+</g>
+<g class="row"><title>Unlabelled: 196</title>
+<text class="lbl" text-anchor="end" x="150" y="159">Unlabelled</text>
+<path class="bar" d="M158.0,146.0 H649.9 A4,4 0 0 1 653.9,150.0 V158.0 A4,4 0 0 1 649.9,162.0 H158.0 Z"></path>
+<text class="val" x="659.9" y="159">196</text>
+</g>
+<line class="axis" x1="158" x2="158" y1="6" y2="174"></line>
+</svg>
+</section><section class="card"><h2>Analysis 2: cost and reliability</h2>
+<p>In October 2026 the project went over Supabase's free quota (5 GB egress a month) and was suspended. Sign-in, saves, reports and submissions all stopped working. This section treats it as an analysis problem.</p>
+<h3>First: an incident or normal traffic?</h3>
+<p>Daily log volume was 70–110 MB from 9/20 to 9/28, jumped to 450–540 after 9/30 and peaked at 830 MB on 10/04. That lines up with the database incident on 10/02–10/04, when full-table-scan queries kept the API returning 522. Volume dropped back the day after the fix. <b>So the overage came from one incident, and normal traffic fits.</b> That conclusion set the next steps: guard against the next incident, and don't worry about growth yet.</p>
+<h3>Measure the bytes each route actually sends</h3>
+<p>No guessing; measure it. The offer list is 128 KB compressed, <code>/board</code> totals 33 KB and <code>/stats</code> is about 1 KB, so one cache refill is about 180 KB. At a 30-minute cache that's 48 refills a day, roughly 0.26 GB a month per data centre. Cloudflare keeps a separate cache in each data centre, so three or four of them mean a fixed 1.1–1.4 GB a month. <b>That has nothing to do with how many users there are</b>, and it's the baseline to accept first.</p>
+<h3>Rank by what will really happen, not by what cuts most</h3>
+<p>One query I assumed was heavy turned out to be 354 bytes compressed, so I left it. The three changes that shipped: cache raised from 10 to 30 minutes (upstream requests 144 → 48 a day, 0.6 → 0.2 GB a month per data centre); the offer list changed from <code>select=*</code> to named columns (146 → 128 KB, dropping five columns the front end never read); and a batch of changes that halved request counts (daily volume 115 → 85 MB, about 25% less).</p>
+<h3>Did it work</h3>
+<p>The usage page fell from 1.284 GB to 0.896 GB, matching my own estimate. The project was still suspended, because the judgement covered the previous billing cycle, which included the three incident days. The same analysis produced an ops rule: <b>take extra care when adding a new RPC or view</b>. Cached routes are protected; anything the front end calls directly is not.</p>
+<p class="note">Source: <code>SUPABASE-流量.md</code> in the repo, measured 2026-10-20.</p>
+</section><section class="card"><h2>Analysis 3: user behaviour</h2>
+<p>Per-offer totals for saves, reports and comments are available from four public views (<code>offers_public</code>, <code>wishlist_counts</code> and others) without admin access. So far there are 11,205 saves and 4,784 reports, and 374 offers have at least one person reporting they used it.</p>
+<h3>The category with the most offers isn't the one people want most</h3>
+<p>Subtract each category's <b>supply share</b> (offers) from its <b>demand share</b> (saves) and you can see whether the curation is on target. Positive means more demand than supply; negative means too much.</p>
+<svg aria-label="Demand share minus supply share by category" class="chart" role="img" viewbox="0 0 720 300">
+<line class="grid" x1="378.0" x2="378.0" y1="20" y2="272"></line>
+<text class="tick" text-anchor="middle" x="378.0" y="288">0</text>
+<line class="grid" x1="521.0" x2="521.0" y1="20" y2="272"></line>
+<text class="tick" text-anchor="middle" x="521.0" y="288">5</text>
+<line class="grid" x1="235.0" x2="235.0" y1="20" y2="272"></line>
+<text class="tick" text-anchor="middle" x="235.0" y="288">-5</text>
+<line class="grid" x1="664.0" x2="664.0" y1="20" y2="272"></line>
+<text class="tick" text-anchor="middle" x="664.0" y="288">10</text>
+<line class="grid" x1="92.0" x2="92.0" y1="20" y2="272"></line>
+<text class="tick" text-anchor="middle" x="92.0" y="288">-10</text>
+<text class="reflbl" x="384.0" y="12">Under-supplied (add more)</text>
+<text class="reflbl" text-anchor="end" x="372.0" y="12">Over-supplied</text>
+<g class="row"><title>Restaurants: 6 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="33">Restaurants</text>
+<path class="bar" d="M378.0,20.0 H545.6 A4,4 0 0 1 549.6,24.0 V32.0 A4,4 0 0 1 545.6,36.0 H378.0 Z"></path>
+<text class="val" text-anchor="start" x="555.6" y="33">6 pp</text>
+</g>
+<g class="row"><title>Retail &amp; beauty: 6 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="61">Retail &amp; beauty</text>
+<path class="bar" d="M378.0,48.0 H545.6 A4,4 0 0 1 549.6,52.0 V60.0 A4,4 0 0 1 545.6,64.0 H378.0 Z"></path>
+<text class="val" text-anchor="start" x="555.6" y="61">6 pp</text>
+</g>
+<g class="row"><title>Drinks: 4.5 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="89">Drinks</text>
+<path class="bar" d="M378.0,76.0 H502.7 A4,4 0 0 1 506.7,80.0 V88.0 A4,4 0 0 1 502.7,92.0 H378.0 Z"></path>
+<text class="val" text-anchor="start" x="512.7" y="89">4.5 pp</text>
+</g>
+<g class="row"><title>Fast food: 0.2 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="117">Fast food</text>
+<path class="bar" d="M378.0,104.0 H379.7 A4,4 0 0 1 383.7,108.0 V116.0 A4,4 0 0 1 379.7,120.0 H378.0 Z"></path>
+<text class="val" text-anchor="start" x="389.7" y="117">0.2 pp</text>
+</g>
+<g class="row"><title>Entertainment &amp; parks: -0.8 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="145">Entertainment &amp; parks</text>
+<path class="bar bar-neg" d="M378.0,132 H359.1 A4,4 0 0 0 355.1,136 V144.0 A4,4 0 0 0 359.1,148 H378.0 Z"></path>
+<text class="val" text-anchor="end" x="349.1" y="145">-0.8 pp</text>
+</g>
+<g class="row"><title>Other: -1.9 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="173">Other</text>
+<path class="bar bar-neg" d="M378.0,160 H327.7 A4,4 0 0 0 323.7,164 V172.0 A4,4 0 0 0 327.7,176 H378.0 Z"></path>
+<text class="val" text-anchor="end" x="317.7" y="173">-1.9 pp</text>
+</g>
+<g class="row"><title>Yakiniku: -3 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="201">Yakiniku</text>
+<path class="bar bar-neg" d="M378.0,188 H296.2 A4,4 0 0 0 292.2,192 V200.0 A4,4 0 0 0 296.2,204 H378.0 Z"></path>
+<text class="val" text-anchor="end" x="286.2" y="201">-3 pp</text>
+</g>
+<g class="row"><title>Desserts &amp; bakery: -3.6 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="229">Desserts &amp; bakery</text>
+<path class="bar bar-neg" d="M378.0,216 H279.0 A4,4 0 0 0 275.0,220 V228.0 A4,4 0 0 0 279.0,232 H378.0 Z"></path>
+<text class="val" text-anchor="end" x="269.0" y="229">-3.6 pp</text>
+</g>
+<g class="row"><title>Hot pot: -7.3 pp</title>
+<text class="lbl" text-anchor="end" x="84" y="257">Hot pot</text>
+<path class="bar bar-neg" d="M378.0,244 H173.2 A4,4 0 0 0 169.2,248 V256.0 A4,4 0 0 0 173.2,260 H378.0 Z"></path>
+<text class="val" text-anchor="end" x="163.2" y="257">-7.3 pp</text>
+</g>
+<line class="axis" x1="378.0" x2="378.0" y1="20" y2="272"></line>
+</svg>
+<p><b>Retail &amp; beauty is the clearest gap</b>: 3.3% of offers but 9.3% of saves, so demand is 2.8× supply. Drinks are a different kind of gap: 8.6% of supply and unremarkable saves, <b>but 25.3% of usage reports</b>, making it the category people actually redeem most. Hot pot is the reverse: 13.9% of supply and only 6.6% of saves, so the next batch shouldn't look there.</p>
+<p>That matches my own read of the users (office workers who love the feeling of a bargain and collect gift-with-purchase and beauty multi-buy deals). The difference is that there are numbers behind it now, not just instinct.</p>
+<h3>98% redemption success, and only four offers to fix</h3>
+<p>When reporting "I used it", people mark success or failure. Overall success is 98%. Only 4 offers have three or more reports and under 80% success, all due to data errors or brands quietly changing the rules, so they just go into the next re-check. It's higher than I expected, so the hand-curated data holds up reasonably well.</p>
+<h3>Why there's no funnel or return rate here</h3>
+<p>The funnel (visit → open → outbound click → report) and return visits can be calculated, but they need the admin-only <code>site_events</code> table, which the anon key can't read, so they aren't in this public report. Return visits matter a lot here: birthdays come once a year, so the question is whether people come back next year. Day-1 retention means nothing for this product.</p>
+<p class="note">Only aggregates are public. Individual-level events never leave the database or enter version control.</p>
+</section><section class="card"><h2>Decision log (excerpt)</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">Cache 10 min → 30 min</span></div><p class="tl-why">A direct result of the cost analysis: upstream requests 144 → 48 a day. New offers can appear up to 30 minutes late, which is fine for a product used once a year.</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">Offer list changed from <code>select=*</code> to named columns</span></div><p class="tl-why">Measuring showed five columns the front end never read. 146 → 128 KB. Also added a test that fails if the view gains a column without this list being updated.</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">Offers tagged "nationwide" that aren't really now list the cities with actual branches</span></div><p class="tl-why">Store data didn't match the offers' regions field; the city-coverage query found it. It affects whether the list people see for their own city is accurate.</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">Auto-approval: trusted contributors' submissions skip the review queue</span></div><p class="tl-why">Manual review was the bottleneck. Now a submitter's track record decides whether it's held.</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">"How much I saved" became one number, placed above "My submissions"</span></div><p class="tl-why">The product's core value is showing how much you've saved, so the layout should show it first.</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">When the database is down, show a "maintenance" banner automatically and keep every error message in Chinese</span></div><p class="tl-why">During the suspension users saw raw English errors. Reliability is part of the product: when it breaks, it should break gracefully.</p></li></ol></section><section class="card"><h2>Skills used</h2><p class="answer">Skill on the left, what it was used for in this analysis on the right.</p><table class="tools"><tbody><tr><th scope="row">SQL</th><td>Put 581 offers in a database and asked one question at a time: which category is best value, how many need advance sign-up, how cities differ</td></tr><tr><th scope="row">Python</th><td>Turned the site's raw data into analysable tables and generated these pages automatically</td></tr><tr><th scope="row">Metric design</th><td>Chose the numbers to watch: how many offers (supply), whether people use them (demand), whether the data is reliable (quality), whether the site can afford to run (cost)</td></tr><tr><th scope="row">Cost analysis</th><td>When database traffic went over quota, measured each feature's share and cut the biggest first</td></tr><tr><th scope="row">Data governance</th><td>Source tiers and auto-expiry are rules that came out of the analysis</td></tr><tr><th scope="row">Charts</th><td>Every chart on this page is hand-drawn, no charting library</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li><li><a href="sql-report.html">Eleven-question SQL report</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL and query source</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">Product source</a></li></ul></section><section class="card"><h2>Limits of this analysis</h2>
+<ul class="plain">
+<li><b>No funnel or return rate.</b> The visit → open → outbound → report path and next-year return rate need the admin-only event table and are outside this public report.</li>
+<li><b>Store data only covers 117 brands.</b> The Google Places pull is from 2026-09, so brands added later have no store counts and the Q7 scatter only shows the older set.</li>
+<li><b>City coverage isn't normalised by population.</b> I don't have citable population data, so it's left as raw counts.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot-note">
+<p class="site-links">
+<a href="../../">Portfolio</a>　·　
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">Small Data Co.</a>　·　
+    <a href="index.html">Analysis notes (you are here)</a>
+</p>
+<p>Fu Sheng-Lan · Analysis notes · Text and charts are generated by the Python in <code>analysis/</code> and update when the data is rerun. All three sites share one <a href="../stats.json">stats.json</a>.</p>
+</footer>
+<script>
+(function () {
+  var prog = document.getElementById('prog');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  var btn = document.querySelector('.theme'), root = document.documentElement;
+  try { var s = localStorage.getItem('sdl-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sdl-theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script>
+</body></html>
