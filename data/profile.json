@@ -14,7 +14,7 @@
  },
  "sub": {
   "zh": "清大經濟系，修過計量經濟。白天在系統整合公司做公家標案、發包議價和金流；下班自己做 app，資料用 SQL 和 Python 自己分析。",
-  "en": "B.A. Economics, NTHU, with econometrics coursework. Public tenders to sourcing, cash-flow control to shipping my own products — and when the numbers matter, I write the SQL myself."
+  "en": "B.A. Economics, NTHU, with econometrics. By day I handle public tenders, subcontractor pricing and cash flow at a systems integrator. After work I build my own apps and analyse their data in SQL and Python."
  },
  "contact": {
   "email": "afortunado.fu@gmail.com",
@@ -522,7 +522,7 @@
      },
      "v": {
       "zh": "一件智慧建築案裡的機電工程包，金額 4,000 萬元，是整個案子最大的一包。發包由我負責。",
-      "en": "The MEP package inside a smart-building project — NT$40M, the largest single package in the job. Sourcing was mine to run."
+      "en": "The MEP package of a smart-building project: NT$40M, the largest single package in the job. I ran the sourcing."
      },
      "sec": "bg"
     },
@@ -555,7 +555,7 @@
      },
      "v": {
       "zh": "先不比總價，把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大多出在各家認定的範圍不一樣，單價差得不多。",
-      "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid — who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
+      "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid: who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
      },
      "sec": "step",
      "media": [
@@ -1011,7 +1011,7 @@
    },
    "s": {
     "zh": "原本沒有一張表看得到所有案子的金流和排程，進度只在每週開會時口頭講。",
-    "en": "No shared view of project cash or schedule — status lived in a weekly verbal meeting."
+    "en": "No shared view of project cash or schedule. Status lived in a weekly verbal meeting."
    },
    "a": {
     "zh": "把 20+ 個專案的「已發包／已計價／已收款」整理成同一張表，按月對現金流。",
@@ -1079,7 +1079,7 @@
      },
      "v": {
       "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。",
-      "en": "I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it — billing is ours, collection is the client's, commitment is sourcing's. Separating the three gave every delay an owner."
+      "en": "I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it: billing is ours, collection is the client's, commitment is sourcing's. Separating the three gave every delay an owner."
      },
      "sec": "step",
      "media": [
@@ -1115,7 +1115,7 @@
      },
      "v": {
       "zh": "後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
-      "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project — charted end to end, de-identified and published in the portfolio."
+      "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project, charted end to end, de-identified and published in the portfolio."
      },
      "sec": "ext",
      "media": [
@@ -1633,7 +1633,7 @@
    },
    "s": {
     "zh": "資料散在 PDF、網頁、報表裡，每次都要重做一次。",
-    "en": "Data arrived as PDFs, web pages and reports — re-done by hand every time."
+    "en": "Data arrived as PDFs, web pages and reports, and was re-typed by hand every time."
    },
    "a": {
     "zh": "用 Python 把資料抓下來清乾淨，順便做資產分類、資金流向對照和風險評分。",
@@ -1789,7 +1789,7 @@
    },
    "a": {
     "zh": "一個人做完企劃、前後端、資料整理與分析，154 個版本、92 支回歸測試。",
-    "en": "Solo: product, front and back end, data curation and analysis — 154 versions, 92 regression tests."
+    "en": "Solo: product, front and back end, data curation and analysis. 154 versions, 92 regression tests."
    },
    "r": {
     "zh": "超過 30 萬次瀏覽；581 筆優惠在線，兌換成功率 98%。",
@@ -2070,11 +2070,11 @@
    },
    "a": {
     "zh": "Bandary：Kotlin + Compose，59,526 行。RelateStats：刻意不加網路權限，資料不離開手機。",
-    "en": "Bandary: Kotlin + Compose, 59,526 lines. RelateStats: deliberately no INTERNET permission — data never leaves the phone."
+    "en": "Bandary: Kotlin + Compose, 59,526 lines. RelateStats has no INTERNET permission on purpose, so data never leaves the phone."
    },
    "r": {
     "zh": "RelateStats 選擇不連網，代價是收不到任何遙測，衡量方式只能整套換掉。",
-    "en": "RelateStats trades away all telemetry, so the whole measurement approach had to change — a product decision case in itself."
+    "en": "RelateStats gives up all telemetry, so I had to rethink how to measure it at all. That became a product-decision case of its own."
    },
    "link": "work/relatestats.html",
    "links": [
@@ -2140,7 +2140,7 @@
    },
    "r": {
     "zh": "對不上的 30 個全是郊區購物中心，密度法本來就抓不到這種。",
-    "en": "The 30 misses are all suburban malls — the method's boundary, not a model failure."
+    "en": "All 30 misses are suburban malls. That's where the method stops working."
    },
    "link": "work/venue-clusters.html",
    "featured": 7,
@@ -2652,7 +2652,7 @@
    },
    "r": {
     "zh": "每收 100 元的估驗要付出去 86 元。施工期墊錢不是虧損，是在還簽約時收的訂金。順帶抓出四個待確認項目。",
-    "en": "Per NT$100 billed, NT$86 goes out — the shortfall is the deposit being repaid, not a loss. Four open items surfaced along the way."
+    "en": "Per NT$100 billed, NT$86 goes out. The gap is the deposit being paid back. Four open items came up along the way."
    },
    "link": "work/billing-forecast.html",
    "links": [
@@ -3139,6 +3139,7 @@
    "書面排版",
    "品牌視覺",
    "網頁介面",
+   "Figma",
    "活動攝影",
    "舞台攝影",
    "人像攝影"

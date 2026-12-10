@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandary 線框稿｜傅聖嵐</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#ececec;--dot:#cfcfcf;--frame:#fff;--line:#bdbdbd;--fill:#e3e3e3;--fill2:#d2d2d2;--ink:#2b2b2b;--mute:#8a8a8a;
+  --note:#fff3b0;--note-b:#e8cf4f;--pin:#ff5a36;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 "Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#2c2c2c;color:#eee;font-size:13px}
+.top b{font-weight:700}.top .tag{font:11px var(--mono);padding:2px 8px;border-radius:4px;background:#444;color:#ccc}
+.top .sp{margin-left:auto;color:#aaa;font:11px var(--mono)}
+.intro{max-width:1100px;margin:28px auto 6px;padding:0 22px}
+.intro h1{margin:0 0 6px;font-size:24px}
+.intro p{margin:0;color:#555;max-width:46em}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:16px 0 0;font:12px var(--mono);color:#555}
+.flow span{padding:4px 10px;border:1px dashed #999;border-radius:6px;background:#f6f6f6}
+.flow i{font-style:normal;color:var(--pin)}
+.canvas{display:flex;gap:46px;overflow-x:auto;padding:26px 22px 40px;scroll-snap-type:x proximity}
+.board{flex:0 0 auto;scroll-snap-align:start}
+.label{font:12px var(--mono);color:#6b6b6b;margin:0 0 8px}
+.label b{color:var(--ink)}
+.row{display:flex;gap:16px;align-items:flex-start}
+/* 手機框 */
+.ph{width:270px;height:560px;background:var(--frame);border:1.5px solid var(--ink);border-radius:26px;padding:12px 12px 0;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 #fff inset,0 8px 22px -14px rgba(0,0,0,.35)}
+.st{height:12px;display:flex;justify-content:space-between;margin:0 6px 8px}.st i{width:34px;height:6px;border-radius:3px;background:var(--fill2)}
+.bar{display:flex;align-items:center;gap:8px;height:30px;margin-bottom:8px}
+.bar h3{margin:0;font-size:15px;flex:1}
+.ic{width:16px;height:16px;border:1.5px solid var(--ink);border-radius:4px;flex:0 0 auto}
+.ic.r{border-radius:50%}
+.tabs{display:flex;border-bottom:1.5px solid var(--line);margin-bottom:8px;font-size:12px}
+.tabs span{flex:1;text-align:center;padding:5px 0;color:var(--mute)}.tabs span.on{color:var(--ink);font-weight:700;border-bottom:2.5px solid var(--ink);margin-bottom:-1.5px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;font-size:12px;margin-bottom:10px}
+.seg span{flex:1;text-align:center;padding:4px 0}.seg span.on{background:var(--fill2);font-weight:700}
+.img{position:relative;background:var(--fill);border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .75px),var(--line) calc(50% - .75px),var(--line) calc(50% + .75px),transparent calc(50% + .75px))}
+.img::after{transform:scaleX(-1)}
+.txt{height:8px;border-radius:4px;background:var(--fill2);margin:6px 0}
+.txt.b{height:11px;background:#bdbdbd}.w9{width:90%}.w7{width:70%}.w5{width:50%}.w3{width:30%}
+.chip{display:inline-block;height:20px;border:1.5px solid var(--line);border-radius:5px;margin:0 4px 6px 0;background:#f4f4f4}
+.fab{position:absolute;right:16px;bottom:18px;width:38px;height:38px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px}
+.badge{position:absolute;right:8px;top:8px;font-size:10px;padding:2px 7px;border-radius:999px;background:#fff;border:1.5px solid var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:10px;text-align:center;color:var(--mute)}
+.cal i{font-style:normal;height:24px;display:grid;place-items:center;border-radius:50%;position:relative}
+.cal i.d::after{content:"";position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.cal i.o{border:1.5px solid var(--ink);color:var(--ink);font-weight:700}
+.cal i.s{background:var(--fill2);color:var(--ink)}
+.legend{display:flex;gap:8px;font-size:9.5px;color:var(--mute);margin:6px 0 8px}
+.legend span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;background:var(--fill2);vertical-align:0}
+.legend span:nth-child(2)::before{background:var(--ink)}.legend span:nth-child(3)::before{background:#888;border-radius:1px}
+.kpi{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#fafafa}
+.kpi .n{font-size:24px;font-weight:700;line-height:1.1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.g2 .kpi{border-left:4px solid var(--fill2);margin:0}
+.cta{border:1.5px dashed var(--ink);border-radius:8px;padding:9px 10px;font-size:11.5px;margin-bottom:8px;display:flex;justify-content:space-between}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:9.5px;color:var(--mute)}
+.mcal i{font-style:normal;height:30px;border-top:1px solid #e6e6e6;padding-top:1px;position:relative}
+.mcal i b{position:absolute;left:1px;right:1px;height:3px;border-radius:2px;background:#9a9a9a}
+/* 標註 */
+.pin{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--pin);color:#fff;font:700 11px/20px var(--mono);text-align:center;z-index:3;
+  box-shadow:0 0 0 3px rgba(255,90,54,.25)}
+.notes{width:200px;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.note{position:relative;background:var(--note);border:1px solid var(--note-b);border-radius:3px;padding:8px 10px 8px 34px;font-size:12.5px;line-height:1.6;
+  box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.note .pin{left:8px;top:9px}
+.foot{max-width:1100px;margin:0 auto;padding:0 22px 40px;color:#666;font-size:12.5px}
+.foot code{font:12px var(--mono)}
+@media (max-width:620px){.notes{width:170px}.canvas{gap:30px}}
+</style>
+</head>
+<body>
+<div class="top"><b>Bandary 聽團曆</b><span class="tag">Wireframe</span><span class="tag">5 screens</span>
+  <span class="sp">based on v1.117.2 · lo-fi</span></div>
+
+<section class="intro">
+  <h1>Bandary 線框稿</h1>
+  <p>把已上架版本的五個主畫面倒推回灰階線框，只留版面和互動，方便看資訊怎麼排。紅點標出版面上的設計決定，旁邊黃色便條說明。橫向捲動看全部。</p>
+  <div class="flow"><span>01 我的演唱會</span><i>→</i><span>02 演唱會詳情</span><i>→</i><span>03 行事曆</span><i>→</i><span>04 演出統計</span><i>·</i><span>05 活動</span></div>
+</section>
+
+<main class="canvas">
+
+  <!-- 01 -->
+  <div class="board">
+    <p class="label"><b>01</b> 我的演唱會</p>
+    <div class="row">
+      <div class="ph">
+        <div class="st"><i></i><i></i></div>
+        <div class="bar"><h3>我的演唱會</h3><span class="ic r"></span><span class="ic"></span><span class="ic"></span></div>
+        <div class="tabs"><span class="on">即將到來</span><span>歷史紀錄</span></div>
+        <span class="pin" style="left:118px;top:64px">1</span>
+        <div class="img" style="height:280px"><span class="badge">倒數 9 天</span></div>
+        <span class="pin" style="right:20px;top:118px">2</span>
+        <div class="txt w3" style="margin-top:10px"></div><div class="txt b w9"></div><div class="txt w7"></div><div class="txt w5"></div>
+        <div class="txt b w3" style="margin-top:14px"></div>
+        <div class="img" style="height:60px;margin-top:6px"></div>
+        <div class="fab">+</div><span class="pin" style="right:8px;bottom:58px">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span>先分「還沒去」和「去過了」。打開 app 的時候，多半是想看下一場。</div>
+        <div class="note"><span class="pin">2</span>海報當卡片主視覺，右上角只放倒數天數，一眼知道還有多久。</div>
+        <div class="note"><span class="pin">3</span>新增鈕固定在右下，單手拇指按得到。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="board">
+    <p class="label"><b>02</b> 演唱會詳情</p>
+    <div class="row">
+      <div class="ph">
+        <div class="st"><i></i><i></i></div>
+        <div class="bar"><span class="ic"></span><h3>演唱會詳情</h3><span class="ic r"></span><span class="ic"></span><span class="ic"></span></div>
+        <div class="img" style="height:170px"></div>
+        <span class="pin" style="left:120px;top:150px">1</span>
+        <div style="display:flex;gap:4px;justify-content:center;margin:6px 0"><i style="width:14px;height:4px;border-radius:2px;background:var(--ink)"></i><i style="width:5px;height:4px;border-radius:2px;background:var(--fill2)"></i><i style="width:5px;height:4px;border-radius:2px;background:var(--fill2)"></i><i style="width:5px;height:4px;border-radius:2px;background:var(--fill2)"></i></div>
+        <div class="txt w5"></div>
+        <div style="margin-top:8px">
+          <span class="chip" style="width:58px"></span><span class="chip" style="width:84px"></span><span class="chip" style="width:62px"></span>
+          <span class="chip" style="width:70px"></span><span class="chip" style="width:66px"></span><span class="chip" style="width:52px"></span>
+          <span class="chip" style="width:90px"></span><span class="chip" style="width:58px"></span><span class="chip" style="width:74px"></span>
+          <span class="chip" style="width:66px"></span><span class="chip" style="width:80px"></span>
+        </div>
+        <span class="pin" style="left:200px;top:258px">2</span>
+        <div style="display:flex;gap:6px;margin-top:6px"><div class="img" style="height:70px;flex:1"></div><div class="img" style="height:70px;flex:1"></div><div class="img" style="height:70px;flex:1"></div></div>
+        <span class="pin" style="right:14px;top:44px">3</span>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span>卡司表、照片、節目表收在同一個輪播，一場只有一頁。</div>
+        <div class="note"><span class="pin">2</span>每位藝人都是標籤，點下去看同一組人我還看過哪幾場。</div>
+        <div class="note"><span class="pin">3</span>分享和編輯放右上，不搶內容的位置。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="board">
+    <p class="label"><b>03</b> 行事曆</p>
+    <div class="row">
+      <div class="ph">
+        <div class="st"><i></i><i></i></div>
+        <div class="bar"><h3>行事曆</h3><span class="ic"></span><span class="ic r"></span></div>
+        <div class="seg"><span class="on">✓ 演出</span><span>選歌</span></div>
+        <span class="pin" style="left:118px;top:84px">1</span>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin:0 4px 6px"><span>‹</span><b>2026 年 4 月</b><span>›</span></div>
+        <div class="cal">
+          <i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i>
+          <i></i><i></i><i></i><i>1</i><i>2</i><i class="s d">3</i><i class="s d">4</i>
+          <i class="s d">5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i>
+          <i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i>
+          <i class="s d">19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i>
+          <i class="o">26</i><i>27</i><i>28</i><i>29</i><i>30</i><i></i><i></i>
+        </div>
+        <div class="legend"><span>今天</span><span>有演出</span><span>開賣</span><span>有興趣</span></div>
+        <span class="pin" style="left:150px;top:330px">2</span>
+        <div style="display:flex;justify-content:space-between;font-size:12px"><b>4 月 26 日</b><span style="color:var(--mute)">＋ 新增這天的演出</span></div>
+        <span class="pin" style="right:12px;top:364px">3</span>
+        <div class="img" style="height:110px;margin-top:8px"></div>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span>上方切換「演出」和「選歌」，同一個月曆看兩種東西。</div>
+        <div class="note"><span class="pin">2</span>日期下面的小點分四種：今天、有演出、開賣、有興趣的活動。開賣日跟演出放在一起，比較不會錯過搶票。</div>
+        <div class="note"><span class="pin">3</span>點了日期直接在那天新增，不用再選一次日期。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <div class="board">
+    <p class="label"><b>04</b> 演出統計</p>
+    <div class="row">
+      <div class="ph">
+        <div class="st"><i></i><i></i></div>
+        <div class="bar"><h3>演出統計</h3><span style="font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:0 8px">2026 年 ▾</span><span class="ic r"></span><span class="ic"></span></div>
+        <span class="pin" style="left:150px;top:40px">1</span>
+        <div class="seg"><span class="on">✓ 看現場</span><span>選歌</span></div>
+        <div class="kpi">
+          <div class="txt w3" style="margin-top:0"></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="txt w9" style="width:30px"></div><span class="n">12</span> 場</div><div style="text-align:right"><div class="txt" style="width:30px;margin-left:auto"></div><span class="n">9,403</span></div></div>
+          <div class="txt w9" style="margin-top:10px"></div><div class="txt w7"></div>
+        </div>
+        <span class="pin" style="right:16px;top:150px">2</span>
+        <div class="cta"><span>✦ 年度聽團回顧</span><b>開始 →</b></div>
+        <span class="pin" style="right:16px;top:270px">3</span>
+        <div class="g2">
+          <div class="kpi"><div class="txt w5" style="margin-top:0"></div><span class="n">57</span> 組</div>
+          <div class="kpi"><div class="txt w5" style="margin-top:0"></div><span class="n">12</span> 個</div>
+          <div class="kpi"><div class="txt w5" style="margin-top:0"></div><span class="n">5</span> 個</div>
+          <div class="kpi"><div class="txt w5" style="margin-top:0"></div><span class="n">6</span> 位</div>
+        </div>
+        <span class="pin" style="left:120px;top:330px">4</span>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span>年份切換放標題旁，統計都是「這一年」的。</div>
+        <div class="note"><span class="pin">2</span>最上面只放兩個數字：看了幾場、花了多少。其他細節往下放。</div>
+        <div class="note"><span class="pin">3</span>年度回顧做成一頁一頁翻的，入口用虛線框跟數據區分開。</div>
+        <div class="note"><span class="pin">4</span>藝人、場館、縣市、同行夥伴四格，點進去是各自的排行。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="board">
+    <p class="label"><b>05</b> 活動</p>
+    <div class="row">
+      <div class="ph">
+        <div class="st"><i></i><i></i></div>
+        <div class="bar"><h3>活動</h3><span class="ic r"></span><span class="ic"></span><span class="ic r"></span><span class="ic"></span></div>
+        <div class="seg"><span>清單</span><span class="on">✓ 月曆</span></div>
+        <span class="pin" style="left:118px;top:84px">1</span>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin:0 4px 6px"><span>‹</span><b>2026 年 8 月</b><span>›</span></div>
+        <div class="mcal">
+          <i>日</i><i>一</i><i>二</i><i>三</i><i>四</i><i>五</i><i>六</i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i>1<b style="bottom:4px"></b></i>
+          <i>2<b style="bottom:4px"></b></i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8<b style="bottom:8px"></b></i>
+          <i>9<b style="bottom:4px;right:-30px"></b></i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15<b style="bottom:4px"></b></i>
+          <i style="background:#eee">16<b style="bottom:4px;right:-60px"></b></i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22<b style="bottom:4px"></b></i>
+          <i>23<b style="bottom:4px;right:-30px"></b></i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i>
+        </div>
+        <span class="pin" style="left:150px;top:220px">2</span>
+        <div style="font-size:12px;margin-top:10px"><b>｜8 月 16 日</b></div>
+        <div class="txt w5" style="margin-top:10px"></div><div class="txt b w9"></div><div class="txt w7"></div>
+        <div class="fab" style="width:auto;padding:0 12px;font-size:12px">＋ 新增</div>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span>免費和售票的活動都在這裡，清單和月曆兩種看法。</div>
+        <div class="note"><span class="pin">2</span>活動常常連好幾天，用橫跨日期的色條，不用每天重複寫一次。</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<p class="foot">畫面來源：Google Play 上的 Bandary 1.117.2。線框只拿掉顏色、圖片和真實內容，版面和互動照原本的做。用 HTML／CSS 畫，放在網頁上可以直接看。</p>
+</body></html>
