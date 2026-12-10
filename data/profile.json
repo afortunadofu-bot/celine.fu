@@ -48,7 +48,7 @@
    {
     "k": "threads",
     "zh": "小數據所 Threads",
-    "en": "Small Data Co. on Threads",
+    "en": "Small Data Office on Threads",
     "sub": "@dayscount",
     "href": "https://www.threads.net/@dayscount"
    }
@@ -227,7 +227,7 @@
   {
    "id": "studio",
    "zh": "小數據所",
-   "en": "Small Data Co.",
+   "en": "Small Data Office",
    "role": {
     "zh": "獨立開發 · 自有產品",
     "en": "Solo build · own products"
@@ -1799,7 +1799,7 @@
    "featured": 3,
    "kicker": {
     "zh": "自有產品 · 小數據所",
-    "en": "Own product · Small Data Co."
+    "en": "Own product · Small Data Office"
    },
    "big": {
     "v": "303,895",
@@ -2146,7 +2146,7 @@
    "featured": 7,
    "kicker": {
     "zh": "資料分析 · 小數據所",
-    "en": "Data · Small Data Co."
+    "en": "Data · Small Data Office"
    },
    "big": {
     "v": "79.7%",
@@ -2374,7 +2374,7 @@
    "featured": 8,
    "kicker": {
     "zh": "AI 應用 · 小數據所",
-    "en": "AI application · Small Data Co."
+    "en": "AI application · Small Data Office"
    },
    "big": {
     "v": "93%",
@@ -2997,7 +2997,7 @@
    "img": "img/demo/brand.jpg",
    "href": "https://afortunadofu-bot.github.io/celinefubrandpage/",
    "zh": "小數據所",
-   "en": "Small Data Co.",
+   "en": "Small Data Office",
    "note": {
     "zh": "我自己做的 app 和網站都放在這個品牌底下。",
     "en": "The brand my own apps and sites live under."
