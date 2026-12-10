@@ -10,7 +10,7 @@
 <meta content="#15140f" name="theme-color"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Archivo+Black&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   color-scheme: light;
@@ -269,6 +269,78 @@ main{counter-reset:cell}
 .stat{background:var(--card);border-radius:0}
 pre{border-radius:0;border-left:3px solid var(--axis)}
 @media (max-width:980px){.card::before{display:none}}
+
+/* ── 頁首改成跟個人網頁同一個夜色：從首頁點過來不會像換了一個網站 ── */
+:root{--gold:#e0ad3a;--night:#15140f;--cream:#f3efe6;--dim:#b3ad9f}
+html,body{overflow-x:clip}
+.top{background:var(--night);color:var(--cream);padding:40px 0 30px;
+  background-image:linear-gradient(rgba(224,173,58,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(224,173,58,.07) 1px,transparent 1px);background-size:22px 22px}
+.top .wrap{position:relative}
+.brand{color:var(--dim)}
+.brand:hover{color:var(--gold)}
+.eyebrow{font:500 12px/1.6 "IBM Plex Mono",var(--mono);letter-spacing:.26em;color:var(--gold)}
+.eyebrow-dot{color:#57524a}
+.nh-w{font-family:"Archivo Black",sans-serif;font-size:clamp(54px,11vw,118px);line-height:.88;
+  letter-spacing:-.015em;margin:18px 0 22px;color:var(--cream)}
+.nh-w span{display:block;overflow:hidden;padding-bottom:.04em}
+.nh-w i{display:block;font-style:normal;animation:nhUp 1s cubic-bezier(.2,.8,.2,1) both}
+.nh-w span+span i{animation-delay:.12s}
+.nh-dot{color:var(--gold);display:inline-block;cursor:pointer;outline:none}
+.nh-dot.hop{animation:nhHop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes nhUp{from{transform:translateY(105%)}}
+@keyframes nhHop{40%{transform:translateY(-.35em) scale(1.25)}}
+.top h1{font-family:"Noto Serif TC",var(--serif);font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.3;
+  margin:0 0 12px;color:var(--cream)}
+.is-home .top h1{display:inline;font-size:clamp(22px,2.6vw,30px);
+  background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 88%/100% .36em;padding:0 .08em;
+  animation:nhSweep .8s .8s cubic-bezier(.6,0,.2,1) both}
+.is-home .top h1+.sub{margin-top:14px}
+@keyframes nhSweep{from{background-size:0 .36em}}
+.top .sub{color:var(--dim);font-size:16px;line-height:1.85;max-width:40em}
+.top .byline{color:#7d776b;font:12px/1.6 "IBM Plex Mono",var(--mono);letter-spacing:.04em}
+.top .ctx{background:rgba(255,255,255,.03);border:1px dashed #4d4840;color:var(--dim)}
+.top .ctx a{color:var(--gold)}
+.jump{border-top:1px solid #2f2c25;gap:8px;padding-top:18px}
+.jump a{color:var(--dim);border:1px solid #3a372f;border-radius:999px;padding:5px 13px;
+  transition:border-color .2s,color .2s,background .2s}
+.jump a:hover{color:var(--gold);border-color:var(--gold)}
+.jump a.on{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:700}
+.theme{top:0;right:16px;background:transparent;border-color:#4d4840;color:var(--cream)}
+.nmq{background:var(--gold);color:var(--night);transform:rotate(-1.4deg);margin:-16px -24px 26px;position:relative;
+  z-index:2;padding:11px 0;overflow:hidden;border-block:2px solid var(--night);cursor:pointer}
+.nmq-t{display:flex;width:max-content;animation:nmq 40s linear infinite}
+.nmq.stop .nmq-t{animation-play-state:paused}
+.nmq-t span{font:15px/1 "Archivo Black",sans-serif;letter-spacing:.05em;white-space:nowrap;
+  display:flex;align-items:center;gap:22px;padding-right:22px}
+.nmq-t span::after{content:"";width:7px;height:7px;background:var(--night);transform:rotate(45deg)}
+@keyframes nmq{to{transform:translateX(-50%)}}
+/* 目錄頁的筆記卡：兩欄、大編號、滑過去會浮起來 */
+.is-home .card .case{margin:0}
+.is-home .card:has(.case){counter-reset:nt}
+.is-home .card:has(.case)>.case,.is-home .card .case+.case{margin-top:0}
+.is-home .card:has(> .case){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.is-home .card:has(> .case)>h2,.is-home .card:has(> .case)>.qno{grid-column:1/-1;margin-bottom:0}
+.case{counter-increment:nt;position:relative;overflow:hidden;border:1px solid var(--border);border-left:3px solid var(--axis);
+  transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .25s}
+.case::after{content:counter(nt,decimal-leading-zero);position:absolute;right:14px;bottom:4px;
+  font:44px/1 "Archivo Black",sans-serif;color:var(--gold);opacity:.16;transition:opacity .2s}
+.case:hover{transform:translateY(-3px);border-left-color:var(--gold);box-shadow:0 12px 26px -16px rgba(40,30,10,.45)}
+.case:hover::after{opacity:.5}
+.case-go{display:inline-block;transition:transform .2s}
+.case:hover .case-go{transform:translateX(5px)}
+@media (max-width:760px){.is-home .card:has(> .case){grid-template-columns:1fr}}
+/* 彩蛋 */
+.egg-t{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:9999;
+  max-width:min(88vw,440px);padding:11px 18px;border-radius:12px;background:var(--night);color:var(--cream);
+  border:1px solid rgba(224,173,58,.55);font:13.5px/1.55 var(--mono);text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.egg-t.on{opacity:1;transform:translate(-50%,0)}
+html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .bar-neg{transform-box:fill-box;
+  transform-origin:0 50%;animation:eggGrow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes eggGrow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
+@media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
 </style>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
 <script>
@@ -280,7 +352,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 }
 </script>
 </head>
-<body><a class="lang-sw" href="../birthday-deals.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a><a class="lang-sw" href="../en/birthday-deals.html" lang="en" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">English</a>
+<body class="is-note"><a class="lang-sw" href="../birthday-deals.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
 <div class="prog" id="prog"></div>
 <header class="top">
 <div class="wrap">
@@ -288,17 +360,18 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Birthday Deals</h1>
 <p class="sub">Birthday offers from brands across Taiwan, with filters, saves and a tally of how much you've saved.</p>
-<p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">Open the live product ↗</a> Launched 2026-08, 154 releases · role: planning, development, analysis · updated 2026-12-08</p>
+<p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">Open the live product ↗</a> Launched 2026-08, 154 releases · role: planning, development, analysis · updated 2026-12-10</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a class="on" href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
 </div>
 </header>
+<div aria-hidden="true" class="nmq"><div class="nmq-t"><span>SQL</span><span>PYTHON</span><span>POWER BI</span><span>TABLEAU</span><span>DAX</span><span>SCIKIT-LEARN</span><span>BALLTREE</span><span>BM25</span><span>WINDOW FUNCTIONS</span><span>CASH FLOW</span><span>METRICS</span><span>SQL</span><span>PYTHON</span><span>POWER BI</span><span>TABLEAU</span><span>DAX</span><span>SCIKIT-LEARN</span><span>BALLTREE</span><span>BM25</span><span>WINDOW FUNCTIONS</span><span>CASH FLOW</span><span>METRICS</span></div></div>
 <main class="wrap">
 <section class="card">
 <p class="lede">Birthday Deals collects birthday offers from brands across Taiwan. You can filter them, save them and track how much you've saved. It launched in August 2026 and has had 154 releases since. I did the planning, development, data work and analysis on my own.</p>
 <p>This page covers the analysis: which numbers this product should watch, what I actually found and what changed afterwards. Full SQL and charts are in the <a href="sql-report.html">SQL report</a>.</p>
-</section><section class="card"><h2>Which numbers this product should watch</h2><table class="metrics"><thead><tr><th>Metric</th><th>How it's calculated</th><th>Current value / source</th></tr></thead><tbody><tr><th scope="row">Supply: offer count</th><td>Offers in approved status</td><td>581 (2026-11-22)</td></tr><tr><th scope="row">Supply: city coverage</th><td>Offers available per city/county (incl. nationwide chains)</td><td>388 ↔ 67</td></tr><tr><th scope="row">Supply: share usable same-day</th><td>Share with free membership and no advance sign-up</td><td>26%</td></tr><tr><th scope="row">Quality: official-source share</th><td>Share whose best source is the brand itself</td><td>24%</td></tr><tr><th scope="row">Quality: re-check lag</th><td>Today minus last_checked</td><td>16 days</td></tr><tr><th scope="row">Quality: expired but still listed</th><td>validity_type=fixed and valid_until has passed</td><td>5 / 28</td></tr><tr><th scope="row">Demand: usage reports</th><td>"I used it" reports (offer_stats)</td><td>4,784</td></tr><tr><th scope="row">Demand: redemption success</th><td>Successful reports ÷ all reports</td><td>98%</td></tr><tr><th scope="row">Demand: saves</th><td>Times added to a wishlist (wishlist_counts)</td><td>11,205</td></tr><tr><th scope="row">Demand: comments</th><td>Comments under each offer</td><td>109</td></tr><tr><th scope="row">Demand: visits and funnel</th><td>site_events pageview → open → outbound click, deduplicated by session</td><td><span class="pending">Source: on-site event table (admin only)</span></td></tr><tr><th scope="row">Cost: egress</th><td>Bytes Supabase sends out per month</td><td>Exceeded the 5 GB quota last cycle</td></tr><tr><th scope="row">Cost: fixed cost</th><td>Bytes per cache refill × refills per day × data centres</td><td>About 180 KB per refill</td></tr></tbody></table></section><section class="card"><h2>Analysis 1: supply</h2>
+</section><section class="card"><h2>Which numbers this product should watch</h2><table class="metrics"><thead><tr><th>Metric</th><th>How it's calculated</th><th>Current value / source</th></tr></thead><tbody><tr><th scope="row">Supply: offer count</th><td>Offers in approved status</td><td>581 (2026-11-22)</td></tr><tr><th scope="row">Supply: city coverage</th><td>Offers available per city/county (incl. nationwide chains)</td><td>388 ↔ 67</td></tr><tr><th scope="row">Supply: share usable same-day</th><td>Share with free membership and no advance sign-up</td><td>26%</td></tr><tr><th scope="row">Quality: official-source share</th><td>Share whose best source is the brand itself</td><td>24%</td></tr><tr><th scope="row">Quality: re-check lag</th><td>Today minus last_checked</td><td>18 days</td></tr><tr><th scope="row">Quality: expired but still listed</th><td>validity_type=fixed and valid_until has passed</td><td>5 / 28</td></tr><tr><th scope="row">Demand: usage reports</th><td>"I used it" reports (offer_stats)</td><td>4,784</td></tr><tr><th scope="row">Demand: redemption success</th><td>Successful reports ÷ all reports</td><td>98%</td></tr><tr><th scope="row">Demand: saves</th><td>Times added to a wishlist (wishlist_counts)</td><td>11,205</td></tr><tr><th scope="row">Demand: comments</th><td>Comments under each offer</td><td>109</td></tr><tr><th scope="row">Demand: visits and funnel</th><td>site_events pageview → open → outbound click, deduplicated by session</td><td><span class="pending">Source: on-site event table (admin only)</span></td></tr><tr><th scope="row">Cost: egress</th><td>Bytes Supabase sends out per month</td><td>Exceeded the 5 GB quota last cycle</td></tr><tr><th scope="row">Cost: fixed cost</th><td>Bytes per cache refill × refills per day × data centres</td><td>About 180 KB per refill</td></tr></tbody></table></section><section class="card"><h2>Analysis 1: supply</h2>
 <p>All nine questions are in the <a href="sql-report.html">report</a>. Only the three tied to product decisions are here.</p>
 <h3>Where you live makes a 5.8× difference</h3>
 <p>Someone in Taipei City has 388 offers to choose from. The lowest county has 67, and all of those are nationwide chains, so people there get no local brand offers at all. That's a supply gap. It takes talking to merchants to fix; no algorithm will.</p>
@@ -554,7 +627,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <h3>Why there's no funnel or return rate here</h3>
 <p>The funnel (visit → open → outbound click → report) and return visits can be calculated, but they need the admin-only <code>site_events</code> table, which the anon key can't read, so they aren't in this public report. Return visits matter a lot here: birthdays come once a year, so the question is whether people come back next year. Day-1 retention means nothing for this product.</p>
 <p class="note">Only aggregates are public. Individual-level events never leave the database or enter version control.</p>
-</section><section class="card"><h2>Decision log (excerpt)</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">Cache 10 min → 30 min</span></div><p class="tl-why">A direct result of the cost analysis: upstream requests 144 → 48 a day. New offers can appear up to 30 minutes late, which is fine for a product used once a year.</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">Offer list changed from <code>select=*</code> to named columns</span></div><p class="tl-why">Measuring showed five columns the front end never read. 146 → 128 KB. Also added a test that fails if the view gains a column without this list being updated.</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">Offers tagged "nationwide" that aren't really now list the cities with actual branches</span></div><p class="tl-why">Store data didn't match the offers' regions field; the city-coverage query found it. It affects whether the list people see for their own city is accurate.</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">Auto-approval: trusted contributors' submissions skip the review queue</span></div><p class="tl-why">Manual review was the bottleneck. Now a submitter's track record decides whether it's held.</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">"How much I saved" became one number, placed above "My submissions"</span></div><p class="tl-why">The product's core value is showing how much you've saved, so the layout should show it first.</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">When the database is down, show a "maintenance" banner automatically and keep every error message in Chinese</span></div><p class="tl-why">During the suspension users saw raw English errors. Reliability is part of the product: when it breaks, it should break gracefully.</p></li></ol></section><section class="card"><h2>Skills used</h2><p class="answer">Skill on the left, what it was used for in this analysis on the right.</p><table class="tools"><tbody><tr><th scope="row">SQL</th><td>Put 581 offers in a database and asked one question at a time: which category is best value, how many need advance sign-up, how cities differ</td></tr><tr><th scope="row">Python</th><td>Turned the site's raw data into analysable tables and generated these pages automatically</td></tr><tr><th scope="row">Metric design</th><td>Chose the numbers to watch: how many offers (supply), whether people use them (demand), whether the data is reliable (quality), whether the site can afford to run (cost)</td></tr><tr><th scope="row">Cost analysis</th><td>When database traffic went over quota, measured each feature's share and cut the biggest first</td></tr><tr><th scope="row">Data governance</th><td>Source tiers and auto-expiry are rules that came out of the analysis</td></tr><tr><th scope="row">Charts</th><td>Every chart on this page is hand-drawn, no charting library</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li><li><a href="sql-report.html">Eleven-question SQL report</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL and query source</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">Product source</a></li></ul></section><section class="card"><h2>Limits of this analysis</h2>
+</section><section class="card"><h2>Decision log (excerpt)</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">Cache 10 min → 30 min</span></div><p class="tl-why">A direct result of the cost analysis: upstream requests 144 → 48 a day. New offers can appear up to 30 minutes late, which is fine for a product used once a year.</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">Offer list changed from <code>select=*</code> to named columns</span></div><p class="tl-why">Measuring showed five columns the front end never read. 146 → 128 KB. Also added a test that fails if the view gains a column without this list being updated.</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">Offers tagged "nationwide" that aren't really now list the cities with actual branches</span></div><p class="tl-why">Store data didn't match the offers' regions field; the city-coverage query found it. It affects whether the list people see for their own city is accurate.</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">Auto-approval: trusted contributors' submissions skip the review queue</span></div><p class="tl-why">Manual review was the bottleneck. Now a submitter's track record decides whether it's held.</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">"How much I saved" became one number, placed above "My submissions"</span></div><p class="tl-why">The product's core value is showing how much you've saved, so the layout should show it first.</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">When the database is down, show a "maintenance" banner automatically and keep every error message in Chinese</span></div><p class="tl-why">During the suspension users saw raw English errors. Reliability is part of the product: when it breaks, it should break gracefully.</p></li></ol></section><section class="card"><h2>Skills used</h2><table class="tools"><tbody><tr><th scope="row">SQL</th><td>Put 581 offers in a database and asked one question at a time: which category is best value, how many need advance sign-up, how cities differ</td></tr><tr><th scope="row">Python</th><td>Turned the site's raw data into analysable tables and generated these pages automatically</td></tr><tr><th scope="row">Metric design</th><td>Chose the numbers to watch: how many offers (supply), whether people use them (demand), whether the data is reliable (quality), whether the site can afford to run (cost)</td></tr><tr><th scope="row">Cost analysis</th><td>When database traffic went over quota, measured each feature's share and cut the biggest first</td></tr><tr><th scope="row">Data governance</th><td>Source tiers and auto-expiry are rules that came out of the analysis</td></tr><tr><th scope="row">Charts</th><td>Every chart on this page is hand-drawn, no charting library</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li><li><a href="sql-report.html">Eleven-question SQL report</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL and query source</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">Product source</a></li></ul></section><section class="card"><h2>Limits of this analysis</h2>
 <ul class="plain">
 <li><b>No funnel or return rate.</b> The visit → open → outbound → report path and next-year return rate need the admin-only event table and are outside this public report.</li>
 <li><b>Store data only covers 117 brands.</b> The Google Places pull is from 2026-09, so brands added later have no store counts and the Q7 scatter only shows the older set.</li>
@@ -617,6 +690,93 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
       s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
     }
   } catch (err) {}
+})();
+</script>
+<div aria-live="polite" class="egg-t" id="eggT" role="status"></div>
+<script>
+(function () {
+  var EN = /\/en\//.test(location.pathname) || document.documentElement.lang === "en";
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = document.getElementById("eggT"), tm;
+  function say(zh, en) {
+    T.textContent = EN ? en : zh; T.classList.add("on");
+    clearTimeout(tm); tm = setTimeout(function () { T.classList.remove("on"); }, 3400);
+  }
+  // 1. console
+  try {
+    console.log("%cSELECT * FROM visitors WHERE opened_devtools = 1;", "font:600 14px monospace;color:#e0ad3a");
+    console.log(EN ? "→ 1 row. Hi. Every chart here is plain SVG written by Python. Try notebook()."
+                   : "→ 1 row。嗨。這裡每張圖都是 Python 直接寫出來的 SVG，沒有圖表套件。打 notebook() 試試。");
+    var n = 0;
+    window.notebook = function () {
+      var m = [["In [1]: 執行完畢。結果跟上次一樣，因為資料沒變。", "In [1]: done. Same result as last time, because the data didn't change."],
+               ["In [2]: 還是一樣。這叫可重現。", "In [2]: still the same. That's called reproducible."],
+               ["In [3]: Kernel 想休息了。", "In [3]: the kernel would like a break."]][Math.min(n++, 2)];
+      say(m[0], m[1]); return EN ? m[1] : m[0];
+    };
+  } catch (e) {}
+  // 2. 在頁面上打字
+  var buf = "", words = {
+    "null": ["NULL 不等於 NULL。這是 SQL 裡最誠實的一句話。", "NULL does not equal NULL. The most honest line in SQL."],
+    "regress": ["相關不等於因果。（經濟系畢業的人每天要講一次）", "Correlation is not causation. (Economics grads say this daily.)"],
+    "pvalue": ["p = 0.049。我們都知道你在想什麼。", "p = 0.049. We all know what you're thinking."],
+    "vlookup": ["這裡用 JOIN。VLOOKUP 已經退休了，祝它幸福。", "We use JOIN here. VLOOKUP has retired. Wish it well."],
+    "dax": ["CALCULATE() 又改了一次篩選條件。", "CALCULATE() just changed the filter context again."],
+    "excel": ["Ctrl+Z 救不了人生，但救得了試算表。", "Ctrl+Z can't fix life, but it fixes spreadsheets."]
+  };
+  addEventListener("keydown", function (e) {
+    var tg = e.target, tag = tg && tg.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (tg && tg.isContentEditable)) return;
+    if (e.key === "Enter" && e.shiftKey) { say("Cell 已執行（其實這是網頁）。", "Cell executed. (It's a web page, really.)"); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
+    buf = (buf + e.key.toLowerCase()).slice(-10);
+    for (var w in words) if (buf.slice(-w.length) === w) { buf = ""; say(words[w][0], words[w][1]); }
+  });
+  // 3. 標題的句號連點
+  var dot = document.querySelector(".nh-dot"), dc = 0;
+  if (dot) { dot.parentNode.parentNode.parentNode.removeAttribute("aria-hidden");
+    dot.setAttribute("role", "button"); dot.setAttribute("tabindex", "0"); dot.setAttribute("aria-label", EN ? "a full stop" : "句號");
+    function hit() {
+      dot.classList.remove("hop"); void dot.offsetWidth; dot.classList.add("hop");
+      if (++dc === 5) { dc = 0; say("這是句號，不是小數點。四捨五入也不會變成 1。", "It's a full stop, not a decimal point. Rounding won't make it 1."); }
+    }
+    dot.addEventListener("click", hit);
+    dot.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(); } });
+  }
+  // 4. 讀到最底（一次就好）
+  var done = false;
+  addEventListener("scroll", function () {
+    if (done) return;
+    var h = document.documentElement;
+    if (h.scrollHeight > h.clientHeight * 2 && h.scrollTop + h.clientHeight >= h.scrollHeight - 6) {
+      done = true; say("你讀完一整份分析筆記了。比大部分面試官認真。", "You read a whole analysis note. More than most interviewers do.");
+    }
+  }, { passive: true });
+  // 5. 要列印
+  addEventListener("beforeprint", function () { say("要印出來？印履歷就好，比較省紙。", "Printing? The résumé is shorter."); });
+  // 6. 跑馬燈點一下就停，再點一下繼續
+  var mq = document.querySelector(".nmq");
+  if (mq) mq.addEventListener("click", function () {
+    mq.classList.toggle("stop");
+    if (mq.classList.contains("stop")) say("暫停了。資料不會跑掉。", "Paused. The data isn't going anywhere.");
+  });
+  // 7. 快速連按深淺色
+  var tb = document.querySelector(".theme"), tc = [];
+  if (tb) tb.addEventListener("click", function () {
+    var t = Date.now(); tc = tc.filter(function (x) { return t - x < 3000; }); tc.push(t);
+    if (tc.length === 6) { tc = []; say("深色模式不會讓 p 值變小。", "Dark mode won't shrink your p-value."); }
+  });
+  // 8. 上上下下左右左右 B A：所有長條圖往上長一次
+  var K = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"], ki = 0;
+  addEventListener("keydown", function (e) {
+    var k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    ki = (k === K[ki]) ? ki + 1 : (k === K[0] ? 1 : 0);
+    if (ki === K.length) {
+      ki = 0;
+      if (!still) { document.documentElement.classList.remove("egg-grow"); void document.body.offsetWidth; document.documentElement.classList.add("egg-grow"); }
+      say("全部長條圖重新長一次。數字沒變，只是比較有精神。", "Every bar grows again. Same numbers, more energy.");
+    }
+  });
 })();
 </script>
 </body></html>
