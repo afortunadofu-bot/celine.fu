@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Analysis notes | Finding shopping districts automatically</title>
+<meta content="Finding shopping districts with DBSCAN on 21,209 store coordinates, validated against 148 hand-drawn districts, with a BallTree vs brute-force benchmark." name="description"/>
+<link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
+<meta content="#15140f" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  color-scheme: light;
+  --page:#faf9f6; --surface:#fcfcfb; --card:#ffffff;
+  --ink:#15140f; --ink-2:#4a4740; --muted:#8a867c;
+  --grid:#e6e3da; --axis:#d8d4c8; --border:#e6e3da; --accent:#8a5a2b;
+  --serif:"Noto Serif TC",Georgia,"Times New Roman",serif;
+  --series-1:#2a78d6; --series-dim:#9ec5f4;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){
+    color-scheme: dark;
+    --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+    --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+    --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+    --series-1:#3987e5; --series-dim:#1c5cab;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+  --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+  --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+  --series-1:#3987e5; --series-dim:#1c5cab;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+.wrap{max-width:880px; margin:0 auto; padding:0 16px}
+.top{padding:34px 0 8px; position:relative}
+.brand{
+  display:inline-block; font-size:13px; letter-spacing:.06em; color:var(--muted);
+  text-decoration:none; margin-bottom:10px;
+}
+.brand:hover{color:var(--ink-2)}
+.top h1{font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+.sub{margin:0 0 12px; color:var(--ink-2); font-size:17px}
+.byline{margin:0; color:var(--muted); font-size:13px}
+.jump{display:flex; flex-wrap:wrap; gap:0 26px; margin:22px 0 0;
+  padding-top:14px; border-top:1px solid var(--border)}
+.jump a{
+  font-size:13px; letter-spacing:.02em; color:var(--muted); text-decoration:none;
+  padding:3px 0; border-bottom:1.5px solid transparent;
+}
+.jump a:hover{color:var(--ink)}
+.jump a.on{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.theme{
+  position:absolute; top:34px; right:16px; width:34px; height:34px;
+  border-radius:999px; border:1px solid var(--border); background:var(--card);
+  color:var(--ink-2); font-size:15px; cursor:pointer;
+}
+main{padding:20px 0 40px}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:28px 28px 22px; margin:18px 0;
+}
+.card.intro{color:var(--ink-2)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:8px}
+.qno{font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:8px}
+.card h2{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.4;
+  margin:0 0 12px; letter-spacing:-.01em}
+.card h3{font-family:var(--serif); font-weight:700; font-size:17px; margin:24px 0 8px}
+.answer{margin:0 0 18px; color:var(--ink-2)}
+.answer b{color:var(--ink)}
+.caption{margin:22px 0 6px; font-size:13px; color:var(--muted)}
+.note{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.lede{font-size:17px; color:var(--ink-2)}
+.hero{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin:4px 0 22px}
+.hero-num{font-family:var(--serif); font-size:52px; font-weight:700; line-height:1;
+  letter-spacing:-.02em}
+.hero-lbl{flex:1 1 280px; color:var(--ink-2); font-size:14px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px; margin:14px 0}
+.stat{border:1px solid var(--border); border-radius:2px; padding:13px 15px}
+.stat-label{font-size:12px; color:var(--muted)}
+.stat-value{font-family:var(--serif); font-size:25px; font-weight:700; line-height:1.3;
+  margin:2px 0}
+.stat-sub{font-size:12px; color:var(--ink-2)}
+.stat[data-tone=warn] .stat-value{color:var(--critical)}
+.stat[data-tone=good] .stat-value{color:var(--good)}
+.pending{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px dashed var(--axis); color:var(--muted); white-space:nowrap;
+}
+.case{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:22px 24px 18px; margin:14px 0;
+}
+.case:hover{border-color:var(--axis)}
+.case-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.case-name{font-family:var(--serif); font-size:20px; font-weight:700}
+.case-status{font-size:12px; color:var(--muted)}
+.case-line{margin:6px 0 10px; color:var(--ink-2)}
+.case-points{margin:0 0 12px; padding-left:20px; color:var(--ink-2); font-size:14px}
+.case-points li{margin-bottom:4px}
+.case-go{font-size:13px; color:var(--accent)}
+table{border-collapse:collapse; width:100%; font-size:13px; margin:6px 0 2px}
+th,td{text-align:left; padding:6px 9px; border-bottom:1px solid var(--border); vertical-align:top}
+thead th{color:var(--muted); font-weight:600; font-size:12px; white-space:nowrap}
+td{color:var(--ink-2)}
+tbody th{font-weight:500; color:var(--ink)}
+table.metrics tbody th{white-space:nowrap}
+table.tools tbody th{white-space:nowrap;vertical-align:top;width:1%;padding-right:18px;
+  font-weight:600;color:var(--ink)}
+table.tools td{color:var(--ink-2);line-height:1.75}
+table.tools tr:first-child th,table.tools tr:first-child td{border-top:1px solid var(--border)}
+table.metrics td:last-child{font-variant-numeric:tabular-nums; white-space:nowrap}
+table.matrix{border-collapse:separate; border-spacing:2px}
+table.matrix td{text-align:center; color:var(--ink); border-radius:3px; border:0}
+table.matrix th{border:0; border-bottom:1px solid var(--border)}
+table.matrix td.on-fill{color:#fff}
+table.data td.num{font-variant-numeric:tabular-nums}
+.timeline{margin:8px 0 0; padding-left:0; list-style:none; counter-reset:none}
+.timeline li{border-left:2px solid var(--grid); padding:0 0 16px 16px; margin:0}
+.timeline li:last-child{padding-bottom:0}
+.tl-head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.tl-ver{
+  font-size:12px; font-variant-numeric:tabular-nums; color:var(--series-1);
+  font-weight:600; white-space:nowrap;
+}
+.tl-what{font-weight:560}
+.tl-why{margin:4px 0 0; color:var(--ink-2); font-size:14px}
+.pill{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px solid var(--border); white-space:nowrap;
+}
+.pill[data-tone=critical]{color:var(--critical); border-color:var(--critical)}
+.pill[data-tone=warning]{color:#8a5a00; border-color:var(--warning)}
+:root[data-theme=dark] .pill[data-tone=warning]{color:var(--warning)}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .pill[data-tone=warning]{color:var(--warning)}
+}
+.pill[data-tone=good]{color:var(--good); border-color:var(--good)}
+.chart{width:100%; height:auto; display:block; margin:2px 0 4px; overflow:visible}
+.chart .grid{stroke:var(--grid); stroke-width:1}
+.chart .axis{stroke:var(--axis); stroke-width:1}
+.chart .bar{fill:var(--series-1)}
+.chart .bar-dim{fill:var(--series-dim)}
+.chart .bar-neg{fill:#e34948}
+:root[data-theme=dark] .chart .bar-neg{fill:#e66767}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .chart .bar-neg{fill:#e66767}
+}
+.chart .dot{fill:var(--series-1); stroke:var(--card); stroke-width:2}
+.chart .row:hover .bar,.chart .row:hover .dot{filter:brightness(1.12)}
+.chart .row:hover .dot{r:6}
+.chart text{font:12px/1 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+.chart .lbl{fill:var(--ink-2)}
+.chart .sublbl,.chart .tick,.chart .axlbl{fill:var(--muted); font-size:11px}
+.chart .tick{font-variant-numeric:tabular-nums}
+.chart .val{fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.chart .anno{fill:var(--ink-2); font-size:11px}
+.chart .refline{stroke:var(--axis); stroke-width:1}
+.chart .reflbl{fill:var(--muted); font-size:11px}
+.foot{margin-top:18px; border-top:1px solid var(--border); padding-top:12px}
+details{margin:6px 0}
+summary{
+  cursor:pointer; font-size:13px; color:var(--ink-2); list-style:none;
+  display:flex; gap:8px; align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸"; color:var(--muted); font-size:11px}
+details[open] summary::before{content:"▾"}
+summary code{font-size:12px; color:var(--muted)}
+pre{
+  background:var(--page); border:1px solid var(--border); border-radius:8px;
+  padding:14px; overflow-x:auto; margin:8px 0 0;
+}
+figure.shot{margin:14px 0 18px}
+figure.shot img{display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px}
+figure.shot figcaption{margin-top:6px; font-size:13px; color:var(--muted)}
+pre code,code{font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+code{color:var(--ink-2)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+ul.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);
+  font-size:14px}
+ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+ul.links a::after{content:" 97";color:var(--muted);font-size:11px}
+ul.plain{margin:0; padding-left:20px; color:var(--ink-2)}
+ul.plain li{margin-bottom:9px}
+ul.plain b{color:var(--ink)}
+.foot-note{color:var(--muted); font-size:12px; padding-bottom:40px}
+.foot-note a{color:var(--ink-2)}
+.site-links{margin:0 0 6px; font-size:13px}
+@media (max-width:760px){
+  /* 圖表縮到 0.41 倍時裡面的字只剩 4.5px，改成維持原寬、讓卡片自己左右捲 */
+  .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart{min-width:720px}
+  .chart-hint{display:block}
+  /* 12px 的中文在手機上太小 */
+  table{font-size:13px}
+  code,.pending,.case-status,.stat-label,.stat-sub,.note,.answer,
+  thead th,.qno,.pill,.tl-ver,.foot,.foot-note,summary code{font-size:12.5px}
+  /* 內文與清單裡的連結在手機上只有 17px 高，點不準 */
+  ul.links a,.card p a,.foot a,.foot-note a,.brand{display:inline-block;padding:7px 0}
+  ul.links li{margin:0}
+  /* 點得到 */
+  .jump a{display:inline-block;padding:10px 0}
+  .card a{text-underline-offset:3px}
+  /* 手機上不要再 nowrap，撐爆版面比換行難看 */
+  thead th, table.metrics tbody th, table.metrics td:last-child,
+  table.tools tbody th{white-space:normal}
+  table.tools tbody th{width:auto; padding-right:12px}
+  table{table-layout:fixed}
+  /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
+  table th, table td{overflow-wrap:break-word}
+  table.metrics th:first-child, table.metrics td:first-child{width:30%}
+  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
+  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
+  .pending{white-space:normal; display:inline; border:0; padding:0;
+    border-radius:0}
+  /* 數字密集的寬表格橫向捲動，不要去推整頁 */
+  table.data, table.matrix{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+}
+@media (max-width:620px){
+  .card{padding:20px 16px 16px}
+  .top h1{font-size:25px}
+  .hero-num{font-size:40px}
+}
+/* ── 筆記本樣式：跟個人網頁同一套金色，但一眼看得出是不同的地方 ── */
+:root{
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace;
+  --page:#f4f1e8; --card:#fffdf8; --accent:#a87b22; --gridline:rgba(168,123,34,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){--page:#12110e; --card:#1a1915; --accent:#e0ad3a;
+    --gridline:rgba(224,173,58,.055)}
+}
+:root[data-theme=dark]{--page:#12110e; --card:#1a1915; --accent:#e0ad3a; --gridline:rgba(224,173,58,.055)}
+body{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),
+  linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:22px 22px}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:9}
+.eyebrow{margin:0 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.eyebrow-dot{margin:0 8px;color:var(--muted)}
+.top h1,.card h2,.card h3,.case-name,.stat-value,.hero-num{font-family:var(--mono);letter-spacing:-.01em}
+.top h1{font-weight:700}
+.ctx{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--axis);border-radius:2px;
+  font-size:14px;color:var(--ink-2);background:var(--card)}
+.ctx a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+main{counter-reset:cell}
+.card{counter-increment:cell;position:relative;border-radius:0;border-left:3px solid var(--accent)}
+.card::before{content:"[" counter(cell) "]";position:absolute;left:-46px;top:30px;
+  font:12px/1 var(--mono);color:var(--muted);width:38px;text-align:right}
+.case{border-radius:0;border-left:3px solid var(--axis)}
+.case:hover{border-left-color:var(--accent)}
+.case-go,.qno,.tl-ver{font-family:var(--mono)}
+.stat{background:var(--card);border-radius:0}
+pre{border-radius:0;border-left:3px solid var(--axis)}
+@media (max-width:980px){.card::before{display:none}}
+</style>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
+</head>
+<body><a class="lang-sw" href="../venue-clusters.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<div class="prog" id="prog"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../">← Fu Sheng-Lan</a>
+<p class="eyebrow">ANALYSIS NOTES</p>
+<h1>Finding shopping districts automatically</h1>
+<p class="sub">Clustering the coordinates of 21,209 stores and checking against 148 hand-drawn districts.</p>
+<p class="byline">Data: 21,209 OpenStreetMap stores (ODbL) + 148 hand-drawn Birthday Deals districts · updated 2026-12-08</p>
+<p class="ctx">This page shows the working. <a href="../../case/s-venues.html">Background and results of this project →</a></p>
+<nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a class="on" href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
+<button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
+</div>
+</header>
+<main class="wrap">
+<section class="card">
+<p class="lede">Deals Map covers offers across Taiwan, but what users really ask is "what's near me". Birthday Deals already has 148 districts drawn <b>by hand</b>, each with a name, centre and radius set one at a time. Doing it by hand only scaled to Taipei, New Taipei and a few big cities.</p>
+<p>The question: cluster the coordinates of 21,209 stores and see if districts emerge, then validate against the 148 hand-drawn ones. Unsupervised learning has no ground truth, but the hand-drawn districts make a usable check.</p>
+</section><section class="card"><h2>Method and parameters</h2>
+<p>DBSCAN with haversine distance (great-circle distance, not treating lat/long as flat coordinates), backed by a BallTree. Two parameters to sweep: <code>eps</code> is how close counts as a neighbour, and <code>min_samples</code> is how many stores make a cluster.</p>
+<p>Plus one domain rule: <b>a district needs at least 3 different brands</b>. Density alone would call five branches of the same tea chain on one street a district, but that's an expansion strategy, not a district.</p>
+<table class="metrics"><thead><tr><th>eps / min_samples</th><th>Clusters</th>
+<th>Stores covered</th><th>Match with manual districts</th><th>Median stores per cluster</th></tr></thead>
+<tbody><tr><th scope="row">100 m / 4</th><td>991</td><td>31.5%</td><td>77.7%</td><td>5</td></tr><tr><th scope="row">100 m / 6</th><td>339</td><td>14.9%</td><td>50.7%</td><td>8</td></tr><tr><th scope="row">100 m / 8</th><td>117</td><td>6.5%</td><td>27.7%</td><td>9</td></tr><tr><th scope="row">150 m / 4</th><td>1149</td><td>50.1%</td><td>79.7%</td><td>6</td></tr><tr><th scope="row">150 m / 6</th><td>568</td><td>32.6%</td><td>69.6%</td><td>8</td></tr><tr><th scope="row">150 m / 8</th><td>278</td><td>20.2%</td><td>52.0%</td><td>11</td></tr><tr><th scope="row">200 m / 4</th><td>1033</td><td>62.8%</td><td>64.2%</td><td>6</td></tr><tr><th scope="row">200 m / 6</th><td>616</td><td>47.7%</td><td>64.9%</td><td>9</td></tr><tr><th scope="row">200 m / 8</th><td>397</td><td>35.1%</td><td>54.7%</td><td>12</td></tr><tr><th scope="row">300 m / 4</th><td>731</td><td>77.8%</td><td>33.8%</td><td>7</td></tr><tr><th scope="row">300 m / 6</th><td>504</td><td>68.9%</td><td>32.4%</td><td>11</td></tr><tr><th scope="row">300 m / 8</th><td>382</td><td>59.8%</td><td>31.8%</td><td>14</td></tr></tbody></table>
+<p><b>A bigger radius matched worse.</b> Raising eps from 150 m to 300 m lifted store coverage from 50% to 78%, but the match with manual districts fell from 79.7% to 33.8%. Neighbouring blocks merged into one blob and its centre drifted away from the real district. The radius has to sit in the middle.</p>
+<p>The pick was <b>eps = 150 m, min_samples = 4</b>: the highest match with manual districts, with ties broken by store coverage. Silhouette score wasn't used because it only measures how cleanly clusters separate, not whether they are districts.</p>
+</section><section class="card"><h2>Results</h2>
+<div class="stats"><div class="stat"><div class="stat-label">Districts found automatically</div><div class="stat-value">1,149</div><div class="stat-sub">vs 148 drawn by hand</div></div><div class="stat"><div class="stat-label">Match with manual districts</div><div class="stat-value">79.7%</div><div class="stat-sub">118 / 148</div></div><div class="stat"><div class="stat-label">Stores covered</div><div class="stat-value">50.1%</div><div class="stat-sub">Half of the 21,209</div></div><div class="stat"><div class="stat-label">silhouette</div><div class="stat-value">0.528</div><div class="stat-sub">How tight the clusters are</div></div></div>
+<p class="caption">Automatic minus manual districts, by city/county</p>
+<svg aria-label="How many more districts automation found than manual work" class="chart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 370">
+<line class="grid" x1="84.0" x2="84.0" y1="6" y2="342"></line>
+<text class="tick" text-anchor="middle" x="84.0" y="358">0</text>
+<line class="grid" x1="229.0" x2="229.0" y1="6" y2="342"></line>
+<text class="tick" text-anchor="middle" x="229.0" y="358">50</text>
+<line class="grid" x1="374.0" x2="374.0" y1="6" y2="342"></line>
+<text class="tick" text-anchor="middle" x="374.0" y="358">100</text>
+<line class="grid" x1="519.0" x2="519.0" y1="6" y2="342"></line>
+<text class="tick" text-anchor="middle" x="519.0" y="358">150</text>
+<line class="grid" x1="664.0" x2="664.0" y1="6" y2="342"></line>
+<text class="tick" text-anchor="middle" x="664.0" y="358">200</text>
+<g class="row"><title>New Taipei City: 196</title>
+<text class="lbl" text-anchor="end" x="76" y="17">New Taipei City</text>
+<path class="bar" d="M84.0,6.0 H648.4 A4,4 0 0 1 652.4,10.0 V16.0 A4,4 0 0 1 648.4,20.0 H84.0 Z"></path>
+<text class="val" x="658.4" y="17">196</text>
+</g>
+<g class="row"><title>Taichung City: 184</title>
+<text class="lbl" text-anchor="end" x="76" y="41">Taichung City</text>
+<path class="bar" d="M84.0,30.0 H613.6 A4,4 0 0 1 617.6,34.0 V40.0 A4,4 0 0 1 613.6,44.0 H84.0 Z"></path>
+<text class="val" x="623.6" y="41">184</text>
+</g>
+<g class="row"><title>Taipei City: 129</title>
+<text class="lbl" text-anchor="end" x="76" y="65">Taipei City</text>
+<path class="bar" d="M84.0,54.0 H454.1 A4,4 0 0 1 458.1,58.0 V64.0 A4,4 0 0 1 454.1,68.0 H84.0 Z"></path>
+<text class="val" x="464.1" y="65">129</text>
+</g>
+<g class="row"><title>Taoyuan City: 123</title>
+<text class="lbl" text-anchor="end" x="76" y="89">Taoyuan City</text>
+<path class="bar" d="M84.0,78.0 H436.7 A4,4 0 0 1 440.7,82.0 V88.0 A4,4 0 0 1 436.7,92.0 H84.0 Z"></path>
+<text class="val" x="446.7" y="89">123</text>
+</g>
+<g class="row"><title>Tainan City: 76</title>
+<text class="lbl" text-anchor="end" x="76" y="113">Tainan City</text>
+<path class="bar" d="M84.0,102.0 H300.4 A4,4 0 0 1 304.4,106.0 V112.0 A4,4 0 0 1 300.4,116.0 H84.0 Z"></path>
+<text class="val" x="310.4" y="113">76</text>
+</g>
+<g class="row"><title>Kaohsiung City: 58</title>
+<text class="lbl" text-anchor="end" x="76" y="137">Kaohsiung City</text>
+<path class="bar" d="M84.0,126.0 H248.2 A4,4 0 0 1 252.2,130.0 V136.0 A4,4 0 0 1 248.2,140.0 H84.0 Z"></path>
+<text class="val" x="258.2" y="137">58</text>
+</g>
+<g class="row"><title>Changhua County: 41</title>
+<text class="lbl" text-anchor="end" x="76" y="161">Changhua County</text>
+<path class="bar" d="M84.0,150.0 H198.9 A4,4 0 0 1 202.9,154.0 V160.0 A4,4 0 0 1 198.9,164.0 H84.0 Z"></path>
+<text class="val" x="208.9" y="161">41</text>
+</g>
+<g class="row"><title>Hsinchu City: 34</title>
+<text class="lbl" text-anchor="end" x="76" y="185">Hsinchu City</text>
+<path class="bar" d="M84.0,174.0 H178.6 A4,4 0 0 1 182.6,178.0 V184.0 A4,4 0 0 1 178.6,188.0 H84.0 Z"></path>
+<text class="val" x="188.6" y="185">34</text>
+</g>
+<g class="row"><title>Hsinchu County: 35</title>
+<text class="lbl" text-anchor="end" x="76" y="209">Hsinchu County</text>
+<path class="bar" d="M84.0,198.0 H181.5 A4,4 0 0 1 185.5,202.0 V208.0 A4,4 0 0 1 181.5,212.0 H84.0 Z"></path>
+<text class="val" x="191.5" y="209">35</text>
+</g>
+<g class="row"><title>Pingtung County: 21</title>
+<text class="lbl" text-anchor="end" x="76" y="233">Pingtung County</text>
+<path class="bar" d="M84.0,222.0 H140.9 A4,4 0 0 1 144.9,226.0 V232.0 A4,4 0 0 1 140.9,236.0 H84.0 Z"></path>
+<text class="val" x="150.9" y="233">21</text>
+</g>
+<g class="row"><title>Keelung City: 18</title>
+<text class="lbl" text-anchor="end" x="76" y="257">Keelung City</text>
+<path class="bar" d="M84.0,246.0 H132.2 A4,4 0 0 1 136.2,250.0 V256.0 A4,4 0 0 1 132.2,260.0 H84.0 Z"></path>
+<text class="val" x="142.2" y="257">18</text>
+</g>
+<g class="row"><title>Miaoli County: 18</title>
+<text class="lbl" text-anchor="end" x="76" y="281">Miaoli County</text>
+<path class="bar" d="M84.0,270.0 H132.2 A4,4 0 0 1 136.2,274.0 V280.0 A4,4 0 0 1 132.2,284.0 H84.0 Z"></path>
+<text class="val" x="142.2" y="281">18</text>
+</g>
+<g class="row"><title>Yilan County: 14</title>
+<text class="lbl" text-anchor="end" x="76" y="305">Yilan County</text>
+<path class="bar" d="M84.0,294.0 H120.6 A4,4 0 0 1 124.6,298.0 V304.0 A4,4 0 0 1 120.6,308.0 H84.0 Z"></path>
+<text class="val" x="130.6" y="305">14</text>
+</g>
+<g class="row"><title>Chiayi City: 11</title>
+<text class="lbl" text-anchor="end" x="76" y="329">Chiayi City</text>
+<path class="bar" d="M84.0,318.0 H111.9 A4,4 0 0 1 115.9,322.0 V328.0 A4,4 0 0 1 111.9,332.0 H84.0 Z"></path>
+<text class="val" x="121.9" y="329">11</text>
+</g>
+<line class="axis" x1="84" x2="84" y1="6" y2="342"></line>
+</svg>
+<p><b>Everything the manual work missed is outside Taipei and New Taipei.</b> Taichung had 19 by hand and 203 found automatically; Tainan 6 vs 82. That's the gap automation fills, and the 148 hand-drawn districts stay as they are.</p>
+</section><section class="card"><h2>The misses are the interesting part</h2>
+<p>30 manual districts weren't matched. Listed out, they share one pattern:</p>
+<table class="metrics"><thead><tr><th>Manual district</th><th>City/county</th>
+<th>Distance to nearest automatic cluster</th></tr></thead><tbody><tr><th scope="row">Mitsui Outlet Park Tainan (Guiren)</th><td>Tainan City</td><td>4,456 m</td></tr><tr><th scope="row">Dream Mall, Kaohsiung</th><td>Kaohsiung City</td><td>1,995 m</td></tr><tr><th scope="row">Carrefour Rende, Tainan</th><td>Tainan City</td><td>1,541 m</td></tr><tr><th scope="row">Showtime Gangshan</th><td>Kaohsiung City</td><td>1,443 m</td></tr><tr><th scope="row">Carrefour Xinying, Tainan</th><td>Tainan City</td><td>1,358 m</td></tr><tr><th scope="row">Carrefour Fengshan, Kaohsiung</th><td>Kaohsiung City</td><td>1,310 m</td></tr><tr><th scope="row">Zhong'an Rd, Kaohsiung (to confirm)</th><td>Kaohsiung City</td><td>1,210 m</td></tr><tr><th scope="row">Metrowalk, Zhongli</th><td>Taoyuan City</td><td>1,000 m</td></tr></tbody></table>
+<p><b>Nearly all are large suburban malls</b> (outlets, Dream Mall, Carrefour, Showtime). There's no dense cluster of shops around them, so a density method can't find them: fifty shops in one building are a single dot on the map.</p>
+<p>So <b>there are two kinds of district</b>: street districts (found by density) and single-site ones (one building is the district). The second kind needs other signals, such as the OSM <code>shop=mall</code> tag or floor area. Density clustering was never meant to handle it.</p>
+</section><section class="card"><h2>Data structures: why brute force won't do</h2>
+<p>Clustering needs neighbours first. Comparing 21,209 stores pairwise is 224 million distance calculations, O(n²) by brute force. A BallTree splits space into nested balls and brings each query down to O(log n).</p>
+<div class="stats"><div class="stat"><div class="stat-label">Brute force</div><div class="stat-value">55.5 s</div><div class="stat-sub">Measured 0.277 s on a 1,500-store subset, then scaled</div></div><div class="stat"><div class="stat-label">BallTree</div><div class="stat-value">2.6 s</div><div class="stat-sub">Build 0.021 s + query 2.612 s</div></div><div class="stat" data-tone="good"><div class="stat-label">Speed-up</div><div class="stat-value">21.1×</div><div class="stat-sub">Find the 20 nearest stores for each store</div></div></div>
+<p>Sweeping 12 parameter sets means recomputing neighbours 12 times. Brute force would take over ten minutes; BallTree takes 24 seconds. Fast runs are what make trying more settings practical.</p>
+</section><section class="card"><h2>Skills used</h2><p class="answer">Skill on the left, what it was used for in this analysis on the right.</p><table class="tools"><tbody><tr><th scope="row">Clustering</th><td>Grouped stores that are close together and span enough brands into districts (DBSCAN)</td></tr><tr><th scope="row">Speed</th><td>Used a spatial index for neighbours: 21,209 stores went from 55.5 s to 2.6 s, so more settings could be tried</td></tr><tr><th scope="row">Validation</th><td>Used the 148 hand-drawn districts as the answer key and measured how many were found</td></tr><tr><th scope="row">Rules</th><td>At least three brands per district, ruling out fake districts of one brand repeated down a street</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://tw-deals.pages.dev/">Deals Map (store data source)</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo">Clustering and benchmark code</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/README.md">Notes and licence (OpenStreetMap ODbL)</a></li></ul></section><section class="card"><h2>How it's used in the product</h2>
+<ul class="plain">
+<li><b>Fill in outside the big cities first.</b> Taipei's manual districts are detailed enough. The value of automation is in Taichung, Tainan, Changhua and Hsinchu, which haven't been drawn by hand.</li>
+<li><b>Treat automatic districts as drafts.</b> A person still has to name them. "Taipei cluster 17" means nothing to anyone; "Zhongshan Station · Nanjing W. Rd" is useful.</li>
+<li><b>Handle suburban malls separately.</b> Don't force the 30 misses into density clustering; create a point for each from the OSM mall tag.</li>
+</ul>
+<p class="note">Store data is from OpenStreetMap (© OpenStreetMap contributors, ODbL), fetched by Deals Map's <code>crawler/osm_stores.py</code>. This page shows only summaries and cluster centres and doesn't redistribute the raw data. Code is in <code>geo/</code>.</p>
+</section>
+</main>
+<footer class="wrap foot-note">
+<p class="site-links">
+<a href="../../">Portfolio</a>　·　
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">Small Data Co.</a>　·　
+    <a href="index.html">Analysis notes (you are here)</a>
+</p>
+<p>Fu Sheng-Lan · Analysis notes · Text and charts are generated by the Python in <code>analysis/</code> and update when the data is rerun. All three sites share one <a href="../stats.json">stats.json</a>.</p>
+</footer>
+<script>
+(function () {
+  var prog = document.getElementById('prog');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  var btn = document.querySelector('.theme'), root = document.documentElement;
+  try { var s = localStorage.getItem('sdl-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sdl-theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script>
+</body></html>

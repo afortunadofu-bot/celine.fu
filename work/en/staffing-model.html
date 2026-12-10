@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en"><head><!-- frame-runtime --><script>window.__FRAME_PREAMBLE={"v":1,"capabilities":{"artifact":"artifact.qX3cvjCP.js","assets":"assets.DblGe3uy.js","call":"call.CVoYmyGP.js","comments":"comments.JKEzJr0r.js","db":"db.DM2o29RC.js","desktop":"desktop.CXuIZ5Ts.js","dictation":"dictation.CVPpurMy.js","downloads":"downloads.D-I3pnXD.js","embed":"embed.vMwZNoAB.js","endpoints":"endpoints.BklHYiLS.js","files":"files.C9J360vx.js","mcp":"mcp.BUJKV3_8.js","network":"network.B5UA9Su4.js","paste":"paste.40xLJMHt.js","permissions":"permissions.D-Yk9Ucs.js","reads":"reads.B0yO7GRe.js","room":"room.DIwoe5_k.js","sample":"sample.D65_io2g.js","self":"artifact.qX3cvjCP.js","tts":"tts.qQVZyRWb.js","user":"user.BcLAVLEd.js"},"transforms":"_transforms.R35v8CiB.js","comments":"_comments.DDjwUq_M.js","translate":"_translate.C4pk4W1g.js"}                                                                                                                                                                        </script><script>(function(){"use strict";function or(t){return t==="cookie"||t==="query"?t:void 0}function ar(t){return typeof t=="number"&&Number.isSafeInteger(t)&&t>0?t:void 0}var Fn=3e5;function ir(t,e){try{const r=t("navigation")[0],o=[r.responseStart,r.redirectEnd-r.redirectStart,r.domContentLoadedEventStart,e(),r.connectEnd-r.domainLookupStart,r.responseStart-r.requestStart];r.requestStart>0||(o.length=4);for(let a=0;a<o.length;a++)if(o[a]>=0&&o[a]<=3e5)o[a]=o[a]|0;else{if(a<4)return;o.length=4}return o}catch{return}}var sr=["light","dark","system"];function lr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_init;return e!==null&&typeof e=="object"}function cr(t){return t!==null&&typeof t=="object"&&t.__frame_size_poke===!0}function ur(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_host_visible;return e!==null&&typeof e=="object"&&typeof e.visible=="boolean"}function fr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_theme;if(e===null||typeof e!="object")return!1;const r=e.theme;return typeof r=="string"&&sr.includes(r)}var dr=["ok","empty","snapshot_error","snapshot_timeout","unclonable","oversize","unavailable","restore_error","withheld"],pr=["TypeError","RangeError","ReferenceError","SyntaxError","DataCloneError","QuotaExceededError","AbortError","TimeoutError","SecurityError","Error","other"];function hr(t){return typeof t=="string"&&pr.includes(t)?t:"other"}var mr=Object.freeze({until:null,now:!1}),vr="__claude_hot",yr="__claude_hot_in",_r=/^__claude_hot(?:_in)?(?::|$)/,tt=/^[0-9a-z]{1,32}$/,rt=t=>t===void 0?vr:"__claude_hot:"+t,Le=t=>t===void 0?yr:"__claude_hot_in:"+t;function gr(t,e){const r=[];for(let o=0;o<t.length;o++){const a=t.key(o);a!==null&&a!==e&&_r.test(a)&&r.push(a)}for(const o of r)t.removeItem(o)}function wr(t){try{const e=JSON.parse(t)?.tab;return typeof e=="string"&&tt.test(e)?e:void 0}catch{return}}function br(t){let e=null;try{e=Y(JSON.parse(t)?.hot)}catch{return null}return e===null||typeof e.k!="string"||!tt.test(e.k)?null:ye(e.g)?{k:e.k,g:e.g}:{k:e.k}}var In=262144,Er=5e3,St=/^[a-z0-9._:-]{1,64}$/,Sr=["none","hot-restart","hard-reload"],kr=["asset","doc","added","removed"],Rr=1500,Tr=/^[0-9a-f]{64}$/;function Y(t){return t!==null&&typeof t=="object"?t:null}function ye(t){return typeof t=="number"&&Number.isInteger(t)&&t>=0&&t<2**31}function kt(t){return t===void 0||typeof t=="number"&&Number.isFinite(t)}function Ar(t){return t===void 0||typeof t=="string"&&St.test(t)}function Rt(t){const e=Y(t);return e!==null&&(e.until===null||typeof e.until=="number"&&Number.isFinite(e.until))&&typeof e.now=="boolean"}function nt(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&kt(e.seq)&&typeof e.handoff=="string"&&dr.includes(e.handoff)&&Ar(e.note)}function Tt(t){const e=Y(t);return e!==null&&ye(e.gen)&&(e.phase==="final"||e.phase==="pending")&&(e.from===null||nt(e.from))}function Or(t){const e=Y(t);return e!==null&&e.kv===1&&ye(e.gen)&&nt(e.from)&&Object.hasOwn(e,"data")}function Lr(t){const e=Y(t);return e!==null&&e.__frame_hot_snapshot===!0&&ye(e.gen)&&typeof e.timeoutMs=="number"&&e.timeoutMs>=0&&e.timeoutMs<=6e4&&(e.handoff===void 0||typeof e.handoff=="boolean")&&(e.deadline===void 0||Rt(e.deadline))&&kt(e.seq)&&(e.note===void 0||typeof e.note=="string")&&(e.key===void 0||typeof e.key=="string")}function Mr(t){const e=Y(t);return e!==null&&e.__frame_hot_start===!0&&ye(e.gen)&&nt(e.from)}function Pr(t){return typeof t=="string"&&t.length>=1&&t.length<=128}function At(t){return Y(t)!==null&&!Array.isArray(t)}function Nr(t){const e=Y(t);return e!==null&&e.__frame_cap_grant===!0&&typeof e.cap=="string"&&Pr(e.ver)&&(e.grant===void 0||At(e.grant))&&(e.budgets===void 0||At(e.budgets)&&Object.values(e.budgets).every(Number.isFinite))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Cr(t){const e=Y(t);return e!==null&&e.__frame_cap_rewired===!0&&(e.caps===void 0||Array.isArray(e.caps)&&e.caps.every(r=>typeof r=="string"))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Ke(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&Number.isFinite(e.seq)}function Ot(t){if(t==null||typeof t=="string")return!0;const e=Y(t);return e!==null&&typeof e.doc=="string"&&typeof e.profile=="string"}function Fr(t){const e=Y(t);return e!==null&&typeof e.path=="string"&&kr.includes(e.kind)&&Ot(e.from)&&Ot(e.to)}function Ir(t){return t===null?null:Object.freeze(t.filter(Fr))}function Hr(t){const e=Y(t);return e!==null&&e.__frame_hot_update===!0&&Number.isFinite(e.id)&&Ke(e.from)&&Ke(e.to)&&(e.changed===null||Array.isArray(e.changed))&&Sr.includes(e.required)&&Rt(e.deadline)&&typeof e.verdictTimeoutMs=="number"&&e.verdictTimeoutMs>=0&&e.verdictTimeoutMs<=6e4&&(e.preflight===void 0||typeof e.preflight=="string"&&Tr.test(e.preflight))}function jr(t){const e=Y(t);return e!==null&&e.__frame_hot_readdress===!0&&Ke(e.from)&&Ke(e.to)}var _e=/^[\w.-]+\.js$/;function qr(t,e,r){return r?"inert":typeof e=="string"&&_e.test(e)?t?[e]:"inert":t?"inert":"framed"}var Lt=Object.freeze({[Symbol("claude.hot.restart")]:!0});function Mt(t,e){let r;try{r=t??sessionStorage}catch{return null}const o=rt(e?.k),a=Le(e?.k);let l=null;try{l=r.getItem(o)}catch{}try{r.removeItem(o)}catch{}try{gr(r,a)}catch{}let c=null;if(l!==null&&!(e!==null&&e.g===void 0))try{const d=JSON.parse(l);Or(d)&&(e===null||d.gen===e.g)&&(c=d)}catch{}if(c===null)try{r.removeItem(a)}catch{}return c}function Pt(){const t=/^\/_f\/([^/]{1,128})\//.exec(location.pathname);return t?t[1]:""}var Br=/^[^/\\?#]{1,128}$/,ot=t=>Br.test(t)&&t!=="."&&t!=="..";function Nt(t,e,r){const o=new URL(t),a="/_f/"+e+"/";if(!e||!o.pathname.startsWith(a)||!ot(r))return null;const l=o.search.slice(1).split("&").filter(c=>!/^__frame_t(?:=|$)/.test(c)).join("&");return o.origin+"/_f/"+r+"/"+o.pathname.slice(a.length)+(l?"?"+l:"")+o.hash}var ze="{}";function Me(t){if(!t)return null;const e={ver:t.ver,handoff:t.handoff};return t.seq!==void 0&&(e.seq=t.seq),t.note!==void 0&&(e.note=t.note),e}function Ct(t,e){return t!==null&&t.note===void 0&&e?.note!==void 0?{...t,note:e.note}:t}function Ft(t){const e=t?.k;return e!==null&&typeof e=="object"?e:void 0}function Dr(t,e,r,o=null){const a=setTimeout,l=clearTimeout,c=queueMicrotask,d=performance.now.bind(performance),N=new TextEncoder;let C=null,R=null;try{C=history,R=C.replaceState.bind(C)}catch{}const _=(...n)=>{try{console.warn(...n)}catch{}};let M=Pt(),A=null;try{A=sessionStorage}catch{}const w={storage:A,fetch:typeof fetch=="function"?fetch.bind(globalThis):null,entry:location.origin+location.pathname+location.search,ver:M,priors:[],key:o?.k};let I=o?.k;const H=typeof requestAnimationFrame=="function"?requestAnimationFrame:n=>a(()=>n(d()),16);let m=e?.data??{},Z=Me(e?.from),K=e?.gen??0,J=e!==null,B=!1,D=!1,W=null,ae=!1;const pe=new AbortController;let he=null,F=null,b=null,j=!1,z=()=>{};const $=new Promise(n=>{z=n});let ee=!1,be=!1,me=!1,s,h=null,g=null,T=!1,U=!1,q=!1,x=!1;const ie=n=>{for(const u of[rt(n),Le(n)])try{A?.removeItem(u)}catch{}},G=(n,u)=>{try{u!==null&&r.post(n,u)}catch{}},Ye=()=>q||=T&&(F===null||U),oe=()=>{const n={__frame_hot:!0,ready:F!==null,accept:b!==null,demand:!0};x=!q,x&&(n.booting=!0),ee&&(n.readData=!0),me&&(n.threw=!0),h?.assess&&(n.preflight=!0),G(n,W)};let Ie=!1,He=!1,ve=!1,se=0,je=!1;const qe=()=>{Ie||!ae||ve||(Ie=!0,G({__frame_reveal_hold:!0},"*"))},Be=()=>new Promise(n=>{let u,f=0;const y=O=>{if(u===void 0)u=O;else if(O!==u||++f>=8){n();return}try{H(y)}catch{n()}};try{H(y)}catch{n()}}),Ee=()=>{ve||(se=d()),ve=!0,G({__frame_reveal_ready:!0},"*")},Se=n=>{He||(He=!0,n.then(u=>{if(u===!1)return;let f=null;try{f=h?.settle?.()??null}catch{}return(f===null?Be():new Promise(y=>{a(y,50),Promise.resolve(f).then(y,y)}).then(Be)).then(Ee)}))},Je=()=>{if(je||!ve)return;je=!0;const n=()=>{try{h?.afterReveal?.()}catch{}};n(),Be().then(()=>{n(),Ee()})},ke=(n=!1)=>{if(j||F===null||!J||!D)return;j=!0;const u=F,f=m;c(()=>{let y;try{y=u(f)}catch(L){throw z(!1),L}let O=!1;try{O=typeof y?.then=="function"}catch{}if(!O){z(!0);return}Promise.resolve(y).then(()=>z(!0),L=>{z(!1),c(()=>{throw L})})}),Se(n?$:r.dcl.then(()=>$))},Re=n=>typeof n=="string"&&St.test(n)?n:void 0,le=n=>{const u={__frame_hot_restart:!0},f=Re(n?.note);f!==void 0&&(u.note=f),n?.required==="hard-reload"&&(u.required="hard-reload"),G(u,W)},De=Object.freeze({get data(){return D||(be=!0),!J&&!ee&&(ee=!0,D&&oe()),m},get from(){return Z},get gen(){return K},signal:pe.signal,snapshot(n){typeof n=="function"&&(he=n)},ready(n){typeof n!="function"||F!==null||(F=n,qe(),oe(),B&&G({__frame_hot_ready:!0,gen:K},W),ke())},accept(n){typeof n=="function"&&(b=n,oe())},restart(n){const u={note:n?.note,required:n?.required};if(D){le(u);return}const f=s;s={note:Re(f?.note)??u.note,required:f?.required==="hard-reload"||u.required==="hard-reload"?"hard-reload":void 0}}}),Ue=()=>{if(g===null||h===null||p>=0&&!re)return;const[n,u]=g;g=null;try{h.afterStart(n,u,ve?d()-se:void 0)}catch{}},Xe=(n,u,f)=>{n.then(y=>{y!==!1&&(g=[u,f],Ue())})},xe=n=>{e!==null&&be&&(ee=!0),m={},Z=null,K=0;try{A?.removeItem(Le(o?.k))}catch{}e!==null&&!n&&Se(r.dcl.then(()=>F!==null?$:void 0))},i=()=>{Se(r.dcl.then(()=>F!==null?$:void 0)),Xe(r.dcl,Ft(e),!1)};try{addEventListener("error",()=>{me||F!==null||(me=!0,oe())})}catch{}const v=()=>{a(()=>{!q&&Ye()&&x&&oe()},0)};try{T=document.readyState==="complete",T||addEventListener("load",()=>{T=!0,v()},{once:!0})}catch{T=!0}Ye(),$.then(()=>{U=!0,v()});let p=-1,E,te,V=!0,re=!1,_t,Qe=null;const gt=n=>{const u=Qe===null;Qe=V&&n[0]!=="withheld"?n:["withheld",n[1],ze];let f=n[0];if(V&&f!=="withheld"){const O={ver:M,handoff:f};E!==void 0&&(O.seq=E),te!==void 0&&(O.note=te);try{if(A===null)throw new Error("no storage");A.setItem(rt(I),'{"kv":1,"gen":'+p+',"from":'+JSON.stringify(O)+(_t!==void 0?',"k":'+JSON.stringify(_t):"")+',"data":'+(f==="ok"?n[2]:ze)+"}")}catch{f="unavailable"}}else{f="withheld",ie(I);try{h?.release?.()}catch{}}const y={__frame_hot_snapshotted:!0,gen:p,handoff:f,bytes:n[1]};n[3]!==void 0&&(y.errName=n[3]),G(y,W),u&&(f==="snapshot_error"||f==="unclonable"||f==="oversize")&&_("claude.hot: snapshot",f,n[3])},Te=n=>{try{return hr(n?.name)}catch{return"other"}},Ae=(n,u,f=0)=>gt(u===void 0?[n,f,ze]:[n,f,ze,Te(u)]),Rn=n=>{if(n.gen<=p)return;const u=p>=0;if(p=n.gen,E=n.seq,te=Re(n.note),typeof n.key=="string"&&tt.test(n.key)&&n.key!==I&&(ie(I),I=n.key),V&&=n.handoff!==!1,u){Qe!==null?gt(Qe):re&&G({__frame_hot_held:!0,gen:p},W);return}pe.abort();const f=Object.freeze({handoff:V,timeoutMs:n.timeoutMs,deadline:n.deadline??mr}),y=he,O=()=>{if(V)try{_t=h?.capture()}catch{}if(y===null){Ae("empty");return}let S=!1;const X=a(()=>{S||(S=!0,Ae("snapshot_timeout"))},Math.max(0,f.timeoutMs));Promise.resolve().then(()=>y(f)).then(Oe=>{if(S)return;S=!0,l(X);let ce;try{ce=JSON.stringify(Oe)}catch(wt){Ae("unclonable",wt);return}if(typeof ce!="string"){Ae("unclonable");return}let ue=ce.length;try{ue=N.encode(ce).length}catch{}if(ue>262144){Ae("oversize",void 0,ue);return}gt(["ok",ue,ce])},Oe=>{S||(S=!0,l(X),Ae("snapshot_error",Oe))})};let L=null;try{L=h?.holdForIme()??null}catch{}if(L===null)O();else{re=!0,G({__frame_hot_held:!0,gen:p},W);const S=()=>{re=!1,O()};L.then(S,S)}},Tn=n=>{if(!B||J||F===null||n.gen!==K)return;let u=null;try{u=Mt(A,o&&{k:o.k,g:n.gen})}catch{}if(u!==null&&u.gen!==n.gen){u=null;try{A?.removeItem(Le(o?.k))}catch{}}m=u?.data??{},Z=Ct(Me(u?.from??n.from),Me(n.from)),u!==null&&(K=u.gen),J=!0,B=!1,Xe($,Ft(u),!0),ke(!0)},er=n=>{const u=M,f=w.entry;let y="",O,L=null;try{if(y=location.href,O=C.state,L=Nt(y,u,n),L!==null)if(R(O,"",L),location.pathname.startsWith("/_f/"+n+"/"))L=location.href;else return{failed:"navigate event canceled"}}catch(S){return{failed:Te(S)}}M=w.ver=n,w.priors.push(u)>8&&w.priors.splice(1,1);try{w.entry=Nt(f,u,n)??f}catch{}return[L,u,f,y,O]},An=({from:n,to:u})=>{let f,y;if(!ot(u.ver))f="adopt_failed",y="not a version path segment";else if(u.ver===M)f="adopted";else if(!M||n.ver!==M)f="stale";else{const L=er(u.ver);"failed"in L?(f="adopt_failed",y=L.failed):f=L[0]===null?"adopt_skipped":"adopted"}y!==void 0&&_(`claude.hot: could not move this page's URL to its new version folder /_f/${u.ver}/ (${y})`);const O={__frame_hot_readdressed:!0,to:u.ver,at:M,outcome:f};G(O,W)};let Ze=0;const On=n=>{const u=b;if(u===null||n.id<=Ze)return;Ze=n.id;const f=h?.assess;if(n.preflight===void 0||f===void 0){tr(n,u);return}let y=!1;const O=X=>{y||(y=!0,l(S),n.id===Ze&&tr(n,u,X))},L=()=>O(f.timeout(n)),S=a(L,Rr+100);f.run(n,window).then(O,L)},tr=(n,u,f)=>{let y,O=!1,L=!1,S,X,Oe=null;const ce=P=>{if(L)return!1;if(S!==void 0&&S!==P)return _(`claude.hot: u.${P}() ignored - u.${S}() was called first`),!1;const fe=S===void 0;return S=P,fe},ue=P=>{S="restart",_(`claude.hot: ${P} - restarting`)},wt=()=>{if(!ce("adopt")||n.id!==Ze)return;const P=n.to.ver;if(et.required!=="none"){ue(`u.adopt() needs required 'none', it is '${et.required}'`);return}if(!ot(P)){ue("u.adopt() cannot address this version");return}if(!M||P===M)return;const fe=er(P);if("failed"in fe){X="adopt_failed",ue(`adopt_failed ${fe.failed}; URL not changed`);return}const[ne,Et,Pn,nr,Nn]=fe;ne===null?(X="adopt_skipped",_(`claude.hot: adopt_skipped - page already left /_f/${Et}/; URL not changed, update still applied`)):X="adopted",Oe=()=>{if(M===P){if(ne!==null)try{if(location.href!==ne)_("claude.hot: adopt_revert_skipped - update not applied; URL left where the page navigated");else{if(R(Nn,"",nr),location.href!==nr){_("claude.hot: adopt_revert_failed navigate event canceled - URL still at the new version");return}X="adopt_reverted",_("claude.hot: adopt_reverted - adopt() was called but the handler threw; URL restored")}}catch(Cn){_(`claude.hot: adopt_revert_failed ${Te(Cn)} - URL still at the new version`);return}M=w.ver=Et,w.entry=Pn,w.priors[w.priors.length-1]===Et&&w.priors.pop(),ne===null&&(X=void 0)}}},et=Object.freeze({from:{ver:n.from.ver,seq:n.from.seq},to:{ver:n.to.ver,seq:n.to.seq},changed:Ir(n.changed),required:n.required,deadline:n.deadline,adopt:wt,defer(){return ce("defer")&&et.deadline.now&&ue("u.defer() past the deadline"),Lt},restart(P){return ce("restart"),S==="restart"&&!L&&(y??=Re(P?.note),O||=P?.required==="hard-reload"),Lt},...f?.update}),Ln=(P,fe)=>{L=!0,P==="threw"?(Oe?.(),y??=Te(fe).toLowerCase()):S===void 0&&_(P==="timeout"?"claude.hot: accept handler did not answer in time - restarting":"claude.hot: accept handler settled without defer/restart/adopt - restarting");const ne={__frame_hot_verdict:!0,id:n.id};ne.verdict=P==="threw"||S===void 0||S==="restart"?"restart":S==="adopt"?"applied":"deferred",ne.verdict==="restart"&&(O&&(ne.required="hard-reload"),y!==void 0&&(ne.note=y)),X!==void 0&&(ne.verdict==="applied"||X!=="adopted")&&(ne.adopt=X),G(Object.assign(ne,f?.verdict),W)};let rr=!1;const bt=(P,fe)=>rr?!1:(rr=!0,l(Mn),Ln(P,fe),!0),Mn=a(()=>bt("timeout"),n.verdictTimeoutMs);Promise.resolve().then(()=>u(et)).then(()=>bt("settled"),P=>{!bt("threw",P)&&S==="adopt"&&le({note:Te(P).toLowerCase()}),_("claude.hot: accept",Te(P))})};try{t.hot===void 0&&Object.defineProperty(t,"hot",{value:De,writable:!1,configurable:!1,enumerable:!1})}catch{}return{hot:De,boot:w,afterConnect(){ae=!0,(e!==null||F!==null)&&qe()},onInit(n,u){W=u,D=!0;const f=Tt(n)?n:null;f?.phase==="final"&&e!==null&&e.gen===f.gen?(J=!0,Z=Ct(Z,Me(f.from)),i()):(B=f?.phase==="pending",xe(B),J=!B,K=f?.gen??0,Z=Me(f?.from)),oe(),x&&a(()=>{q||(q=!0,oe())},Er),B&&F!==null&&G({__frame_hot_ready:!0,gen:K},u),s!==void 0&&(le(s),s=void 0),ke()},onNoInit(){D=!0,xe(!1),J=!0,ke()},onShell(n){return n?.__frame_revealed===!0?(Je(),!1):Lr(n)?(Rn(n),!0):Mr(n)?(Tn(n),!0):Hr(n)?(On(n),!0):jr(n)?(An(n),!0):!1},attachExtras(n){h=n,Ue(),n.assess&&oe()},inSlot:()=>Le(I)}}var Ur=256;function at(t,e,r){for(const o of t)r(o)&&t.delete(o);t.size>=Ur&&!t.has(e)&&t.delete(t.values().next().value),t.add(e)}function Pe(t,e,r,o){try{const a=t[e];if(typeof a!="function")return;t[e]=function(...l){if(o){let d;try{d=o(this)}catch{}if(d!==void 0)return d}const c=a.apply(this,l);try{r?.(this)}catch{}return c}}catch{}}var xr=()=>{},it;function Kr(){if(it)return it;const t={media:new Set,contexts:new Set,wakeLocks:new Set,gate:null,refuse:null,onStart:null,onStop:null};it=t;const e=c=>t.gate?.(c),r=c=>{t.onStop?.(c)},o=window.HTMLMediaElement?.prototype;o&&(Pe(o,"play",c=>{at(t.media,c,d=>d.paused),t.onStart?.(c)},e),Pe(o,"pause",r));const a=window.AudioContext,l=window.AudioNode?.prototype;a&&l&&(Pe(l,"connect",c=>{const d=c.context;d instanceof a&&(at(t.contexts,d,N=>N.state==="closed"),t.onStart?.(d))}),Pe(a.prototype,"resume",void 0,e),Pe(a.prototype,"suspend",r));try{const c=window.WakeLock?.prototype,d=c?.request;c&&typeof d=="function"&&(c.request=function(...N){if(t.refuse)return t.refuse();const C=d.apply(this,N);return Promise.resolve(C).then(R=>{at(t.wakeLocks,R,_=>_.released),t.onStart?.(R)},xr),C})}catch{}return t}function zr(t){let e=window;for(let r=0;e.parent&&e.parent!==e&&r<8;r++)if(e=e.parent,t(e))return!0;return!1}function Wr(){let t=null;const e=()=>t??parent,r=o=>t?o===t:zr(a=>a===o);return{post(o,a){if(t){e().postMessage(o,a);return}let l=parent;for(let c=0;c<8&&(l.postMessage(o,a),!(!l.parent||l.parent===l));c++)l=l.parent},on(o){const a=l=>{const c=l.source;r(c)&&o(l.data,l.origin,l.isTrusted,()=>{t??=c})};return addEventListener("message",a),()=>removeEventListener("message",a)},port:o=>({post(a,l){if(l?.activation){e().postMessage(a,{targetOrigin:o,includeUserActivation:!0,...l.transfer&&{transfer:l.transfer}});return}if(l?.transfer){e().postMessage(a,o,l.transfer);return}e().postMessage(a,o)},on(a,l){const c=d=>{r(d.source)&&d.origin===o&&a(d.data,d)};return addEventListener("message",c,l),()=>removeEventListener("message",c,l)}})}}function $r(){const t={post:()=>{},on:()=>()=>{}};return{...t,port:()=>t}}var Gr=500,Vr=2e4,Yr="data-token-reads",Jr="data-frame-refused-watch",Xr="data-frame-unsupported",Qr=/(?:^|\s)stylesheet(?:\s|$)/i;function Zr(t,e){let r="";if(t instanceof HTMLScriptElement?r=t.src:t instanceof HTMLLinkElement&&Qr.test(t.rel)&&(r=t.href),!r)return null;try{const o=new URL(r);return o.origin===location.origin&&o.pathname.startsWith(e)?o.origin+o.pathname:null}catch{return null}}function en(t,e,r){if(!t||e!=="query")return;const o="/_f/"+t+"/";document.documentElement.setAttribute(Jr,"");const a=location.href,l=fetch,c=setTimeout,d={method:"HEAD",cache:"no-store",credentials:"same-origin"},N=w=>w.ok||w.status===304;let C=!1,R=!1;const _=()=>removeEventListener("error",A,!0),M=async w=>{const I=await l(w,d);if(N(I))R=!0;else if(I.status===403){const H=await l(a,d);if(N(H)){const m=(await l(w,d)).status;m===403?(R=!0,document.documentElement.setAttribute(Xr,""),r()):m<500&&(R=!0)}else H.status>=400&&H.status<500&&(R=!0)}},A=w=>{if(R||C)return;if(document.documentElement.hasAttribute(Yr)){R=!0,_();return}const I=Zr(w.target,o);I&&(C=!0,c(()=>{M(I).catch(()=>{}).finally(()=>{C=!1,R&&_()})},Gr))};addEventListener("error",A,!0),addEventListener("load",_,{once:!0}),c(_,Vr)}var It="__frame_scroll",Ht="__frame_scroll_framed",tn=150,rn=310,nn=160,on=3e4,jt="p,h1,h2,h3,h4,h5,h6,li,pre,blockquote,tr,dt,dd,figcaption,summary",qt=()=>innerWidth<=rn&&innerHeight<=nn,Bt=t=>{const e=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);let r="";for(;r.length<600&&e.nextNode();)r+=e.currentNode.nodeValue.slice(0,600-r.length);const o=r.replace(/\s+/g," ").trim().slice(0,120);let a=2166136261;for(let l=0;l<o.length;l++)a=Math.imul(a^o.charCodeAt(l),16777619);return o.length>11?a>>>0||1:0},Dt=t=>{for(let e=t;e&&e!==document.scrollingElement;e=e.parentElement){const r=getComputedStyle(e).position;if(r==="fixed"||r==="sticky"||e!==t&&e.scrollTop)return!1}return!0},an=()=>{const t=[],e=[];try{for(let r=0;r<16;r++){const o=document.elementFromPoint(innerWidth/(r%2?4:2),innerHeight*(r>>1)/8+1);let a=o?.closest(jt)??o;for(;a&&!a.matches(jt)&&![...a.childNodes].some(c=>c.nodeType===3&&c.nodeValue?.trim());)a=a.parentElement;const l=a&&!e.includes(a)?Bt(a):0;l&&!t.some(c=>c[0]===l&&c[2]===a.tagName)&&Dt(a)&&(e.push(a),t.push([l,Math.round(a.getBoundingClientRect().top),a.tagName]))}}catch{}return t.sort((r,o)=>+(r[1]<0)-+(o[1]<0)),t.length?t.slice(0,3):void 0},sn=t=>{try{for(const[e,r,o]of t.a??[]){const a=document.getElementsByTagName(o);let l;for(let d=0;d<a.length&&a.length<5e3;d++)Bt(a[d])===e&&(l=l===void 0||l?.contains(a[d])?a[d]:null);const c=l?.getBoundingClientRect();if(c?.height&&l.checkVisibility?.()!==!1&&Dt(l)&&isFinite(r))return Math.max(0,Math.round(scrollY+c.top-r))}}catch{}return t.y};function ln(){try{const t=location.ancestorOrigins;return t&&(origin==="null"||t[0]!==origin)?{frame:null}:{frame:frameElement??null,nested:t&&t[1]===origin}}catch{return{frame:null}}}function cn(t){const e=t===void 0?It:It+":"+t,{frame:r,nested:o}=ln(),a=r!==null,l=()=>{try{return r.inert===!0||(o??!!r?.ownerDocument.defaultView?.frameElement)}catch{return!0}};let c;const d=()=>{if(c===void 0)try{c=location.pathname.replace(/^\/_f\/[^/]{1,128}\//,"")}catch{c=null}return c};let N;try{N=/^\/_f\/[^/]+\/(.*?)(index\.html)?$/.exec(location.pathname)?.[1]||void 0}catch{}let C=0,R=!1,_=!1,M=!1,A={y:0},w=null;const I=b=>{try{if(!a){sessionStorage.setItem(e,JSON.stringify({...b,p:N}));return}const j=d();j!==null&&!l()&&sessionStorage.setItem(Ht,JSON.stringify({...b,p:j}))}catch{}},H=b=>{if(clearTimeout(C),w===null)return;const j=w;w=null,I({y:j,a:b&&j>0?an():void 0})},m=()=>{if(R){R=!1;return}_=!0,w=scrollY,clearTimeout(C),C=setTimeout(H,tn,!0)};try{addEventListener("scroll",m,{passive:!0}),addEventListener("pagehide",()=>H())}catch{}let Z=!1;const K=()=>{if(a&&l())return null;const b=a?Ht:e;let j;try{j=sessionStorage.getItem(b)}catch{return null}if(j===null)return null;let z;try{z=JSON.parse(j)}catch{z=null}const{y:$,a:ee,p:be}=z??{};if(!(typeof $=="number"&&Number.isFinite($)&&$>=0)){try{sessionStorage.removeItem(b)}catch{}return null}if(be!==(a?d():N))return Z=!0,null;const me=s=>Array.isArray(s)&&typeof s[0]=="number"&&Number.isFinite(s[1])&&typeof s[2]=="string";return{y:$,a:Array.isArray(ee)&&ee.length<4&&ee.every(me)?ee:void 0}};let J=!1,B=-1;const D=b=>{try{const j=scrollY,z=sn(b);scrollTo({top:z,left:0,behavior:"instant"}),A=qt()?b:{y:z,a:b.a},M=!0,clearTimeout(C),w=null,I(A),B=scrollY,B!==j&&(R=!0);const $=z!==b.y&&document.readyState!=="complete";(B!==z||$)&&!J&&(J=!0,addEventListener("load",()=>{try{scrollY===B&&D(K()??A)}catch{}},{once:!0}))}catch{}},W=()=>{try{return!!location.hash}catch{return!0}};let ae=!1;const pe=()=>{try{if(ae||!qt())return;ae=!0;const b=Date.now(),j=()=>{try{removeEventListener("resize",j)}catch{}Date.now()-b>on||_||W()||D(K()??A)};addEventListener("resize",j)}catch{}};let he=!1,F=!1;return{short:()=>J,restore(){if(he)return;if(he=!0,!a&&!innerHeight&&addEventListener("resize",()=>document.readyState==="complete"&&document.querySelector(":target")?.scrollIntoView({behavior:"instant"}),{once:!0}),K()===null&&(a||Z)){I({y:0});return}if(W())return;const b=K();b!==null&&(D(b),pe())},promoted(){if(F||(F=!0,W()))return;const b=K();b!==null?(D(b),pe()):M&&D(A)}}}function un(t,e,r,o){let a=null;try{a=window.trustedTypes?.createPolicy("frame-runtime",{createScriptURL:N=>N})??null}catch{}const l=window.Worker,c=l?.prototype,d=Object.freeze({Worker:l,workerOn:c?.addEventListener,workerPost:c?.postMessage,workerTerminate:c?.terminate,fetch:window.fetch.bind(window),preventDefault:Event.prototype.preventDefault,now:Date.now,policy:a,origins:e});r(t).then(N=>N?.bootTopLevel?N.bootTopLevel(d,o):o.settle()).catch(()=>o.settle())}var Hn="modulepreload",jn=function(t){return"/"+t},qn={},Bn=function(e){return e.pathname.endsWith(".css")},Dn=function(e,r,o){if(r in e)return e[r];const a=o();if(!a){e[r]=void 0;return}const l=a.then(()=>{e[r]=void 0},c=>{throw e[r]=void 0,c});return e[r]=l,l},fn=function(e,r,o){let a=Promise.resolve();function l(c){const d=new Event("vite:preloadError",{cancelable:!0});if(d.payload=c,window.dispatchEvent(d),!d.defaultPrevented)throw c}return a.then(c=>{for(const d of c||[])d.status==="rejected"&&l(d.reason);return e().catch(l)})},dn=window===top,Ut=Object.getOwnPropertyDescriptor(window,"claude"),We=qr(dn,window.__FRAME_PREAMBLE?.topLevel,Ut?.writable===!1),st=typeof We=="object"&&We[0],k=st?$r():Wr();(function(){const t=Object.defineProperty,e=globalThis,r=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let o=0;for(let a=0;a<r.length;a++){const l=r[a];try{t(e,l,{value:void 0,writable:!1,configurable:!1})}catch{try{delete e[l]}catch{}try{t(e,l,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof e[l]=="function"&&o++}if(o&&We==="framed")try{k.post({__frame_rtc_lockdown_failed:o},"*")}catch{}})();var xt=1e4,pn=35e3,hn=2e3,lt=2e3,ct=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]),mn="https://*.";function Kt(t){for(const e of ct)if(e.endsWith(":*"))try{const r=new URL(t);if(`${r.protocol}//${r.hostname}:*`===e)return!0}catch{}else if(e.startsWith(mn)){if(vn(e.slice(10),t))return!0}else if(t===e)return!0;return!1}function vn(t,e){if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(t))return!1;let r;try{r=new URL(e)}catch{return!1}if(r.protocol!=="https:"||r.port!==""||r.origin!==e)return!1;const o=r.hostname;if(!o.endsWith(`.${t}`))return!1;const a=o.slice(0,o.length-t.length-1);return/^[a-z0-9-]+$/.test(a)}var Ne=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),Ce=window.__FRAME_PREAMBLE?.transforms,ut=window.__FRAME_PREAMBLE?.comments,ft=window.__FRAME_PREAMBLE?.translate,$e=or(window.__FRAME_PREAMBLE?.cred),zt=(()=>{try{const[t]=performance.getEntriesByType("navigation"),e=t?.serverTiming?.find(r=>r.name==="frame-cred-exp");return e!==void 0&&/^\d{1,15}$/.test(e.description)?ar(Number(e.description)):void 0}catch{return}})();function Wt(t){return fn(()=>import("/_runtime/"+t),void 0)}var Ge=new Set,$t=setTimeout,yn=fetch,_n=AbortController,gn=800+800*Math.random(),wn=3e3,Ve=null,Gt=new Map;function bn(t,e){let r=Gt.get(t);return r||Gt.set(t,r=En(t,e)),r}function En(t,e){if(Ve?.has(t))return Promise.resolve("csp");if(navigator.onLine===!1)return Promise.resolve("offline");const r=new _n;let o=!1;return $t(()=>{o=!0,r.abort()},wn),yn("/_runtime/"+t,{signal:r.signal}).then(a=>(r.abort(),a.ok?/javascript/i.test(a.headers.get("content-type")??"")?e instanceof Error&&/:\d+:\d+\)?$/m.test(e.stack??"")?"eval":"served":"mime":"http"),()=>o?"timeout":Ve?.has(t)?"csp":"net")}function ge(t){if(!Ve){const e=Ve=new Set;try{document.addEventListener("securitypolicyviolation",r=>{const o=/\/_runtime\/([^/?#]+)/.exec(r.blockedURI);o&&r.disposition!=="report"&&e.add(o[1])})}catch{}}return Wt(t).catch(()=>new Promise(e=>$t(e,gn)).then(()=>Wt(t+"?r=1")).then(e=>(e!==void 0&&Ge.add(t),e)))}function Vt(t,e,r){return{contract:t.contract,changes:new Set(t.changes??[]),flags:new Set(t.flags??[]),capabilities:t.capabilities??{},capBudgets:t.capBudgets??{},brokerGen:t.brokerGen,transforms:new Map,shellOrigin:e,shell:r,mount:yt,pipe:()=>({wrap:(o,a)=>(...l)=>{try{return a(...l)}catch(c){return Promise.reject(c)}}})}}var we=null,Q=null;function Yt(t,e,r){try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!0,enumerable:!0})}catch{}}}var dt=!1;function Jt(t){if(t.hostBackground===!0)return 0;const e=t.hostBackgroundPaceMs;return typeof e=="number"&&e>0&&e<1/0?e:void 0}function Xt(t){const e=document.documentElement;t==="light"||t==="dark"?(e.dataset.theme=t,e.style.colorScheme=t,dt=!0):dt&&(delete e.dataset.theme,e.style.colorScheme="",dt=!1)}var de=new Map,Sn=(t,e)=>Array.isArray(t)&&t.includes(e),pt=null;function ht(){let t;const e={u:new Promise(r=>{t=r}),r:r=>{e.done=!0,t(r)},done:!1,nulled:!1};return e}function Fe(t,e){t.nulled=!0,t.ver=e,t.r(null)}function mt(t,e){for(const[r,o]of de)o.done||(e&&o.asked?e(r,o):Fe(o,t))}function Qt(){for(const t of de.values())if(t.asked&&!t.done)return!0;return!1}var kn=Object.freeze(Object.assign(Object.create(null),{call:Function.prototype.call,apply:Function.prototype.apply,bind:Function.prototype.bind})),vt=!1,yt=(t,e)=>{let r=de.get(t);if(r?.nulled&&vt)r=ht(),de.set(t,r);else if(!r||r.done){r?.nulled&&Q&&k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:t,phase:"install"}},Q);return}const o=typeof e=="function"?Object.setPrototypeOf(e,kn):Object.assign(Object.create(null),e);typeof o.then=="function"&&delete o.then,r.want=void 0,r.r(Object.freeze(o))};function Zt(){const t=Ut?.value??{};Yt(window,"claude",t);for(const e of Object.keys(Ne)){if(t[e]!==void 0){Yt(t,e,t[e]);continue}de.set(e,ht())}if(t.use===void 0){const e=r=>{if(typeof r!="string"||!Object.hasOwn(Ne,r))return Promise.resolve(null);let o=de.get(r);return o?(pt&&(o.nulled||o.want!==void 0)&&(o=pt(r,o)),o.asked=!0,o.u):Promise.resolve(t[r]??null)};try{Object.defineProperty(t,"use",{value:e,writable:!0,configurable:!0,enumerable:!1})}catch{}}return t}if(We==="framed"){let t;const e=Ce&&_e.test(Ce)?ge(Ce).catch(s=>{t={f:Ce,e:s}}):Promise.resolve(void 0),r=s=>{if(s.type==="auxclick"&&s.button!==1)return;const h=s.target,g=h&&h.closest?h.closest("a[href],area[href]"):null;if(!g)return;const T=g.getAttribute("href");if(!T)return;let U;try{U=new URL(T,document.baseURI)}catch{return}if((U.protocol==="http:"||U.protocol==="https:")&&U.origin!==location.origin){s.preventDefault();const q=(g.getAttribute("target")??"").toLowerCase(),x=s.type==="auxclick"||s.metaKey||s.ctrlKey||s.shiftKey||s.altKey||!["","_self","_top","_parent"].includes(q);k.post({__frame_nav:!0,url:U.href,newTab:x},"*")}};addEventListener("click",r,!0),addEventListener("auxclick",r,!0);const o={},a=s=>{s.isTrusted&&(o.pointer=!0)},l=s=>{s.isTrusted&&(o.click=!0)};addEventListener("pointermove",a,{capture:!0,passive:!0}),addEventListener("click",l,{capture:!0,passive:!0});const c={cb:null};addEventListener("keydown",s=>c.cb?.(s),!0);const d={cb:null};addEventListener("keydown",s=>d.cb?.(s));const N=Kr();e.then(s=>s?.installEscapeForward?.(c,h=>{Q&&k.post(h,Q)})),e.then(s=>{try{s?.installFocusKeep?.()}catch{}}),e.then(s=>{try{s?.installLightDark?.()}catch{}}),e.then(s=>{if(!s?.wireNav)return;const h=k.port("*");s.wireNav(h,()=>m&&Object.hasOwn(m,"nativeNewTab")?m.nativeNewTab:void 0),removeEventListener("click",r,!0),removeEventListener("auxclick",r,!0),removeEventListener("pointermove",a,!0),removeEventListener("click",l,!0),s.wireEngagement?.(o,h,N)});let C=null;try{C=cn(wr(window.name))}catch{}const R=document.readyState==="loading"?new Promise(s=>document.addEventListener("DOMContentLoaded",()=>s(),{once:!0})):Promise.resolve();let _="dcl",M=!1;R.then(()=>{M=!0});let A=null,w=null;try{w=br(window.name),A=Mt(null,w)}catch{}const I=Zt();let H=null;try{H=Dr(I,A,{post:(s,h)=>k.post(s,h),dcl:R},w)}catch{}e.then(s=>{try{H&&s?.installHotExtras?.(H)}catch{}});let m=null,Z=null,K=0;const J=k.on((s,h,g,T)=>{Kt(h)&&lr(s)&&(T(),m=s.__frame_init,Q=h,J(),clearTimeout(K),Z?.())});if($e){const s=zt===void 0?{__frame_cred:$e}:{__frame_cred:$e,exp:zt};for(const h of ct)try{h.includes("*")||k.post(s,h)}catch{}}k.post({__frame_connect:!0},"*");try{H?.afterConnect()}catch{}const B=setTimeout,D=clearTimeout,W=()=>new Promise(s=>B(s,0));let ae=()=>NaN,pe=()=>[];try{ae=performance.now.bind(performance),pe=performance.getEntriesByType.bind(performance)}catch{}let he=0,F=null;const b=()=>{try{k.post({__frame_alive:!0},"*"),F&&!m&&!M&&!Qt()&&ae()<pn&&(F(),k.post({__frame_init_wait:!0},"*"))}catch{}he=B(b,hn)},j=()=>D(he);addEventListener("load",j,{once:!0});const z=new Promise(s=>{Z=s,F=()=>{D(K),K=B(()=>{F=null,J(),s()},xt)},F()});b();const $=new WeakSet;addEventListener("error",s=>{s.target&&$.add(s.target)},!0);try{en(Pt(),$e,()=>{e.then(s=>{try{s?.drawRefusedNotice?.()}catch{}})})}catch{}const ee=()=>{let s=[];try{s=[...document.querySelectorAll("link[rel~=stylesheet]:not([rel~=alternate])")].filter(g=>!g.sheet&&!g.disabled&&!$.has(g)&&g.getAttribute("href")&&URL.canParse(g.href)&&(!g.media||matchMedia(g.media).matches))}catch{}let h=s.length;return h===0?Promise.resolve():new Promise(g=>{try{const T=lt-ae();T>0&&(_="sheets");const U=B(g,T>0?T<lt?T:lt:0),q=()=>{--h===0&&(D(U),g())};for(const x of s)x.addEventListener("load",q,{once:!0}),x.addEventListener("error",q,{once:!0})}catch{g()}})};R.then(()=>{try{C?.restore()}catch{}});const be=Promise.all([z,R,e]).then(s=>{if(!m||!Q)return;const h=Jt(m),g=m.hostOverlays===!0;if(!g&&!h)return;const T=s[2],U=ie=>{try{return ie?.()===!0}catch{return!1}},q={cover:U(T?.declaresCover),...m.hostSides===!0&&{sides:U(T?.declaresSides)},...T?.answerLayoutCheck&&{checks:!0},...U(T?.declaresNoJump)&&{noJump:!0}};if(g&&k.post({__frame_layout:q},Q),h===void 0)return;const x=Q;return W().then(ee).then(()=>{try{T?.watchBackground?.(ie=>k.post({__frame_layout:{...q,background:ie}},x),h)}catch{}})}),me={cb:null};k.on((s,h)=>{if(Kt(h)&&cr(s)){try{C?.promoted()}catch{}me.cb?.()}}),z.then(async()=>{if(!m||!Q){mt();try{H?.onNoInit()}catch{}return}if(Xt(m.theme),m.hostVisible===!1&&e.then(i=>i?.applyHostVisible?.(!1,N)),m.hostKeys!==void 0){const i=Q,v=m.hostKeys;e.then(p=>p?.installHostKeyForward?.(d,v,E=>k.post(E,i),k.port(i)))}try{H?.onInit(m.hot,Q)}catch{}const s=Q,h=k.port(s),g=(i,v)=>k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:i,phase:v}},s),T=(i,v,p)=>{new Promise(E=>E(bn(v,p))).then(E=>g(i,E),()=>g(i))},U=i=>k.post({__frame_cap_recovered:{cap:i}},s);let q=m.brokerGen;const x=()=>H?.boot.ver??"",ie=x(),G=(i,v)=>{const p=x();D(v.t),v.sent=!0,v.want=p,v.t=B(()=>{v.done||(v.sent=!1,Fe(v,p))},xt),k.post({__frame_cap_want:!0,cap:i,ver:p},s)},Ye=(i,v)=>{const p=de.get(i.cap),E=Ne[i.cap];if(!v||!p||p.done||p.want!==i.ver||!_e.test(E))return;if(D(p.t),p.want=void 0,q=i.brokerGen??q,i.ver!==x()){G(i.cap,p);return}if(!i.grant||i.cap==="network"){Fe(p,i.ver);return}const te=we,V=we={...te,capabilities:{...te.capabilities,[i.cap]:i.grant},capBudgets:{...te.capBudgets,[i.cap]:{...te.capBudgets[i.cap],...i.budgets}}};ge(E).then(re=>{Ge.has(E)&&U(i.cap),V.brokerGen=q,vt=!0;try{re?.install?.(V)}catch{g(i.cap,"install")}finally{vt=!1}},re=>T(i.cap,E,re)).then(()=>{p.done||Fe(p,i.ver)})};let oe=!1,Ie=!1;k.on((i,v,p)=>{if(v!==s)return;try{if(H?.onShell(i))return}catch{}if(fr(i)&&Xt(i.__frame_theme.theme),Nr(i)&&Ye(i,p),p&&Cr(i)&&(q=i.brokerGen??q),ur(i)){const V=i.__frame_host_visible.visible;e.then(re=>re?.applyHostVisible?.(V,N))}i?.__frame_native_new_tab_off&&delete m?.nativeNewTab,i?.__frame_layout_check&&e.then(V=>V?.answerLayoutCheck?.(i,re=>k.post({__frame_layout_verdict:re},s)));const E=i?.__fc_mode;E&&typeof E=="object"&&!oe&&ut&&_e.test(ut)&&(oe=!0,ge(ut).then(V=>V.install?.(s,E.on===!0,h)).catch(()=>{}));const te=i?.__ft_cmd;te&&typeof te=="object"&&!Ie&&ft&&_e.test(ft)&&(Ie=!0,ge(ft).then(V=>V.install?.(s,te,h)).catch(()=>{}))});const He=Object.keys(m.capabilities??{}),ve=He.filter(i=>Object.hasOwn(Ne,i)).map(i=>[i,Ne[i]]).filter(i=>typeof i[1]=="string"&&_e.test(i[1])),se=s;let je=!1,qe=()=>{};const Be=new Promise(i=>{qe=()=>{je=!0,i()}}),Ee=()=>(je||(_="caps"),Be),Se=A!==null||Tt(m.hot)||m.hostVisible===!1||m.hostOverlays===!0;M&&(_="init");const Je=Jt(m)!==void 0,ke=R.then(()=>(Je&&Ee(),Je?be:void 0)).then(()=>Se?Ee():W()).then(ee).then(()=>{let i=!0;try{i=Se||Qt()}catch{}return i?Ee():void 0}).then(()=>{j();const i=ir(pe,ae);let v=!1;try{v=!C?.short()&&!location.hash&&!document.querySelector("iframe,video,object,embed")&&![...document.querySelectorAll("script")].some(p=>p.src&&p.async)&&[...document.querySelectorAll("img")].every(p=>p.complete)}catch{}k.post(i?{__frame_ready:!0,nav:i,gate:_,steady:v}:{__frame_ready:!0,gate:_,steady:v},se),e.then(p=>{p?.installSizeReporter?.(se,me,h),p?.installPaintReporter?.(h),p?.installDrawnReporter?.(h,m?.drawnAtRest===!0)}),e.then(p=>{try{p?.installTabStop?.(E=>k.post(E,se))}catch{}})}),Re=await Promise.allSettled(ve.map(([,i])=>ge(i))),le=await e;if(le?.buildBoot||(t?T("_transforms",t.f,t.e):g("_transforms")),le?.buildBoot)try{we=le.buildBoot(m,le.TRANSFORMS??{},{shellOrigin:se,mount:yt,shell:h},i=>k.post({__frame_cap_telemetry:i},se))}catch{g("_transforms","install"),we=Vt(m,se,h)}else we=Vt(m,se,h);le?.buildBoot&&Ge.has(Ce??"")&&U("_transforms");const De=we;De.brokerGen=q;try{le?.installAnchorMirror?.(h)}catch{}Re.forEach((i,v)=>{const[p,E]=ve[v];if(i.status!=="fulfilled"){T(p,E,i.reason);return}Ge.has(E)&&U(p);try{i.value?.install?.(De)}catch{g(p,"install")}});const Ue=m.capWants===!0,Xe=m.usable,xe=i=>!!x()&&Sn(Xe,i)&&!He.includes(i);Ue&&(pt=(i,v)=>{const p=x();if(!p)return v;if(!v.nulled)return v.want!==p&&G(i,v),v;if(p===v.ver&&(v.sent||!xe(i)))return v;const E=ht();return de.set(i,E),G(i,E),E}),mt(ie,Ue?(i,v)=>x()!==ie||xe(i)?G(i,v):Fe(v,ie):void 0),qe(),await ke})}else st&&(Zt(),un(st,ct,ge,{settle:mt,mount:yt}))})();</script><!-- /frame-runtime --><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
+</head><body><a class="lang-sw" href="../staffing-model.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<header class="nbh">
+<a class="nbh-b" href="../../">← Fu Sheng-Lan</a>
+<p class="nbh-k">ANALYSIS NOTES</p>
+<p class="nbh-x">This page shows the working. <a href="../../index.html#r-j-staffing">Background and results of this project →</a></p>
+<div class="nbh-n"><b>A model I built, not official statistics.</b> Hours are experience-based estimates made by breaking each role into tasks, and real figures may differ by ±20–30%. Before using it on your own project, log two weeks of hours to calibrate. Legal thresholds come from Taiwan's Construction Industry Act, the Occupational Safety and Health Management Regulations, the Public Works Quality Management Guidelines and several city notices, linked at the bottom.<br/><b>Used:</b> workforce planning · time analysis · regulatory compliance · project cost control · a calculator with editable inputs · role breakdown and peak comparison</div>
+<p class="nbh-nav"><a href="index.html">← All notes</a><a href="../../">Portfolio</a></p>
+</header>
+<style>@media(max-width:760px){
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  a,td,th,li{overflow-wrap:anywhere}
+  a{padding:3px 0}
+  /* 表格裡的字級多半寫在 style 屬性上（11～13px），CSS 掃不到，
+     只能用 !important 蓋過去。手機上統一 12.5px，表格本來就可以橫向捲。 */
+  table,table th,table td{font-size:12.5px !important}
+  /* 這些原本是 11～12px，手機上拉到 12.5px */
+  .eyebrow,
+  .tag,
+  .card .scale-meta,
+  .pill,
+  #tip .tk,
+  .field label span,
+  .stat .k,
+  .stat .u,
+  #legalList .lb{font-size:12.5px !important}
+}</style>
+<script>
+/* 手機上把寬圖表包進可橫向捲動的容器，維持原尺寸，裡面的字才讀得到。
+   不用 CSS :has()，舊一點的 Android 瀏覽器也吃得到。 */
+(function () {
+  if (!window.matchMedia || !matchMedia('(max-width:760px)').matches) return;
+  var run = function () {
+    [].forEach.call(document.querySelectorAll('svg'), function (s) {
+      var vb = s.viewBox && s.viewBox.baseVal;
+      if (!vb || vb.width < 420 || s.parentNode.dataset.swipe) return;
+      var box = document.createElement('div');
+      box.dataset.swipe = '1';
+      box.style.cssText = 'overflow-x:auto;-webkit-overflow-scrolling:touch';
+      s.parentNode.insertBefore(box, s);
+      box.appendChild(s);
+      s.style.minWidth = Math.min(vb.width, 700) + 'px';
+    });
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+</script>
+<title>Analysis notes | Site office staffing model</title>
+<link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ground:#F2F3F0; --surface:#FCFCFB; --surface2:#E9EBE5; --surface3:#DFE2DA;
+  --ink:#191F24; --ink2:#49545C; --ink3:#78838A;
+  --line:#D9DCD3; --line2:#C4C9BD;
+  --accent:#1D4E89; --accent2:#2F6BB5; --accent-soft:#E3EAF3;
+  --good:#2E7D62; --warn:#A96C08; --crit:#A93A33;
+  --s1:#2F6BB5; --s2:#E08A0B; --s3:#12A0A2; --s4:#9B63D6; --s5:#CC4450;
+  --shadow:0 1px 2px rgba(25,31,36,.06), 0 8px 24px -16px rgba(25,31,36,.28);
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --serif:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#131512; --surface:#1A1D1A; --surface2:#232620; --surface3:#2C302A;
+    --ink:#ECEEE8; --ink2:#B2B9AF; --ink3:#848C82;
+    --line:#333730; --line2:#454A41;
+    --accent:#7FA9DC; --accent2:#93B8E5; --accent-soft:#1E2B3A;
+    --good:#5FBF9C; --warn:#D9A23F; --crit:#E07A72;
+    --s1:#4A86D4; --s2:#CB8214; --s3:#0E9C9E; --s4:#A57BDE; --s5:#DA5C68;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#131512; --surface:#1A1D1A; --surface2:#232620; --surface3:#2C302A;
+  --ink:#ECEEE8; --ink2:#B2B9AF; --ink3:#848C82;
+  --line:#333730; --line2:#454A41;
+  --accent:#7FA9DC; --accent2:#93B8E5; --accent-soft:#1E2B3A;
+  --good:#5FBF9C; --warn:#D9A23F; --crit:#E07A72;
+  --s1:#4A86D4; --s2:#CB8214; --s3:#0E9C9E; --s4:#A57BDE; --s5:#DA5C68;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.3;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:0 0 10px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* header */
+header.hero{border-bottom:1px solid var(--line);background:
+  linear-gradient(var(--surface),var(--surface));
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;background-color:var(--surface)}
+header.hero .inner{max-width:1080px;margin:0 auto;padding:52px 24px 40px;background:linear-gradient(100deg,var(--surface) 55%,transparent)}
+header.hero h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.01em}
+header.hero p.lede{max-width:62ch;color:var(--ink2);margin:16px 0 0;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);padding:4px 9px;border-radius:2px}
+
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{max-width:1080px;margin:0 auto;padding:0 24px;list-style:none;display:flex;gap:22px;overflow-x:auto}
+nav.toc a{display:block;padding:12px 0;font-size:13.5px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
+section{padding-top:56px}
+h2.sec{font-size:26px;margin-bottom:6px}
+.sec-note{color:var(--ink2);margin:10px 0 26px;max-width:68ch}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 20px 18px;box-shadow:var(--shadow)}
+.card h3{font-size:19px;margin-bottom:2px}
+.card .scale-meta{font-family:var(--mono);font-size:12px;color:var(--ink3);margin:4px 0 14px}
+.hc{display:flex;align-items:baseline;gap:8px;margin:0 0 12px}
+.hc b{font-family:var(--mono);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.hc span{font-size:13px;color:var(--ink2)}
+.roles{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.roles li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.roles li:last-child{border-bottom:0}
+.roles .v{font-family:var(--mono);color:var(--ink2);white-space:nowrap}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+caption{text-align:left;padding:14px 16px 0;color:var(--ink3);font-size:13px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface2);font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:.02em;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{background:var(--surface2);font-weight:700;border-top:1px solid var(--line2)}
+.sub{color:var(--ink3);font-size:12.5px;display:block}
+.pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:2px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.ok{color:var(--good)} .pill.warn{color:var(--warn)} .pill.no{color:var(--crit)}
+
+/* charts */
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px 18px 12px;box-shadow:var(--shadow)}
+figcaption{font-size:13px;color:var(--ink3);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 14px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.chart-scroll{overflow-x:auto}
+svg text{font-family:var(--mono);fill:var(--ink2)}
+#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:7px 10px;font-size:12.5px;box-shadow:var(--shadow);z-index:50;max-width:240px}
+#tip .tk{font-family:var(--mono);color:var(--ink3);display:block;font-size:11px}
+
+/* callouts */
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 16px;border-radius:0 4px 4px 0;font-size:14.5px;margin:20px 0}
+.note b{color:var(--ink)}
+.warnbox{border-left:3px solid var(--warn)}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.signals li{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.signals h4{margin:0 0 6px;font-size:15.5px;font-family:var(--sans)}
+.signals p{margin:0;font-size:14px;color:var(--ink2)}
+.signals .fix{margin-top:8px;font-size:13.5px;color:var(--ink);border-top:1px dashed var(--line2);padding-top:8px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.15fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;box-shadow:var(--shadow)}
+.field{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:14px}
+.field label span{display:block;font-size:12px;color:var(--ink3)}
+.field input{width:100%;font-family:var(--mono);font-size:14px;text-align:right;padding:7px 9px;border:1px solid var(--line2);border-radius:3px;background:var(--ground);color:var(--ink)}
+.field.check{grid-template-columns:1fr auto}
+.field.check input{width:18px;height:18px}
+.out-h{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:4px;padding:12px 14px;background:var(--surface2)}
+.stat .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.stat .v{font-family:var(--mono);font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.stat .u{font-size:12px;color:var(--ink2)}
+.bar{height:6px;background:var(--surface3);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:99px}
+#legalList{list-style:none;padding:0;margin:0 0 14px}
+#legalList li{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+#legalList li:last-child{border-bottom:0}
+#legalList .lb{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px;border:1px solid currentColor;flex:0 0 auto;margin-top:3px}
+footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+footer ol{padding-left:20px} footer li{margin-bottom:6px}
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  header.hero .inner{padding:38px 20px 30px}
+  .wrap{padding:0 18px 72px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<header class="hero">
+<div class="inner">
+<p class="eyebrow">Building site office · duties and hour benchmarks</p>
+<h1>How many people does a site office need?</h1>
+<p class="lede">Every task of the site manager and the site administrator on a building project, broken out with frequency and time per occurrence, converted to monthly hours and worked back to headcount. Includes small, medium and large projects side by side, plus the staffing levels the law requires.</p>
+<div class="meta">
+<span class="tag">Regulations checked: 2026-09</span>
+<span class="tag">Basis: 1 person-month = 150 workable hours</span>
+<span class="tag">Scope: mainly private developments; public works noted separately</span>
+</div>
+</div>
+</header>
+<nav aria-label="Sections" class="toc">
+<ul>
+<li><a href="#summary">One-minute summary</a></li>
+<li><a href="#legal">Legal minimums</a></li>
+<li><a href="#director">Site manager hours</a></li>
+<li><a href="#admin">Site admin hours</a></li>
+<li><a href="#others">Other roles</a></li>
+<li><a href="#curve">Staffing curve</a></li>
+<li><a href="#dual">Combining roles</a></li>
+<li><a href="#signals">Signs of understaffing</a></li>
+<li><a href="#calc">Calculator</a></li>
+</ul>
+</nav>
+<div class="wrap">
+<section id="summary">
+<p class="eyebrow">Conclusion first</p>
+<h2 class="sec">Site office staffing at three sizes</h2>
+<p class="sec-note">Headcounts are full-time site staff only, excluding head-office engineering, procurement and accounting. Figures in brackets are estimated monthly hours for the role; one person carries 150 hours a month (176 nominal minus travel, waiting, meeting overrun and leave).</p>
+<div class="grid3">
+<div class="card">
+<h3>Small project</h3>
+<p class="scale-meta">Up to 7 floors · under NT$100M · 12–18 months · 20–30 workers at peak</p>
+<p class="hc"><b>2.5–3.5</b><span>on site</span></p>
+<ul class="roles">
+<li><span>Site manager<span class="sub">can double as Class C safety supervisor</span></span><span class="v">1 · 89 h</span></li>
+<li><span>Site engineer / supervisor</span><span class="v">0–1</span></li>
+<li><span>Site admin</span><span class="v">0.5–1 · 68 h</span></li>
+<li><span>Safety supervisor (Class C)</span><span class="v">Shared</span></li>
+<li><span>Quality control</span><span class="v">Not required on private projects</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>Medium project <span class="pill ok">Main case</span></h3>
+<p class="scale-meta">10–20 floors · NT$200–400M · 24–30 months · 60–120 workers at peak</p>
+<p class="hc"><b>5–6.5</b><span>on site</span></p>
+<ul class="roles">
+<li><span>Site manager<span class="sub">may not cover another site</span></span><span class="v">1 · 141 h</span></li>
+<li><span>Site engineer / supervisor</span><span class="v">2</span></li>
+<li><span>Site admin</span><span class="v">1–1.5 · 131 h</span></li>
+<li><span>Safety staff<span class="sub">Class B + officer</span></span><span class="v">1</span></li>
+<li><span>QC / surveying</span><span class="v">0.5, or an engineer doubles up</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>Large / public works</h3>
+<p class="scale-meta">20+ floors or NT$1B+ · excavation 10 m+ · 30–48 months · 150–400 at peak</p>
+<p class="hc"><b>11–16</b><span>on site</span></p>
+<ul class="roles">
+<li><span>Project manager + site manager</span><span class="v">2 · 190 h+</span></li>
+<li><span>Site engineers<span class="sub">structure / MEP / fit-out</span></span><span class="v">3–5</span></li>
+<li><span>Site admin<span class="sub">documents + billing split</span></span><span class="v">2 · 226 h</span></li>
+<li><span>Safety<span class="sub">Class A + officer, full-time</span></span><span class="v">2–3</span></li>
+<li><span>QC / surveying<span class="sub">2 QC staff above NT$200M</span></span><span class="v">2–3</span></li>
+</ul>
+</div>
+</div>
+<div class="note"><b>The key line:</b> on a medium project the site manager is already at 141 hours a month and site admin at 131, both close to the 150-hour ceiling for one person. One manager plus one administrator just about works on a normal day. Month-end billing, submittal peaks, labour inspections and occupancy checks always overflow it, and the extra hours usually get absorbed by the manager or covered by admin overtime. Staffing has to survive the peaks, not the average.</div>
+</section>
+<section id="legal">
+<p class="eyebrow">Regulations</p>
+<h2 class="sec">Which roles the law requires</h2>
+<p class="sec-note">The floor for any staffing discussion isn't the boss's sense of cost; it's this table. Once a threshold is crossed the role must be filled, and some roles can't be combined.</p>
+<div class="tw">
+<table>
+<thead><tr><th style="width:15%">Role</th><th style="width:38%">Threshold</th><th style="width:27%">Full-time / sharing rules</th><th style="width:20%">Legal basis</th></tr></thead>
+<tbody>
+<tr>
+<td><b>Site manager</b></td>
+<td>Required if any applies:<br/>· Contract value NT$50M or more<br/>· Building height 36 m or more<br/>· Basement excavation 10 m or more<br/>· Bridge span 25 m or more</td>
+<td>During construction they <b>may not also manage another site</b>. A site manager licence is required, renewed with training every 4 years.<span class="sub">For NT$20–50M projects the duties may be performed by the company's registered engineer or a designated person.</span></td>
+<td>Construction Industry Act §30, §31, §32; Enforcement Rules §18</td>
+</tr>
+<tr>
+<td><b>Registered engineer</b></td>
+<td>Required per construction company, not per site. Signs construction plans, start and completion documents and attends inspections.</td>
+<td>Must be a <b>continuously employed</b> person who doesn't hold two or more ongoing jobs during working hours.<span class="sub">May not also be site manager on the same site.</span></td>
+<td>Construction Industry Act §34, §35, §41</td>
+</tr>
+<tr>
+<td><b>QC staff</b><span class="sub">Public works</span></td>
+<td>· NT$20M to under NT$200M: at least 1<br/>· NT$200M or more: at least 2<br/><span class="sub">Not required on private projects, though contracts often ask for it.</span></td>
+<td>From NT$50M they must be <b>full-time</b>, may not work on other contracts and must be on site for the contract period. For NT$20–50M they may hold other legally permitted roles but not on other contracts.</td>
+<td>Public Works Quality Management Guidelines, point 4</td>
+</tr>
+<tr>
+<td><b>Occupational safety staff</b></td>
+<td>Based on <b>total workers on site</b> (including contractors' and subcontractors' workers at the same place and time):<br/>· Under 30: 1 Class C supervisor<br/>· 30–99: 1 Class B supervisor + 1 officer<br/>· 100–299: 1 Class A supervisor + 1 officer<br/>· 300–499: 1 Class A + 1 manager + 2 officers<br/>· 500+: 1 Class A + 2 managers + 2 officers</td>
+<td>With 100 or more workers, safety staff must be <b>full-time and on site</b> and may not hold other legally designated roles or unrelated work. A dedicated first-level safety unit is required.</td>
+<td>OSH Management Regulations §2-1, §3, §6 and Schedule 2</td>
+</tr>
+<tr>
+<td><b>Class D hazardous workplace review</b></td>
+<td>· Building height 80 m or more<br/>· Excavation 18 m deep or more and 500 m² or larger<br/>· Formwork shoring 7 m high or more and 330 m² or larger<br/>· Tunnel 1,000 m or longer, or shaft 15 m deep or more<br/>· Compressed-air work</td>
+<td>Must pass review before workers start.<span class="sub">In practice that means one more dedicated contact plus a full set of review documents, method statements and regular reporting.</span></td>
+<td>Labor Inspection Act §26; Hazardous Workplace Review and Inspection Regulations</td>
+</tr>
+<tr>
+<td><b>Licensed technicians</b></td>
+<td>The building site diary includes a technician signature sheet listing the type, number, names and licence numbers of technicians required for each specialist trade.</td>
+<td>The site manager fills in and signs the diary daily. Some cities (e.g. Taoyuan) switched to <b>daily online reporting</b> from 2025-07-01.</td>
+<td>Construction Industry Act §32 I(2); Ministry of the Interior site diary format</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="director">
+<p class="eyebrow">Hours breakdown · 1</p>
+<h2 class="sec">Where the site manager's month goes</h2>
+<p class="sec-note">Construction Industry Act §32 gives the site manager six statutory duties: build to the drawings per the method statement, file the site diary daily, manage people, plant and materials, supervise safety and protect the surroundings, report emergencies, and anything else the law requires. The table expands those six into the tasks that actually take time, with monthly hours by project size (22 working days a month).</p>
+<div class="tw">
+<table>
+<caption>Unit: hours per month. Daily and weekly items are converted to monthly hours.</caption>
+<thead><tr><th style="width:34%">Task</th><th style="width:20%">Frequency and time each (medium)</th><th class="n">Small</th><th class="n">Medium</th><th class="n">Large</th></tr></thead>
+<tbody>
+<tr><td>Morning briefing, work assignment and crew sequencing</td><td>0.5 h daily</td><td class="n">7</td><td class="n">11</td><td class="n">15</td></tr>
+<tr><td>Site walks, build-to-drawing and quality checks</td><td>1.5 h daily</td><td class="n">22</td><td class="n">33</td><td class="n">44</td></tr>
+<tr><td>Site diary review / online filing and signing<span class="sub">incl. technician sheet and headcount check</span></td><td>0.3 h daily</td><td class="n">7</td><td class="n">7</td><td class="n">9</td></tr>
+<tr><td>Material and plant delivery checks<span class="sub">against approved items, specs and quantities</span></td><td>0.4 h daily</td><td class="n">7</td><td class="n">9</td><td class="n">13</td></tr>
+<tr><td>Subcontractor coordination, defect tracking and re-inspection</td><td>3 h weekly</td><td class="n">9</td><td class="n">13</td><td class="n">22</td></tr>
+<tr><td>Progress control, schedule updates and recovery planning</td><td>2 h weekly</td><td class="n">7</td><td class="n">9</td><td class="n">13</td></tr>
+<tr><td>Meetings with supervisor, client and architect</td><td>2 h weekly</td><td class="n">7</td><td class="n">9</td><td class="n">13</td></tr>
+<tr><td>Safety walks, weekly safety meetings, training, self-inspections</td><td>2 h weekly</td><td class="n">7</td><td class="n">9</td><td class="n">13</td></tr>
+<tr><td>Drawing review, method statements, interface reviews</td><td>2.5 h weekly</td><td class="n">7</td><td class="n">11</td><td class="n">17</td></tr>
+<tr><td>Progress billing review (billing the client, paying subcontractors)</td><td>6 h monthly</td><td class="n">4</td><td class="n">6</td><td class="n">10</td></tr>
+<tr><td>Attending government, labour, building and fire inspections</td><td>6 h monthly</td><td class="n">3</td><td class="n">6</td><td class="n">10</td></tr>
+<tr><td>Incidents, neighbour damage, complaints, weather stoppages</td><td>8 h monthly</td><td class="n">4</td><td class="n">8</td><td class="n">12</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>—</td><td class="n">89</td><td class="n">141</td><td class="n">190</td></tr></tfoot>
+</table>
+</div>
+<div class="note warnbox"><b>190 hours on a large project is a signal, not one person's workload.</b> Above 150 hours overtime is the norm for the role. Above 180 the role has to be split: a project manager handles the client, the company, external coordination and resources, and the site manager focuses on site execution and statutory sign-offs. Forcing it onto one person usually means sloppier sign-offs and higher safety risk.</div>
+</section>
+<section id="admin">
+<p class="eyebrow">Hours breakdown · 2</p>
+<h2 class="sec">Where site admin's month goes</h2>
+<p class="sec-note">Site admin is often seen as "just typing", but it's the only document channel between the site, the company, the client and the government. The table assumes a medium project with 110 submittals and 18 subcontractors. Submittals and billing swing more than anything else in the table.</p>
+<div class="tw">
+<table>
+<caption>Unit: hours per month. Small = 50 submittals / 8 subcontractors; large = 300 submittals / 40 subcontractors.</caption>
+<thead><tr><th style="width:34%">Task</th><th style="width:20%">Frequency and time each (medium)</th><th class="n">Small</th><th class="n">Medium</th><th class="n">Large</th></tr></thead>
+<tbody>
+<tr><td>Incoming and outgoing documents, approvals, correspondence and filing</td><td>1 h daily</td><td class="n">11</td><td class="n">22</td><td class="n">33</td></tr>
+<tr><td>Drawing control, revisions, issuing and recalling shop drawings</td><td>2 h weekly</td><td class="n">4</td><td class="n">9</td><td class="n">17</td></tr>
+<tr><td><b>Material submittals</b>: gathering data, forms, submitting, chasing, responding to comments, samples<span class="sub">2.5–4 h each; medium projects average 4 a month and 8–10 at peak</span></td><td>3 h each × 4 a month</td><td class="n">12</td><td class="n">26</td><td class="n">50</td></tr>
+<tr><td>Billing the client: quantities, claim sheets, invoices</td><td>8 h monthly</td><td class="n">5</td><td class="n">8</td><td class="n">14</td></tr>
+<tr><td>Subcontractors: awards, payments, deductions, retention, contract documents</td><td>0.7 h × 18 subcontractors</td><td class="n">5</td><td class="n">12</td><td class="n">22</td></tr>
+<tr><td>Headcount and daily report stats, petty cash, month-end reports</td><td>10 h monthly</td><td class="n">6</td><td class="n">10</td><td class="n">16</td></tr>
+<tr><td>Statutory filings: air-pollution fees, surplus soil tracking, waste manifests, labour insurance, migrant workers, hazard notices</td><td>10 h monthly</td><td class="n">6</td><td class="n">10</td><td class="n">16</td></tr>
+<tr><td>Minutes, progress reports, client monthly reports and decks</td><td>8 h monthly</td><td class="n">4</td><td class="n">8</td><td class="n">14</td></tr>
+<tr><td>Running documents to building, labour, environment, utility offices, the client and the company</td><td>8 h monthly</td><td class="n">5</td><td class="n">8</td><td class="n">12</td></tr>
+<tr><td>Office chores: badges and access, training sign-ins, supplies, water, dorms, visitors, ground-breaking ceremony</td><td>10 h monthly</td><td class="n">6</td><td class="n">10</td><td class="n">16</td></tr>
+<tr><td>Completion documents, as-builts, warranty, occupancy permit and handover<span class="sub">concentrated at the end, spread over the project here</span></td><td>8 h monthly</td><td class="n">4</td><td class="n">8</td><td class="n">16</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>—</td><td class="n">68</td><td class="n">131</td><td class="n">226</td></tr></tfoot>
+</table>
+</div>
+<figure style="margin-top:24px">
+<p class="eyebrow" style="margin-bottom:4px">Medium project · estimated monthly hours by role vs the 150-hour single-person line</p>
+<div class="chart-scroll"><svg aria-label="Monthly hours by role on a medium project: site manager 141 h and site admin 131 h, both near the 150-hour line" height="320" id="chartHours" role="img" viewbox="0 0 720 320" width="100%"></svg></div>
+<figcaption>The grey dashed line is 150 workable hours per person (176 nominal minus travel, waiting, meeting overrun and leave). Anything above it means overtime or another hire.</figcaption>
+</figure>
+</section>
+<section id="others">
+<p class="eyebrow">Hours breakdown · 3</p>
+<h2 class="sec">Other on-site roles: duties and hours</h2>
+<div class="tw">
+<table>
+<thead><tr><th style="width:16%">Role</th><th style="width:46%">Main duties</th><th class="n">Hours per person per month</th><th style="width:20%">Recommendation</th></tr></thead>
+<tbody>
+<tr><td><b>Site engineer / supervisor</b></td><td>Setting out with surveyors, daily supervision and sequencing, daily reports, raising and tracking defects, material take-offs and orders, crew and plant scheduling, self-inspection of concealed work, handover to the supervisor</td><td class="n">165–185</td><td>1 per NT$100–150M of work, split across structure, MEP and fit-out</td></tr>
+<tr><td><b>Safety staff</b></td><td>Self-inspection plans and records, hazard notices and training, contractor safety committee meetings, high-risk permits (hot work, confined space, work at height, excavation), labour inspections and corrective actions, incident reporting</td><td class="n">150–176</td><td>Set by total site headcount (incl. subcontractors) per the law; full-time from 100 workers</td></tr>
+<tr><td><b>QC staff</b></td><td>Quality plan and checklists, material submittals and testing (concrete, rebar, piles, waterproofing), internal audits, corrective and preventive action, quality records</td><td class="n">120–170</td><td>Required by value on public works; on private projects usually covered by an engineer or admin</td></tr>
+<tr><td><b>Surveying</b></td><td>Benchmarks and floor setting-out, plumb and level checks, as-built survey</td><td class="n">80–160</td><td>Outsourced or done by an engineer on medium projects; 1–2 full-time on large ones</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="curve">
+<p class="eyebrow">Timeline</p>
+<h2 class="sec">Staffing isn't a flat line: medium-project staffing by phase</h2>
+<p class="sec-note">Budgeting on average headcount guarantees too few people during structure and too many at close-out. The chart shows on-site staff by phase for a 27-month medium project.</p>
+<figure>
+<div class="legend" id="legendPhase"></div>
+<div class="chart-scroll"><svg aria-label="Stacked bars of site office staff across five phases of a medium project; structure and fit-out peak at about 6.5 people" height="340" id="chartPhase" role="img" viewbox="0 0 720 340" width="100%"></svg></div>
+<figcaption>Unit: people. Values are on-site staff for the phase; 0.5 means shared or half-time.</figcaption>
+</figure>
+<div class="tw" style="margin-top:16px">
+<table>
+<thead><tr><th>Phase</th><th>Period</th><th class="n">Site manager</th><th class="n">Engineers</th><th class="n">Site admin</th><th class="n">Safety</th><th class="n">QC / surveying</th><th class="n">Subtotal</th><th>Admin focus</th></tr></thead>
+<tbody>
+<tr><td>Pre-construction and start-up filings</td><td>1–2 months</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">0</td><td class="n">3.5</td><td>Start-of-works filing, air-pollution fee filing, neighbour surveys, method statement, hoarding and temporary utilities, labour insurance</td></tr>
+<tr><td>Temporary works and excavation</td><td>4–6 months</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">5.5</td><td>Soil disposal reporting, shoring and excavation monitoring reports, Class D review (if applicable)</td></tr>
+<tr><td>Superstructure</td><td>8–12 months</td><td class="n">1</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">0.5</td><td class="n">5.5</td><td>Submittal peak (rebar, concrete, formwork, waterproofing), concrete samples and test reports, monthly billing</td></tr>
+<tr><td>Fit-out and MEP</td><td>6–8 months</td><td class="n">1</td><td class="n">3</td><td class="n">1.5</td><td class="n">1</td><td class="n">0</td><td class="n">6.5</td><td>Submittals and subcontractor count both spike, sample and catalogue approvals, interface coordination, variations</td></tr>
+<tr><td>Acceptance, occupancy permit and handover</td><td>2–3 months</td><td class="n">1</td><td class="n">1.5</td><td class="n">1.5</td><td class="n">0.5</td><td class="n">0</td><td class="n">4.5</td><td>As-builts, completion documents, occupancy permit application, warranties, handover defect lists and final account</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>The two peaks don't line up:</b> site labour peaks during structure, while paperwork peaks during <b>fit-out</b>, when submittals, subcontractors, variations and sample approvals all pile up together. Many site offices set admin staffing during structure and then run on overtime through fit-out.</div>
+</section>
+<section id="dual">
+<p class="eyebrow">Cost control</p>
+<h2 class="sec">Which roles can be combined</h2>
+<p class="sec-note">The first idea for a leaner team is always one person holding more licences. The table shows what the law allows. Authorities still decide case by case based on value, scale and how the work is actually done, and stricter contract terms prevail.</p>
+<div class="tw">
+<table>
+<thead><tr><th style="width:32%">Combination</th><th style="width:14%">Allowed?</th><th>Conditions and risks</th></tr></thead>
+<tbody>
+<tr><td>Site manager + site manager of another site</td><td><span class="pill no">No</span></td><td>Not allowed during construction. Violations can bring a warning or a 3-month to 1-year suspension.</td></tr>
+<tr><td>Registered engineer + site manager on the same site</td><td><span class="pill no">No</span></td><td>The registered engineer may not hold two ongoing jobs at once. The two roles are kept separate to check each other.</td></tr>
+<tr><td>Site manager + QC</td><td><span class="pill warn">Case by case</span></td><td>On NT$20–50M projects QC staff may hold other permitted roles. From NT$50M QC must be full-time, and whether it can coexist with the site manager role is decided case by case.</td></tr>
+<tr><td>Site manager / engineer + safety supervisor</td><td><span class="pill ok">Yes</span></td><td>Only with fewer than 100 workers on site (Class C or B supervisor). From 100 workers safety staff must be full-time on site and can't hold other statutory roles.</td></tr>
+<tr><td>Site admin + QC and submittal documents</td><td><span class="pill ok">Yes</span></td><td>Common on private projects. The risk is that technical reading of submittals and test reports falls to non-technical staff, raising rejections and rework.</td></tr>
+<tr><td>Site admin + two sites</td><td><span class="pill warn">Small only</span></td><td>Only workable if both are under NT$100M and don't peak at the same time. Once both hit fit-out together, monthly hours go straight past 200.</td></tr>
+<tr><td>Outsourcing material submittals</td><td><span class="pill ok">Yes</span></td><td>Submittals are document-heavy, standardisable and separable from site work, averaging 26 hours a month on medium projects and 50 on large ones. Outsourcing flattens the admin peak, but the scope, responsibility for resubmissions and data deadlines must be clearly defined.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="signals">
+<p class="eyebrow">Diagnosis</p>
+<h2 class="sec">Six early signs of understaffing</h2>
+<ul class="signals">
+<li><h4>The site diary gets filled in at month-end</h4><p>The law requires daily entries. Once they're backfilled, nobody on site has time to record things as they happen. It's also the most damaging gap in a labour inspection or contract dispute.</p><p class="fix">Fix: the engineer on duty fills it in live and the manager reviews the next day. In cities with online filing, backfilling isn't even possible.</p></li>
+<li><h4>Submittals are always behind</h4><p>Approvals lag behind construction and materials start arriving before they're approved. One rejection costs far more in rework than the staff that were saved.</p><p class="fix">Fix: work back from the construction schedule to a submittal schedule; add staff or outsource at peak and decouple submittals from site work.</p></li>
+<li><h4>Billing slips to the last day every month</h4><p>Billing quality drives cash flow. When admin is swamped by daily chores, billing gets squeezed into the last three days and errors and omissions follow.</p><p class="fix">Fix: finish quantities by the 20th every month and batch the chores.</p></li>
+<li><h4>The site manager is always in meetings or running errands</h4><p>When site walks shrink below an hour a day, quality and safety issues go from caught on the spot to fixed after the fact.</p><p class="fix">Fix: hand external coordination and errands to the project manager or admin, and treat the site manager's site time as untouchable.</p></li>
+<li><h4>Defects get raised but nobody follows up</h4><p>Normal numbers of defects raised but a low close rate is a classic sign of understaffing, usually after the number of crews jumps during fit-out.</p><p class="fix">Fix: add one engineer ahead of fit-out and make one person own defect tracking.</p></li>
+<li><h4>Site admin turns over every six months</h4><p>With hours stuck above 170 a month and new people taking over, handover costs eat the salary saved, and document gaps carry through to completion documents.</p><p class="fix">Fix: staff for the peak, not the average, or outsource separable document work.</p></li>
+</ul>
+</section>
+<section id="calc">
+<p class="eyebrow">Tool</p>
+<h2 class="sec">Try it with your own project</h2>
+<p class="sec-note">Change the numbers below and the right side works out a recommended team using the same hours model and legal thresholds. Defaults are the medium case above (NT$300M, 15 floors, 27 months, 110 submittals, 18 subcontractors, 90 workers at peak).</p>
+<div class="calc">
+<div class="panel">
+<div class="field"><label for="i_amt">Contract value <span>NT$10k (incl. tax)</span></label><input id="i_amt" min="500" step="500" type="number" value="30000"/></div>
+<div class="field"><label for="i_dur">Duration <span>months</span></label><input id="i_dur" min="3" step="1" type="number" value="27"/></div>
+<div class="field"><label for="i_h">Building height <span>m</span></label><input id="i_h" min="3" step="1" type="number" value="48"/></div>
+<div class="field"><label for="i_dig">Basement excavation depth <span>m</span></label><input id="i_dig" min="0" step="0.5" type="number" value="12"/></div>
+<div class="field"><label for="i_pk">Peak site workers <span>incl. subcontractors</span></label><input id="i_pk" min="1" step="5" type="number" value="90"/></div>
+<div class="field"><label for="i_sub">Total submittals <span>whole project</span></label><input id="i_sub" min="0" step="10" type="number" value="110"/></div>
+<div class="field"><label for="i_vend">Subcontractors <span>at the same time</span></label><input id="i_vend" min="0" step="1" type="number" value="18"/></div>
+<div class="field check"><label for="i_pub">Public works <span>QC guidelines apply</span></label><input id="i_pub" type="checkbox"/></div>
+</div>
+<div class="panel">
+<div class="out-h">
+<div class="stat"><div class="k">Site manager hours / month</div><div class="v" id="o_dir">—</div><div class="u" id="o_dir_n">—</div><div class="bar"><i id="o_dir_bar" style="background:var(--s1);width:0"></i></div></div>
+<div class="stat"><div class="k">Site admin hours / month</div><div class="v" id="o_adm">—</div><div class="u" id="o_adm_n">—</div><div class="bar"><i id="o_adm_bar" style="background:var(--s3);width:0"></i></div></div>
+</div>
+<p class="eyebrow" style="margin-bottom:6px">Legally required roles</p>
+<ul id="legalList"></ul>
+<p class="eyebrow" style="margin-bottom:6px">Recommended on-site team</p>
+<ul class="roles" id="crewList"></ul>
+<p id="o_total" style="font-size:13px;color:var(--ink3);margin:14px 0 0">—</p>
+</div>
+</div>
+</section>
+<footer>
+<p><b>How to use it, and its limits.</b> Legal thresholds are the rules in force as checked in September 2026. In practice official interpretations, local regulations and the contract still govern, so confirm with the local building and labour authorities before crossing a threshold. Hours are <b>industry rules of thumb</b> estimated from task frequency, not official statistics, and vary ±20–30% with company practice, how strict the client is, supervisor requirements and how digital the office is (online diaries, cloud submittals). Log two weeks of hours on a real project and replace these assumptions with measured values.</p>
+<p style="margin-top:16px"><b>Sources</b></p>
+<ol>
+<li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070110">Construction Industry Act</a> (Laws &amp; Regulations Database): §30 site manager requirement, §31 qualifications, §32 duties and no sharing, §34–35 registered engineer, §41 attending inspections</li>
+<li><a href="https://oba.tycg.gov.tw/News_Content.aspx?n=8703&amp;s=1277182">Taoyuan City site manager registration guide</a>: Enforcement Rules §18 value and scale thresholds, change filings</li>
+<li><a href="https://oba.tycg.gov.tw/dailyrecord.htm">Taoyuan City online site diary filing</a>: in force from 2025-07-01</li>
+<li><a href="https://www.lawtw.com/archives/359850">Ministry of the Interior site diary and technician signature sheet</a>: fields and signing responsibilities</li>
+<li><a href="https://lawweb.pcc.gov.tw/LawContent.aspx?id=FL003734">Public Works Quality Management Guidelines</a> (Public Construction Commission): point 4 QC headcount and full-time rules, point 6 duties</li>
+<li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060027">OSH Management Regulations</a> and the <a href="https://ilabor.ntpc.gov.tw/file/fileDownload?id=280517868&amp;serverName=db62a529-25b6-42de-8acd-896ac671cabe">New Taipei Labor Affairs construction staffing guide</a>: headcount includes contractors, Schedule 2 staffing</li>
+<li><a href="https://klsio.kcg.gov.tw/cp.aspx?n=79B4A3FD29C8630F">Kaohsiung Labor Inspection Office: Class D hazardous workplaces</a>: 80 m building, 18 m excavation and other thresholds</li>
+<li><a href="https://www.cop.ntpc.gov.tw/userfiles/2040800/files/1120609-%E6%96%B0%E5%8C%97%E5%BA%9C%E5%B7%A5%E6%8E%A1%E5%AD%97%E7%AC%AC1123205924%E8%99%9F.pdf">New Taipei City Government: ruling on one person holding two or more licences on the same site</a></li>
+<li><a href="https://www.epd.ntpc.gov.tw/Qa?catID=1856">New Taipei EPD: construction air-pollution fee</a>: start filing, completion settlement and late penalties</li>
+<li><a href="https://www.trendlink.com.tw/blog/field-construction-manager">Article: the difference between site manager, registered engineer and site supervisor</a></li>
+<li><a href="https://www.1111.com.tw/1000w/fanshome/discussTopic.asp?cat=FANS&amp;id=200231">1111 Job Bank: what a construction site office assistant does</a></li>
+</ol>
+</footer>
+</div>
+<div aria-live="polite" id="tip" role="status"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;moveTip(e);}
+  function moveTip(e){var x=e.clientX+14,y=e.clientY+14;var r=tip.getBoundingClientRect();
+    if(x+r.width>window.innerWidth-8)x=e.clientX-r.width-14;
+    if(y+r.height>window.innerHeight-8)y=e.clientY-r.height-14;
+    tip.style.left=x+'px';tip.style.top=y+'px';}
+  function hideTip(){tip.style.opacity=0;}
+  function cs(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  var SVGNS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(SVGNS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+
+  /* ---------- chart 1: horizontal bars, monthly hours ---------- */
+  var hoursData=[
+    {k:'Site manager',v:141,c:'--s1',note:'Six statutory duties expanded; site walks take 33 h'},
+    {k:'Site engineer (each)',v:175,c:'--s2',note:'Supervision, daily reports, defects, material orders'},
+    {k:'Site admin',v:131,c:'--s3',note:'Submittals 26 h and billing 20 h are the biggest items'},
+    {k:'Safety staff',v:160,c:'--s4',note:'Self-inspections, training, work permits'},
+    {k:'QC / surveying',v:140,c:'--s5',note:'Usually covered by an engineer on private projects'}
+  ];
+  function drawHours(){
+    var svg=document.getElementById('chartHours');svg.innerHTML='';
+    var W=720,H=320,L=132,R=54,T=18,B=34,cap=150,max=200;
+    var bw=W-L-R, n=hoursData.length, band=(H-T-B)/n;
+    var x=function(v){return L+v/max*bw;};
+    /* gridlines */
+    [0,50,100,150,200].forEach(function(g){
+      svg.appendChild(el('line',{x1:x(g),x2:x(g),y1:T,y2:H-B,stroke:cs('--line'),'stroke-width':1}));
+      var t=el('text',{x:x(g),y:H-B+18,'text-anchor':'middle','font-size':11,fill:cs('--ink3')});t.textContent=g;svg.appendChild(t);
+    });
+    hoursData.forEach(function(d,i){
+      var y=T+i*band+band*0.22, h=band*0.5;
+      var r=el('rect',{x:L,y:y,width:Math.max(2,x(d.v)-L),height:h,rx:4,fill:cs(d.c)});
+      r.style.cursor='default';
+      r.addEventListener('mousemove',function(e){showTip(e,'<span class="tk">'+d.k+'</span><b>'+d.v+' h/month</b><br>'+d.note);});
+      r.addEventListener('mouseleave',hideTip);
+      svg.appendChild(r);
+      var lab=el('text',{x:L-10,y:y+h/2+4,'text-anchor':'end','font-size':12,fill:cs('--ink2')});lab.textContent=d.k;svg.appendChild(lab);
+      var val=el('text',{x:x(d.v)+8,y:y+h/2+4,'font-size':12.5,fill:cs('--ink'),'font-weight':600});val.textContent=d.v+' h';svg.appendChild(val);
+    });
+    /* capacity line */
+    svg.appendChild(el('line',{x1:x(cap),x2:x(cap),y1:T-6,y2:H-B+4,stroke:cs('--ink3'),'stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    var ct=el('text',{x:x(cap),y:T-10,'text-anchor':'middle','font-size':11.5,fill:cs('--ink2')});ct.textContent='One person carries 150 h';svg.appendChild(ct);
+    var ax=el('text',{x:W-R+6,y:H-B+18,'font-size':11,fill:cs('--ink3')});ax.textContent='Hours';svg.appendChild(ax);
+  }
+
+  /* ---------- chart 2: stacked columns, phase headcount ---------- */
+  var roles=[{k:'Site manager',c:'--s1'},{k:'Site engineers',c:'--s2'},{k:'Site admin',c:'--s3'},{k:'Safety',c:'--s4'},{k:'QC / surveying',c:'--s5'}];
+  var phases=[
+    {k:'Pre-construction',m:'1–2 mo',v:[1,1,1,.5,0]},
+    {k:'Temporary works & excavation',m:'4–6 mo',v:[1,2,1,1,.5]},
+    {k:'Superstructure',m:'8–12 mo',v:[1,2,1,1,.5]},
+    {k:'Fit-out & MEP',m:'6–8 mo',v:[1,3,1.5,1,0]},
+    {k:'Acceptance & handover',m:'2–3 mo',v:[1,1.5,1.5,.5,0]}
+  ];
+  function drawPhase(){
+    var lg=document.getElementById('legendPhase');lg.innerHTML='';
+    roles.forEach(function(r){var s=document.createElement('span');s.innerHTML='<i style="background:'+cs(r.c)+'"></i>'+r.k;lg.appendChild(s);});
+    var svg=document.getElementById('chartPhase');svg.innerHTML='';
+    var W=720,H=340,L=44,R=16,T=22,B=54,max=7;
+    var pw=(W-L-R)/phases.length, bw=Math.min(78,pw*0.54);
+    var y=function(v){return H-B-(v/max)*(H-B-T);};
+    [0,1,2,3,4,5,6,7].forEach(function(g){
+      svg.appendChild(el('line',{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:cs('--line'),'stroke-width':1}));
+      var t=el('text',{x:L-9,y:y(g)+4,'text-anchor':'end','font-size':11,fill:cs('--ink3')});t.textContent=g;svg.appendChild(t);
+    });
+    phases.forEach(function(p,i){
+      var cx=L+pw*i+pw/2, acc=0, tot=p.v.reduce(function(a,b){return a+b;},0);
+      p.v.forEach(function(v,j){
+        if(v<=0)return;
+        var y0=y(acc), y1=y(acc+v), h=Math.max(1,y0-y1-2);
+        var r=el('rect',{x:cx-bw/2,y:y1,width:bw,height:h,rx:2,fill:cs(roles[j].c)});
+        r.addEventListener('mousemove',function(e){showTip(e,'<span class="tk">'+p.k+' · '+p.m+'</span><b>'+roles[j].k+'：'+v+' staff</b><br>Phase total '+tot+' staff');});
+        r.addEventListener('mouseleave',hideTip);
+        svg.appendChild(r);
+        acc+=v;
+      });
+      var tl=el('text',{x:cx,y:y(tot)-9,'text-anchor':'middle','font-size':13,'font-weight':600,fill:cs('--ink')});tl.textContent=tot+' staff';svg.appendChild(tl);
+      var l1=el('text',{x:cx,y:H-B+20,'text-anchor':'middle','font-size':11.5,fill:cs('--ink2')});l1.textContent=p.k;svg.appendChild(l1);
+      var l2=el('text',{x:cx,y:H-B+36,'text-anchor':'middle','font-size':11,fill:cs('--ink3')});l2.textContent=p.m;svg.appendChild(l2);
+    });
+    var yl=el('text',{x:L-9,y:T-8,'text-anchor':'end','font-size':11,fill:cs('--ink3')});yl.textContent='People';svg.appendChild(yl);
+  }
+
+  /* ---------- calculator ---------- */
+  var ids=['i_amt','i_dur','i_h','i_dig','i_pk','i_sub','i_vend','i_pub'];
+  function val(id){var e=document.getElementById(id);return e.type==='checkbox'?e.checked:parseFloat(e.value)||0;}
+  function round5(x){return Math.round(x*2)/2;}
+  function calc(){
+    var amt=Math.max(200,val('i_amt')),dur=Math.max(3,val('i_dur')),hgt=val('i_h'),dig=val('i_dig'),
+        pk=Math.max(1,val('i_pk')),sub=val('i_sub'),vend=val('i_vend'),pub=val('i_pub');
+    var dirH=Math.round(133*Math.pow(amt/30000,0.42)+Math.min(20,pk/12));
+    var admH=Math.round(85*Math.pow(amt/30000,0.35)+(sub/dur)*3+vend*0.7+20+(pub?12:0));
+    function setStat(pfx,h){
+      document.getElementById(pfx).textContent=h+' h';
+      var n=h/150, txt;
+      if(h<=110)txt='＝ '+n.toFixed(1)+' staff\'s worth, room to spare';
+      else if(h<=150)txt='＝ '+n.toFixed(1)+' staff\'s worth, near capacity';
+      else if(h<=180)txt='＝ '+n.toFixed(1)+' staff\'s worth, routine overtime';
+      else txt='＝ '+n.toFixed(1)+' staff\'s worth, needs more staff or a split role';
+      document.getElementById(pfx+'_n').textContent=txt;
+      var bar=document.getElementById(pfx+'_bar');
+      bar.style.width=Math.min(100,h/200*100)+'%';
+      bar.style.background=h>180?cs('--crit'):(h>150?cs('--warn'):cs(pfx==='o_dir'?'--s1':'--s3'));
+    }
+    setStat('o_dir',dirH);setStat('o_adm',admH);
+
+    /* legal */
+    var legal=[];
+    var needDir=amt>=5000||hgt>=36||dig>=10;
+    legal.push(needDir
+      ? {t:'Required',c:'crit',s:'Site manager',d:(amt>=5000?'Contract value reaches NT$50M; ':'')+(hgt>=36?'building height reaches 36 m; ':'')+(dig>=10?'basement excavation reaches 10 m; ':'')+'may not cover another site during construction.'}
+      : (amt>=2000?{t:'May designate',c:'warn',s:'Site manager duties',d:'NT$20–50M: the registered engineer or a designated person may perform site manager duties.'}
+                 :{t:'Not required',c:'ok',s:'Site manager',d:'Below the threshold; still advisable to name a site lead and keep a daily site diary.'}));
+    var osh = pk<30?{s:'1 Class C safety supervisor',d:'Under 30 workers on site; can be held by existing site staff.',c:'ok',t:'Can be shared'}
+            : pk<100?{s:'1 Class B supervisor + 1 officer',d:'30–99 workers on site (incl. subcontractors).',c:'warn',t:'Required'}
+            : pk<300?{s:'1 Class A supervisor + 1 officer',d:'100+: safety staff must be full-time on site, with a dedicated first-level safety unit.',c:'crit',t:'Full-time'}
+            : pk<500?{s:'1 Class A + 1 manager + 2+ officers',d:'300–499 workers, all full-time.',c:'crit',t:'Full-time'}
+                    :{s:'1 Class A + 2 managers + 2+ officers',d:'500+ workers, all full-time.',c:'crit',t:'Full-time'};
+    legal.push(osh);
+    if(pub){
+      legal.push(amt>=20000?{t:'2',c:'crit',s:'QC staff',d:'NT$200M+: at least 2, full-time, not shared across contracts.'}
+        :amt>=5000?{t:'1',c:'warn',s:'QC staff',d:'NT$50M+: at least 1, full-time, not shared across contracts.'}
+        :amt>=2000?{t:'1',c:'ok',s:'QC staff',d:'NT$20–50M: at least 1, may hold other permitted roles.'}
+        :{t:'Not required',c:'ok',s:'QC staff',d:'Under NT$20M.'});
+    }else{
+      legal.push({t:'Per contract',c:'ok',s:'QC staff',d:'Not required on private projects, though client or supervisor contracts often ask for it.'});
+    }
+    if(hgt>=80||dig>=18)legal.push({t:'Review needed',c:'crit',s:'Class D hazardous workplace',d:(hgt>=80?'building height reaches 80 m; ':'')+(dig>=18?'excavation reaches 18 m (and 500 m² or more); ':'')+'Must pass review before work starts, with a dedicated contact for the review documents.'});
+    var ll=document.getElementById('legalList');ll.innerHTML='';
+    legal.forEach(function(x){
+      var li=document.createElement('li');
+      li.innerHTML='<span class="lb" style="color:var(--'+(x.c==='ok'?'good':(x.c==='warn'?'warn':'crit'))+')">'+x.t+'</span><span><b>'+x.s+'</b><br><span style="color:var(--ink2);font-size:13px">'+x.d+'</span></span>';
+      ll.appendChild(li);
+    });
+
+    /* crew */
+    var eng=Math.max(1,Math.round(0.9*Math.sqrt(amt/10000)));
+    var admN=round5(Math.max(0.5,admH/150));
+    var dirN=dirH>180?2:1;
+    var oshN=pk<30?0:(pk<100?1:(pk<300?2:(pk<500?4:5)));
+    var qcN=pub?(amt>=20000?2:(amt>=2000?1:0)):(amt>=30000?0.5:0);
+    var rows=[
+      ['Site manager'+(dirN>1?' (+ project manager split)':''),dirN+' staff',dirH+' h'],
+      ['Site engineer / supervisor',eng+' staff','About 175 h each'],
+      ['Site admin',admN+' staff',admH+' h'],
+      ['Safety staff',(oshN||'Shared')+(oshN?' staff':''),pk<30?'Can be held by site staff':(pk<100?'Can be covered by site staff (not full-time)':'Full-time on site')],
+      ['QC / surveying',(qcN||'—')+(qcN?' staff':''),pub?'Per QC guidelines':'Per contract']
+    ];
+    var cl=document.getElementById('crewList');cl.innerHTML='';
+    rows.forEach(function(r){var li=document.createElement('li');
+      li.innerHTML='<span>'+r[0]+'</span><span class="v">'+r[1]+' <span style="color:var(--ink3)">· '+r[2]+'</span></span>';cl.appendChild(li);});
+    var tot=dirN+eng+admN+(oshN||0)+(qcN||0);
+    document.getElementById('o_total').textContent='Total on-site team about '+tot.toFixed(1).replace(/\.0$/,'')+' people (excluding head-office engineering, procurement and accounting; safety and QC staff who must be full-time by law can\'t be double-counted with other roles).';
+  }
+  ids.forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',calc);e.addEventListener('change',calc);});
+
+  function drawAll(){drawHours();drawPhase();}
+  drawAll();calc();
+  document.addEventListener('mousemove',function(e){if(tip.style.opacity==1)moveTip(e);});
+  if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    if(mq.addEventListener)mq.addEventListener('change',function(){drawAll();calc();});}
+})();
+</script>
+<style>
+:root{--nb-page:#f4f1e8;--nb-card:#fffdf8;--nb-gold:#a87b22;--nb-line:rgba(168,123,34,.09);
+  --ground:var(--nb-page);--surface:var(--nb-card);--accent:var(--nb-gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --nb-page:#12110e;--nb-card:#1a1915;--nb-gold:#e0ad3a;--nb-line:rgba(224,173,58,.055)}}
+:root[data-theme="dark"]{--nb-page:#12110e;--nb-card:#1a1915;--nb-gold:#e0ad3a;--nb-line:rgba(224,173,58,.055)}
+body{background-color:var(--nb-page)!important;
+  background-image:linear-gradient(var(--nb-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--nb-line) 1px,transparent 1px)!important;
+  background-size:22px 22px!important}
+h1,h2,h3{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace!important;letter-spacing:-.01em}
+.nbh{max-width:1100px;margin:0 auto;padding:30px 18px 6px;
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;color:inherit}
+.nbh a{color:inherit}
+.nbh-b{font-size:13px;letter-spacing:.06em;opacity:.65;text-decoration:none}
+.nbh-k{margin:10px 0 0;font:600 12px/1.4 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace;letter-spacing:.12em;color:var(--nb-gold)}
+.nbh-k span{margin:0 8px;opacity:.6}
+.nbh-x{margin:12px 0 0;padding:10px 14px;border:1px dashed rgba(138,134,124,.6);
+  background:var(--nb-card);font-size:14px}
+.nbh-x a{color:var(--nb-gold);font-weight:600;text-underline-offset:3px}
+.nbh-n{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--nb-gold);
+  background:var(--nb-card);font-size:13.5px;line-height:1.75;opacity:.92}
+.nbh-n b{font-weight:600}
+.nbh-nav{margin:12px 0 0;font-size:13px}
+.nbh-nav a{color:var(--nb-gold);text-decoration:none;margin-right:18px}
+</style>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script></body></html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Analysis notes | RelateStats</title>
+<meta content="Product analysis of RelateStats: the cost of going without network permission and how to measure a product with no telemetry." name="description"/>
+<link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
+<meta content="#15140f" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  color-scheme: light;
+  --page:#faf9f6; --surface:#fcfcfb; --card:#ffffff;
+  --ink:#15140f; --ink-2:#4a4740; --muted:#8a867c;
+  --grid:#e6e3da; --axis:#d8d4c8; --border:#e6e3da; --accent:#8a5a2b;
+  --serif:"Noto Serif TC",Georgia,"Times New Roman",serif;
+  --series-1:#2a78d6; --series-dim:#9ec5f4;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){
+    color-scheme: dark;
+    --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+    --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+    --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+    --series-1:#3987e5; --series-dim:#1c5cab;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+  --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+  --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+  --series-1:#3987e5; --series-dim:#1c5cab;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+.wrap{max-width:880px; margin:0 auto; padding:0 16px}
+.top{padding:34px 0 8px; position:relative}
+.brand{
+  display:inline-block; font-size:13px; letter-spacing:.06em; color:var(--muted);
+  text-decoration:none; margin-bottom:10px;
+}
+.brand:hover{color:var(--ink-2)}
+.top h1{font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+.sub{margin:0 0 12px; color:var(--ink-2); font-size:17px}
+.byline{margin:0; color:var(--muted); font-size:13px}
+.jump{display:flex; flex-wrap:wrap; gap:0 26px; margin:22px 0 0;
+  padding-top:14px; border-top:1px solid var(--border)}
+.jump a{
+  font-size:13px; letter-spacing:.02em; color:var(--muted); text-decoration:none;
+  padding:3px 0; border-bottom:1.5px solid transparent;
+}
+.jump a:hover{color:var(--ink)}
+.jump a.on{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.theme{
+  position:absolute; top:34px; right:16px; width:34px; height:34px;
+  border-radius:999px; border:1px solid var(--border); background:var(--card);
+  color:var(--ink-2); font-size:15px; cursor:pointer;
+}
+main{padding:20px 0 40px}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:28px 28px 22px; margin:18px 0;
+}
+.card.intro{color:var(--ink-2)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:8px}
+.qno{font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:8px}
+.card h2{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.4;
+  margin:0 0 12px; letter-spacing:-.01em}
+.card h3{font-family:var(--serif); font-weight:700; font-size:17px; margin:24px 0 8px}
+.answer{margin:0 0 18px; color:var(--ink-2)}
+.answer b{color:var(--ink)}
+.caption{margin:22px 0 6px; font-size:13px; color:var(--muted)}
+.note{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.lede{font-size:17px; color:var(--ink-2)}
+.hero{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin:4px 0 22px}
+.hero-num{font-family:var(--serif); font-size:52px; font-weight:700; line-height:1;
+  letter-spacing:-.02em}
+.hero-lbl{flex:1 1 280px; color:var(--ink-2); font-size:14px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px; margin:14px 0}
+.stat{border:1px solid var(--border); border-radius:2px; padding:13px 15px}
+.stat-label{font-size:12px; color:var(--muted)}
+.stat-value{font-family:var(--serif); font-size:25px; font-weight:700; line-height:1.3;
+  margin:2px 0}
+.stat-sub{font-size:12px; color:var(--ink-2)}
+.stat[data-tone=warn] .stat-value{color:var(--critical)}
+.stat[data-tone=good] .stat-value{color:var(--good)}
+.pending{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px dashed var(--axis); color:var(--muted); white-space:nowrap;
+}
+.case{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:22px 24px 18px; margin:14px 0;
+}
+.case:hover{border-color:var(--axis)}
+.case-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.case-name{font-family:var(--serif); font-size:20px; font-weight:700}
+.case-status{font-size:12px; color:var(--muted)}
+.case-line{margin:6px 0 10px; color:var(--ink-2)}
+.case-points{margin:0 0 12px; padding-left:20px; color:var(--ink-2); font-size:14px}
+.case-points li{margin-bottom:4px}
+.case-go{font-size:13px; color:var(--accent)}
+table{border-collapse:collapse; width:100%; font-size:13px; margin:6px 0 2px}
+th,td{text-align:left; padding:6px 9px; border-bottom:1px solid var(--border); vertical-align:top}
+thead th{color:var(--muted); font-weight:600; font-size:12px; white-space:nowrap}
+td{color:var(--ink-2)}
+tbody th{font-weight:500; color:var(--ink)}
+table.metrics tbody th{white-space:nowrap}
+table.tools tbody th{white-space:nowrap;vertical-align:top;width:1%;padding-right:18px;
+  font-weight:600;color:var(--ink)}
+table.tools td{color:var(--ink-2);line-height:1.75}
+table.tools tr:first-child th,table.tools tr:first-child td{border-top:1px solid var(--border)}
+table.metrics td:last-child{font-variant-numeric:tabular-nums; white-space:nowrap}
+table.matrix{border-collapse:separate; border-spacing:2px}
+table.matrix td{text-align:center; color:var(--ink); border-radius:3px; border:0}
+table.matrix th{border:0; border-bottom:1px solid var(--border)}
+table.matrix td.on-fill{color:#fff}
+table.data td.num{font-variant-numeric:tabular-nums}
+.timeline{margin:8px 0 0; padding-left:0; list-style:none; counter-reset:none}
+.timeline li{border-left:2px solid var(--grid); padding:0 0 16px 16px; margin:0}
+.timeline li:last-child{padding-bottom:0}
+.tl-head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.tl-ver{
+  font-size:12px; font-variant-numeric:tabular-nums; color:var(--series-1);
+  font-weight:600; white-space:nowrap;
+}
+.tl-what{font-weight:560}
+.tl-why{margin:4px 0 0; color:var(--ink-2); font-size:14px}
+.pill{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px solid var(--border); white-space:nowrap;
+}
+.pill[data-tone=critical]{color:var(--critical); border-color:var(--critical)}
+.pill[data-tone=warning]{color:#8a5a00; border-color:var(--warning)}
+:root[data-theme=dark] .pill[data-tone=warning]{color:var(--warning)}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .pill[data-tone=warning]{color:var(--warning)}
+}
+.pill[data-tone=good]{color:var(--good); border-color:var(--good)}
+.chart{width:100%; height:auto; display:block; margin:2px 0 4px; overflow:visible}
+.chart .grid{stroke:var(--grid); stroke-width:1}
+.chart .axis{stroke:var(--axis); stroke-width:1}
+.chart .bar{fill:var(--series-1)}
+.chart .bar-dim{fill:var(--series-dim)}
+.chart .bar-neg{fill:#e34948}
+:root[data-theme=dark] .chart .bar-neg{fill:#e66767}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .chart .bar-neg{fill:#e66767}
+}
+.chart .dot{fill:var(--series-1); stroke:var(--card); stroke-width:2}
+.chart .row:hover .bar,.chart .row:hover .dot{filter:brightness(1.12)}
+.chart .row:hover .dot{r:6}
+.chart text{font:12px/1 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+.chart .lbl{fill:var(--ink-2)}
+.chart .sublbl,.chart .tick,.chart .axlbl{fill:var(--muted); font-size:11px}
+.chart .tick{font-variant-numeric:tabular-nums}
+.chart .val{fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.chart .anno{fill:var(--ink-2); font-size:11px}
+.chart .refline{stroke:var(--axis); stroke-width:1}
+.chart .reflbl{fill:var(--muted); font-size:11px}
+.foot{margin-top:18px; border-top:1px solid var(--border); padding-top:12px}
+details{margin:6px 0}
+summary{
+  cursor:pointer; font-size:13px; color:var(--ink-2); list-style:none;
+  display:flex; gap:8px; align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸"; color:var(--muted); font-size:11px}
+details[open] summary::before{content:"▾"}
+summary code{font-size:12px; color:var(--muted)}
+pre{
+  background:var(--page); border:1px solid var(--border); border-radius:8px;
+  padding:14px; overflow-x:auto; margin:8px 0 0;
+}
+figure.shot{margin:14px 0 18px}
+figure.shot img{display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px}
+figure.shot figcaption{margin-top:6px; font-size:13px; color:var(--muted)}
+pre code,code{font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+code{color:var(--ink-2)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+ul.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);
+  font-size:14px}
+ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+ul.links a::after{content:" 97";color:var(--muted);font-size:11px}
+ul.plain{margin:0; padding-left:20px; color:var(--ink-2)}
+ul.plain li{margin-bottom:9px}
+ul.plain b{color:var(--ink)}
+.foot-note{color:var(--muted); font-size:12px; padding-bottom:40px}
+.foot-note a{color:var(--ink-2)}
+.site-links{margin:0 0 6px; font-size:13px}
+@media (max-width:760px){
+  /* 圖表縮到 0.41 倍時裡面的字只剩 4.5px，改成維持原寬、讓卡片自己左右捲 */
+  .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart{min-width:720px}
+  .chart-hint{display:block}
+  /* 12px 的中文在手機上太小 */
+  table{font-size:13px}
+  code,.pending,.case-status,.stat-label,.stat-sub,.note,.answer,
+  thead th,.qno,.pill,.tl-ver,.foot,.foot-note,summary code{font-size:12.5px}
+  /* 內文與清單裡的連結在手機上只有 17px 高，點不準 */
+  ul.links a,.card p a,.foot a,.foot-note a,.brand{display:inline-block;padding:7px 0}
+  ul.links li{margin:0}
+  /* 點得到 */
+  .jump a{display:inline-block;padding:10px 0}
+  .card a{text-underline-offset:3px}
+  /* 手機上不要再 nowrap，撐爆版面比換行難看 */
+  thead th, table.metrics tbody th, table.metrics td:last-child,
+  table.tools tbody th{white-space:normal}
+  table.tools tbody th{width:auto; padding-right:12px}
+  table{table-layout:fixed}
+  /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
+  table th, table td{overflow-wrap:break-word}
+  table.metrics th:first-child, table.metrics td:first-child{width:30%}
+  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
+  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
+  .pending{white-space:normal; display:inline; border:0; padding:0;
+    border-radius:0}
+  /* 數字密集的寬表格橫向捲動，不要去推整頁 */
+  table.data, table.matrix{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+}
+@media (max-width:620px){
+  .card{padding:20px 16px 16px}
+  .top h1{font-size:25px}
+  .hero-num{font-size:40px}
+}
+/* ── 筆記本樣式：跟個人網頁同一套金色，但一眼看得出是不同的地方 ── */
+:root{
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace;
+  --page:#f4f1e8; --card:#fffdf8; --accent:#a87b22; --gridline:rgba(168,123,34,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){--page:#12110e; --card:#1a1915; --accent:#e0ad3a;
+    --gridline:rgba(224,173,58,.055)}
+}
+:root[data-theme=dark]{--page:#12110e; --card:#1a1915; --accent:#e0ad3a; --gridline:rgba(224,173,58,.055)}
+body{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),
+  linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:22px 22px}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:9}
+.eyebrow{margin:0 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.eyebrow-dot{margin:0 8px;color:var(--muted)}
+.top h1,.card h2,.card h3,.case-name,.stat-value,.hero-num{font-family:var(--mono);letter-spacing:-.01em}
+.top h1{font-weight:700}
+.ctx{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--axis);border-radius:2px;
+  font-size:14px;color:var(--ink-2);background:var(--card)}
+.ctx a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+main{counter-reset:cell}
+.card{counter-increment:cell;position:relative;border-radius:0;border-left:3px solid var(--accent)}
+.card::before{content:"[" counter(cell) "]";position:absolute;left:-46px;top:30px;
+  font:12px/1 var(--mono);color:var(--muted);width:38px;text-align:right}
+.case{border-radius:0;border-left:3px solid var(--axis)}
+.case:hover{border-left-color:var(--accent)}
+.case-go,.qno,.tl-ver{font-family:var(--mono)}
+.stat{background:var(--card);border-radius:0}
+pre{border-radius:0;border-left:3px solid var(--axis)}
+@media (max-width:980px){.card::before{display:none}}
+</style>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
+</head>
+<body><a class="lang-sw" href="../relatestats.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<div class="prog" id="prog"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../">← Fu Sheng-Lan</a>
+<p class="eyebrow">ANALYSIS NOTES</p>
+<h1>RelateStats</h1>
+<p class="sub">Turns the attention you spend in messaging apps into numbers, and the data never leaves the phone by design.</p>
+<p class="byline">Live on Google Play · v2.1 · role: planning, development, release · updated 2026-12-08</p>
+<p class="ctx">This page shows the working. <a href="../../index.html#r-s-apps">Background and results of this project →</a></p>
+<nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a class="on" href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
+<button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
+</div>
+</header>
+<main class="wrap">
+<section class="card">
+<p class="lede">RelateStats measures how much attention and how many interactions you give each person in messaging apps, then turns that into social-personality and digital-wellbeing stats. No root and no database access: it runs on just two engines, a notification listener and an accessibility service. It's live on Google Play.</p>
+</section><section class="card"><h2>What has shipped</h2>
+<div class="stats"><div class="stat"><div class="stat-label">Published</div><div class="stat-value">1.1.12</div><div class="stat-sub">Google Play，versionCode 119</div></div><div class="stat"><div class="stat-label">Codebase size</div><div class="stat-value">16,513 lines</div><div class="stat-sub">Kotlin + Compose (counted 2026-11-25)</div></div><div class="stat"><div class="stat-label">Network permission</div><div class="stat-value">None</div><div class="stat-sub">Not even INTERNET is declared</div></div><div class="stat"><div class="stat-label">Privacy policy</div><div class="stat-value">Public page</div><div class="stat-sub">Hosted in a separate repo and opened from the app</div></div></div>
+<h3>One rule, five documents</h3>
+<p>"Your data never leaves this phone" is a promise written in five places at once:</p>
+<ul class="plain">
+<li>The privacy policy (<code>docs/privacy-policy.html</code>, plus a public web version)</li>
+<li>The Data safety declaration in Play Console</li>
+<li>The accessibility API declaration (the app reads notifications through the accessibility service)</li>
+<li>The short and full store descriptions</li>
+<li>The in-app permission disclosure dialog</li>
+</ul>
+<p>So the dev rules state it flatly: <b>never add the <code>INTERNET</code> permission</b>. Adding it would mean rewriting and re-declaring all five. The cost is in the table above: the product collects zero telemetry.</p>
+<h3>So the wish board had to be an external web page</h3>
+<p>Users wanted to see each other's wishes and vote on them. Building that into the app would need a connection, and Play has extra rules for user-generated content (reporting, blocking, moderation) that get an app rejected if missing. The fix: the wish board is a <b>plain web page</b>. The app just sends an <code>ACTION_VIEW</code> to the browser, the same way it opens the privacy policy, and never goes online itself.</p>
+<p>It's an example of one constraint cascading: one promise → five documents → a feature that can't live in the app → a workaround design. Documented in <code>docs/WISHLIST.md</code>.</p>
+<p class="note">App: <a href="https://play.google.com/store/apps/details?id=com.relatestats.app">Google Play</a> · <a href="https://afortunadofu-bot.github.io/relatestats-privacy/">Privacy policy</a></p>
+</section><section class="card"><h2>The core product decision: no network permission</h2>
+<p>The app's dev rules include one hard rule: <b>never add the <code>INTERNET</code> permission.</b> "Data never leaves the phone" is the shared basis of the privacy policy, the Data safety form and the accessibility declaration, so adding it means rewriting all three. Even cloud backup skips Google sign-in and the Drive API and goes through the system file picker instead, so users decide for themselves whether a file goes to the cloud.</p>
+<p>The decision has a cost, and it lands right where I care most: <b>the product collects zero telemetry.</b> No events, no funnel, no retention curve. I don't even know how many people actually turned on notification access.</p>
+</section><section class="card"><h2>So how do you tell if it's working</h2>
+<p>A product without behaviour data can still be measured. It just needs different sources. For this app the metrics can only look like this:</p>
+<table class="metrics"><thead><tr><th>Metric</th><th>How it's calculated</th><th>Current value / source</th></tr></thead><tbody><tr><th scope="row">Do people keep it after installing</th><td>Installs vs uninstalls in Play Console</td><td><span class="pending">Source: Play Console</span></td></tr><tr><th scope="row">Permission grant rate (indirect)</th><td>People who can't grant permissions tend to leave bad reviews or email, so estimate by classifying reviews</td><td><span class="pending">Source: Play Store reviews</span></td></tr><tr><th scope="row">What users actually want</th><td>Votes and comments on the wish board</td><td><span class="pending">Source: the wish board</span></td></tr><tr><th scope="row">Release health</th><td>Crash rate and ANRs (from Play Console, no telemetry needed)</td><td><span class="pending">Source: Play Console</span></td></tr><tr><th scope="row">Word of mouth</th><td>Ratings and the themes in reviews</td><td><span class="pending">Source: Play Store reviews</span></td></tr></tbody></table></section><section class="card"><h2>Skills used</h2><p class="answer">Skill on the left, what it was used for in this analysis on the right.</p><table class="tools"><tbody><tr><th scope="row">Product trade-off</th><td>Keeping the app offline for privacy means collecting no usage data</td></tr><tr><th scope="row">Alternative measurement</th><td>Use the Google Play console, reviews and wish-board votes instead</td></tr><tr><th scope="row">Store compliance</th><td>The Data safety form, accessibility declaration and privacy policy must say the same thing</td></tr><tr><th scope="row">App development</th><td>Kotlin and Jetpack Compose, with all data kept on the phone</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.relatestats.app">Google Play</a></li><li><a href="https://afortunadofu-bot.github.io/relatestats-privacy/">Privacy policy</a></li><li><a href="https://github.com/afortunadofu-bot/RelateStats">Source</a></li></ul></section><section class="card"><h2>Was it worth it</h2>
+<p>I think so, for two reasons.</p>
+<ul class="plain">
+<li><b>It reads notification content.</b> Users have to trust it before granting those two permissions. "No network permission" is the only proof I can offer, and it beats anything a privacy policy can say.</li>
+<li><b>Most of the missing data can be found elsewhere.</b> Crash rates, reviews and the wish board are all available, just slower and coarser. What's truly lost is how long people use it before giving up.</li>
+</ul>
+<p>If measurement ever comes back, it can only be opt-in de-identified stats, off by default. That means changing three documents, so it won't happen lightly.</p>
+</section>
+</main>
+<footer class="wrap foot-note">
+<p class="site-links">
+<a href="../../">Portfolio</a>　·　
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">Small Data Co.</a>　·　
+    <a href="index.html">Analysis notes (you are here)</a>
+</p>
+<p>Fu Sheng-Lan · Analysis notes · Text and charts are generated by the Python in <code>analysis/</code> and update when the data is rerun. All three sites share one <a href="../stats.json">stats.json</a>.</p>
+</footer>
+<script>
+(function () {
+  var prog = document.getElementById('prog');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  var btn = document.querySelector('.theme'), root = document.documentElement;
+  try { var s = localStorage.getItem('sdl-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sdl-theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script>
+</body></html>

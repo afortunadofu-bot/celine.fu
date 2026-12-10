@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Analysis notes | Power BI and Tableau dashboards</title>
+<meta content="One dashboard each in Power BI and Tableau from Birthday Deals data: data prep, a many-to-many model, DAX measures and Tableau calculated fields." name="description"/>
+<link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
+<meta content="#15140f" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  color-scheme: light;
+  --page:#faf9f6; --surface:#fcfcfb; --card:#ffffff;
+  --ink:#15140f; --ink-2:#4a4740; --muted:#8a867c;
+  --grid:#e6e3da; --axis:#d8d4c8; --border:#e6e3da; --accent:#8a5a2b;
+  --serif:"Noto Serif TC",Georgia,"Times New Roman",serif;
+  --series-1:#2a78d6; --series-dim:#9ec5f4;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){
+    color-scheme: dark;
+    --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+    --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+    --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+    --series-1:#3987e5; --series-dim:#1c5cab;
+  }
+}
+:root[data-theme=dark]{
+  color-scheme: dark;
+  --page:#141311; --surface:#1b1a17; --card:#1b1a17;
+  --ink:#f0ede5; --ink-2:#c5c0b4; --muted:#8e8a7f;
+  --grid:#2b2924; --axis:#3a372f; --border:#2b2924; --accent:#d4a35e;
+  --series-1:#3987e5; --series-dim:#1c5cab;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+.wrap{max-width:880px; margin:0 auto; padding:0 16px}
+.top{padding:34px 0 8px; position:relative}
+.brand{
+  display:inline-block; font-size:13px; letter-spacing:.06em; color:var(--muted);
+  text-decoration:none; margin-bottom:10px;
+}
+.brand:hover{color:var(--ink-2)}
+.top h1{font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em}
+.sub{margin:0 0 12px; color:var(--ink-2); font-size:17px}
+.byline{margin:0; color:var(--muted); font-size:13px}
+.jump{display:flex; flex-wrap:wrap; gap:0 26px; margin:22px 0 0;
+  padding-top:14px; border-top:1px solid var(--border)}
+.jump a{
+  font-size:13px; letter-spacing:.02em; color:var(--muted); text-decoration:none;
+  padding:3px 0; border-bottom:1.5px solid transparent;
+}
+.jump a:hover{color:var(--ink)}
+.jump a.on{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.theme{
+  position:absolute; top:34px; right:16px; width:34px; height:34px;
+  border-radius:999px; border:1px solid var(--border); background:var(--card);
+  color:var(--ink-2); font-size:15px; cursor:pointer;
+}
+main{padding:20px 0 40px}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:28px 28px 22px; margin:18px 0;
+}
+.card.intro{color:var(--ink-2)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:8px}
+.qno{font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:8px}
+.card h2{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.4;
+  margin:0 0 12px; letter-spacing:-.01em}
+.card h3{font-family:var(--serif); font-weight:700; font-size:17px; margin:24px 0 8px}
+.answer{margin:0 0 18px; color:var(--ink-2)}
+.answer b{color:var(--ink)}
+.caption{margin:22px 0 6px; font-size:13px; color:var(--muted)}
+.note{margin:12px 0 0; font-size:13px; color:var(--muted)}
+.lede{font-size:17px; color:var(--ink-2)}
+.hero{display:flex; gap:18px; align-items:baseline; flex-wrap:wrap; margin:4px 0 22px}
+.hero-num{font-family:var(--serif); font-size:52px; font-weight:700; line-height:1;
+  letter-spacing:-.02em}
+.hero-lbl{flex:1 1 280px; color:var(--ink-2); font-size:14px}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:12px; margin:14px 0}
+.stat{border:1px solid var(--border); border-radius:2px; padding:13px 15px}
+.stat-label{font-size:12px; color:var(--muted)}
+.stat-value{font-family:var(--serif); font-size:25px; font-weight:700; line-height:1.3;
+  margin:2px 0}
+.stat-sub{font-size:12px; color:var(--ink-2)}
+.stat[data-tone=warn] .stat-value{color:var(--critical)}
+.stat[data-tone=good] .stat-value{color:var(--good)}
+.pending{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px dashed var(--axis); color:var(--muted); white-space:nowrap;
+}
+.case{
+  display:block; text-decoration:none; color:inherit;
+  background:var(--card); border:1px solid var(--border); border-radius:3px;
+  padding:22px 24px 18px; margin:14px 0;
+}
+.case:hover{border-color:var(--axis)}
+.case-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.case-name{font-family:var(--serif); font-size:20px; font-weight:700}
+.case-status{font-size:12px; color:var(--muted)}
+.case-line{margin:6px 0 10px; color:var(--ink-2)}
+.case-points{margin:0 0 12px; padding-left:20px; color:var(--ink-2); font-size:14px}
+.case-points li{margin-bottom:4px}
+.case-go{font-size:13px; color:var(--accent)}
+table{border-collapse:collapse; width:100%; font-size:13px; margin:6px 0 2px}
+th,td{text-align:left; padding:6px 9px; border-bottom:1px solid var(--border); vertical-align:top}
+thead th{color:var(--muted); font-weight:600; font-size:12px; white-space:nowrap}
+td{color:var(--ink-2)}
+tbody th{font-weight:500; color:var(--ink)}
+table.metrics tbody th{white-space:nowrap}
+table.tools tbody th{white-space:nowrap;vertical-align:top;width:1%;padding-right:18px;
+  font-weight:600;color:var(--ink)}
+table.tools td{color:var(--ink-2);line-height:1.75}
+table.tools tr:first-child th,table.tools tr:first-child td{border-top:1px solid var(--border)}
+table.metrics td:last-child{font-variant-numeric:tabular-nums; white-space:nowrap}
+table.matrix{border-collapse:separate; border-spacing:2px}
+table.matrix td{text-align:center; color:var(--ink); border-radius:3px; border:0}
+table.matrix th{border:0; border-bottom:1px solid var(--border)}
+table.matrix td.on-fill{color:#fff}
+table.data td.num{font-variant-numeric:tabular-nums}
+.timeline{margin:8px 0 0; padding-left:0; list-style:none; counter-reset:none}
+.timeline li{border-left:2px solid var(--grid); padding:0 0 16px 16px; margin:0}
+.timeline li:last-child{padding-bottom:0}
+.tl-head{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.tl-ver{
+  font-size:12px; font-variant-numeric:tabular-nums; color:var(--series-1);
+  font-weight:600; white-space:nowrap;
+}
+.tl-what{font-weight:560}
+.tl-why{margin:4px 0 0; color:var(--ink-2); font-size:14px}
+.pill{
+  display:inline-block; font-size:12px; padding:1px 9px; border-radius:999px;
+  border:1px solid var(--border); white-space:nowrap;
+}
+.pill[data-tone=critical]{color:var(--critical); border-color:var(--critical)}
+.pill[data-tone=warning]{color:#8a5a00; border-color:var(--warning)}
+:root[data-theme=dark] .pill[data-tone=warning]{color:var(--warning)}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .pill[data-tone=warning]{color:var(--warning)}
+}
+.pill[data-tone=good]{color:var(--good); border-color:var(--good)}
+.chart{width:100%; height:auto; display:block; margin:2px 0 4px; overflow:visible}
+.chart .grid{stroke:var(--grid); stroke-width:1}
+.chart .axis{stroke:var(--axis); stroke-width:1}
+.chart .bar{fill:var(--series-1)}
+.chart .bar-dim{fill:var(--series-dim)}
+.chart .bar-neg{fill:#e34948}
+:root[data-theme=dark] .chart .bar-neg{fill:#e66767}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])) .chart .bar-neg{fill:#e66767}
+}
+.chart .dot{fill:var(--series-1); stroke:var(--card); stroke-width:2}
+.chart .row:hover .bar,.chart .row:hover .dot{filter:brightness(1.12)}
+.chart .row:hover .dot{r:6}
+.chart text{font:12px/1 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+.chart .lbl{fill:var(--ink-2)}
+.chart .sublbl,.chart .tick,.chart .axlbl{fill:var(--muted); font-size:11px}
+.chart .tick{font-variant-numeric:tabular-nums}
+.chart .val{fill:var(--ink-2); font-variant-numeric:tabular-nums}
+.chart .anno{fill:var(--ink-2); font-size:11px}
+.chart .refline{stroke:var(--axis); stroke-width:1}
+.chart .reflbl{fill:var(--muted); font-size:11px}
+.foot{margin-top:18px; border-top:1px solid var(--border); padding-top:12px}
+details{margin:6px 0}
+summary{
+  cursor:pointer; font-size:13px; color:var(--ink-2); list-style:none;
+  display:flex; gap:8px; align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸"; color:var(--muted); font-size:11px}
+details[open] summary::before{content:"▾"}
+summary code{font-size:12px; color:var(--muted)}
+pre{
+  background:var(--page); border:1px solid var(--border); border-radius:8px;
+  padding:14px; overflow-x:auto; margin:8px 0 0;
+}
+figure.shot{margin:14px 0 18px}
+figure.shot img{display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px}
+figure.shot figcaption{margin-top:6px; font-size:13px; color:var(--muted)}
+pre code,code{font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono",monospace}
+code{color:var(--ink-2)}
+ul.links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+ul.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border);
+  font-size:14px}
+ul.links a:hover{border-color:var(--accent);color:var(--accent)}
+ul.links a::after{content:" 97";color:var(--muted);font-size:11px}
+ul.plain{margin:0; padding-left:20px; color:var(--ink-2)}
+ul.plain li{margin-bottom:9px}
+ul.plain b{color:var(--ink)}
+.foot-note{color:var(--muted); font-size:12px; padding-bottom:40px}
+.foot-note a{color:var(--ink-2)}
+.site-links{margin:0 0 6px; font-size:13px}
+@media (max-width:760px){
+  /* 圖表縮到 0.41 倍時裡面的字只剩 4.5px，改成維持原寬、讓卡片自己左右捲 */
+  .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart{min-width:720px}
+  .chart-hint{display:block}
+  /* 12px 的中文在手機上太小 */
+  table{font-size:13px}
+  code,.pending,.case-status,.stat-label,.stat-sub,.note,.answer,
+  thead th,.qno,.pill,.tl-ver,.foot,.foot-note,summary code{font-size:12.5px}
+  /* 內文與清單裡的連結在手機上只有 17px 高，點不準 */
+  ul.links a,.card p a,.foot a,.foot-note a,.brand{display:inline-block;padding:7px 0}
+  ul.links li{margin:0}
+  /* 點得到 */
+  .jump a{display:inline-block;padding:10px 0}
+  .card a{text-underline-offset:3px}
+  /* 手機上不要再 nowrap，撐爆版面比換行難看 */
+  thead th, table.metrics tbody th, table.metrics td:last-child,
+  table.tools tbody th{white-space:normal}
+  table.tools tbody th{width:auto; padding-right:12px}
+  table{table-layout:fixed}
+  /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
+  table th, table td{overflow-wrap:break-word}
+  table.metrics th:first-child, table.metrics td:first-child{width:30%}
+  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
+  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
+  .pending{white-space:normal; display:inline; border:0; padding:0;
+    border-radius:0}
+  /* 數字密集的寬表格橫向捲動，不要去推整頁 */
+  table.data, table.matrix{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+  code{overflow-wrap:anywhere}
+}
+@media (max-width:620px){
+  .card{padding:20px 16px 16px}
+  .top h1{font-size:25px}
+  .hero-num{font-size:40px}
+}
+/* ── 筆記本樣式：跟個人網頁同一套金色，但一眼看得出是不同的地方 ── */
+:root{
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto Sans TC",monospace;
+  --page:#f4f1e8; --card:#fffdf8; --accent:#a87b22; --gridline:rgba(168,123,34,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme=light])){--page:#12110e; --card:#1a1915; --accent:#e0ad3a;
+    --gridline:rgba(224,173,58,.055)}
+}
+:root[data-theme=dark]{--page:#12110e; --card:#1a1915; --accent:#e0ad3a; --gridline:rgba(224,173,58,.055)}
+body{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),
+  linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:22px 22px}
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:9}
+.eyebrow{margin:0 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.eyebrow-dot{margin:0 8px;color:var(--muted)}
+.top h1,.card h2,.card h3,.case-name,.stat-value,.hero-num{font-family:var(--mono);letter-spacing:-.01em}
+.top h1{font-weight:700}
+.ctx{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--axis);border-radius:2px;
+  font-size:14px;color:var(--ink-2);background:var(--card)}
+.ctx a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+main{counter-reset:cell}
+.card{counter-increment:cell;position:relative;border-radius:0;border-left:3px solid var(--accent)}
+.card::before{content:"[" counter(cell) "]";position:absolute;left:-46px;top:30px;
+  font:12px/1 var(--mono);color:var(--muted);width:38px;text-align:right}
+.case{border-radius:0;border-left:3px solid var(--axis)}
+.case:hover{border-left-color:var(--accent)}
+.case-go,.qno,.tl-ver{font-family:var(--mono)}
+.stat{background:var(--card);border-radius:0}
+pre{border-radius:0;border-left:3px solid var(--axis)}
+@media (max-width:980px){.card::before{display:none}}
+</style>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// 本機預覽不算進流量
+if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
+  gtag('js', new Date()); gtag('config', 'G-SM2LCBCC5P');
+}
+</script>
+</head>
+<body><a class="lang-sw" href="../bi-dashboards.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<div class="prog" id="prog"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../../">← Fu Sheng-Lan</a>
+<p class="eyebrow">ANALYSIS NOTES</p>
+<h1>Power BI and Tableau dashboards</h1>
+<p class="sub">581 Birthday Deals offers, built once in each of two tools from the same data.</p>
+<p class="byline">Data: 581 Birthday Deals offers · updated 2026-12-08</p>
+<p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
+<nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
+<button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
+</div>
+</header>
+<main class="wrap">
+<section class="card">
+<p class="lede">The charts in the other notes are drawn in Python. Most companies read reports in Power BI or Tableau, though, so I built one dashboard in each from the same Birthday Deals data.</p>
+<p>Both show the total number of offers, the free share, the share you can sign up for on the birthday itself and the success rate users report. They also break offers down by category, city and offer type. The Power BI version adds membership type and a region filter.</p>
+</section><section class="card"><h2>Preparing the data</h2>
+<p>Three tables are exported from the analysis database (<code>bi/export_bi.py</code>), and both tools read the same CSVs:</p>
+<table class="metrics"><thead><tr><th>Table</th><th>One row is</th><th>Records</th></tr></thead><tbody>
+<tr><th scope="row">offers</th><td>One offer, with category, membership type, offer type, report count and success rate</td><td>581</td></tr>
+<tr><th scope="row">offer_county</th><td>One offer available in one city/county. A nationwide chain expands into 22 rows</td><td>3,261</td></tr>
+<tr><th scope="row">counties</th><td>City/county, region and sort order</td><td>22</td></tr>
+</tbody></table>
+<p>Tableau also gets offers_flat (3,262 rows), offers and offer_county joined in advance. The reason is below.</p>
+<p>The database stores codes such as <code>free_min</code> and <code>ocard</code>. The export swaps them for readable Chinese labels so report readers never have to look codes up.</p>
+</section><section class="card"><h2>Power BI version</h2>
+<figure class="shot"><img alt="Power BI dashboard: Birthday Deals overview" loading="lazy" src="../img/bi/powerbi.jpg"/>
+<figcaption>Power BI Desktop. The region filter at the top right updates every chart together.</figcaption></figure>
+<p><b>Data model</b>: one offer can apply in many cities and one city has many offers, so it's many-to-many. offer_county sits in the middle as a bridge table, and its relationship to offers uses two-way filtering. That's what makes the category and offer-type charts react when you pick "North".</p>
+<p><b>Measures</b> are written in DAX, for example the free share:</p>
+<pre><code>免費占比 =
+DIVIDE (
+    CALCULATE ( [優惠數], offers[優惠型態] IN { "免費（有低消）", "免費（無低消）" } ),
+    [優惠數]
+)</code></pre>
+<p>The denominator for "claimable same-day" only counts offers with a lead time filled in. Otherwise offers with no data would be treated as not same-day.</p>
+<p>The project is saved as PBIP, so the model and every visual are plain-text files generated by Python (<code>bi/build_pbip.py</code>). It lives in version control and any change shows up in a diff.</p>
+</section><section class="card"><h2>Tableau version</h2>
+<figure class="shot"><img alt="Tableau dashboard: Birthday Deals overview" loading="lazy" src="../img/bi/tableau.jpg"/>
+<figcaption>Tableau Public, reading offers_flat.</figcaption></figure>
+<p>Tableau reads the flattened offers_flat, where an offer repeats once per city it covers. That makes the city chart easy, but nothing else can be summed directly: a nationwide chain would be counted 22 times. So offer counts always use a distinct count:</p>
+<pre><code>優惠數 = COUNTD([Offer Id])
+免費占比 = COUNTD(IF CONTAINS([優惠型態], "免費") THEN [Offer Id] END) / COUNTD([Offer Id])</code></pre>
+<p>Average success rate is trickier. Every row carries a copy of it, so divide by the number of rows that offer repeats before summing:</p>
+<pre><code>SUM([成功率] / {FIXED [Offer Id] : COUNT([Offer Id])})
+  / COUNTD(IF NOT ISNULL([成功率]) THEN [Offer Id] END) / 100</code></pre>
+<p>The four headline numbers match the Power BI version, so each checks the other. The workbook was built in the Tableau Public app and hasn't been uploaded to Tableau Public online.</p>
+</section><section class="card"><h2>Skills used</h2><p class="answer">Skill on the left, what it was used for in this analysis on the right.</p><table class="tools"><tbody><tr><th scope="row">Power BI</th><td>Built the data model and relationships, wrote DAX measures and made a cross-filtering dashboard</td></tr><tr><th scope="row">Tableau</th><td>Connected CSVs, wrote calculated fields and assembled the dashboard</td></tr><tr><th scope="row">Data preparation</th><td>Exported tables both tools read easily, with codes swapped for labels</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis/bi">Export and project-generation scripts</a></li><li><a href="sql-report.html">SQL analysis of the same data</a></li><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li></ul></section>
+</main>
+<footer class="wrap foot-note">
+<p class="site-links">
+<a href="../../">Portfolio</a>　·　
+    <a href="https://afortunadofu-bot.github.io/celinefubrandpage/">Small Data Co.</a>　·　
+    <a href="index.html">Analysis notes (you are here)</a>
+</p>
+<p>Fu Sheng-Lan · Analysis notes · Text and charts are generated by the Python in <code>analysis/</code> and update when the data is rerun. All three sites share one <a href="../stats.json">stats.json</a>.</p>
+</footer>
+<script>
+(function () {
+  var prog = document.getElementById('prog');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  var btn = document.querySelector('.theme'), root = document.documentElement;
+  try { var s = localStorage.getItem('sdl-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+  btn.addEventListener('click', function () {
+    var dark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('sdl-theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";
+  function norm(u) { return u.origin + u.pathname.replace(/index\.html$/, ""); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(SEL);
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!document.referrer || history.length < 2) return;
+    try {
+      if (norm(new URL(document.referrer)) !== norm(new URL(a.href, location.href))) return;
+    } catch (err) { return; }
+    e.preventDefault();
+    history.back();
+  });
+  // 有些瀏覽器回上一頁時會重新載入，自己記住位置再捲回去
+  var key = "sy:" + location.pathname;
+  addEventListener("pagehide", function () {
+    try { sessionStorage.setItem(key, String(scrollY)); } catch (err) {}
+  });
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var y = +sessionStorage.getItem(key);
+    if (nav && nav.type === "back_forward" && y && scrollY < 10) {
+      var s = document.documentElement.style, b = s.scrollBehavior;
+      s.scrollBehavior = "auto"; scrollTo(0, y); s.scrollBehavior = b;
+    }
+  } catch (err) {}
+})();
+</script>
+</body></html>
