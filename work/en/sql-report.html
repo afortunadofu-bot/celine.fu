@@ -384,10 +384,10 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <div class="hero-lbl">The sum of the 223 offers with an estimable value is what one person could claim in theory. Nobody actually gets them all: someone in Taipei City can reach 388 offers, someone in Lienchiang County only 67 (Q6).</div>
 </div>
 <div class="stats"><div class="stat"><div class="stat-label">Offers</div><div class="stat-value">581</div><div class="stat-sub">9 categories, 581 brands</div></div><div class="stat"><div class="stat-label">Median value</div><div class="stat-value">NT$150</div><div class="stat-sub">223 with an estimable value, max NT$1,080</div></div><div class="stat"><div class="stat-label">Usable same-day</div><div class="stat-value">26%</div><div class="stat-sub">152 with free membership and no lead time</div></div><div class="stat"><div class="stat-label">Available nationwide</div><div class="stat-value">11%</div><div class="stat-sub">66 nationwide chains, the rest limited to some cities</div></div><div class="stat"><div class="stat-label">Manually re-checked</div><div class="stat-value">67%</div><div class="stat-sub">387 marked verified</div></div><div class="stat"><div class="stat-label">Every year</div><div class="stat-value">95%</div><div class="stat-sub">553 standing, 28 time-limited campaigns</div></div></div>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/01_market_shape.sql</code></summary><pre><code>-- Q1 這批生日優惠長什麼樣子？（報告開頭的幾個數字）
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/01_market_shape.sql</code></summary><pre><code>-- Q1 What do these birthday offers look like? (the headline numbers)
 --
--- 一列就講完整體規模。寫法上刻意用 sum(case when ...) 而不是跑好幾個 count(*)，
--- 只掃一次 offers 就把所有比例算出來。
+-- One row covers the overall scale. It uses sum(case when ...) on purpose instead of several count(*) queries,
+-- so offers is scanned once for every ratio.
 select
     count(*)                                               as n_offers,
     count(distinct brand)                                  as n_brands,
@@ -401,7 +401,7 @@ select
     count(value_twd)                                       as n_valued,
     sum(value_twd)                                         as total_value,
     max(value_twd)                                         as max_value,
-    -- 中位數：SQLite 沒有 median()，用排序後取中間那一（兩）筆的平均。
+    -- Median: SQLite has no median(), so sort and average the middle one (or two) rows.
     (select avg(value_twd) from (
         select value_twd,
                row_number() over (order by value_twd) as rn,
@@ -465,11 +465,11 @@ from offers;</code></pre></details></div>
 </g>
 <line class="axis" x1="140" x2="140" y1="6" y2="230"></line>
 </svg>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/02_value_by_category.sql</code></summary><pre><code>-- Q2 哪一類的生日優惠最大方？
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/02_value_by_category.sql</code></summary><pre><code>-- Q2 Which category is most generous?
 --
--- 用中位數而不是平均：139 筆裡有幾個上千元的（樂園套票、套餐組）會把平均拉歪。
--- SQLite 沒有 median()／percentile_cont()，所以自己用 window function 做：
--- 先在每個 category 裡排序編號，再取中間那一（兩）筆平均；四分位同理。
+-- Median, not mean: a few of the 139 offers are worth over NT$1,000 (theme-park tickets, set meals) and would skew the mean.
+-- SQLite has no median() / percentile_cont(), so build it with window functions:
+-- First number the rows within each category, then average the middle one (or two); quartiles work the same way.
 with valued as (
     select category, value_twd,
            row_number() over (partition by category order by value_twd) as rn,
@@ -488,7 +488,7 @@ stat as (
       from valued
      group by category, n
 ),
--- 全體中位數，當作比較基準
+-- Overall median, as the baseline
 overall as (
     select avg(value_twd) as median_all from (
         select value_twd,
@@ -556,19 +556,19 @@ select s.category,
 </g>
 <line class="axis" x1="44" x2="708" y1="194" y2="194"></line>
 </svg>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/03_advance_days.sql</code></summary><pre><code>-- Q3 生日當天才想到要用，還來得及嗎？
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/03_advance_days.sql</code></summary><pre><code>-- Q3 If you only remember on the day, is it too late?
 --
--- advance_days = 這個優惠要求提前幾天完成入會／預約。0 表示當天辦當天用，
--- null 表示品牌沒明訂（對壽星來說等於「不保證」，所以單獨一欄，不混進 0）。
--- 重點是累積比例：用 sum() over (order by ...) 把「N 天前就要辦好」的優惠累加起來，
--- 才看得出「生日前一天才查，還剩多少可以用」。
+-- advance_days = how many days ahead you must join or book. 0 means sign up and use on the same day,
+-- null means the brand doesn't say (for the birthday person that means "not guaranteed", so it gets its own column instead of being lumped with 0).
+-- The point is the cumulative share: sum() over (order by ...) adds up offers that need sign-up N days ahead,
+-- which shows how many are still usable if you only look the day before your birthday.
 with bucketed as (
     select case
-             when advance_days is null then '未明訂'
-             when advance_days = 0     then '當天辦就能用'
-             when advance_days &lt;= 7    then '要提前 1–7 天'
-             when advance_days &lt;= 30   then '要提前 8–30 天'
-             else '要提前 30 天以上'
+             when advance_days is null then 'not stated'
+             when advance_days = 0     then 'same day'
+             when advance_days &lt;= 7    then '1–7 days ahead'
+             when advance_days &lt;= 30   then '8–30 days ahead'
+             else '30+ days ahead'
            end as bucket,
            case
              when advance_days is null then 9
@@ -591,7 +591,7 @@ select bucket,
        n_offers,
        avg_value,
        round(100.0 * n_offers / sum(n_offers) over (), 1) as pct,
-       -- 依門檻由鬆到緊累加：到這一列為止「拿得到」的優惠有幾筆
+       -- Running total from loosest to strictest: how many offers are still reachable up to this row
        sum(case when sort_key &lt; 9 then n_offers else 0 end)
            over (order by sort_key rows between unbounded preceding and current row)
                                                           as cum_reachable
@@ -603,21 +603,21 @@ select bucket,
 <h2>Whose member do you need to be, and what do you get?</h2>
 <p class="answer"><b>176 of 581 offers are tied to one third-party platform.</b> The Ocard loyalty platform alone accounts for 30%. Good for birthday people, since one account unlocks lots of brands. A risk for this site: if it changes its rules, a big chunk of the data has to change.</p>
 <p class="caption">Membership type × offer type (darker = more offers; every number is printed, so colour isn't needed to read it)</p><table class="matrix"><thead><tr><th></th><th>Total</th><th>Free, no minimum</th><th>Free with minimum spend</th><th>Buy one get one</th><th>Discount</th><th>Median value</th><th>Same-day</th></tr></thead><tbody><tr><th scope="row">Ocard loyalty platform</th><td><b>176</b></td><td style="background:rgba(42,120,214,0.26)">13</td><td class="on-fill" style="background:rgba(42,120,214,0.92)">93</td><td style="background:rgba(42,120,214,0.35)">21</td><td class="on-fill" style="background:rgba(42,120,214,0.60)">48</td><td>120</td><td>54</td></tr><tr><th scope="row">No membership</th><td><b>150</b></td><td style="background:rgba(42,120,214,0.22)">10</td><td class="on-fill" style="background:rgba(42,120,214,0.88)">87</td><td style="background:rgba(42,120,214,0.05)">1</td><td class="on-fill" style="background:rgba(42,120,214,0.60)">48</td><td>300</td><td>41</td></tr><tr><th scope="row">Brand app</th><td><b>111</b></td><td style="background:rgba(42,120,214,0.23)">11</td><td class="on-fill" style="background:rgba(42,120,214,0.58)">46</td><td style="background:rgba(42,120,214,0.12)">4</td><td class="on-fill" style="background:rgba(42,120,214,0.61)">49</td><td>100</td><td>24</td></tr><tr><th scope="row">LINE official account</th><td><b>88</b></td><td style="background:rgba(42,120,214,0.23)">11</td><td style="background:rgba(42,120,214,0.49)">35</td><td style="background:rgba(42,120,214,0.22)">10</td><td style="background:rgba(42,120,214,0.46)">32</td><td>116</td><td>26</td></tr><tr><th scope="row">Brand's own membership</th><td><b>43</b></td><td style="background:rgba(42,120,214,0.12)">4</td><td style="background:rgba(42,120,214,0.32)">18</td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.35)">21</td><td>160</td><td>4</td></tr><tr><th scope="row">Specific credit card</th><td><b>9</b></td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.08)">2</td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.17)">7</td><td>150</td><td>2</td></tr><tr><th scope="row">Requires a membership tier</th><td><b>4</b></td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.05)">1</td><td style="background:rgba(42,120,214,0.05)">1</td><td style="background:rgba(42,120,214,0.08)">2</td><td>50</td><td>1</td></tr></tbody></table><p class="note">Read the same-day column carefully: 22 offers in the no-membership group have a null advance_days (the brand didn't say), so it shows 0 even though they are in fact usable in time. That's why Q3 keeps "not stated" as its own group.</p>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/04_membership_matrix.sql</code></summary><pre><code>-- Q4 要先變成誰的會員，才換得到什麼？
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/04_membership_matrix.sql</code></summary><pre><code>-- Q4 Whose member do you need to be, and what does it get you?
 --
--- 兩個分類交叉：入會方式（Ocard／品牌 APP／LINE／不用會員…）× 優惠型態
--- （免費無低消／免費有低消／買一送一／折扣）。SQLite 沒有 pivot，
--- 用 sum(case when ...) 把列轉成欄，最後一欄是這一種入會方式的優惠面額中位數。
+-- Two categories crossed: how you join (Ocard / brand app / LINE / no membership…) × offer type
+-- (free with no minimum / free with minimum / buy one get one / discount). SQLite has no pivot,
+-- sum(case when ...) turns rows into columns; the last column is the median offer value for each way of joining.
 with labelled as (
     select case membership_type
-             when 'none'  then '不用會員'
-             when 'app'   then '品牌 APP'
-             when 'line'  then 'LINE 官方帳號'
-             when 'ocard' then 'Ocard 第三方集點'
-             when 'brand' then '品牌自家會員'
-             when 'card'  then '指定信用卡'
-             when 'tier'  then '要升到指定會員等級'
-             else coalesce(membership_type, '未標註')
+             when 'none'  then 'no membership'
+             when 'app'   then 'brand app'
+             when 'line'  then 'LINE official account'
+             when 'ocard' then 'Ocard (third-party points)'
+             when 'brand' then 'brand membership'
+             when 'card'  then 'specific credit card'
+             when 'tier'  then 'requires a membership tier'
+             else coalesce(membership_type, 'unlabelled')
            end as access,
            membership_type,
            free_tier,
@@ -625,7 +625,7 @@ with labelled as (
            coalesce(advance_days, 999) as advance_days
       from offers
 ),
-med as (  -- 每種入會方式的面額中位數
+med as (  -- median value for each way of joining
     select membership_type,
            avg(case when rn in ((n + 1) / 2, (n + 2) / 2) then value_twd end) as median_value
       from (
@@ -695,19 +695,19 @@ select l.access,
 </g>
 <line class="axis" x1="158" x2="158" y1="6" y2="174"></line>
 </svg><div class="stats"><div class="stat" data-tone="warn"><div class="stat-label">Never re-checked</div><div class="stat-value">186</div><div class="stat-sub">32%</div></div><div class="stat"><div class="stat-label">Official source</div><div class="stat-value">141</div><div class="stat-sub">24%</div></div><div class="stat" data-tone="warn"><div class="stat-label">Social posts only</div><div class="stat-value">130</div><div class="stat-sub">78% re-checked</div></div></div>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/05_source_trust.sql</code></summary><pre><code>-- Q5 這些優惠是誰說的？多久沒複查了？
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/05_source_trust.sql</code></summary><pre><code>-- Q5 Who says these offers exist? How long since they were re-checked?
 --
--- 每筆優惠可以有多個來源，tier 越小越可信：1 品牌官方／2 新聞媒體／3 部落格懶人包／4 社群貼文。
--- best_source_tier 是其中最可信的那一個。這一題問的是資料治理，不是優惠本身：
--- 「最好的來源只是部落格」的優惠佔多少、這些優惠是不是反而面額開得特別大、
--- 以及距離上次複查過了幾天（julianday 相減）。
+-- Each offer can have several sources; a lower tier is more trustworthy: 1 brand official / 2 news media / 3 blog roundup / 4 social post.
+-- best_source_tier is the most trustworthy one. This question is about data governance, not the offers themselves:
+-- what share of offers have "a blog" as their best source, whether those offers claim unusually large values,
+-- and how many days since the last re-check (julianday subtraction).
 with t as (
     select case best_source_tier
-             when 1 then '1 品牌官方'
-             when 2 then '2 新聞媒體'
-             when 3 then '3 部落格懶人包'
-             when 4 then '4 社群貼文'
-             else '未標註'
+             when 1 then '1 brand official'
+             when 2 then '2 news media'
+             when 3 then '3 blog roundup'
+             when 4 then '4 social post'
+             else 'unlabelled'
            end                                   as tier_label,
            coalesce(best_source_tier, 9)         as tier,
            verified,
@@ -857,11 +857,11 @@ select tier_label,
 <text class="reflbl" x="184.7" y="18">66 nationwide chains = the floor</text>
 <line class="axis" x1="84" x2="84" y1="24" y2="552"></line>
 </svg>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/06_county_coverage.sql</code></summary><pre><code>-- Q6 住在哪裡，生日優惠差多少？
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/06_county_coverage.sql</code></summary><pre><code>-- Q6 How much does where you live change what you get?
 --
--- v_offer_county 把兩種來源併起來：明確標了這個縣市的優惠，加上「全台」連鎖。
--- 這一題的重點是 window function 當分母：max(n_offers) over () 一次拿到全國最高的那個
--- 縣市，每一列就能直接算「跟最好的縣市差幾倍」，不用再開子查詢。
+-- v_offer_county combines two sources: offers tagged with this county, plus nationwide chains.
+-- The key here is a window function as the denominator: max(n_offers) over () gets the top
+-- county, so each row can compute "how many times behind the best county" without another subquery.
 with per_county as (
     select c.name, c.area, c.order_no,
            (select count(*) from v_offer_county v where v.county = c.name)                      as n_offers,
@@ -873,8 +873,8 @@ with per_county as (
 select name                                                   as county,
        area,
        n_offers,
-       n_local,                                               -- 其中是「限定這個縣市」的
-       n_offers - n_local                                     as n_chain,  -- 其中是全台連鎖的
+       n_local,                                               -- of which limited to this county
+       n_offers - n_local                                     as n_chain,  -- of which nationwide chains
        n_stores,
        n_brands_with_store,
        rank() over (order by n_offers desc)                   as rk,
@@ -905,94 +905,94 @@ select name                                                   as county,
 <text class="tick" text-anchor="middle" x="398.1" y="314">30</text>
 <text class="tick" text-anchor="middle" x="512.0" y="314">100</text>
 <text class="tick" text-anchor="middle" x="616.0" y="314">300</text>
-<g class="row"><title>星巴克 Starbucks: 583 stores, NT$120</title><circle class="dot" cx="678.9" cy="264.1" r="4.5"></circle></g>
-<g class="row"><title>屈臣氏 Watsons: 579 stores, NT$300</title><circle class="dot" cx="678.3" cy="216.2" r="4.5"></circle></g>
-<g class="row"><title>遠傳 FET 心生活: 523 stores, NT$100</title><circle class="dot" cx="668.6" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>吳家紅茶冰: 456 stores, NT$30</title><circle class="dot" cx="655.7" cy="288.0" r="4.5"></circle></g>
-<g class="row"><title>麥當勞: 411 stores, NT$60</title><circle class="dot" cx="645.8" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>摩斯漢堡: 284 stores, NT$40</title><circle class="dot" cx="610.8" cy="285.4" r="4.5"></circle></g>
-<g class="row"><title>三商巧福: 178 stores, NT$185</title><circle class="dot" cx="566.6" cy="246.8" r="4.5"></circle></g>
-<g class="row"><title>茶湯會 TP TEA: 131 stores, NT$20</title><circle class="dot" cx="537.6" cy="290.7" r="4.5"></circle></g>
-<g class="row"><title>築間幸福鍋物: 95 stores, NT$180</title><circle class="dot" cx="507.2" cy="248.1" r="4.5"></circle></g>
-<g class="row"><title>天仁茗茶: 80 stores, NT$65</title><circle class="dot" cx="490.9" cy="278.7" r="4.5"></circle></g>
-<g class="row"><title>福勝亭: 73 stores, NT$320</title><circle class="dot" cx="482.2" cy="210.9" r="4.5"></circle></g>
-<g class="row"><title>錢都日式涮涮鍋: 68 stores, NT$100</title><circle class="dot" cx="475.5" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>珍煮丹: 63 stores, NT$65</title><circle class="dot" cx="468.3" cy="278.7" r="4.5"></circle></g>
-<g class="row"><title>丸亀製麵: 63 stores, NT$74</title><circle class="dot" cx="468.3" cy="276.3" r="4.5"></circle></g>
-<g class="row"><title>爭鮮gogo: 42 stores, NT$30</title><circle class="dot" cx="429.9" cy="288.0" r="4.5"></circle></g>
-<g class="row"><title>31冰淇淋 Baskin-Robbins: 39 stores, NT$110</title><circle class="dot" cx="422.9" cy="266.7" r="4.5"></circle></g>
+<g class="row"><title>Starbucks: 583 stores, NT$120</title><circle class="dot" cx="678.9" cy="264.1" r="4.5"></circle></g>
+<g class="row"><title>Watsons: 579 stores, NT$300</title><circle class="dot" cx="678.3" cy="216.2" r="4.5"></circle></g>
+<g class="row"><title>FET: 523 stores, NT$100</title><circle class="dot" cx="668.6" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Wu Family Black Tea: 456 stores, NT$30</title><circle class="dot" cx="655.7" cy="288.0" r="4.5"></circle></g>
+<g class="row"><title>McDonald's: 411 stores, NT$60</title><circle class="dot" cx="645.8" cy="280.0" r="4.5"></circle></g>
+<g class="row"><title>MOS Burger: 284 stores, NT$40</title><circle class="dot" cx="610.8" cy="285.4" r="4.5"></circle></g>
+<g class="row"><title>Mercuries Chiao Fu: 178 stores, NT$185</title><circle class="dot" cx="566.6" cy="246.8" r="4.5"></circle></g>
+<g class="row"><title>TP TEA: 131 stores, NT$20</title><circle class="dot" cx="537.6" cy="290.7" r="4.5"></circle></g>
+<g class="row"><title>Zhujian Hot Pot: 95 stores, NT$180</title><circle class="dot" cx="507.2" cy="248.1" r="4.5"></circle></g>
+<g class="row"><title>Ten Ren Tea: 80 stores, NT$65</title><circle class="dot" cx="490.9" cy="278.7" r="4.5"></circle></g>
+<g class="row"><title>Fu Sheng Ting: 73 stores, NT$320</title><circle class="dot" cx="482.2" cy="210.9" r="4.5"></circle></g>
+<g class="row"><title>Qian Du Shabu: 68 stores, NT$100</title><circle class="dot" cx="475.5" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Truedan: 63 stores, NT$65</title><circle class="dot" cx="468.3" cy="278.7" r="4.5"></circle></g>
+<g class="row"><title>Marugame Seimen: 63 stores, NT$74</title><circle class="dot" cx="468.3" cy="276.3" r="4.5"></circle></g>
+<g class="row"><title>Sushi Express gogo: 42 stores, NT$30</title><circle class="dot" cx="429.9" cy="288.0" r="4.5"></circle></g>
+<g class="row"><title>Baskin-Robbins: 39 stores, NT$110</title><circle class="dot" cx="422.9" cy="266.7" r="4.5"></circle></g>
 <g class="row"><title>UG TEA: 35 stores, NT$75</title><circle class="dot" cx="412.7" cy="276.1" r="4.5"></circle></g>
-<g class="row"><title>小時厚牛排: 33 stores, NT$300</title><circle class="dot" cx="407.1" cy="216.2" r="4.5"></circle></g>
-<g class="row"><title>聚 北海道昆布鍋: 32 stores, NT$150</title><circle class="dot" cx="404.2" cy="256.1" r="4.5"></circle></g>
+<g class="row"><title>Hour Thick Steak: 33 stores, NT$300</title><circle class="dot" cx="407.1" cy="216.2" r="4.5"></circle></g>
+<g class="row"><title>Ju Hokkaido Kombu Hot Pot: 32 stores, NT$150</title><circle class="dot" cx="404.2" cy="256.1" r="4.5"></circle></g>
 <g class="row"><title>beard papa's: 28 stores, NT$60</title><circle class="dot" cx="391.5" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>金色三麥: 28 stores, NT$500</title><circle class="dot" cx="391.5" cy="163.0" r="4.5"></circle></g>
-<g class="row"><title>定食8: 25 stores, NT$50</title><circle class="dot" cx="380.8" cy="282.7" r="4.5"></circle></g>
-<g class="row"><title>涓豆腐 DUBU HOUSE: 24 stores, NT$368</title><circle class="dot" cx="376.9" cy="198.1" r="4.5"></circle></g>
-<g class="row"><title>爭鮮PLUS: 23 stores, NT$60</title><circle class="dot" cx="372.9" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>貳樓 Second Floor Cafe: 22 stores, NT$180</title><circle class="dot" cx="368.7" cy="248.1" r="4.5"></circle></g>
-<g class="row"><title>莫凡彼 Mövenpick: 22 stores, NT$84</title><circle class="dot" cx="368.7" cy="273.7" r="4.5"></circle></g>
-<g class="row"><title>鮮五丼: 21 stores, NT$140</title><circle class="dot" cx="364.3" cy="258.8" r="4.5"></circle></g>
-<g class="row"><title>養鍋 Yang Guo: 20 stores, NT$250</title><circle class="dot" cx="359.7" cy="229.5" r="4.5"></circle></g>
-<g class="row"><title>品田牧場: 20 stores, NT$50</title><circle class="dot" cx="359.7" cy="282.7" r="4.5"></circle></g>
-<g class="row"><title>順成蛋糕: 17 stores, NT$200</title><circle class="dot" cx="344.3" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>三商炸雞: 17 stores, NT$129</title><circle class="dot" cx="344.3" cy="261.7" r="4.5"></circle></g>
-<g class="row"><title>大師兄銷魂麵舖: 17 stores, NT$318</title><circle class="dot" cx="344.3" cy="211.4" r="4.5"></circle></g>
-<g class="row"><title>德克士: 13 stores, NT$187</title><circle class="dot" cx="318.9" cy="246.3" r="4.5"></circle></g>
-<g class="row"><title>再睡5分鐘: 13 stores, NT$65</title><circle class="dot" cx="318.9" cy="278.7" r="4.5"></circle></g>
-<g class="row"><title>御前上茶: 13 stores, NT$65</title><circle class="dot" cx="318.9" cy="278.7" r="4.5"></circle></g>
-<g class="row"><title>季緣: 12 stores, NT$60</title><circle class="dot" cx="311.3" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>添好運 Tim Ho Wan: 12 stores, NT$100</title><circle class="dot" cx="311.3" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>燒肉 LIKE: 11 stores, NT$120</title><circle class="dot" cx="303.1" cy="264.1" r="4.5"></circle></g>
-<g class="row"><title>聖娜 Semeur: 11 stores, NT$60</title><circle class="dot" cx="303.1" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>玉豆腐: 11 stores, NT$300</title><circle class="dot" cx="303.1" cy="216.2" r="4.5"></circle></g>
-<g class="row"><title>王品牛排: 10 stores, NT$150</title><circle class="dot" cx="294.1" cy="256.1" r="4.5"></circle></g>
-<g class="row"><title>萬客什鍋: 9 stores, NT$150</title><circle class="dot" cx="284.1" cy="256.1" r="4.5"></circle></g>
-<g class="row"><title>森森燒肉: 9 stores, NT$150</title><circle class="dot" cx="284.1" cy="256.1" r="4.5"></circle></g>
-<g class="row"><title>裕珍馨: 9 stores, NT$100</title><circle class="dot" cx="284.1" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Le Blé d'Or: 28 stores, NT$500</title><circle class="dot" cx="391.5" cy="163.0" r="4.5"></circle></g>
+<g class="row"><title>Teishoku 8: 25 stores, NT$50</title><circle class="dot" cx="380.8" cy="282.7" r="4.5"></circle></g>
+<g class="row"><title>DUBU HOUSE: 24 stores, NT$368</title><circle class="dot" cx="376.9" cy="198.1" r="4.5"></circle></g>
+<g class="row"><title>Sushi Express PLUS: 23 stores, NT$60</title><circle class="dot" cx="372.9" cy="280.0" r="4.5"></circle></g>
+<g class="row"><title>Second Floor Cafe: 22 stores, NT$180</title><circle class="dot" cx="368.7" cy="248.1" r="4.5"></circle></g>
+<g class="row"><title>Mövenpick: 22 stores, NT$84</title><circle class="dot" cx="368.7" cy="273.7" r="4.5"></circle></g>
+<g class="row"><title>Sen Go Don: 21 stores, NT$140</title><circle class="dot" cx="364.3" cy="258.8" r="4.5"></circle></g>
+<g class="row"><title>Yang Guo: 20 stores, NT$250</title><circle class="dot" cx="359.7" cy="229.5" r="4.5"></circle></g>
+<g class="row"><title>Pin Tian Ranch: 20 stores, NT$50</title><circle class="dot" cx="359.7" cy="282.7" r="4.5"></circle></g>
+<g class="row"><title>Shun Cheng Bakery: 17 stores, NT$200</title><circle class="dot" cx="344.3" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>Mercuries Fried Chicken: 17 stores, NT$129</title><circle class="dot" cx="344.3" cy="261.7" r="4.5"></circle></g>
+<g class="row"><title>Da Shi Xiong Noodles: 17 stores, NT$318</title><circle class="dot" cx="344.3" cy="211.4" r="4.5"></circle></g>
+<g class="row"><title>Dicos: 13 stores, NT$187</title><circle class="dot" cx="318.9" cy="246.3" r="4.5"></circle></g>
+<g class="row"><title>5 More Minutes (drinks): 13 stores, NT$65</title><circle class="dot" cx="318.9" cy="278.7" r="4.5"></circle></g>
+<g class="row"><title>Yu Qian Tea: 13 stores, NT$65</title><circle class="dot" cx="318.9" cy="278.7" r="4.5"></circle></g>
+<g class="row"><title>Ji Yuan: 12 stores, NT$60</title><circle class="dot" cx="311.3" cy="280.0" r="4.5"></circle></g>
+<g class="row"><title>Tim Ho Wan: 12 stores, NT$100</title><circle class="dot" cx="311.3" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Yakiniku LIKE: 11 stores, NT$120</title><circle class="dot" cx="303.1" cy="264.1" r="4.5"></circle></g>
+<g class="row"><title>Semeur: 11 stores, NT$60</title><circle class="dot" cx="303.1" cy="280.0" r="4.5"></circle></g>
+<g class="row"><title>Yu Tofu: 11 stores, NT$300</title><circle class="dot" cx="303.1" cy="216.2" r="4.5"></circle></g>
+<g class="row"><title>Wang Steak: 10 stores, NT$150</title><circle class="dot" cx="294.1" cy="256.1" r="4.5"></circle></g>
+<g class="row"><title>Wan Ke Hot Pot: 9 stores, NT$150</title><circle class="dot" cx="284.1" cy="256.1" r="4.5"></circle></g>
+<g class="row"><title>Sen Sen Yakiniku: 9 stores, NT$150</title><circle class="dot" cx="284.1" cy="256.1" r="4.5"></circle></g>
+<g class="row"><title>Yu Jen Shin: 9 stores, NT$100</title><circle class="dot" cx="284.1" cy="269.4" r="4.5"></circle></g>
 <g class="row"><title>TGI FRIDAYS: 9 stores, NT$400</title><circle class="dot" cx="284.1" cy="189.6" r="4.5"></circle></g>
 <g class="row"><title>PAUL: 8 stores, NT$300</title><circle class="dot" cx="273.0" cy="216.2" r="4.5"></circle></g>
-<g class="row"><title>京都勝牛: 8 stores, NT$200</title><circle class="dot" cx="273.0" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>IKEA 宜家家居: 8 stores, NT$150</title><circle class="dot" cx="273.0" cy="256.1" r="4.5"></circle></g>
-<g class="row"><title>好丘 Good Cho's: 7 stores, NT$65</title><circle class="dot" cx="260.3" cy="278.7" r="4.5"></circle></g>
-<g class="row"><title>Global Mall 環球購物中心: 7 stores, NT$100</title><circle class="dot" cx="260.3" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Gyukatsu Kyoto Katsugyu: 8 stores, NT$200</title><circle class="dot" cx="273.0" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>IKEA: 8 stores, NT$150</title><circle class="dot" cx="273.0" cy="256.1" r="4.5"></circle></g>
+<g class="row"><title>Good Cho's: 7 stores, NT$65</title><circle class="dot" cx="260.3" cy="278.7" r="4.5"></circle></g>
+<g class="row"><title>Global Mall: 7 stores, NT$100</title><circle class="dot" cx="260.3" cy="269.4" r="4.5"></circle></g>
 <g class="row"><title>Pizza Rock: 7 stores, NT$300</title><circle class="dot" cx="260.3" cy="216.2" r="4.5"></circle></g>
-<g class="row"><title>青花驕: 7 stores, NT$80</title><circle class="dot" cx="260.3" cy="274.7" r="4.5"></circle></g>
-<g class="row"><title>鍋泰暖: 6 stores, NT$200</title><circle class="dot" cx="245.7" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>老乾杯 KANPAI CLASSIC: 6 stores, NT$200</title><circle class="dot" cx="245.7" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>自己做 Zi Ji Zuo: 6 stores, NT$350</title><circle class="dot" cx="245.7" cy="202.9" r="4.5"></circle></g>
-<g class="row"><title>唐吉訶德 DON DON DONKI: 6 stores, NT$100</title><circle class="dot" cx="245.7" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>鬥牛士二鍋: 5 stores, NT$400</title><circle class="dot" cx="228.5" cy="189.6" r="4.5"></circle></g>
+<g class="row"><title>Qing Hua Jiao: 7 stores, NT$80</title><circle class="dot" cx="260.3" cy="274.7" r="4.5"></circle></g>
+<g class="row"><title>Guo Tai Nuan Hot Pot: 6 stores, NT$200</title><circle class="dot" cx="245.7" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>KANPAI CLASSIC: 6 stores, NT$200</title><circle class="dot" cx="245.7" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>Zi Ji Zuo: 6 stores, NT$350</title><circle class="dot" cx="245.7" cy="202.9" r="4.5"></circle></g>
+<g class="row"><title>DON DON DONKI: 6 stores, NT$100</title><circle class="dot" cx="245.7" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Matador Hot Pot: 5 stores, NT$400</title><circle class="dot" cx="228.5" cy="189.6" r="4.5"></circle></g>
 <g class="row"><title>Lady M: 5 stores, NT$100</title><circle class="dot" cx="228.5" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>玖仰 JIUYANG: 5 stores, NT$80</title><circle class="dot" cx="228.5" cy="274.7" r="4.5"></circle></g>
+<g class="row"><title>JIUYANG: 5 stores, NT$80</title><circle class="dot" cx="228.5" cy="274.7" r="4.5"></circle></g>
 <g class="row"><title>Popeyes: 5 stores, NT$63</title><circle class="dot" cx="228.5" cy="279.2" r="4.5"></circle></g>
 <g class="row"><title>gonna EAT: 5 stores, NT$160</title><circle class="dot" cx="228.5" cy="253.4" r="4.5"></circle></g>
-<g class="row"><title>大河屋: 5 stores, NT$120</title><circle class="dot" cx="228.5" cy="264.1" r="4.5"></circle></g>
-<g class="row"><title>品川蘭: 4 stores, NT$200</title><circle class="dot" cx="207.3" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>春囍打邊爐: 3 stores, NT$600</title><circle class="dot" cx="180.1" cy="136.4" r="4.5"></circle></g>
+<g class="row"><title>Taigaya: 5 stores, NT$120</title><circle class="dot" cx="228.5" cy="264.1" r="4.5"></circle></g>
+<g class="row"><title>Shinagawa Ran: 4 stores, NT$200</title><circle class="dot" cx="207.3" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>Chun Xi Hot Pot: 3 stores, NT$600</title><circle class="dot" cx="180.1" cy="136.4" r="4.5"></circle></g>
 <g class="row"><title>8% ice: 3 stores, NT$180</title><circle class="dot" cx="180.1" cy="248.1" r="4.5"></circle></g>
 <g class="row"><title>GLÖ FROYO: 3 stores, NT$150</title><circle class="dot" cx="180.1" cy="256.1" r="4.5"></circle></g>
-<g class="row"><title>波記 BO KEE: 3 stores, NT$100</title><circle class="dot" cx="180.1" cy="269.4" r="4.5"></circle></g>
-<g class="row"><title>Bolo Pan 菠蘿包專門店: 3 stores, NT$60</title><circle class="dot" cx="180.1" cy="280.0" r="4.5"></circle></g>
-<g class="row"><title>法大炸雞: 3 stores, NT$279</title><circle class="dot" cx="180.1" cy="221.8" r="4.5"></circle></g>
-<g class="row"><title>顏太煮: 3 stores, NT$80</title><circle class="dot" cx="180.1" cy="274.7" r="4.5"></circle></g>
-<g class="row"><title>阿薄郎薄皮餃子: 3 stores, NT$210</title><circle class="dot" cx="180.1" cy="240.1" r="4.5"></circle></g>
-<g class="row"><title>微兜 Vino Vino: 3 stores, NT$180</title><circle class="dot" cx="180.1" cy="248.1" r="4.5"></circle></g>
-<g class="row"><title>六福村主題遊樂園: 2 stores, NT$999</title><circle class="dot" cx="141.7" cy="30.3" r="4.5"></circle></g>
-<g class="row"><title>劍湖山世界: 2 stores, NT$899</title><circle class="dot" cx="141.7" cy="56.9" r="4.5"></circle></g>
-<g class="row"><title>泰滾 Rolling Thai: 2 stores, NT$400</title><circle class="dot" cx="141.7" cy="189.6" r="4.5"></circle></g>
-<g class="row"><title>蔬鍋藝: 2 stores, NT$250</title><circle class="dot" cx="141.7" cy="229.5" r="4.5"></circle></g>
-<g class="row"><title>天母盛鑫餐廳: 2 stores, NT$395</title><circle class="dot" cx="141.7" cy="190.9" r="4.5"></circle></g>
-<g class="row"><title>一幻拉麵 ICHIGEN: 2 stores, NT$280</title><circle class="dot" cx="141.7" cy="221.5" r="4.5"></circle></g>
-<g class="row"><title>巧福PLUS: 2 stores, NT$185</title><circle class="dot" cx="141.7" cy="246.8" r="4.5"></circle></g>
-<g class="row"><title>瓦庫燒肉: 1 stores, NT$200</title><circle class="dot" cx="76.1" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>J.S. Foodies Tokyo: 1 stores, NT$280</title><circle class="dot" cx="76.1" cy="221.5" r="4.5"></circle></g>
-<g class="row"><title>蛋金固烘焙坊: 1 stores, NT$200</title><circle class="dot" cx="76.1" cy="242.8" r="4.5"></circle></g>
-<g class="row"><title>TSUJIRI 辻利茶舖: 1 stores, NT$160</title><circle class="dot" cx="76.1" cy="253.4" r="4.5"></circle></g>
-<g class="row"><title>善菓屋 ARTISAN BAKERY: 1 stores, NT$85</title><circle class="dot" cx="76.1" cy="273.4" r="4.5"></circle></g>
-<g class="row"><title>山崎咖啡所: 1 stores, NT$70</title><circle class="dot" cx="76.1" cy="277.4" r="4.5"></circle></g>
-<g class="row"><title>椰糖: 1 stores, NT$260</title><circle class="dot" cx="76.1" cy="226.8" r="4.5"></circle></g>
-<g class="row"><title>傑克兄弟牛排: 1 stores, NT$300</title><circle class="dot" cx="76.1" cy="216.2" r="4.5"></circle></g>
-<text class="anno" text-anchor="end" x="669.9" y="268.1">星巴克 Starbucks</text>
+<g class="row"><title>BO KEE: 3 stores, NT$100</title><circle class="dot" cx="180.1" cy="269.4" r="4.5"></circle></g>
+<g class="row"><title>Bolo Pan: 3 stores, NT$60</title><circle class="dot" cx="180.1" cy="280.0" r="4.5"></circle></g>
+<g class="row"><title>Fa Da Fried Chicken: 3 stores, NT$279</title><circle class="dot" cx="180.1" cy="221.8" r="4.5"></circle></g>
+<g class="row"><title>Yan Tai Zhu: 3 stores, NT$80</title><circle class="dot" cx="180.1" cy="274.7" r="4.5"></circle></g>
+<g class="row"><title>A Bo Lang Dumplings: 3 stores, NT$210</title><circle class="dot" cx="180.1" cy="240.1" r="4.5"></circle></g>
+<g class="row"><title>Vino Vino: 3 stores, NT$180</title><circle class="dot" cx="180.1" cy="248.1" r="4.5"></circle></g>
+<g class="row"><title>Leofoo Village Theme Park: 2 stores, NT$999</title><circle class="dot" cx="141.7" cy="30.3" r="4.5"></circle></g>
+<g class="row"><title>Janfusun Fancyworld: 2 stores, NT$899</title><circle class="dot" cx="141.7" cy="56.9" r="4.5"></circle></g>
+<g class="row"><title>Rolling Thai: 2 stores, NT$400</title><circle class="dot" cx="141.7" cy="189.6" r="4.5"></circle></g>
+<g class="row"><title>Shu Guo Yi (vegetarian hot pot): 2 stores, NT$250</title><circle class="dot" cx="141.7" cy="229.5" r="4.5"></circle></g>
+<g class="row"><title>Tianmu Sheng Xin Restaurant: 2 stores, NT$395</title><circle class="dot" cx="141.7" cy="190.9" r="4.5"></circle></g>
+<g class="row"><title>ICHIGEN Ramen: 2 stores, NT$280</title><circle class="dot" cx="141.7" cy="221.5" r="4.5"></circle></g>
+<g class="row"><title>Chiao Fu PLUS: 2 stores, NT$185</title><circle class="dot" cx="141.7" cy="246.8" r="4.5"></circle></g>
+<g class="row"><title>Waku Yakiniku: 1 store, NT$200</title><circle class="dot" cx="76.1" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>J.S. Foodies Tokyo: 1 store, NT$280</title><circle class="dot" cx="76.1" cy="221.5" r="4.5"></circle></g>
+<g class="row"><title>Dan Jin Gu Bakery: 1 store, NT$200</title><circle class="dot" cx="76.1" cy="242.8" r="4.5"></circle></g>
+<g class="row"><title>TSUJIRI: 1 store, NT$160</title><circle class="dot" cx="76.1" cy="253.4" r="4.5"></circle></g>
+<g class="row"><title>ARTISAN BAKERY: 1 store, NT$85</title><circle class="dot" cx="76.1" cy="273.4" r="4.5"></circle></g>
+<g class="row"><title>Yamazaki Coffee: 1 store, NT$70</title><circle class="dot" cx="76.1" cy="277.4" r="4.5"></circle></g>
+<g class="row"><title>Coconut Sugar: 1 store, NT$260</title><circle class="dot" cx="76.1" cy="226.8" r="4.5"></circle></g>
+<g class="row"><title>Jack Brothers Steak: 1 store, NT$300</title><circle class="dot" cx="76.1" cy="216.2" r="4.5"></circle></g>
+<text class="anno" text-anchor="end" x="669.9" y="268.1">Starbucks</text>
 <line class="axis" x1="52" x2="704" y1="296" y2="296"></line>
 <text class="axlbl" text-anchor="end" x="704" y="334">Stores (log)</text>
 <text class="axlbl" x="2" y="12">Value (NT$)</text>
@@ -1031,11 +1031,11 @@ select name                                                   as county,
 </g>
 <line class="axis" x1="44" x2="708" y1="190" y2="190"></line>
 </svg>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/07_footprint_vs_value.sql + 08_footprint_quartiles.sql</code></summary><pre><code>-- Q7 店開得多的品牌，生日優惠是不是比較小？（品牌層級的散佈資料）
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/07_footprint_vs_value.sql + 08_footprint_quartiles.sql</code></summary><pre><code>-- Q7 Do brands with more stores give smaller birthday offers? (brand-level scatter data)
 --
--- 直覺上連鎖越大、單客成本壓得越低，生日禮應該越薄。這一題先把每個品牌的
--- 門市數跟優惠面額配成一組點，下一題（08）再算分位平均跟相關係數。
--- 門市數來自 store_counts（彙總），所以只有對得上的品牌會出現。
+-- Intuitively, bigger chains push cost per customer down, so their birthday gifts should be smaller. This question first pairs each brand's
+-- store count with its offer value as a point; the next question (08) computes quartile averages and the correlation.
+-- Store counts come from store_counts (aggregated), so only brands that match appear.
 select o.brand,
        o.category,
        o.value_twd,
@@ -1044,7 +1044,7 @@ select o.brand,
        o.free_tier,
        o.is_nationwide,
        ntile(4) over (order by f.n_stores) as store_quartile,
-       -- 同類別裡的面額排名，拿來標出每一類最大方的那一家
+       -- Value rank within the category, used to mark the most generous brand in each
        rank() over (partition by o.category order by o.value_twd desc) as rank_in_category
   from offers o
   join v_brand_footprint f on f.brand = o.brand
@@ -1052,15 +1052,15 @@ select o.brand,
  order by f.n_stores desc;
 
 
--- ── 分組與相關係數：queries/08_footprint_quartiles.sql ──
+-- ── Groups and correlation: queries/08_footprint_quartiles.sql ──
 
--- Q8 把品牌按門市數分成四組，面額差多少？順便用純 SQL 算相關係數。
+-- Q8 Split brands into four groups by store count: how different are the offer values? And compute the correlation in plain SQL.
 --
--- ntile(4) 把品牌依門市數切四等份，再比每一組的面額中位數。
--- 最後兩欄是 Pearson 相關係數，直接在 SQL 裡展開公式算：
+-- ntile(4) cuts brands into quarters by store count, then compares each group's median value.
+-- The last two columns are the Pearson correlation, with the formula expanded right in SQL:
 --   r = (n·Σxy − Σx·Σy) / √(n·Σx² − (Σx)²) · √(n·Σy² − (Σy)²)
--- x 取 log10(門市數)：門市數從個位數到上千家，不取對數的話幾家超大連鎖會主導整個係數。
--- 四組的值相同（同一個母數算出來的），放在每一列只是方便一起讀。
+-- x = log10(store count): store counts run from single digits to over a thousand, so without the log a few giant chains would dominate the coefficient.
+-- The values are the same for all four groups (one population); they are repeated on each row only for easy reading.
 with bv as (
     select o.brand, o.value_twd as y, f.n_stores,
            log10(f.n_stores) as x,
@@ -1097,19 +1097,19 @@ select bv.q                                                as store_quartile,
   join med  on med.q = bv.q
  cross join corr
  group by bv.q, med.median_value, corr.n, corr.sx, corr.sy, corr.sxy, corr.sxx, corr.syy
- order by bv.q;</code></pre></details><details class="tablebox"><summary>Quartile stats</summary><table class="data"><thead><tr><th>Store-count group</th><th>Brands</th><th>Min stores</th><th>Max stores</th><th>Median value</th><th>Avg value</th><th>Pearson r</th><th>Sample size</th></tr></thead><tbody><tr><td>1</td><td>22</td><td>1</td><td>3</td><td>230</td><td>296</td><td>-0.3</td><td>87</td></tr><tr><td>2</td><td>22</td><td>3</td><td>9</td><td>155</td><td>179</td><td>-0.3</td><td>87</td></tr><tr><td>3</td><td>22</td><td>9</td><td>25</td><td>134</td><td>147</td><td>-0.3</td><td>87</td></tr><tr><td>4</td><td>21</td><td>28</td><td>583</td><td>100</td><td>137</td><td>-0.3</td><td>87</td></tr></tbody></table></details><details class="tablebox"><summary>Top 40 brands by store count</summary><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Stores</th><th>Cities</th><th>Value</th><th>Group</th></tr></thead><tbody><tr><td>星巴克 Starbucks</td><td>Drinks</td><td>583</td><td>20</td><td>120</td><td>4</td></tr><tr><td>屈臣氏 Watsons</td><td>Retail &amp; beauty</td><td>579</td><td>20</td><td>300</td><td>4</td></tr><tr><td>遠傳 FET 心生活</td><td>Retail &amp; beauty</td><td>523</td><td>20</td><td>100</td><td>4</td></tr><tr><td>吳家紅茶冰</td><td>Drinks</td><td>456</td><td>18</td><td>30</td><td>4</td></tr><tr><td>麥當勞</td><td>Fast food</td><td>411</td><td>20</td><td>60</td><td>4</td></tr><tr><td>摩斯漢堡</td><td>Fast food</td><td>284</td><td>20</td><td>40</td><td>4</td></tr><tr><td>三商巧福</td><td>Restaurants</td><td>178</td><td>16</td><td>185</td><td>4</td></tr><tr><td>茶湯會 TP TEA</td><td>Drinks</td><td>131</td><td>18</td><td>20</td><td>4</td></tr><tr><td>築間幸福鍋物</td><td>Hot pot</td><td>95</td><td>12</td><td>180</td><td>4</td></tr><tr><td>天仁茗茶</td><td>Drinks</td><td>80</td><td>14</td><td>65</td><td>4</td></tr><tr><td>福勝亭</td><td>Restaurants</td><td>73</td><td>14</td><td>320</td><td>4</td></tr><tr><td>錢都日式涮涮鍋</td><td>Hot pot</td><td>68</td><td>4</td><td>100</td><td>4</td></tr><tr><td>珍煮丹</td><td>Drinks</td><td>63</td><td>16</td><td>65</td><td>4</td></tr><tr><td>丸亀製麵</td><td>Restaurants</td><td>63</td><td>14</td><td>74</td><td>4</td></tr><tr><td>爭鮮gogo</td><td>Restaurants</td><td>42</td><td>10</td><td>30</td><td>4</td></tr><tr><td>31冰淇淋 Baskin-Robbins</td><td>Fast food</td><td>39</td><td>9</td><td>110</td><td>4</td></tr><tr><td>UG TEA</td><td>Drinks</td><td>35</td><td>3</td><td>75</td><td>4</td></tr><tr><td>小時厚牛排</td><td>Restaurants</td><td>33</td><td>9</td><td>300</td><td>4</td></tr><tr><td>聚 北海道昆布鍋</td><td>Hot pot</td><td>32</td><td>12</td><td>150</td><td>4</td></tr><tr><td>beard papa's</td><td>Desserts &amp; bakery</td><td>28</td><td>7</td><td>60</td><td>4</td></tr><tr><td>金色三麥</td><td>Restaurants</td><td>28</td><td>10</td><td>500</td><td>4</td></tr><tr><td>定食8</td><td>Restaurants</td><td>25</td><td>13</td><td>50</td><td>3</td></tr><tr><td>涓豆腐 DUBU HOUSE</td><td>Restaurants</td><td>24</td><td>9</td><td>368</td><td>3</td></tr><tr><td>爭鮮PLUS</td><td>Restaurants</td><td>23</td><td>14</td><td>60</td><td>3</td></tr><tr><td>貳樓 Second Floor Cafe</td><td>Desserts &amp; bakery</td><td>22</td><td>8</td><td>180</td><td>3</td></tr><tr><td>莫凡彼 Mövenpick</td><td>Desserts &amp; bakery</td><td>22</td><td>5</td><td>84</td><td>3</td></tr><tr><td>鮮五丼</td><td>Restaurants</td><td>21</td><td>6</td><td>140</td><td>3</td></tr><tr><td>養鍋 Yang Guo</td><td>Hot pot</td><td>20</td><td>11</td><td>250</td><td>3</td></tr><tr><td>品田牧場</td><td>Restaurants</td><td>20</td><td>10</td><td>50</td><td>3</td></tr><tr><td>順成蛋糕</td><td>Desserts &amp; bakery</td><td>17</td><td>2</td><td>200</td><td>3</td></tr><tr><td>三商炸雞</td><td>Fast food</td><td>17</td><td>7</td><td>129</td><td>3</td></tr><tr><td>大師兄銷魂麵舖</td><td>Restaurants</td><td>17</td><td>5</td><td>318</td><td>3</td></tr><tr><td>德克士</td><td>Fast food</td><td>13</td><td>3</td><td>187</td><td>3</td></tr><tr><td>再睡5分鐘</td><td>Drinks</td><td>13</td><td>4</td><td>65</td><td>3</td></tr><tr><td>御前上茶</td><td>Drinks</td><td>13</td><td>5</td><td>65</td><td>3</td></tr><tr><td>季緣</td><td>Drinks</td><td>12</td><td>2</td><td>60</td><td>3</td></tr><tr><td>添好運 Tim Ho Wan</td><td>Restaurants</td><td>12</td><td>6</td><td>100</td><td>3</td></tr><tr><td>燒肉 LIKE</td><td>Yakiniku</td><td>11</td><td>5</td><td>120</td><td>3</td></tr><tr><td>聖娜 Semeur</td><td>Drinks</td><td>11</td><td>2</td><td>60</td><td>3</td></tr><tr><td>玉豆腐</td><td>Restaurants</td><td>11</td><td>1</td><td>300</td><td>3</td></tr></tbody></table></details></div>
+ order by bv.q;</code></pre></details><details class="tablebox"><summary>Quartile stats</summary><table class="data"><thead><tr><th>Store-count group</th><th>Brands</th><th>Min stores</th><th>Max stores</th><th>Median value</th><th>Avg value</th><th>Pearson r</th><th>Sample size</th></tr></thead><tbody><tr><td>1</td><td>22</td><td>1</td><td>3</td><td>230</td><td>296</td><td>-0.3</td><td>87</td></tr><tr><td>2</td><td>22</td><td>3</td><td>9</td><td>155</td><td>179</td><td>-0.3</td><td>87</td></tr><tr><td>3</td><td>22</td><td>9</td><td>25</td><td>134</td><td>147</td><td>-0.3</td><td>87</td></tr><tr><td>4</td><td>21</td><td>28</td><td>583</td><td>100</td><td>137</td><td>-0.3</td><td>87</td></tr></tbody></table></details><details class="tablebox"><summary>Top 40 brands by store count</summary><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Stores</th><th>Cities</th><th>Value</th><th>Group</th></tr></thead><tbody><tr><td>Starbucks</td><td>Drinks</td><td>583</td><td>20</td><td>120</td><td>4</td></tr><tr><td>Watsons</td><td>Retail &amp; beauty</td><td>579</td><td>20</td><td>300</td><td>4</td></tr><tr><td>FET</td><td>Retail &amp; beauty</td><td>523</td><td>20</td><td>100</td><td>4</td></tr><tr><td>Wu Family Black Tea</td><td>Drinks</td><td>456</td><td>18</td><td>30</td><td>4</td></tr><tr><td>McDonald's</td><td>Fast food</td><td>411</td><td>20</td><td>60</td><td>4</td></tr><tr><td>MOS Burger</td><td>Fast food</td><td>284</td><td>20</td><td>40</td><td>4</td></tr><tr><td>Mercuries Chiao Fu</td><td>Restaurants</td><td>178</td><td>16</td><td>185</td><td>4</td></tr><tr><td>TP TEA</td><td>Drinks</td><td>131</td><td>18</td><td>20</td><td>4</td></tr><tr><td>Zhujian Hot Pot</td><td>Hot pot</td><td>95</td><td>12</td><td>180</td><td>4</td></tr><tr><td>Ten Ren Tea</td><td>Drinks</td><td>80</td><td>14</td><td>65</td><td>4</td></tr><tr><td>Fu Sheng Ting</td><td>Restaurants</td><td>73</td><td>14</td><td>320</td><td>4</td></tr><tr><td>Qian Du Shabu</td><td>Hot pot</td><td>68</td><td>4</td><td>100</td><td>4</td></tr><tr><td>Truedan</td><td>Drinks</td><td>63</td><td>16</td><td>65</td><td>4</td></tr><tr><td>Marugame Seimen</td><td>Restaurants</td><td>63</td><td>14</td><td>74</td><td>4</td></tr><tr><td>Sushi Express gogo</td><td>Restaurants</td><td>42</td><td>10</td><td>30</td><td>4</td></tr><tr><td>Baskin-Robbins</td><td>Fast food</td><td>39</td><td>9</td><td>110</td><td>4</td></tr><tr><td>UG TEA</td><td>Drinks</td><td>35</td><td>3</td><td>75</td><td>4</td></tr><tr><td>Hour Thick Steak</td><td>Restaurants</td><td>33</td><td>9</td><td>300</td><td>4</td></tr><tr><td>Ju Hokkaido Kombu Hot Pot</td><td>Hot pot</td><td>32</td><td>12</td><td>150</td><td>4</td></tr><tr><td>beard papa's</td><td>Desserts &amp; bakery</td><td>28</td><td>7</td><td>60</td><td>4</td></tr><tr><td>Le Blé d'Or</td><td>Restaurants</td><td>28</td><td>10</td><td>500</td><td>4</td></tr><tr><td>Teishoku 8</td><td>Restaurants</td><td>25</td><td>13</td><td>50</td><td>3</td></tr><tr><td>DUBU HOUSE</td><td>Restaurants</td><td>24</td><td>9</td><td>368</td><td>3</td></tr><tr><td>Sushi Express PLUS</td><td>Restaurants</td><td>23</td><td>14</td><td>60</td><td>3</td></tr><tr><td>Second Floor Cafe</td><td>Desserts &amp; bakery</td><td>22</td><td>8</td><td>180</td><td>3</td></tr><tr><td>Mövenpick</td><td>Desserts &amp; bakery</td><td>22</td><td>5</td><td>84</td><td>3</td></tr><tr><td>Sen Go Don</td><td>Restaurants</td><td>21</td><td>6</td><td>140</td><td>3</td></tr><tr><td>Yang Guo</td><td>Hot pot</td><td>20</td><td>11</td><td>250</td><td>3</td></tr><tr><td>Pin Tian Ranch</td><td>Restaurants</td><td>20</td><td>10</td><td>50</td><td>3</td></tr><tr><td>Shun Cheng Bakery</td><td>Desserts &amp; bakery</td><td>17</td><td>2</td><td>200</td><td>3</td></tr><tr><td>Mercuries Fried Chicken</td><td>Fast food</td><td>17</td><td>7</td><td>129</td><td>3</td></tr><tr><td>Da Shi Xiong Noodles</td><td>Restaurants</td><td>17</td><td>5</td><td>318</td><td>3</td></tr><tr><td>Dicos</td><td>Fast food</td><td>13</td><td>3</td><td>187</td><td>3</td></tr><tr><td>5 More Minutes (drinks)</td><td>Drinks</td><td>13</td><td>4</td><td>65</td><td>3</td></tr><tr><td>Yu Qian Tea</td><td>Drinks</td><td>13</td><td>5</td><td>65</td><td>3</td></tr><tr><td>Ji Yuan</td><td>Drinks</td><td>12</td><td>2</td><td>60</td><td>3</td></tr><tr><td>Tim Ho Wan</td><td>Restaurants</td><td>12</td><td>6</td><td>100</td><td>3</td></tr><tr><td>Yakiniku LIKE</td><td>Yakiniku</td><td>11</td><td>5</td><td>120</td><td>3</td></tr><tr><td>Semeur</td><td>Drinks</td><td>11</td><td>2</td><td>60</td><td>3</td></tr><tr><td>Yu Tofu</td><td>Restaurants</td><td>11</td><td>1</td><td>300</td><td>3</td></tr></tbody></table></details></div>
 </section>
 <section class="card" id="q9">
 <div class="qno">Q9</div>
 <h2>Which offers have already expired?</h2>
 <p class="answer"><b>22 of 28 time-limited campaigns can't be taken down automatically.</b> 5 have expired but are still listed, and 17 have no end date. Without an end date the code can't know when to remove them. Campaigns end on their own schedule and relying on people to remember will miss some, so this field is now required. This section is the to-do list.</p>
-<p class="caption">Status of 28 time-limited campaigns (status shown with icon and text, not just colour)</p><table class="data"><thead><tr><th>Status</th><th>Brand</th><th>Category</th><th>Campaign dates</th><th>Value</th><th>Source tier</th></tr></thead><tbody><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>順成蛋糕</td><td>Desserts &amp; bakery</td><td class="num">2026-08-01 → 2026-08-28</td><td class="num">200</td><td class="num">3</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>藝奇日式料理</td><td>Restaurants</td><td class="num">2026-07-25 → 2026-08-31</td><td class="num">100</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>NÜDOO 拉麵</td><td>Restaurants</td><td class="num">2026-05-01 → 2026-08-31</td><td class="num">—</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>金炭火燒肉餐廳</td><td>Yakiniku</td><td class="num">2026-09-01 → 2026-09-30</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>Nonla越是式洗髮</td><td>Other</td><td class="num">2026-10-01 → 2026-10-31</td><td class="num">—</td><td class="num">—</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>原燒日式燒肉/Oh my!原燒</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>六福村主題遊樂園</td><td>Entertainment &amp; parks</td><td class="num">— → not given</td><td class="num">999</td><td class="num">2</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>王品牛排</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>夏慕尼新香榭鐵板燒</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">170</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>TASTy 西堤牛排</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>陶板屋和風洋食</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>品田牧場</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">50</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>莆田 PUTIEN</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>青花驕</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>享鴨 烤鴨與中華料理</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>丰禾台味風格料理</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">180</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>和牛涮日式鍋物放題</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">120</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>肉次方燒肉放題</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>尬鍋台式潮鍋</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>阪前鐵板燒</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>就饗鐵板燒</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>金咕친구韓式原塊烤肉</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>品東西自助百匯</td><td>Other</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>翰品酒店-港都茶樓</td><td>Restaurants</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>老四川</td><td>Hot pot</td><td class="num">— → 2026-12-31</td><td class="num">328</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>台中海洋館</td><td>Entertainment &amp; parks</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>好食多涮涮鍋（南西店）</td><td>Hot pot</td><td class="num">2025-04-01 → 2026-12-31</td><td class="num">350</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>235巷義大利麵</td><td>Restaurants</td><td class="num">2026-08-01 → 2036-08-31</td><td class="num">—</td><td class="num">1</td></tr></tbody></table>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/09_expiry_watch.sql</code></summary><pre><code>-- Q9 哪幾筆已經不能用了？（資料維運清單）
+<p class="caption">Status of 28 time-limited campaigns (status shown with icon and text, not just colour)</p><table class="data"><thead><tr><th>Status</th><th>Brand</th><th>Category</th><th>Campaign dates</th><th>Value</th><th>Source tier</th></tr></thead><tbody><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>Shun Cheng Bakery</td><td>Desserts &amp; bakery</td><td class="num">2026-08-01 → 2026-08-28</td><td class="num">200</td><td class="num">3</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>Ikki Japanese</td><td>Restaurants</td><td class="num">2026-07-25 → 2026-08-31</td><td class="num">100</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>NÜDOO Ramen</td><td>Restaurants</td><td class="num">2026-05-01 → 2026-08-31</td><td class="num">—</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>Jin Charcoal Yakiniku</td><td>Yakiniku</td><td class="num">2026-09-01 → 2026-09-30</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ Expired</span></td><td>Nonla Vietnamese hair wash</td><td>Other</td><td class="num">2026-10-01 → 2026-10-31</td><td class="num">—</td><td class="num">—</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Yuan Shao Yakiniku / Oh my! Yuan Shao</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Leofoo Village Theme Park</td><td>Entertainment &amp; parks</td><td class="num">— → not given</td><td class="num">999</td><td class="num">2</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Wang Steak</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Chamonix Teppanyaki</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">170</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>TASTy Steakhouse</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Tokiya</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Pin Tian Ranch</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">50</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>PUTIEN</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Qing Hua Jiao</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Xiang Ya Roast Duck</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Feng He Taiwanese</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">180</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Wagyu Shabu all-you-can-eat</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">120</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Rou Ci Fang Yakiniku buffet</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Ga Guo Taiwanese Hot Pot</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Hanzen Teppanyaki</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Jiu Xiang Teppanyaki</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">! No end date</span></td><td>Jin Gu Chingu Korean BBQ</td><td>Restaurants</td><td class="num">— → not given</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Pin Dong Xi Buffet</td><td>Other</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Chateau de Chine, Harbour Tea House</td><td>Restaurants</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Lao Sichuan</td><td>Hot pot</td><td class="num">— → 2026-12-31</td><td class="num">328</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Taichung Aquarium</td><td>Entertainment &amp; parks</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Hao Shi Duo Shabu (Nanxi)</td><td>Hot pot</td><td class="num">2025-04-01 → 2026-12-31</td><td class="num">350</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="good">✓ Running</span></td><td>Lane 235 Pasta</td><td>Restaurants</td><td class="num">2026-08-01 → 2036-08-31</td><td class="num">—</td><td class="num">1</td></tr></tbody></table>
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/09_expiry_watch.sql</code></summary><pre><code>-- Q9 Which offers no longer work? (data maintenance list)
 --
--- validity_type = 'fixed' 的優惠是限期檔期，有 valid_from／valid_until；
--- rolling 是每年都有的常態優惠。對一個會被壽星拿去用的網站來說，
--- 「檔期過了還留在頁面上」比「少收錄一筆」嚴重，所以這一題直接產出要處理的清單：
--- 過期、快到期（14 天內）、還沒開始、以及沒寫迄日的 fixed（等於沒辦法自動下架）。
+-- validity_type = 'fixed' offers are time-limited campaigns with valid_from / valid_until;
+-- rolling offers come back every year. For a site people actually use on their birthday,
+-- "still on the page after the campaign ended" is worse than "one offer missing", so this question outputs a to-do list:
+-- expired, expiring within 14 days, not started yet, and fixed offers without an end date (which can't be taken down automatically).
 select brand,
        category,
        valid_from,
@@ -1118,11 +1118,11 @@ select brand,
        best_source_tier,
        verified,
        case
-         when valid_until is null                             then '沒寫迄日'
-         when julianday(valid_until) &lt;  julianday('now')      then '已過期'
-         when julianday(valid_from)  &gt;  julianday('now')      then '還沒開始'
-         when julianday(valid_until) &lt;= julianday('now') + 14 then '14 天內到期'
-         else '進行中'
+         when valid_until is null                             then 'no end date'
+         when julianday(valid_until) &lt;  julianday('now')      then 'expired'
+         when julianday(valid_from)  &gt;  julianday('now')      then 'not started'
+         when julianday(valid_until) &lt;= julianday('now') + 14 then 'expires within 14 days'
+         else 'active'
        end                                                     as status,
        cast(julianday(valid_until) - julianday('now') as integer) as days_left,
        cast(julianday('now') - julianday(last_checked) as integer) as days_since_check
@@ -1199,14 +1199,14 @@ select brand,
 </g>
 <line class="axis" x1="378.0" x2="378.0" y1="20" y2="272"></line>
 </svg>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/10_demand_vs_supply.sql</code></summary><pre><code>-- Q10 做得多的類別，跟大家想要的類別，是同一批嗎？（需求面，要 --live 才有資料）
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/10_demand_vs_supply.sql</code></summary><pre><code>-- Q10 Are the categories with the most offers the ones people want? (demand side, needs --live)
 --
--- offer_demand 來自線上公開 view：每筆優惠有多少人回報用過、成功率、留言數、
--- 被收藏幾次。全部是每筆優惠的彙總，沒有個人層級的紀錄。
+-- offer_demand comes from the live public view: per offer, how many people reported using it, the success rate, comment count,
+-- and how often it was saved. Everything is aggregated per offer; there are no individual-level records.
 --
--- 這一題要回答的是選題問題：如果某一類「收藏很多、優惠很少」，
--- 那就是下一批該去談的品牌；反過來「優惠很多、沒人收藏」的，是白做工。
--- 兩邊都用占比（share）比，才不會被「餐廳本來就比較多」這件事蓋過去。
+-- This answers a prioritisation question: if a category has "many saves, few offers",
+-- those are the brands to approach next; the reverse, "many offers, no saves", is wasted effort.
+-- Both sides compare shares, so "there are just more restaurants" doesn't drown out the signal.
 with per_cat as (
     select o.category,
            count(*)                                   as n_offers,
@@ -1233,7 +1233,7 @@ select category,
        reports,
        report_share,
        cast(avg_success as integer) as avg_success_rate,
-       -- 正的＝想要的人比供給多（該補貨），負的＝供給比想要的多
+       -- Positive = more demand than supply (add more), negative = more supply than demand
        round(wish_share - supply_share, 1) as gap
   from shared
  order by gap desc nulls last, n_offers desc;</code></pre></details><details class="tablebox"><summary>Full table</summary><table class="data"><thead><tr><th>Category</th><th>Offers</th><th>Supply share %</th><th>Saves</th><th>Demand share %</th><th>Reports</th><th>Report share %</th><th>Avg success %</th><th>Gap pp</th></tr></thead><tbody><tr><td>Restaurants</td><td>233</td><td>40.1</td><td>5,160</td><td>46.1</td><td>1,557</td><td>32.5</td><td>97</td><td>6</td></tr><tr><td>Retail &amp; beauty</td><td>19</td><td>3.3</td><td>1,040</td><td>9.3</td><td>200</td><td>4.2</td><td>99</td><td>6</td></tr><tr><td>Drinks</td><td>50</td><td>8.6</td><td>1,473</td><td>13.1</td><td>1,211</td><td>25.3</td><td>99</td><td>4.5</td></tr><tr><td>Fast food</td><td>26</td><td>4.5</td><td>529</td><td>4.7</td><td>595</td><td>12.4</td><td>99</td><td>0.2</td></tr><tr><td>Entertainment &amp; parks</td><td>13</td><td>2.2</td><td>162</td><td>1.4</td><td>14</td><td>0.3</td><td>100</td><td>-0.8</td></tr><tr><td>Other</td><td>49</td><td>8.4</td><td>723</td><td>6.5</td><td>73</td><td>1.5</td><td>98</td><td>-1.9</td></tr><tr><td>Yakiniku</td><td>36</td><td>6.2</td><td>358</td><td>3.2</td><td>79</td><td>1.7</td><td>100</td><td>-3</td></tr><tr><td>Desserts &amp; bakery</td><td>74</td><td>12.7</td><td>1,021</td><td>9.1</td><td>813</td><td>17</td><td>99</td><td>-3.6</td></tr><tr><td>Hot pot</td><td>81</td><td>13.9</td><td>739</td><td>6.6</td><td>242</td><td>5.1</td><td>99</td><td>-7.3</td></tr></tbody></table></details></div>
@@ -1242,14 +1242,14 @@ select category,
 <div class="qno">Q11</div>
 <h2>Which offers fail most often?</h2>
 <p class="answer"><b>4 offers go into the next re-check.</b> The rule is three or more reports and under 80% success. With too few reports you can't conclude anything; one person's failure may just be a bad day. Overall success is 98%, so a short list is expected.</p>
-<p class="caption">Offers with 3+ reports and under 80% success</p><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Reports</th><th>Success %</th><th>Saves</th><th>Last used</th><th>Days ago</th><th>Source tier</th></tr></thead><tbody><tr><td>LINE禮物</td><td>Other</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>26</td><td>—</td></tr><tr><td>人从众厚切牛排館</td><td>Restaurants</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>58</td><td>1</td></tr><tr><td>235巷義大利麵</td><td>Restaurants</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>33</td><td>1</td></tr><tr><td>雞湯大叔</td><td>Restaurants</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>53</td><td>4</td></tr></tbody></table>
-<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/11_offer_health.sql</code></summary><pre><code>-- Q11 哪幾筆優惠「寫得好看但用不到」？（需求面，要 --live 才有資料）
+<p class="caption">Offers with 3+ reports and under 80% success</p><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Reports</th><th>Success %</th><th>Saves</th><th>Last used</th><th>Days ago</th><th>Source tier</th></tr></thead><tbody><tr><td>LINE Gift</td><td>Other</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>26</td><td>—</td></tr><tr><td>Ren Cong Zhong Thick-cut Steak</td><td>Restaurants</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>58</td><td>1</td></tr><tr><td>Lane 235 Pasta</td><td>Restaurants</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>33</td><td>1</td></tr><tr><td>Uncle Chicken Soup</td><td>Restaurants</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>53</td><td>4</td></tr></tbody></table>
+<div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/11_offer_health.sql</code></summary><pre><code>-- Q11 Which offers look good on paper but don't work? (demand side, needs --live)
 --
--- 使用者回報「我用過了」的時候會標成功或失敗，offer_stats 把它算成 success_rate。
--- 成功率低又有一定回報量的，就是資料錯了或品牌悄悄改規則——這是維運清單，
--- 不是分析結論，所以排序照「要先處理哪一筆」來排：回報越多、成功率越低的排越前面。
+-- When users report "I used it" they mark success or failure; offer_stats turns that into success_rate.
+-- Low success with a fair number of reports means the data is wrong or the brand quietly changed the rules. This is a maintenance list,
+-- not an analytical finding, so it is sorted by what to fix first: more reports and lower success rates come first.
 --
--- 回報數太少的不要下結論：1 個人回報失敗不代表什麼，所以用 having 擋掉。
+-- Don't conclude anything from too few reports: one failed report means little, so having filters them out.
 select o.brand,
        o.category,
        o.value_twd,
@@ -1261,7 +1261,7 @@ select o.brand,
        o.best_source_tier,
        o.verified,
        cast(julianday('now') - julianday(d.last_used_on) as integer) as days_since_used,
-       -- 要先處理誰：回報多、成功率低、而且還有人在收藏的
+       -- Who to fix first: many reports, low success, and still being saved
        round((100 - coalesce(d.success_rate, 100)) * d.report_count / 100.0, 1) as failed_est
   from offers o
   join offer_demand d on d.offer_id = o.id
@@ -1275,12 +1275,12 @@ having coalesce(d.success_rate, 100) &lt; 80
 <p>Eleven questions, eleven <code>.sql</code> files, all run in SQLite. Every statistic is computed in SQL: median and quartiles by hand with <code>row_number() over (partition by …)</code> (SQLite has no <code>percentile_cont</code>), cumulative shares with <code>sum() over (order by …)</code>, groups with <code>ntile(4)</code>, and Pearson correlation by expanding the formula into <code>sum(x*y)</code> terms. Python does only two things: flatten nested JSON into joinable tables, and lay the query results out as this page.</p>
 <p>No third-party packages; neither <code>pandas</code> nor <code>matplotlib</code>. Charts are generated as inline SVG, so Chinese text never turns into boxes from a missing font, dark mode switches via CSS variables, and the whole report is one HTML file.</p>
 <pre class="tree"><code>analysis/
-├ build_db.py      JSON → SQLite（含門市彙總，653 列 CSV 進版控）
-├ schema.sql       分析庫的 DDL 與兩個 view
-├ queries/         01…09，一題一檔
-├ charts.py        inline SVG：橫條、直條、散佈、交叉表
-├ report.py        跑查詢 → 算結論 → 吐這一頁
-└ data/store_counts.csv   品牌×縣市門市數（原始 Places 回應不進 git）</code></pre>
+├ build_db.py      JSON → SQLite (incl. store counts; the 653-row CSV is version-controlled)
+├ schema.sql       DDL for the analysis database and two views
+├ queries/         01…09, one file per question
+├ charts.py        inline SVG: bars, columns, scatter, crosstab
+├ report.py        run queries → compute findings → output this page
+└ data/store_counts.csv   store counts by brand × county (raw Places responses not in git)</code></pre>
 <p class="note">To rerun: <code>python build_db.py &amp;&amp; python report.py</code>. Store details only exist locally; when missing it falls back to <code>data/store_counts.csv</code>, so a fresh clone still builds the full report.</p>
 </section><section class="card"><h2>Skills and tools used</h2><p class="answer">What this page actually used.</p><table class="tools"><tbody><tr><th scope="row">SQL</th><td>SQLite · CTEs · window functions · hand-built median / quartile / cumulative / ntile / pivot / Pearson correlation</td></tr><tr><th scope="row">Data governance</th><td>Deriving rules for source tiers, re-check lag and auto-expiry</td></tr><tr><th scope="row">Python</th><td>Standard-library ETL and report generator, no pandas or matplotlib</td></tr><tr><th scope="row">Visualisation</th><td>Hand-made inline SVG: horizontal and vertical bars, scatter, heat-map cross-tab, diverging</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis/queries">The eleven queries</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL and analysis database schema</a></li></ul></section>
 <section class="card" id="limits">
