@@ -345,6 +345,45 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 @keyframes eggGrow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
 @media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
+
+.dg{margin:22px 0 26px}
+.dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.dg-flow{display:flex;align-items:stretch;gap:0}
+.dg-s{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:4px;padding:12px 12px 11px;background:var(--card);
+  display:flex;flex-direction:column;gap:5px}
+.dg-s b{font-size:14px;line-height:1.4}
+.dg-s small{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.dg-s.dg-hi{background:var(--gold,#e8b92e);border-color:var(--gold,#e8b92e);color:#15140f}
+.dg-s.dg-hi b{color:#15140f!important}.dg-s.dg-hi small{color:#2e2a20!important}
+.dg-s.dg-mute{border-style:dashed;border-color:var(--muted)}
+.dg-a{flex:0 0 34px;position:relative;align-self:center;height:2px;background:var(--ink);margin:0 4px 0 2px;font-style:normal}
+.dg-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.dg-a:has(span){flex-basis:78px}
+.dg-a span{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;color:var(--muted)}
+.dg-split{flex:1.2 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dg-split .dg-s{flex:1 1 auto}
+.dg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dg-col{border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--card)}
+.dg-col b{display:block;font-size:14px;margin-bottom:8px}
+.dg-col ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
+.dg-col.dg-ok b::before{content:"✓ ";color:var(--good)}
+.dg-col.dg-no{border-style:dashed;border-color:var(--muted)}
+.dg-col.dg-no b::before{content:"✕ ";color:var(--critical)}
+.dg-tl{display:flex;flex-direction:column;gap:10px}
+.dg-tl-r{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
+.dg-tl-r>b{font-size:13px}
+.dg-tl-c{display:grid;grid-template-columns:repeat(var(--n),1fr);border-left:1px solid var(--axis);border-bottom:1px solid var(--axis);height:26px;align-items:center}
+.dg-tl-c span{height:12px;width:12px;border-radius:50%;justify-self:center}
+.dg-tl-c span.on{background:var(--gold,#e8b92e);border:1.5px solid var(--ink)}
+.dg-tl-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+@media (max-width:700px){
+  .dg-flow{flex-direction:column}
+  .dg-a{flex:0 0 26px;width:2px;height:26px;align-self:center;margin:2px 0}
+  .dg-a::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .dg-a span{bottom:auto;left:12px;top:50%;transform:translateY(-50%)}
+  .dg-cmp{grid-template-columns:1fr}
+  .dg-tl-r{grid-template-columns:70px 1fr}
+}
 </style>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
 <script>
@@ -384,7 +423,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 </tbody></table>
 <p>Tableau also gets offers_flat (3,262 rows), offers and offer_county joined in advance. The reason is below.</p>
 <p>The database stores codes such as <code>free_min</code> and <code>ocard</code>. The export swaps them for readable Chinese labels so report readers never have to look codes up.</p>
-</section><section class="card"><h2>Power BI version</h2>
+<figure class="dg"><div class="dg-flow"><div class="dg-s"><b>Analysis database</b><small>SQLite</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s"><b>bi/export_bi.py</b><small>Codes turned into readable labels</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s dg-hi"><b>offers ／ offer_county ／ counties</b><small>Three CSV files</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-split"><div class="dg-s"><b>Power BI</b><small>offer_county as a bridge table, two-way filtering</small></div><div class="dg-s"><b>Tableau</b><small>Pre-joined into offers_flat, de-duplicated with COUNTD</small></div></div></div><figcaption>The same CSVs feed both tools, and the four headline numbers are reconciled against each other.</figcaption></figure><figure class="dg"><div class="dg-flow"><div class="dg-s"><b>offers</b><small>One row per offer</small></div><i aria-hidden="true" class="dg-a"><span>Two-way</span></i><div class="dg-s dg-hi"><b>offer_county</b><small>Offer × county, bridge table</small></div><i aria-hidden="true" class="dg-a"><span>One-way</span></i><div class="dg-s"><b>counties</b><small>22 counties</small></div></div><figcaption>The many-to-many model in Power BI: picking “North” is what makes the category and offer-type charts update.</figcaption></figure></section><section class="card"><h2>Power BI version</h2>
 <figure class="shot"><img alt="Power BI dashboard: Birthday Deals overview" loading="lazy" src="../img/bi/powerbi.jpg"/>
 <figcaption>Power BI Desktop. The region filter at the top right updates every chart together.</figcaption></figure>
 <p><b>Data model</b>: one offer can apply in many cities and one city has many offers, so it's many-to-many. offer_county sits in the middle as a bridge table, and its relationship to offers uses two-way filtering. That's what makes the category and offer-type charts react when you pick "North".</p>

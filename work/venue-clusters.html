@@ -344,6 +344,45 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 @keyframes eggGrow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
 @media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
+
+.dg{margin:22px 0 26px}
+.dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.dg-flow{display:flex;align-items:stretch;gap:0}
+.dg-s{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:4px;padding:12px 12px 11px;background:var(--card);
+  display:flex;flex-direction:column;gap:5px}
+.dg-s b{font-size:14px;line-height:1.4}
+.dg-s small{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.dg-s.dg-hi{background:var(--gold,#e8b92e);border-color:var(--gold,#e8b92e);color:#15140f}
+.dg-s.dg-hi b{color:#15140f!important}.dg-s.dg-hi small{color:#2e2a20!important}
+.dg-s.dg-mute{border-style:dashed;border-color:var(--muted)}
+.dg-a{flex:0 0 34px;position:relative;align-self:center;height:2px;background:var(--ink);margin:0 4px 0 2px;font-style:normal}
+.dg-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.dg-a:has(span){flex-basis:78px}
+.dg-a span{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;color:var(--muted)}
+.dg-split{flex:1.2 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dg-split .dg-s{flex:1 1 auto}
+.dg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dg-col{border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--card)}
+.dg-col b{display:block;font-size:14px;margin-bottom:8px}
+.dg-col ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
+.dg-col.dg-ok b::before{content:"✓ ";color:var(--good)}
+.dg-col.dg-no{border-style:dashed;border-color:var(--muted)}
+.dg-col.dg-no b::before{content:"✕ ";color:var(--critical)}
+.dg-tl{display:flex;flex-direction:column;gap:10px}
+.dg-tl-r{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
+.dg-tl-r>b{font-size:13px}
+.dg-tl-c{display:grid;grid-template-columns:repeat(var(--n),1fr);border-left:1px solid var(--axis);border-bottom:1px solid var(--axis);height:26px;align-items:center}
+.dg-tl-c span{height:12px;width:12px;border-radius:50%;justify-self:center}
+.dg-tl-c span.on{background:var(--gold,#e8b92e);border:1.5px solid var(--ink)}
+.dg-tl-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+@media (max-width:700px){
+  .dg-flow{flex-direction:column}
+  .dg-a{flex:0 0 26px;width:2px;height:26px;align-self:center;margin:2px 0}
+  .dg-a::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .dg-a span{bottom:auto;left:12px;top:50%;transform:translateY(-50%)}
+  .dg-cmp{grid-template-columns:1fr}
+  .dg-tl-r{grid-template-columns:70px 1fr}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
 <script>
@@ -379,7 +418,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <p>這一題：拿 21,209 家店的座標自動分群，看能不能長出商圈，
     再用那 148 個人工商圈當對照組驗收。非監督學習沒有標準答案，
     手上剛好有人工圈的商圈，就拿來對。</p>
-</section><section class="card"><h2>方法與參數</h2>
+</section><section class="card"><h2>方法與參數</h2><figure class="dg"><div class="dg-flow"><div class="dg-s"><b>21,209 家店</b><small>經緯度座標</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>DBSCAN</b><small>haversine 球面距離，BallTree 加速</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s dg-hi"><b>至少 3 個品牌</b><small>同一品牌連開幾家不算商圈</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>對照 148 個人工商圈</b><small>對得上的比例最高的參數勝出</small></div></div><figcaption>非監督學習沒有標準答案，所以拿手工圈好的商圈當驗收標準。</figcaption></figure>
   <p>DBSCAN，距離用 haversine（球面距離，沒有把經緯度當平面座標），
     底層走 BallTree。兩個參數要掃：<code>eps</code> 是「多近算鄰居」，
     <code>min_samples</code> 是「幾家店才算一群」。</p>

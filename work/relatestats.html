@@ -344,6 +344,45 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 @keyframes eggGrow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
 @media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
+
+.dg{margin:22px 0 26px}
+.dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.dg-flow{display:flex;align-items:stretch;gap:0}
+.dg-s{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:4px;padding:12px 12px 11px;background:var(--card);
+  display:flex;flex-direction:column;gap:5px}
+.dg-s b{font-size:14px;line-height:1.4}
+.dg-s small{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.dg-s.dg-hi{background:var(--gold,#e8b92e);border-color:var(--gold,#e8b92e);color:#15140f}
+.dg-s.dg-hi b{color:#15140f!important}.dg-s.dg-hi small{color:#2e2a20!important}
+.dg-s.dg-mute{border-style:dashed;border-color:var(--muted)}
+.dg-a{flex:0 0 34px;position:relative;align-self:center;height:2px;background:var(--ink);margin:0 4px 0 2px;font-style:normal}
+.dg-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.dg-a:has(span){flex-basis:78px}
+.dg-a span{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;color:var(--muted)}
+.dg-split{flex:1.2 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dg-split .dg-s{flex:1 1 auto}
+.dg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dg-col{border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--card)}
+.dg-col b{display:block;font-size:14px;margin-bottom:8px}
+.dg-col ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
+.dg-col.dg-ok b::before{content:"✓ ";color:var(--good)}
+.dg-col.dg-no{border-style:dashed;border-color:var(--muted)}
+.dg-col.dg-no b::before{content:"✕ ";color:var(--critical)}
+.dg-tl{display:flex;flex-direction:column;gap:10px}
+.dg-tl-r{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
+.dg-tl-r>b{font-size:13px}
+.dg-tl-c{display:grid;grid-template-columns:repeat(var(--n),1fr);border-left:1px solid var(--axis);border-bottom:1px solid var(--axis);height:26px;align-items:center}
+.dg-tl-c span{height:12px;width:12px;border-radius:50%;justify-self:center}
+.dg-tl-c span.on{background:var(--gold,#e8b92e);border:1.5px solid var(--ink)}
+.dg-tl-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+@media (max-width:700px){
+  .dg-flow{flex-direction:column}
+  .dg-a{flex:0 0 26px;width:2px;height:26px;align-self:center;margin:2px 0}
+  .dg-a::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .dg-a span{bottom:auto;left:12px;top:50%;transform:translateY(-50%)}
+  .dg-cmp{grid-template-columns:1fr}
+  .dg-tl-r{grid-template-columns:70px 1fr}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
 <script>
@@ -407,9 +446,9 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <p>這個決定有代價，而且剛好落在我最在意的地方：
     <b>產品端一筆遙測都收不到。</b>沒有事件、沒有漏斗、沒有留存曲線，
     連「有多少人真的開了通知存取」都不知道。</p>
-</section><section class="card"><h2>那要怎麼知道做得好不好</h2>
+<figure class="dg"><div class="dg-flow"><div class="dg-s dg-hi"><b>一句承諾</b><small>資料傳不出這支手機</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>五份文件</b><small>隱私權政策、Data safety、無障礙聲明、商店說明、權限對話框</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>一條規則</b><small>不加 INTERNET 權限</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>一個繞道</b><small>許願板做成外部網頁，App 只丟 ACTION_VIEW</small></div></div><figcaption>一個約束一路往下傳：改任何一格，前面幾格都要跟著重寫。</figcaption></figure></section><section class="card"><h2>那要怎麼知道做得好不好</h2>
   <p>收不到行為資料的產品還是衡量得了，只是要換一套來源。這個 App 的指標只能長這樣：</p>
-<table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">安裝後有沒有留下來</th><td>Play Console 的安裝數 vs 解除安裝數</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">權限開通率（間接）</th><td>開不了權限的人多半會留負評或寄信，用評論內容分類估</td><td><span class="pending">來源：Play 商店評論</span></td></tr><tr><th scope="row">使用者實際要什麼</th><td>許願板（WISHLIST）的投票與留言</td><td><span class="pending">來源：App 內許願板</span></td></tr><tr><th scope="row">版本健康度</th><td>當機率、ANR（Play Console 提供，不需要遙測）</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">口碑</th><td>評分與評論的主題分布</td><td><span class="pending">來源：Play 商店評論</span></td></tr></tbody></table></section><section class="card"><h2>用到的技能</h2><table class="tools"><tbody><tr><th scope="row">產品取捨</th><td>為了隱私不讓 App 連網，代價是收不到任何使用資料</td></tr><tr><th scope="row">替代的衡量方式</th><td>改看 Google Play 後台、使用者評論和許願板投票</td></tr><tr><th scope="row">上架法遵</th><td>資料安全申報、無障礙權限說明、隱私權政策三份文件要說法一致</td></tr><tr><th scope="row">App 開發</th><td>Kotlin、Jetpack Compose，所有資料只存在手機裡</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.relatestats.app">Google Play</a></li><li><a href="https://afortunadofu-bot.github.io/relatestats-privacy/">隱私權政策</a></li><li><a href="https://github.com/afortunadofu-bot/RelateStats">原始碼</a></li></ul></section><section class="card"><h2>值得嗎</h2>
+<figure class="dg"><div class="dg-cmp"><div class="dg-col dg-ok"><b>拿得到（慢一點、粗一點）</b><ul><li>安裝數與解除安裝數</li><li>當機率、ANR</li><li>商店評分與評論</li><li>許願板的投票與留言</li></ul></div><div class="dg-col dg-no"><b>拿不到</b><ul><li>App 內事件與漏斗</li><li>留存曲線</li><li>權限實際開通率</li><li>用了多久才放棄</li></ul></div></div><figcaption>沒有遙測時，資料來源換成 Play Console、評論和許願板。</figcaption></figure><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">安裝後有沒有留下來</th><td>Play Console 的安裝數 vs 解除安裝數</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">權限開通率（間接）</th><td>開不了權限的人多半會留負評或寄信，用評論內容分類估</td><td><span class="pending">來源：Play 商店評論</span></td></tr><tr><th scope="row">使用者實際要什麼</th><td>許願板（WISHLIST）的投票與留言</td><td><span class="pending">來源：App 內許願板</span></td></tr><tr><th scope="row">版本健康度</th><td>當機率、ANR（Play Console 提供，不需要遙測）</td><td><span class="pending">來源：Play Console</span></td></tr><tr><th scope="row">口碑</th><td>評分與評論的主題分布</td><td><span class="pending">來源：Play 商店評論</span></td></tr></tbody></table></section><section class="card"><h2>用到的技能</h2><table class="tools"><tbody><tr><th scope="row">產品取捨</th><td>為了隱私不讓 App 連網，代價是收不到任何使用資料</td></tr><tr><th scope="row">替代的衡量方式</th><td>改看 Google Play 後台、使用者評論和許願板投票</td></tr><tr><th scope="row">上架法遵</th><td>資料安全申報、無障礙權限說明、隱私權政策三份文件要說法一致</td></tr><tr><th scope="row">App 開發</th><td>Kotlin、Jetpack Compose，所有資料只存在手機裡</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://play.google.com/store/apps/details?id=com.relatestats.app">Google Play</a></li><li><a href="https://afortunadofu-bot.github.io/relatestats-privacy/">隱私權政策</a></li><li><a href="https://github.com/afortunadofu-bot/RelateStats">原始碼</a></li></ul></section><section class="card"><h2>值得嗎</h2>
   <p>我覺得值得，原因有兩個。</p>
   <ul class="plain">
     <li><b>它讀的是通知內容。</b>使用者要先信得過，才會開那兩個權限。
