@@ -726,6 +726,128 @@
       "▒▒▒",
       "▒▒▒"
      ]
+    ],
+    "head_en": [
+     "No.",
+     "Item",
+     "Unit",
+     "Qty",
+     "Unit price",
+     "Amount"
+    ],
+    "rows_en": [
+     [
+      "1",
+      "Central monitoring main computer (basic)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "2",
+      "Central monitoring main computer (advanced)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "3",
+      "22\" LCD monitor",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "4",
+      "24\" LCD monitor",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "5",
+      "55\" LCD display (digital signage)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "6",
+      "24\" LCD display (digital signage)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "7",
+      "Windows NT operating system (Chinese)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "8",
+      "UPS (1.5KV)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "9",
+      "Host communication interface",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "10",
+      "Field signal controller (two-wire)",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "11",
+      "Isolated digital input module (16DI)",
+      "unit",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "12",
+      "Active digital output module (8DO)",
+      "set",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "13",
+      "Central monitoring software, smart building system (basic)…",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ],
+     [
+      "13",
+      "[Expansion] central monitoring software, smart building system…",
+      "lot",
+      "1",
+      "▒▒▒",
+      "▒▒▒"
+     ]
     ]
    },
    "tools": [
@@ -2463,7 +2585,7 @@
      },
      "v": {
       "zh": "先檢索再回答。中文沒有空格，關鍵字搜尋改成切單字加相鄰兩字（BM25）；再用本機的多語言模型把每筆優惠轉成向量，補上「生日」對「壽星」這種換句話說。兩邊名次用 RRF 合併。Claude 只看檢索到的優惠，每段話都要標出依據哪一則新聞。",
-      "en": "Retrieve first, then answer. Chinese has no spaces, so keyword search runs BM25 over single characters and character pairs; a local multilingual embedding model covers paraphrases such as 生日 vs 壽星. The two rankings are merged with RRF. Claude sees only the retrieved offers and must cite the article behind each claim."
+      "en": "Retrieve first, then answer. Chinese has no spaces, so keyword search runs BM25 over single characters and character pairs; a local multilingual embedding model covers paraphrases, such as two different Chinese words for “birthday”. The two rankings are merged with RRF. Claude sees only the retrieved offers and must cite the article behind each claim."
      },
      "sec": "step"
     },
