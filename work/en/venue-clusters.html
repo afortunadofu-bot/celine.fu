@@ -5,6 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Analysis notes | Finding shopping districts automatically</title>
 <meta content="Finding shopping districts with DBSCAN on 21,209 store coordinates, validated against 148 hand-drawn districts, with a BallTree vs brute-force benchmark." name="description"/>
+<meta content="index, follow, noimageindex, max-image-preview:none" name="robots"/>
+<link href="https://afortunadofu-bot.github.io/celine.fu/work/venue-clusters.html" hreflang="zh-Hant" rel="alternate"/>
+<link href="https://afortunadofu-bot.github.io/celine.fu/work/en/venue-clusters.html" hreflang="en" rel="alternate"/>
+<link href="https://afortunadofu-bot.github.io/celine.fu/work/en/venue-clusters.html" hreflang="x-default" rel="alternate"/>
 <link href="../../img/icon-work.svg" rel="icon" type="image/svg+xml"/>
 <link href="../../img/icon-work-32.png" rel="alternate icon" sizes="32x32"/>
 <meta content="#15140f" name="theme-color"/>
@@ -302,18 +306,18 @@ html,body{overflow-x:clip}
 .top .ctx{background:rgba(255,255,255,.03);border:1px dashed #4d4840;color:var(--dim)}
 .top .ctx a{color:var(--gold)}
 .jump{border-top:1px solid #2f2c25;gap:8px;padding-top:18px}
-.jump a{color:var(--dim);border:1px solid #3a372f;border-radius:999px;padding:5px 13px;
+.jump a{color:var(--dim);border:1px solid #3a372f;border-radius:3px;padding:5px 13px;
   transition:border-color .2s,color .2s,background .2s}
 .jump a:hover{color:var(--gold);border-color:var(--gold)}
 .jump a.on{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:700}
 .theme{top:0;right:16px;background:transparent;border-color:#4d4840;color:var(--cream)}
-.nmq{background:var(--gold);color:var(--night);transform:rotate(-1.4deg);margin:-16px -24px 26px;position:relative;
-  z-index:2;padding:11px 0;overflow:hidden;border-block:2px solid var(--night);cursor:pointer}
+.nmq{background:transparent;color:var(--dim);margin:-16px 0 26px;position:relative;
+  z-index:2;padding:10px 0;overflow:hidden;border-block:1px solid #2f2c25;cursor:pointer}
 .nmq-t{display:flex;width:max-content;animation:nmq 40s linear infinite}
 .nmq.stop .nmq-t{animation-play-state:paused}
-.nmq-t span{font:15px/1 "Archivo Black",sans-serif;letter-spacing:.05em;white-space:nowrap;
+.nmq-t span{font:12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;white-space:nowrap;
   display:flex;align-items:center;gap:22px;padding-right:22px}
-.nmq-t span::after{content:"";width:7px;height:7px;background:var(--night);transform:rotate(45deg)}
+.nmq-t span::after{content:"";width:4px;height:4px;background:var(--gold);border-radius:50%}
 @keyframes nmq{to{transform:translateX(-50%)}}
 /* 目錄頁的筆記卡：兩欄、大編號、滑過去會浮起來 */
 .is-home .card .case{margin:0}
@@ -360,7 +364,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Finding shopping districts automatically</h1>
 <p class="sub">Clustering the coordinates of 21,209 stores and checking against 148 hand-drawn districts.</p>
-<p class="byline">Data: 21,209 OpenStreetMap shops (ODbL) + 148 hand-drawn Birthday Deals districts · updated 2026-12-10</p>
+<p class="byline">Data: 21,209 OpenStreetMap shops (ODbL) + 148 hand-drawn Birthday Deals districts · updated 2026-12-11</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-venues.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a class="on" href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
