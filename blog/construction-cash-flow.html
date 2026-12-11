@@ -442,6 +442,93 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hero{padding:56px 0 16px}
   .hns{gap:26px 36px}
 }
+
+.fx{container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.6}
+.fx p{margin:0}
+.fx small{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
+.fx b{font-weight:700}
+.fx p.fx-t,.fx .fx-t{font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.35;margin:0 0 4px!important}
+.fx p.fx-s,.fx .fx-s{font-size:13px;color:var(--muted);margin:0 0 6px!important}
+.fx p.fx-foot,.fx .fx-foot{font-size:12.5px;color:var(--muted);margin:18px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
+.fx p.fx-k,.fx .fx-k{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.3;margin:0 0 4px!important}
+.fx-on,.fx .on .fx-k{color:var(--gold-d)}
+.fx-ix{font-family:var(--serif);font-weight:900;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.fx-ar{flex:0 0 28px;align-self:center;height:1px;background:var(--ink);position:relative;margin:0 6px}
+.fx-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.fx-3{display:flex;align-items:stretch}
+.fx-col{flex:1 1 0;min-width:0}
+@container (max-width:560px){
+  .fx-3{flex-direction:column}
+  .fx-ar{flex:0 0 22px;width:1px;height:22px;margin:10px 0 10px 12px;align-self:flex-start}
+  .fx-ar::after{right:auto;left:-4px;top:auto;bottom:-1px;border:4.5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+}
+/* 漏斗 */
+.fx-fun ol{list-style:none;margin:14px 0 0;padding:0}
+.fx-fun li{display:grid;grid-template-columns:5.2em 1fr 5.5em;gap:0 18px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.fx-fun li:first-child{border-top:0}
+.fx-num{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.fx-fun li.on .fx-num,.fx-fun li.on b{color:var(--gold-d)}
+.fx-fun em{text-align:right;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.fx-track{display:block;height:6px;background:var(--line);margin-top:9px;border-radius:3px;overflow:hidden}
+.fx-track span{display:block;height:100%;min-width:3px;background:var(--ink);border-radius:3px}
+.fx-fun li.on .fx-track span{background:var(--gold)}
+@container (max-width:460px){.fx-fun li{grid-template-columns:3.6em 1fr;gap:0 12px}.fx-num{font-size:22px}.fx-fun em{grid-column:2;padding:4px 0 0}}
+/* 時間軸 */
+.fx-tl-g{display:grid;grid-template-columns:4fr 1fr;column-gap:3px;position:relative;padding-top:4px}
+.fx-tl-a{grid-column:1;padding-right:18px}.fx-tl-b{grid-column:2;color:var(--gold-d);align-self:end;padding-left:12px}
+.fx-tl-bar1,.fx-tl-bar2{display:grid;height:34px;margin-top:12px}
+.fx-tl-bar1{grid-column:1;grid-template-columns:repeat(4,1fr);gap:3px}
+.fx-tl-bar2{grid-column:2}
+.fx-tl-bar1 span,.fx-tl-bar2 span{display:flex;align-items:center;padding-left:8px;font:900 12px var(--serif);color:var(--muted)}
+.fx-tl-bar1 span{background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 10px);border:1px solid var(--rule)}
+.fx-tl-bar2 span{background:var(--gold);color:#15140f}
+.fx-tl-m{position:absolute;left:80%;top:0;bottom:-8px;border-left:1.5px dashed var(--ink);transform:translateX(-1.5px)}
+.fx-tl-m span{position:absolute;bottom:-20px;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;background:var(--card);padding:0 4px;white-space:nowrap}
+.fx p.fx-unit,.fx .fx-unit{font-size:11.5px;color:var(--muted);margin-top:6px!important}
+.fx-tl .fx-foot{margin-top:30px!important}
+@container (max-width:460px){.fx-tl-b{padding-left:6px;font-size:12.5px}.fx-tl-a{padding-right:8px}}
+/* 三層 */
+.fx-2{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-top:12px}
+.fx-tier ol{list-style:none;margin:0;padding:0}
+.fx-tier li{display:flex;gap:14px;align-items:baseline;margin-left:calc(var(--d) * 28px);padding:12px 0 12px 14px;border-left:3px solid var(--rule)}
+.fx-tier li+li{margin-top:6px}
+.fx-tier li.on{border-left-color:var(--gold)}
+.fx-tier li b{font-family:var(--serif);font-weight:900;font-size:17px}
+.fx-tier li.on b{color:var(--gold-d)}
+.fx p.fx-side,.fx .fx-side{font-size:13px;color:var(--ink-2);padding-left:16px;border-left:1px solid var(--line)}
+@container (max-width:560px){.fx-2{grid-template-columns:1fr;gap:16px}.fx-tier li{margin-left:calc(var(--d) * 16px)}}
+/* 三段金流 */
+.fx-cash ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fx-chev{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 28px;margin-right:-10px;background:var(--line);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);font-family:var(--serif);font-weight:900;font-size:16px}
+.fx-cash li:first-child .fx-chev{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.fx-cash li.on .fx-chev{background:var(--gold);color:#15140f}.fx-cash li.on .fx-ix{color:#5c4a1c}
+.fx-cash li small{padding:10px 14px 0 16px}
+.fx-cash li.on small{color:var(--gold-d);font-weight:600}
+@container (max-width:520px){.fx-cash ol{grid-template-columns:1fr;gap:8px}.fx-chev,.fx-cash li:first-child .fx-chev{clip-path:none;margin:0;padding-left:16px;height:40px}
+  .fx-cash li{display:grid;grid-template-columns:1fr 1fr;align-items:center}.fx-cash li small{padding:0 0 0 12px}}
+/* 風險 */
+.fx-sq{display:grid;grid-template-columns:repeat(7,14px);gap:5px;margin-top:14px}
+.fx-sq i{width:14px;height:14px;background:var(--rule);border-radius:2px}
+.fx-split{display:flex;flex-direction:column;gap:10px}
+.fx-split>div{padding:12px 14px;border:1px solid var(--rule);border-radius:3px}
+.fx-split>div.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.fx-bars{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.fx-bars i{height:4px;background:var(--gold);border-radius:2px;max-width:140px}
+/* 對照表 */
+.fx-score table{border-collapse:collapse;width:100%;margin-top:14px;font-size:13.5px}
+.fx-score th,.fx-score td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
+.fx-score thead th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.fx-score tbody th{text-align:left;font-weight:600}
+.fx-y{display:inline-block;width:38px;height:10px;border-radius:5px;background:var(--ink);opacity:.82;vertical-align:middle}
+.fx-n{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold-d);border:1px dashed var(--gold);border-radius:999px;padding:1px 10px}
+@container (max-width:460px){.fx-score th,.fx-score td{padding:7px 4px}.fx-y{width:22px}}
+/* 報價收斂 */
+.fx-bids{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.fx-bids i{display:block;height:6px;background:var(--rule);border-radius:3px;opacity:.95}
+.fx-mid{padding:0 4px}
+.fx-one{margin:12px 0 8px}.fx-one i{display:block;height:12px;background:var(--gold);border-radius:3px}
+.fc-fig .fx{font-size:12px}
 </style>
 <script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
@@ -924,7 +1011,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 <h2>退一步看：「平均值的缺陷」</h2>
 <p>統計學者 Sam Savage 有一本書叫《平均值的缺陷》（The Flaw of Averages），核心觀點是：<b>用平均數做計畫，計畫平均起來就會失敗。</b></p>
 <p>他舉的經典例子是：一個醉漢走在高速公路的中線上，他的「平均位置」在中線，很安全；但他實際上左右搖晃，早就被車撞了。</p>
-<p>資金也是一樣。這個工程「平均每月」的現金看起來沒什麼問題，整體還賺 80 萬；但真正會讓公司倒下的，是<b>最低點那一個月</b>。銀行不會因為你平均有錢就放過你，下包也不會因為你明年會賺錢就晚一個月請款。</p>
+<p>資金也是一樣。這個工程「平均每月」的現金看起來沒什麼問題，整體還賺 80 萬；但會讓公司倒下的，是<b>最低點那一個月</b>。銀行不會因為你平均有錢就放過你，下包也不會因為你明年會賺錢就晚一個月請款。</p>
 <p>所以要盯的是<b>最低點</b>。</p>
 <p>另一個相關的觀念是<b>營運資金循環</b>（Cash Conversion Cycle）：從你付出成本，到收回現金，中間隔了多少天。這個天數乘上每天的成本，就是你需要墊的錢。業主晚付一個月，就是把這個循環拉長一個月，所以需要的錢幾乎翻倍。縮短這個循環，就是營造廠的競爭力之一。</p>
 

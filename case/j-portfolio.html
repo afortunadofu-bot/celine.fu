@@ -442,6 +442,93 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hero{padding:56px 0 16px}
   .hns{gap:26px 36px}
 }
+
+.fx{container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.6}
+.fx p{margin:0}
+.fx small{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
+.fx b{font-weight:700}
+.fx p.fx-t,.fx .fx-t{font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.35;margin:0 0 4px!important}
+.fx p.fx-s,.fx .fx-s{font-size:13px;color:var(--muted);margin:0 0 6px!important}
+.fx p.fx-foot,.fx .fx-foot{font-size:12.5px;color:var(--muted);margin:18px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
+.fx p.fx-k,.fx .fx-k{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.3;margin:0 0 4px!important}
+.fx-on,.fx .on .fx-k{color:var(--gold-d)}
+.fx-ix{font-family:var(--serif);font-weight:900;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.fx-ar{flex:0 0 28px;align-self:center;height:1px;background:var(--ink);position:relative;margin:0 6px}
+.fx-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.fx-3{display:flex;align-items:stretch}
+.fx-col{flex:1 1 0;min-width:0}
+@container (max-width:560px){
+  .fx-3{flex-direction:column}
+  .fx-ar{flex:0 0 22px;width:1px;height:22px;margin:10px 0 10px 12px;align-self:flex-start}
+  .fx-ar::after{right:auto;left:-4px;top:auto;bottom:-1px;border:4.5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+}
+/* 漏斗 */
+.fx-fun ol{list-style:none;margin:14px 0 0;padding:0}
+.fx-fun li{display:grid;grid-template-columns:5.2em 1fr 5.5em;gap:0 18px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.fx-fun li:first-child{border-top:0}
+.fx-num{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.fx-fun li.on .fx-num,.fx-fun li.on b{color:var(--gold-d)}
+.fx-fun em{text-align:right;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.fx-track{display:block;height:6px;background:var(--line);margin-top:9px;border-radius:3px;overflow:hidden}
+.fx-track span{display:block;height:100%;min-width:3px;background:var(--ink);border-radius:3px}
+.fx-fun li.on .fx-track span{background:var(--gold)}
+@container (max-width:460px){.fx-fun li{grid-template-columns:3.6em 1fr;gap:0 12px}.fx-num{font-size:22px}.fx-fun em{grid-column:2;padding:4px 0 0}}
+/* 時間軸 */
+.fx-tl-g{display:grid;grid-template-columns:4fr 1fr;column-gap:3px;position:relative;padding-top:4px}
+.fx-tl-a{grid-column:1;padding-right:18px}.fx-tl-b{grid-column:2;color:var(--gold-d);align-self:end;padding-left:12px}
+.fx-tl-bar1,.fx-tl-bar2{display:grid;height:34px;margin-top:12px}
+.fx-tl-bar1{grid-column:1;grid-template-columns:repeat(4,1fr);gap:3px}
+.fx-tl-bar2{grid-column:2}
+.fx-tl-bar1 span,.fx-tl-bar2 span{display:flex;align-items:center;padding-left:8px;font:900 12px var(--serif);color:var(--muted)}
+.fx-tl-bar1 span{background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 10px);border:1px solid var(--rule)}
+.fx-tl-bar2 span{background:var(--gold);color:#15140f}
+.fx-tl-m{position:absolute;left:80%;top:0;bottom:-8px;border-left:1.5px dashed var(--ink);transform:translateX(-1.5px)}
+.fx-tl-m span{position:absolute;bottom:-20px;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;background:var(--card);padding:0 4px;white-space:nowrap}
+.fx p.fx-unit,.fx .fx-unit{font-size:11.5px;color:var(--muted);margin-top:6px!important}
+.fx-tl .fx-foot{margin-top:30px!important}
+@container (max-width:460px){.fx-tl-b{padding-left:6px;font-size:12.5px}.fx-tl-a{padding-right:8px}}
+/* 三層 */
+.fx-2{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-top:12px}
+.fx-tier ol{list-style:none;margin:0;padding:0}
+.fx-tier li{display:flex;gap:14px;align-items:baseline;margin-left:calc(var(--d) * 28px);padding:12px 0 12px 14px;border-left:3px solid var(--rule)}
+.fx-tier li+li{margin-top:6px}
+.fx-tier li.on{border-left-color:var(--gold)}
+.fx-tier li b{font-family:var(--serif);font-weight:900;font-size:17px}
+.fx-tier li.on b{color:var(--gold-d)}
+.fx p.fx-side,.fx .fx-side{font-size:13px;color:var(--ink-2);padding-left:16px;border-left:1px solid var(--line)}
+@container (max-width:560px){.fx-2{grid-template-columns:1fr;gap:16px}.fx-tier li{margin-left:calc(var(--d) * 16px)}}
+/* 三段金流 */
+.fx-cash ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fx-chev{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 28px;margin-right:-10px;background:var(--line);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);font-family:var(--serif);font-weight:900;font-size:16px}
+.fx-cash li:first-child .fx-chev{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.fx-cash li.on .fx-chev{background:var(--gold);color:#15140f}.fx-cash li.on .fx-ix{color:#5c4a1c}
+.fx-cash li small{padding:10px 14px 0 16px}
+.fx-cash li.on small{color:var(--gold-d);font-weight:600}
+@container (max-width:520px){.fx-cash ol{grid-template-columns:1fr;gap:8px}.fx-chev,.fx-cash li:first-child .fx-chev{clip-path:none;margin:0;padding-left:16px;height:40px}
+  .fx-cash li{display:grid;grid-template-columns:1fr 1fr;align-items:center}.fx-cash li small{padding:0 0 0 12px}}
+/* 風險 */
+.fx-sq{display:grid;grid-template-columns:repeat(7,14px);gap:5px;margin-top:14px}
+.fx-sq i{width:14px;height:14px;background:var(--rule);border-radius:2px}
+.fx-split{display:flex;flex-direction:column;gap:10px}
+.fx-split>div{padding:12px 14px;border:1px solid var(--rule);border-radius:3px}
+.fx-split>div.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.fx-bars{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.fx-bars i{height:4px;background:var(--gold);border-radius:2px;max-width:140px}
+/* 對照表 */
+.fx-score table{border-collapse:collapse;width:100%;margin-top:14px;font-size:13.5px}
+.fx-score th,.fx-score td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
+.fx-score thead th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.fx-score tbody th{text-align:left;font-weight:600}
+.fx-y{display:inline-block;width:38px;height:10px;border-radius:5px;background:var(--ink);opacity:.82;vertical-align:middle}
+.fx-n{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold-d);border:1px dashed var(--gold);border-radius:999px;padding:1px 10px}
+@container (max-width:460px){.fx-score th,.fx-score td{padding:7px 4px}.fx-y{width:22px}}
+/* 報價收斂 */
+.fx-bids{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.fx-bids i{display:block;height:6px;background:var(--rule);border-radius:3px;opacity:.95}
+.fx-mid{padding:0 4px}
+.fx-one{margin:12px 0 8px}.fx-one i{display:block;height:12px;background:var(--gold);border-radius:3px}
+.fc-fig .fx{font-size:12px}
 </style>
 <script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
@@ -861,7 +948,29 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司 Justxtar</span><span class="en">Justxtar</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span><span class="tag"><span class="zh">風險與管控</span><span class="en">Risk &amp; Controls</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk"><span class="zh">專案管理</span><span class="en">Project management</span></span><span class="sk"><span class="zh">採購發包</span><span class="en">Procurement and subcontracting</span></span><span class="sk"><span class="zh">專案成本控管</span><span class="en">Project cost control</span></span><span class="sk"><span class="zh">財務模型</span><span class="en">Financial modelling</span></span><span class="sk"><span class="zh">風險管理</span><span class="en">Risk management</span></span><span class="sk"><span class="zh">利害關係人管理</span><span class="en">Stakeholder management</span></span><span class="sk"><span class="zh">系統整合</span><span class="en">Systems integration</span></span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd><span class="zh">業務、採購發包、專案管理、成本與財務、工程文件</span><span class="en">Client side, Procurement, Project management, Cost and finance, Engineering documents</span></dd></div></dl></section>
   <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><h3><span class="zh">背景</span><span class="en">Context</span></h3><p><span class="zh">集星資通原本是做軟體的新創，後來開始轉做智慧建築、智慧工廠、公部門物聯網這類機電整合案。軟體案跟機電案是兩種生意：機電案要發包給下包、要送審、要跟著工程進度請款，公司以前都沒做過。</span><span class="en">JustXtar started as a software company and began moving into MEP systems integration: smart buildings, smart factories, public-sector IoT. MEP work is a different business: subcontracting, submittals, progress billing. The company had never done any of it.</span></p><h3><span class="zh">我負責什麼</span><span class="en">My role</span></h3><p><span class="zh">公司第一件機電案，也是最大的一件，由我負責。業務、採購發包、專案管理、成本控管、財務規劃、工程文件，都是我在做。後來接的案子越來越多，同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。</span><span class="en">The company&#x27;s first MEP project, also its largest, was mine: sales, procurement, project management, cost control, financial planning and engineering paperwork. More projects followed; at any time 20+ were running, from NT$300K to NT$40M each.</span></p><div class="cz-media"><div class="shots shots-1"><figure><img src="../img/jx-arch.jpg" alt="其中一案的系統整合架構圖：十個子系統、現場設備到中控室的訊號路徑（圖框已裁去）" loading="lazy"><figcaption><span class="zh">其中一案的系統整合架構圖：十個子系統、現場設備到中控室的訊號路徑（圖框已裁去）</span><span class="en">System integration architecture for one project: ten subsystems from field devices to the control room</span></figcaption></figure></div></div></div></section>
   <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n4"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">公司沒做過機電案</span><span class="en">A first for the company</span></h3><p><span class="zh">發包給下包、送審、跟著工程進度請款，這些公司以前都沒做過。</span><span class="en">Subcontracting, permit submissions and progress billing were all new to the company.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">二十件同時在跑</span><span class="en">Twenty projects at once</span></h3><p><span class="zh">同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。</span><span class="en">20+ projects running in parallel, from NT$0.3M to NT$40M each.</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">每案 5 到 20 家下包</span><span class="en">5–20 subcontractors per job</span></h3><p><span class="zh">還要加上公家審查單位，每一方都有自己的時程。</span><span class="en">Plus public reviewers, each on their own schedule.</span></p></li><li class="cz-c"><span class="cz-cn">04</span><h3><span class="zh">沒有人看得到全部</span><span class="en">Nobody could see the whole picture</span></h3><p><span class="zh">風險跟相依關係散在各自的進度表裡。</span><span class="en">Risks and dependencies were scattered across separate schedules.</span></p></li></ol></section>
-  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼管</span><span class="en">Approach</span></h3><p><span class="zh">把每一案拆成「我方可控」和「他方決定」兩類節點。可控的自己排；他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，盯住這些就好。</span><span class="en">I split every project into nodes we control and nodes others decide. The first I scheduled myself; the second (approvals, client awards, vendor lead times) went onto one risk list. Across twenty projects that came to a dozen or so items to watch.</span></p><div class="cz-media"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><div class="zh"><svg viewBox="0 0 720 244" class="fig" role="img" aria-label="二十多件案子的節點分成我方可控與他方決定，他方決定的收斂成十幾個風險點"><text x="24" y="30" class="f-h">20+ 件案子</text><text x="24" y="47" class="f-n">每件 5–20 家下包，加上公家審查單位</text><rect x="24" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="24" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="24" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="114" width="18" height="18" rx="2" class="f-bar"/><line x1="236" y1="56" x2="236" y2="196" class="f-rule"/><text x="262" y="78" class="f-h">我方可控</text><text x="262" y="95" class="f-n">自己排進度：設計、採購、施工、驗收</text><text x="262" y="126" class="f-h f-on">他方決定</text><text x="262" y="143" class="f-n">送審核准、業主決標、廠商交期</text><text x="262" y="160" class="f-n">排不動，只能盯</text><line x1="520" y1="56" x2="520" y2="196" class="f-rule"/><text x="546" y="78" class="f-h f-on">十幾個風險點</text><rect x="546" y="92" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="101" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="110" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="119" width="62" height="4" rx="1" class="f-bar-on"/><rect x="546" y="128" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="137" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="146" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="155" width="62" height="4" rx="1" class="f-bar-on"/><rect x="546" y="164" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="173" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="182" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="191" width="62" height="4" rx="1" class="f-bar-on"/><text x="546" y="212" class="f-n">二十件案子的「他方決定」加起來就這些，</text><text x="546" y="229" class="f-n">要盯的就是這幾個</text></svg></div><div class="en"><svg viewBox="0 0 720 244" class="fig" role="img" aria-label="Milestones across 20+ projects split into ours and others'; the others' become a dozen-odd risk points"><text x="24" y="30" class="f-h">20+ projects</text><text x="24" y="47" class="f-n">5–20 subs each, plus public reviewers</text><rect x="24" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="62" width="18" height="18" rx="2" class="f-bar"/><rect x="24" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="88" width="18" height="18" rx="2" class="f-bar"/><rect x="24" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="50" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="76" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="102" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="128" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="154" y="114" width="18" height="18" rx="2" class="f-bar"/><rect x="180" y="114" width="18" height="18" rx="2" class="f-bar"/><line x1="236" y1="56" x2="236" y2="196" class="f-rule"/><text x="262" y="78" class="f-h">We control</text><text x="262" y="95" class="f-n">Design, procurement, build, handover</text><text x="262" y="126" class="f-h f-on">Others decide</text><text x="262" y="143" class="f-n">Approvals, client awards, vendor lead times</text><text x="262" y="160" class="f-n">Can't schedule it, only chase it</text><line x1="520" y1="56" x2="520" y2="196" class="f-rule"/><text x="546" y="78" class="f-h f-on">A dozen-odd risk points</text><rect x="546" y="92" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="101" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="110" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="119" width="62" height="4" rx="1" class="f-bar-on"/><rect x="546" y="128" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="137" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="146" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="155" width="62" height="4" rx="1" class="f-bar-on"/><rect x="546" y="164" width="104" height="4" rx="1" class="f-bar-on"/><rect x="546" y="173" width="90" height="4" rx="1" class="f-bar-on"/><rect x="546" y="182" width="76" height="4" rx="1" class="f-bar-on"/><rect x="546" y="191" width="62" height="4" rx="1" class="f-bar-on"/><text x="546" y="212" class="f-n">Across all 20 projects,</text><text x="546" y="229" class="f-n">these are what I chase</text></svg></div><p class="figcap"><span class="zh">二十多件案子的節點分兩類，他方決定的集中成一張風險清單。示意圖，不是實際專案數字。</span><span class="en">Milestones across 20+ projects fall into two kinds; the ones others decide go on one risk list. Illustrative, not real project figures.</span></p></div></div></li></ol></section>
+  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼管</span><span class="en">Approach</span></h3><p><span class="zh">把每一案拆成「我方可控」和「他方決定」兩類節點。可控的自己排；他方決定的（送審、業主決標、廠商交期）標成風險點，集中追。二十件案子的風險點加起來只有十幾個，盯住這些就好。</span><span class="en">I split every project into nodes we control and nodes others decide. The first I scheduled myself; the second (approvals, client awards, vendor lead times) went onto one risk list. Across twenty projects that came to a dozen or so items to watch.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-risk" role="img" aria-label="二十多件案子的節點分成我方可控與他方決定，他方決定的收斂成十幾個風險點">
+<div class="fx-3">
+  <div class="fx-col"><p class="fx-k">20+ 件案子</p><small>每件 5–20 家下包，加上公家審查單位</small><div class="fx-sq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <i class="fx-ar" aria-hidden="true"></i>
+  <div class="fx-col fx-split">
+    <div><p class="fx-k">我方可控</p><small>自己排進度：設計、採購、施工、驗收</small></div>
+    <div class="on"><p class="fx-k">他方決定</p><small>送審核准、業主決標、廠商交期</small><small>排不動，只能盯</small></div>
+  </div>
+  <i class="fx-ar" aria-hidden="true"></i>
+  <div class="fx-col"><p class="fx-k fx-on">十幾個風險點</p><div class="fx-bars"><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i></div>
+    <small>二十件案子的「他方決定」加起來就這些，要盯的就是這幾個</small></div>
+</div></div></div><div class="en"><div class="fx fx-risk" role="img" aria-label="Milestones across 20+ projects split into ours and others'; the others' become a dozen-odd risk points">
+<div class="fx-3">
+  <div class="fx-col"><p class="fx-k">20+ projects</p><small>5–20 subs each, plus public reviewers</small><div class="fx-sq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <i class="fx-ar" aria-hidden="true"></i>
+  <div class="fx-col fx-split">
+    <div><p class="fx-k">We control</p><small>Design, procurement, build, handover</small></div>
+    <div class="on"><p class="fx-k">Others decide</p><small>Approvals, client awards, vendor lead times</small><small>Can't schedule it, only chase it</small></div>
+  </div>
+  <i class="fx-ar" aria-hidden="true"></i>
+  <div class="fx-col"><p class="fx-k fx-on">A dozen-odd risk points</p><div class="fx-bars"><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i><i style="width:140px"></i><i style="width:118px"></i><i style="width:96px"></i><i style="width:74px"></i></div>
+    <small>Across all 20 projects, these are what I chase</small></div>
+</div></div></div><p class="figcap"><span class="zh">二十多件案子的節點分兩類，他方決定的集中成一張風險清單。示意圖，不是實際專案數字。</span><span class="en">Milestones across 20+ projects fall into two kinds; the ones others decide go on one risk list. Illustrative, not real project figures.</span></p></div></div></li></ol></section>
   
   
   <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span class="zh"><span data-n="1.4">1.4</span><small class="nb-u">億</small></span><span class="en">NT$140M</span></span><span class="zh nb-l">公司 2026 年業績（約）</span><span class="en nb-l">company revenue in 2026 (approx.)</span></div><div class="nb-c"><span class="nb-v"><span data-n="6">6</span></span><span class="zh nb-l">個角色一人做：業務、採購、專案、成本、財務、工程文件</span><span class="en nb-l">roles in one: sales, procurement, PM, cost, finance, engineering docs</span></div><div class="nb-c"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">件案子同時在跑</span><span class="en nb-l">projects running at once</span></div></div><p class="cz-rl"><span class="zh">2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元，大約六成。兩件 4,000 萬元的案子從開案跟到交付。</span><span class="en">Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. Two NT$40M projects held from kickoff to delivery.</span></p></section>

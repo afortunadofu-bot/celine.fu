@@ -347,39 +347,44 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 
 .dg{margin:22px 0 26px}
 .dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
-.dg-flow{display:flex;align-items:stretch;gap:0}
-.dg-s{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:4px;padding:12px 12px 11px;background:var(--card);
-  display:flex;flex-direction:column;gap:5px}
-.dg-s b{font-size:14px;line-height:1.4}
-.dg-s small{font-size:12px;line-height:1.55;color:var(--ink-2)}
-.dg-s.dg-hi{background:var(--gold,#e8b92e);border-color:var(--gold,#e8b92e);color:#15140f}
-.dg-s.dg-hi b{color:#15140f!important}.dg-s.dg-hi small{color:#2e2a20!important}
-.dg-s.dg-mute{border-style:dashed;border-color:var(--muted)}
-.dg-a{flex:0 0 34px;position:relative;align-self:center;height:2px;background:var(--ink);margin:0 4px 0 2px;font-style:normal}
-.dg-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
-.dg-a:has(span){flex-basis:78px}
-.dg-a span{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;color:var(--muted)}
-.dg-split{flex:1.2 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
-.dg-split .dg-s{flex:1 1 auto}
+.dg-flow{display:flex;align-items:stretch;gap:0;counter-reset:dg}
+.dg-s{flex:1 1 0;min-width:0;border:0;border-top:2px solid var(--ink);padding:12px 4px 0 0;background:none;
+  display:flex;flex-direction:column;gap:4px;counter-increment:dg}
+.dg-s::before{content:counter(dg,decimal-leading-zero);font:700 11.5px var(--serif);color:var(--muted);letter-spacing:.06em}
+.dg-split .dg-s::before{content:none}
+.dg-s b{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.4}
+.dg-s small{font-size:12.5px;line-height:1.6;color:var(--muted)}
+.dg-s.dg-hi{border-top:4px solid var(--gold,#e0ad3a);padding-top:10px}
+.dg-s.dg-hi b{color:var(--accent)}
+.dg-s.dg-mute{border-top-style:dashed;border-top-color:var(--muted)}
+.dg-s.dg-mute b{color:var(--ink-2)}
+.dg-a{flex:0 0 30px;position:relative;align-self:flex-start;margin:1px 6px 0;height:0;font-style:normal}
+.dg-a::after{content:"";position:absolute;left:50%;top:22px;width:7px;height:7px;border-top:1.5px solid var(--muted);border-right:1.5px solid var(--muted);transform:translateX(-60%) rotate(45deg)}
+.dg-a:has(span){flex-basis:64px}
+.dg-a span{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;color:var(--muted)}
+.dg-split{flex:1.2 1 0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.dg-split .dg-s{flex:0 0 auto}
 .dg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dg-col{border:1.5px solid var(--ink);border-radius:4px;padding:14px 16px;background:var(--card)}
-.dg-col b{display:block;font-size:14px;margin-bottom:8px}
-.dg-col ul{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
+.dg-col{border:0;border-top:2px solid var(--ink);padding:12px 4px 0 0;background:none}
+.dg-col b{display:block;font-family:var(--serif);font-size:15px;margin-bottom:6px}
+.dg-col ul{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--ink-2)}
 .dg-col.dg-ok b::before{content:"✓ ";color:var(--good)}
-.dg-col.dg-no{border-style:dashed;border-color:var(--muted)}
+.dg-col.dg-no{border-top:2px dashed var(--muted)}.dg-col.dg-no ul{color:var(--muted)}
 .dg-col.dg-no b::before{content:"✕ ";color:var(--critical)}
 .dg-tl{display:flex;flex-direction:column;gap:10px}
 .dg-tl-r{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
 .dg-tl-r>b{font-size:13px}
 .dg-tl-c{display:grid;grid-template-columns:repeat(var(--n),1fr);border-left:1px solid var(--axis);border-bottom:1px solid var(--axis);height:26px;align-items:center}
 .dg-tl-c span{height:12px;width:12px;border-radius:50%;justify-self:center}
-.dg-tl-c span.on{background:var(--gold,#e8b92e);border:1.5px solid var(--ink)}
+.dg-tl-c span.on{background:var(--gold,#e0ad3a)}
 .dg-tl-x{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 @media (max-width:700px){
-  .dg-flow{flex-direction:column}
-  .dg-a{flex:0 0 26px;width:2px;height:26px;align-self:center;margin:2px 0}
-  .dg-a::after{right:auto;left:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
-  .dg-a span{bottom:auto;left:12px;top:50%;transform:translateY(-50%)}
+  .dg-flow{flex-direction:column;gap:14px}
+  .dg-a{display:none}
+  .dg-s{border-top:0;border-left:2px solid var(--ink);padding:2px 0 2px 14px}
+  .dg-s.dg-hi{border-left:4px solid var(--gold,#e0ad3a);padding-left:12px}
+  .dg-s.dg-mute{border-left-style:dashed;border-left-color:var(--muted)}
+  .dg-split{margin-left:18px}
   .dg-cmp{grid-template-columns:1fr}
   .dg-tl-r{grid-template-columns:70px 1fr}
 }
@@ -614,7 +619,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
      是先要認的帳。</p>
   <h3>照「真的會發生」排，不照「砍得最多」排</h3>
   <p>有一條原本以為很肥的查詢，實際量完壓縮後只有 354 bytes，就放掉不做了。
-     真正做的三件事：快取 10 分鐘拉到 30 分鐘（上游請求一天 144 → 48 次，
+     實際做了三件事：快取 10 分鐘拉到 30 分鐘（上游請求一天 144 → 48 次，
      每個機房每月 0.6 → 0.2 GB）、優惠清單從 <code>select=*</code> 改成逐欄點名
      （146 → 128 KB，砍掉五個前端根本沒在讀的欄位）、
      還有一批把請求數減半的改動（每天的量 115 → 85 MB，約少 25%）。</p>
@@ -700,7 +705,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     13.9%、收藏只有 6.6%，
     下一批不用再往那邊找。</p>
   <p>這跟我自己對使用者的判斷對得上（上班族、愛「賺到」的感覺、
-    會收專櫃滿額禮跟美妝的買多折），差別是現在有數字撐著，不只是直覺。</p>
+    會收專櫃滿額禮跟美妝的買多折），差別是現在有數字撐著。</p>
   <h3>兌換成功率 98%，維運清單只有四筆</h3>
   <p>回報「我用過了」的時候可以標成功或失敗。整體成功率 98%，
     回報三次以上、成功率低於 80% 的只有 4 筆，都是資料寫錯或品牌偷改規則，
@@ -711,7 +716,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     回訪對這個產品特別重要：生日一年一次，要看的是「隔年還會不會回來」，
     次日留存在這裡沒有意義。</p>
   <p class="note">公開的只有彙總。個人層級的事件不離開資料庫，也不進版控。</p>
-</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品的核心價值是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能</h2><table class="tools"><tbody><tr><th scope="row">SQL</th><td>把 581 筆優惠放進資料庫，一題一題問：哪一類最划算、多少要提前辦、各縣市差多少</td></tr><tr><th scope="row">Python</th><td>把網站的原始資料整理成可以分析的表格，再自動產出這幾頁</td></tr><tr><th scope="row">指標設計</th><td>決定要看哪些數字：有多少優惠（供給）、大家用不用（需求）、資料可不可信（品質）、跑不跑得起來（成本）</td></tr><tr><th scope="row">成本分析</th><td>資料庫流量超額時，量出每個功能各用掉多少，先砍最大的那一個</td></tr><tr><th scope="row">資料治理</th><td>優惠來源分等級、過期自動下架，都是從分析結果訂出來的規則</td></tr><tr><th scope="row">圖表</th><td>這頁的圖都是自己畫的，沒用現成套件</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>這份分析的邊界</h2>
+</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品最重要的是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能</h2><table class="tools"><tbody><tr><th scope="row">SQL</th><td>把 581 筆優惠放進資料庫，一題一題問：哪一類最划算、多少要提前辦、各縣市差多少</td></tr><tr><th scope="row">Python</th><td>把網站的原始資料整理成可以分析的表格，再自動產出這幾頁</td></tr><tr><th scope="row">指標設計</th><td>決定要看哪些數字：有多少優惠（供給）、大家用不用（需求）、資料可不可信（品質）、跑不跑得起來（成本）</td></tr><tr><th scope="row">成本分析</th><td>資料庫流量超額時，量出每個功能各用掉多少，先砍最大的那一個</td></tr><tr><th scope="row">資料治理</th><td>優惠來源分等級、過期自動下架，都是從分析結果訂出來的規則</td></tr><tr><th scope="row">圖表</th><td>這頁的圖都是自己畫的，沒用現成套件</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>這份分析的邊界</h2>
   <ul class="plain">
     <li><b>這份報告不含漏斗與回訪。</b>「到站 → 點開 → 外連 → 回報」這條路徑
       與隔年的回訪率，要用管理員限定的事件表才算得出來，不在這份公開報告的範圍。</li>
