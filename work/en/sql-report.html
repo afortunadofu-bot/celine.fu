@@ -364,7 +364,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Eleven SQL questions on Birthday Deals data</h1>
 <p class="sub">Eleven SQL questions about Taiwan's birthday offers</p>
-<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-11 14:08 (UTC+8)</p>
+<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-11 14:56 (UTC+8)</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a class="on" href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
@@ -1436,6 +1436,67 @@ having coalesce(d.success_rate, 100) &lt; 80
       if (!still) { document.documentElement.classList.remove("egg-grow"); void document.body.offsetWidth; document.documentElement.classList.add("egg-grow"); }
       say("全部長條圖重新長一次。數字沒變，只是比較有精神。", "Every bar grows again. Same numbers, more energy.");
     }
+  });
+})();
+</script>
+<style>
+img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;flex:none!important;align-self:auto!important;object-fit:contain}
+.msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
+.msc-box{position:relative}
+.msc-peek{position:absolute;right:12%;bottom:100%;height:58px;margin-bottom:-3px;transform-origin:50% 100%}
+.msc-end{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-end!important;padding-top:20px}.msc-sleep{height:84px;margin:0 4px -4px 0}
+.msc-hug,.msc-flat{height:74px;margin:18px 6px -14px auto;transform-origin:50% 100%}
+.msc-flat{height:60px}
+.msc-on{animation:mscHop .5s ease}
+@keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
+.msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
+@keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
+:root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
+@media (max-width:640px){.msc-hug,.msc-flat{height:52px}.msc-sleep{height:62px}.msc-peek{height:44px}}
+@media print{[class^="msc-"]{display:none!important}}
+@media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
+</style>
+<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/peek.png"/><img alt="" aria-hidden="true" class="msc-sleep" decoding="async" loading="lazy" src="../../img/mascot/sleep.png"/><img alt="" aria-hidden="true" class="msc-hug" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
+<script>
+(function () {
+  var bank = document.getElementById("mscBank"); if (!bank) return;
+  function take(c) { return bank.querySelector(".msc-" + c); }
+  function box(el) { if (getComputedStyle(el).position === "static") el.classList.add("msc-box"); return el; }
+  // 1. 頁尾線上探頭
+  var ft = document.querySelector("footer");
+  if (ft) box(ft).appendChild(take("peek"));
+  // 2. 頁面最後、頁尾前面，靠右睡覺（自己佔一行，不疊在別的東西上）
+  var end = document.createElement("div"); end.className = "msc-end" + (document.querySelector(".wrap") ? " wrap" : "");
+  end.appendChild(take("sleep"));
+  if (ft) ft.parentNode.insertBefore(end, ft); else document.body.appendChild(end);
+  // 3. 中段的標題前面：抱竹子；再後面一個標題：趴扁（標題夠多才放），一樣自己佔一行
+  var hs = [].filter.call(mn.querySelectorAll("h2"), function (h) {
+    var p = h.parentElement, d = p && getComputedStyle(p).display;
+    return h.offsetParent !== null && h.getBoundingClientRect().width > 260 && d !== "flex" && d !== "grid" &&
+      !h.closest("details:not([open]),figure,table,.dv,.bw");
+  });
+  function before(h, c) { var im = take(c); h.parentNode.insertBefore(im, h); }
+  if (hs.length >= 2) before(hs[Math.floor(hs.length / 3)], "hug");
+  if (hs.length >= 5) before(hs[Math.floor(hs.length * 2 / 3)], "flat");
+  bank.remove();
+  // 放好以後檢查：疊到文字或表格的就拿掉（版面特殊的頁面寧可少一隻）
+  function clash() {
+    var els = document.querySelectorAll("p,h1,h2,h3,li,td,th,table,pre,figure,svg,canvas,img:not([class^='msc-'])");
+    [].forEach.call(document.querySelectorAll("img[class^='msc-']"), function (m) {
+      var r = m.getBoundingClientRect(); if (!r.width) return;
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i]; if (e.contains(m) || m.contains(e)) continue;
+        var q = e.getBoundingClientRect();
+        if (q.width && q.height && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom - 8) {
+          (m.parentNode.classList.contains("msc-end") ? m.parentNode : m).remove(); return; }
+      }
+    });
+  }
+  if (document.readyState === "complete") setTimeout(clash, 300); else addEventListener("load", function () { setTimeout(clash, 300); });
+  document.addEventListener("click", function (e) {
+    var m = e.target.closest && e.target.closest("[class^='msc-']"); if (!m || m.classList.contains("msc-box")) return;
+    m.classList.remove("msc-on"); void m.offsetWidth; m.classList.add("msc-on");
   });
 })();
 </script>
