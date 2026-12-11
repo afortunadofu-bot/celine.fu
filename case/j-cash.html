@@ -442,6 +442,93 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hero{padding:56px 0 16px}
   .hns{gap:26px 36px}
 }
+
+.fx{container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.6}
+.fx p{margin:0}
+.fx small{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
+.fx b{font-weight:700}
+.fx p.fx-t,.fx .fx-t{font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.35;margin:0 0 4px!important}
+.fx p.fx-s,.fx .fx-s{font-size:13px;color:var(--muted);margin:0 0 6px!important}
+.fx p.fx-foot,.fx .fx-foot{font-size:12.5px;color:var(--muted);margin:18px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
+.fx p.fx-k,.fx .fx-k{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.3;margin:0 0 4px!important}
+.fx-on,.fx .on .fx-k{color:var(--gold-d)}
+.fx-ix{font-family:var(--serif);font-weight:900;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.fx-ar{flex:0 0 28px;align-self:center;height:1px;background:var(--ink);position:relative;margin:0 6px}
+.fx-ar::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.fx-3{display:flex;align-items:stretch}
+.fx-col{flex:1 1 0;min-width:0}
+@container (max-width:560px){
+  .fx-3{flex-direction:column}
+  .fx-ar{flex:0 0 22px;width:1px;height:22px;margin:10px 0 10px 12px;align-self:flex-start}
+  .fx-ar::after{right:auto;left:-4px;top:auto;bottom:-1px;border:4.5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+}
+/* 漏斗 */
+.fx-fun ol{list-style:none;margin:14px 0 0;padding:0}
+.fx-fun li{display:grid;grid-template-columns:5.2em 1fr 5.5em;gap:0 18px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.fx-fun li:first-child{border-top:0}
+.fx-num{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.fx-fun li.on .fx-num,.fx-fun li.on b{color:var(--gold-d)}
+.fx-fun em{text-align:right;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.fx-track{display:block;height:6px;background:var(--line);margin-top:9px;border-radius:3px;overflow:hidden}
+.fx-track span{display:block;height:100%;min-width:3px;background:var(--ink);border-radius:3px}
+.fx-fun li.on .fx-track span{background:var(--gold)}
+@container (max-width:460px){.fx-fun li{grid-template-columns:3.6em 1fr;gap:0 12px}.fx-num{font-size:22px}.fx-fun em{grid-column:2;padding:4px 0 0}}
+/* 時間軸 */
+.fx-tl-g{display:grid;grid-template-columns:4fr 1fr;column-gap:3px;position:relative;padding-top:4px}
+.fx-tl-a{grid-column:1;padding-right:18px}.fx-tl-b{grid-column:2;color:var(--gold-d);align-self:end;padding-left:12px}
+.fx-tl-bar1,.fx-tl-bar2{display:grid;height:34px;margin-top:12px}
+.fx-tl-bar1{grid-column:1;grid-template-columns:repeat(4,1fr);gap:3px}
+.fx-tl-bar2{grid-column:2}
+.fx-tl-bar1 span,.fx-tl-bar2 span{display:flex;align-items:center;padding-left:8px;font:900 12px var(--serif);color:var(--muted)}
+.fx-tl-bar1 span{background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 10px);border:1px solid var(--rule)}
+.fx-tl-bar2 span{background:var(--gold);color:#15140f}
+.fx-tl-m{position:absolute;left:80%;top:0;bottom:-8px;border-left:1.5px dashed var(--ink);transform:translateX(-1.5px)}
+.fx-tl-m span{position:absolute;bottom:-20px;left:0;transform:translateX(-50%);font-size:12px;font-weight:700;background:var(--card);padding:0 4px;white-space:nowrap}
+.fx p.fx-unit,.fx .fx-unit{font-size:11.5px;color:var(--muted);margin-top:6px!important}
+.fx-tl .fx-foot{margin-top:30px!important}
+@container (max-width:460px){.fx-tl-b{padding-left:6px;font-size:12.5px}.fx-tl-a{padding-right:8px}}
+/* 三層 */
+.fx-2{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-top:12px}
+.fx-tier ol{list-style:none;margin:0;padding:0}
+.fx-tier li{display:flex;gap:14px;align-items:baseline;margin-left:calc(var(--d) * 28px);padding:12px 0 12px 14px;border-left:3px solid var(--rule)}
+.fx-tier li+li{margin-top:6px}
+.fx-tier li.on{border-left-color:var(--gold)}
+.fx-tier li b{font-family:var(--serif);font-weight:900;font-size:17px}
+.fx-tier li.on b{color:var(--gold-d)}
+.fx p.fx-side,.fx .fx-side{font-size:13px;color:var(--ink-2);padding-left:16px;border-left:1px solid var(--line)}
+@container (max-width:560px){.fx-2{grid-template-columns:1fr;gap:16px}.fx-tier li{margin-left:calc(var(--d) * 16px)}}
+/* 三段金流 */
+.fx-cash ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.fx-chev{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 28px;margin-right:-10px;background:var(--line);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);font-family:var(--serif);font-weight:900;font-size:16px}
+.fx-cash li:first-child .fx-chev{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.fx-cash li.on .fx-chev{background:var(--gold);color:#15140f}.fx-cash li.on .fx-ix{color:#5c4a1c}
+.fx-cash li small{padding:10px 14px 0 16px}
+.fx-cash li.on small{color:var(--gold-d);font-weight:600}
+@container (max-width:520px){.fx-cash ol{grid-template-columns:1fr;gap:8px}.fx-chev,.fx-cash li:first-child .fx-chev{clip-path:none;margin:0;padding-left:16px;height:40px}
+  .fx-cash li{display:grid;grid-template-columns:1fr 1fr;align-items:center}.fx-cash li small{padding:0 0 0 12px}}
+/* 風險 */
+.fx-sq{display:grid;grid-template-columns:repeat(7,14px);gap:5px;margin-top:14px}
+.fx-sq i{width:14px;height:14px;background:var(--rule);border-radius:2px}
+.fx-split{display:flex;flex-direction:column;gap:10px}
+.fx-split>div{padding:12px 14px;border:1px solid var(--rule);border-radius:3px}
+.fx-split>div.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.fx-bars{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.fx-bars i{height:4px;background:var(--gold);border-radius:2px;max-width:140px}
+/* 對照表 */
+.fx-score table{border-collapse:collapse;width:100%;margin-top:14px;font-size:13.5px}
+.fx-score th,.fx-score td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
+.fx-score thead th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.fx-score tbody th{text-align:left;font-weight:600}
+.fx-y{display:inline-block;width:38px;height:10px;border-radius:5px;background:var(--ink);opacity:.82;vertical-align:middle}
+.fx-n{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold-d);border:1px dashed var(--gold);border-radius:999px;padding:1px 10px}
+@container (max-width:460px){.fx-score th,.fx-score td{padding:7px 4px}.fx-y{width:22px}}
+/* 報價收斂 */
+.fx-bids{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.fx-bids i{display:block;height:6px;background:var(--rule);border-radius:3px;opacity:.95}
+.fx-mid{padding:0 4px}
+.fx-one{margin:12px 0 8px}.fx-one i{display:block;height:12px;background:var(--gold);border-radius:3px}
+.fc-fig .fx{font-size:12px}
 </style>
 <script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM2LCBCC5P"></script>
@@ -861,7 +948,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">集星資通股份有限公司 Justxtar</span><span class="en">Justxtar</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">業務專案經理 · 資訊系統整合</span><span class="en">Business Project Manager · Systems Integration</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.11 —</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">金流與財務</span><span class="en">Cash flow &amp; Finance</span></span><span class="tag"><span class="zh">專案交付</span><span class="en">Delivery</span></span><span class="tag"><span class="zh">資料分析</span><span class="en">Data &amp; Analysis</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk"><span class="zh">現金流管理</span><span class="en">Cash-flow management</span></span><span class="sk"><span class="zh">財務模型</span><span class="en">Financial modelling</span></span><span class="sk"><span class="zh">管理報表</span><span class="en">Management reporting</span></span><span class="sk">Excel</span><span class="sk"><span class="zh">專案成本控管</span><span class="en">Project cost control</span></span><span class="sk"><span class="zh">時程管控</span><span class="en">Schedule control</span></span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd><span class="zh">現金流、跨案對照、風險、工具</span><span class="en">Cash flow, Cross-project view, Risk, Tools</span></dd></div></dl></section>
   <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">公司同時在跑 20 件以上的案子，每件都有自己的計價期程與下包付款條件。</span><span class="en">20+ concurrent projects, each with its own billing cycle and subcontractor payment terms.</span></p></div></section>
   <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n2"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">沒有一張總表</span><span class="en">No single view</span></h3><p><span class="zh">看不到所有案子的金流和排程。</span><span class="en">No one table showed cash flow and schedules across projects.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">只在週會口頭講</span><span class="en">Updates only in weekly meetings</span></h3><p><span class="zh">收款落後或相依卡住，往往等到開會才知道。</span><span class="en">Late payments and blocked dependencies surfaced only at the weekly meeting.</span></p></li></ol></section>
-  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼分析</span><span class="en">Analysis</span></h3><p><span class="zh">先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。</span><span class="en">I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it: billing is ours, collection is the client&#x27;s, commitment is sourcing&#x27;s. Separating the three gave every delay an owner.</span></p><div class="cz-media"><div class="figwrap"><p class="swipe"><span class="zh">圖可以左右滑動</span><span class="en">Swipe the diagram sideways</span></p><div class="zh"><svg viewBox="0 0 720 186" class="fig" role="img" aria-label="金流拆成已發包、已計價、已收款三段"><text x="24" y="32" class="f-h">同一筆錢，三個狀態</text><rect x="24" y="50" width="212" height="28" rx="2" class="f-bar"/><text x="24" y="100" class="f-h">已發包</text><text x="24" y="118" class="f-n">卡住 → 找採購</text><rect x="248" y="50" width="212" height="28" rx="2" class="f-bar"/><text x="248" y="100" class="f-h">已計價</text><text x="248" y="118" class="f-n">卡住 → 找我們自己</text><rect x="472" y="50" width="212" height="28" rx="2" class="f-bar-on"/><text x="472" y="100" class="f-h f-on">已收款</text><text x="472" y="118" class="f-n">卡住 → 找業主</text><text x="24" y="156" class="f-n">分開記之後，每一筆延遲都有歸屬；20+ 個專案共用一組專案編號，</text><text x="24" y="173" class="f-n">內部期限固定壓在契約里程碑前一週</text></svg></div><div class="en"><svg viewBox="0 0 720 186" class="fig" role="img" aria-label="Cash split into contracted, billed and collected"><text x="24" y="32" class="f-h">Same money, three states</text><rect x="24" y="50" width="212" height="28" rx="2" class="f-bar"/><text x="24" y="100" class="f-h">Contracted</text><text x="24" y="118" class="f-n">Stuck → call procurement</text><rect x="248" y="50" width="212" height="28" rx="2" class="f-bar"/><text x="248" y="100" class="f-h">Billed</text><text x="248" y="118" class="f-n">Stuck → that's on us</text><rect x="472" y="50" width="212" height="28" rx="2" class="f-bar-on"/><text x="472" y="100" class="f-h f-on">Collected</text><text x="472" y="118" class="f-n">Stuck → call the client</text><text x="24" y="156" class="f-n">Tracked separately, every delay has an owner. 20+ projects share one numbering,</text><text x="24" y="173" class="f-n">and internal deadlines sit one week before contract milestones</text></svg></div><p class="figcap"><span class="zh">同一筆錢的三個狀態，卡在哪一段決定要找誰。</span><span class="en">Three states of the same money. Where it is stuck decides who to call.</span></p></div></div></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">解法</span><span class="en">Solution</span></h3><p><span class="zh">把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表，全部專案共用一組專案編號，管理層與各專案看的是同一份。</span><span class="en">Committed, certified and collected amounts plus payment timing for every project in one monthly report, joined on a single project key so management and project teams read the same source.</span></p></li></ol></section>
+  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">怎麼分析</span><span class="en">Analysis</span></h3><p><span class="zh">先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。</span><span class="en">I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it: billing is ours, collection is the client&#x27;s, commitment is sourcing&#x27;s. Separating the three gave every delay an owner.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-cash" role="img" aria-label="金流拆成已發包、已計價、已收款三段"><p class="fx-t">同一筆錢，三個狀態</p><ol><li><span class="fx-chev"><span class="fx-ix">01</span>已發包</span><small>卡住 → 找採購</small></li><li><span class="fx-chev"><span class="fx-ix">02</span>已計價</span><small>卡住 → 找我們自己</small></li><li class="on"><span class="fx-chev"><span class="fx-ix">03</span>已收款</span><small>卡住 → 找業主</small></li></ol><p class="fx-foot">分開記之後，每一筆延遲都有歸屬；20+ 個專案共用一組專案編號，內部期限固定壓在契約里程碑前一週</p></div></div><div class="en"><div class="fx fx-cash" role="img" aria-label="Cash split into contracted, billed and collected"><p class="fx-t">Same money, three states</p><ol><li><span class="fx-chev"><span class="fx-ix">01</span>Contracted</span><small>Stuck → call procurement</small></li><li><span class="fx-chev"><span class="fx-ix">02</span>Billed</span><small>Stuck → that's on us</small></li><li class="on"><span class="fx-chev"><span class="fx-ix">03</span>Collected</span><small>Stuck → call the client</small></li></ol><p class="fx-foot">Tracked separately, every delay has an owner. 20+ projects share one numbering, and internal deadlines sit one week before contract milestones.</p></div></div><p class="figcap"><span class="zh">同一筆錢的三個狀態，卡在哪一段決定要找誰。</span><span class="en">Three states of the same money. Where it is stuck decides who to call.</span></p></div></div></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">解法</span><span class="en">Solution</span></h3><p><span class="zh">把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表，全部專案共用一組專案編號，管理層與各專案看的是同一份。</span><span class="en">Committed, certified and collected amounts plus payment timing for every project in one monthly report, joined on a single project key so management and project teams read the same source.</span></p></li></ol></section>
   
   
   <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">個專案在同一張排程上</span><span class="en nb-l">projects on one schedule</span></div><div class="nb-c"><span class="nb-v"><span data-n="3">3</span></span><span class="zh nb-l">種金流狀態：已發包／已計價／已收款</span><span class="en nb-l">cash states tracked</span></div><div class="nb-c"><span class="nb-v"><span data-n="1">1</span></span><span class="zh nb-l">套，公司第一套跨案管控表</span><span class="en nb-l">the company&#x27;s first control layer</span></div></div><p class="cz-rl"><span class="zh">管理層第一次能在一張表上看到所有專案；團隊自己對照相依關係，不用等每週會議。內部期限固定壓在契約里程碑前一週。</span><span class="en">Management gained a single view; teams self-align on dependencies instead of waiting for the meeting. Internal deadlines now sit a week ahead of contractual milestones.</span></p><div class="cz-ext"><h3><span class="zh">延伸</span><span class="en">Extension</span></h3><p><span class="zh">後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。</span><span class="en">The same logic later became a full billing-forecast and cash-flow analysis for a single project, charted end to end, de-identified and published in the portfolio.</span></p><div class="cz-media"><div class="shots shots-1"><figure><img src="../img/jx-billing.jpg" alt="同一套邏輯後來做成單案的請款預估與現金流模型（公司名與廠商名已代號化）" loading="lazy"><figcaption><span class="zh">同一套邏輯後來做成單案的請款預估與現金流模型（公司名與廠商名已代號化）</span><span class="en">The same logic, later built into a single-project billing forecast (names de-identified)</span></figcaption></figure></div></div></div></section>

@@ -1513,8 +1513,8 @@
     },
     {
      "kind": "funnel",
-     "cap": "3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。寬度為示意。",
-     "cap_en": "3,303 records filtered to a first wave of 300, then 10+ in active follow-up. Widths are illustrative."
+     "cap": "3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。長度照實際比例。",
+     "cap_en": "3,303 records filtered to a first wave of 300, then 10+ in active follow-up. Bar lengths are to scale."
     }
    ],
    "decks": [
@@ -1741,8 +1741,8 @@
     "en": "Go/no-go on a Web3 Asia subsidiary: 20+ documents, 6 jurisdictions, 3 languages, 4 formats."
    },
    "a": {
-    "zh": "把文件拆成四層、標出 8 個關鍵差異，三週內寫成 12 頁摘要。",
-    "en": "Broke the material into four layers, flagged eight key differences, and wrote a 12-page brief in three weeks."
+    "zh": "把文件拆成四層、標出 8 處差異，三週內寫成 12 頁摘要。",
+    "en": "Broke the material into four layers, flagged eight differences, and wrote a 12-page brief in three weeks."
    },
    "r": {
     "zh": "12 頁摘要直接進董事會。",
