@@ -48,7 +48,7 @@
    {
     "k": "threads",
     "zh": "小數據所 Threads",
-    "en": "Small Data Office on Threads",
+    "en": "Small Data Office",
     "sub": "@dayscount",
     "href": "https://www.threads.net/@dayscount"
    }
@@ -457,7 +457,11 @@
       "en": "Risks and dependencies were scattered across separate schedules."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "第一件機電大案",
+    "en": "First MEP project"
+   }
   },
   {
    "id": "j-sourcing",
@@ -803,7 +807,11 @@
       "en": "But the responsibility boundaries were broken; every interface would turn into a dispute on site."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "20 家下包整併",
+    "en": "Subcontractor consolidation"
+   }
   },
   {
    "id": "j-public",
@@ -991,7 +999,11 @@
       "en": "19 for a Taoyuan public works project, 1 for a Taipower parking system."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "材料送審自動化",
+    "en": "Submittal automation"
+   }
   },
   {
    "id": "j-cash",
@@ -1197,7 +1209,11 @@
       "en": "Late payments and blocked dependencies surfaced only at the weekly meeting."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "跨專案金流管控",
+    "en": "Portfolio cash control"
+   }
   },
   {
    "id": "a-gtm",
@@ -1496,7 +1512,11 @@
       "en": "Thousands of investors worldwide and no order to approach them."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "新創募資名單",
+    "en": "Investor shortlist"
+   }
   },
   {
    "id": "a-doc",
@@ -2047,7 +2067,11 @@
       "en": "People look on the day itself, which is usually too late."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "壽星日",
+    "en": "Birthday Deals"
+   }
   },
   {
    "id": "s-apps",
@@ -2341,7 +2365,11 @@
       "en": "They covered Taipei and a few big cities; the rest of Taiwan had none."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "自動找商圈",
+    "en": "Finding shopping districts"
+   }
   },
   {
    "id": "s-rag",
@@ -2566,7 +2594,11 @@
       "en": "Letting AI answer directly invents deals that do not exist."
      }
     }
-   ]
+   ],
+   "short": {
+    "zh": "優惠問答機器人",
+    "en": "Deals Q&A bot"
+   }
   },
   {
    "id": "s-ml",
@@ -2894,7 +2926,8 @@
     "en": "Taiwan birthday deals, with users reporting what actually works."
    },
    "frame": "browser",
-   "long": "img/demo/birthday-long.jpg"
+   "long": "img/demo/birthday-long.jpg",
+   "case": "s-birthday"
   },
   {
    "img": "img/demo/twdeals.jpg",
@@ -2906,7 +2939,8 @@
     "en": "New deals crawled daily, sorted by moments like breakfast or last day."
    },
    "frame": "browser",
-   "long": "img/demo/twdeals-long.jpg"
+   "long": "img/demo/twdeals-long.jpg",
+   "case": "s-venues"
   },
   {
    "img": "img/demo/bandary.jpg",
@@ -2924,7 +2958,8 @@
     "img/ui/bd-03.jpg",
     "img/ui/bd-04.jpg",
     "img/ui/bd-05.jpg"
-   ]
+   ],
+   "case": "s-apps"
   },
   {
    "img": "img/demo/relatestats.jpg",
@@ -2944,7 +2979,8 @@
     "img/ui/rs-05.jpg",
     "img/ui/rs-06.jpg",
     "img/ui/rs-07.jpg"
-   ]
+   ],
+   "case": "s-apps"
   },
   {
    "img": "img/demo/costline.jpg",
@@ -2967,7 +3003,8 @@
     "en": "Budget, spend and progress side by side; overruns surface first."
    },
    "frame": "browser",
-   "embed": "https://engineering-helper-tw.netlify.app/demo/?demo"
+   "embed": "https://engineering-helper-tw.netlify.app/demo/?demo",
+   "case": "s-helper"
   },
   {
    "img": "img/demo/ops-demo.jpg",
@@ -2979,7 +3016,8 @@
     "en": "Enter cash and due dates; it shows which week runs short."
    },
    "frame": "browser",
-   "embed": "https://ops-helper-tw.netlify.app/demo/?demo"
+   "embed": "https://ops-helper-tw.netlify.app/demo/?demo",
+   "case": "s-helper"
   },
   {
    "img": "img/demo/helper.jpg",
@@ -2991,7 +3029,8 @@
     "en": "A freelance site for submittals, billing and cost reports."
    },
    "frame": "browser",
-   "embed": "https://engineering-helper-tw.netlify.app/"
+   "embed": "https://engineering-helper-tw.netlify.app/",
+   "case": "s-helper"
   },
   {
    "img": "img/demo/brand.jpg",
