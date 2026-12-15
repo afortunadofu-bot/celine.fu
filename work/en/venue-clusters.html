@@ -228,9 +228,12 @@ ul.plain b{color:var(--ink)}
   table{table-layout:fixed}
   /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
   table th, table td{overflow-wrap:break-word}
-  table.metrics th:first-child, table.metrics td:first-child{width:30%}
-  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
-  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 三欄的表才把欄寬定死；欄多的表在手機上改左右捲動，不然中間幾欄會被擠成 0 寬 */
+  table.metrics:not(:has(th:nth-child(4))) th:first-child, table.metrics:not(:has(th:nth-child(4))) td:first-child{width:30%}
+  table.metrics:not(:has(th:nth-child(4))) th:nth-child(2), table.metrics:not(:has(th:nth-child(4))) td:nth-child(2){width:44%}
+  table.metrics:not(:has(th:nth-child(4))) th:last-child, table.metrics:not(:has(th:nth-child(4))) td:last-child{width:26%}
+  table:has(thead th:nth-child(4)){table-layout:auto}
+  table:has(thead th:nth-child(4)) th, table:has(thead th:nth-child(4)) td{white-space:nowrap}
   /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
   .pending{white-space:normal; display:inline; border:0; padding:0;
     border-radius:0}
@@ -346,6 +349,8 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 @media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
 @media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
 
+.tsc{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tsc>table{margin-bottom:0}
 .dg{margin:22px 0 26px}
 .dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
 .dg-flow{display:flex;align-items:stretch;gap:0;counter-reset:dg}
@@ -402,13 +407,73 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 </head>
 <body class="is-note"><a class="lang-sw" href="../venue-clusters.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
 <div class="prog" id="prog"></div>
+<style>
+.nbar{position:sticky;top:0;z-index:40;background:#15140f;color:#f3efe6;border-bottom:1px solid rgba(255,255,255,.08)}
+.nbar-in{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbar a{color:inherit;text-decoration:none}
+.nb-name{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.nb-r{display:flex;align-items:center;gap:14px;font-size:14px}
+.nb-l{opacity:.55;padding:6px 2px}.nb-l.on{opacity:1;font-weight:700}
+.nb-sep{opacity:.4}
+.nb-tog{background:none;border:0;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:6px 4px}
+.nb-bg{background:none;border:0;cursor:pointer;padding:8px 2px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.nb-bg span{display:block;width:22px;height:2px;background:#f3efe6;transition:transform .2s}
+.nb-bg.on span:first-child{transform:translateY(3.5px) rotate(45deg)}.nb-bg.on span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nb-menu{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:39;background:#15140f;color:#f3efe6;overflow:auto;padding:28px max(20px,env(safe-area-inset-left)) 60px}
+.nb-menu[hidden]{display:none}
+.nb-menu ul{list-style:none;margin:0 auto;padding:0;max-width:1100px}
+.nb-menu li{border-bottom:1px solid rgba(255,255,255,.1)}
+.nb-menu a{display:block;padding:16px 0;font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(20px,3vw,26px)}
+.nb-menu a:hover{color:#e0ad3a}
+.nb-menu .nb-h{max-width:1100px;margin:0 auto 6px;font-size:12px;letter-spacing:.16em;color:#e0ad3a;text-transform:uppercase}
+.nb-menu .nb-h2{margin-top:30px}
+/* 舊的浮動切換鈕與標題區裡的 ◐ 交給上方列 */
+body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) header.top .brand{display:none!important}
+@media print{.nbar,.nb-menu{display:none!important}}
+</style>
+<div class="nbar"><div class="nbar-in">
+<a class="nb-name" data-k="home" href="#">Fu Sheng-Lan</a>
+<span class="nb-r">
+<a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+<button class="nb-tog" type="button">◐</button>
+<button aria-expanded="false" class="nb-bg" type="button"><span></span><span></span></button>
+</span>
+</div></div>
+<nav class="nb-menu" hidden=""></nav>
+<script>
+(function () {
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var path = location.pathname, file = path.split("/").pop() || "index.html";
+  var inEn = /\/work\/en\//.test(path), root = inEn ? "../../" : "../", work = inEn ? "../" : "";
+  var bar = document.querySelector(".nbar");
+  bar.querySelector('[data-k="home"]').href = root + "index.html";
+  var zh = bar.querySelector('[data-k="zh"]'), ee = bar.querySelector('[data-k="en"]');
+  zh.textContent = "中文";
+  zh.href = inEn ? "../" + file : file; ee.href = inEn ? file : "en/" + file;
+  (en ? ee : zh).classList.add("on");
+  var L = en ? ["Pages", "Home", "Selected cases", "Live demos", "Analysis and writing", "Design and photography", "Gallery", "About", "Contact and résumé", "Analysis notes", "All notes"]
+             : ["頁面", "首頁", "精選案例", "可以點開的作品", "分析筆記與文章", "設計與攝影", "單位與作品牆", "關於我", "聯絡與履歷", "分析筆記", "全部筆記"];
+  var H = [root + "index.html", root + "index.html#featured", root + "index.html#demos", root + "blog/", root + "design.html", root + "gallery.html", root + "index.html#about", root + "index.html#contact"];
+  var m = document.querySelector(".nb-menu"), s = '<p class="nb-h">' + L[0] + '</p><ul>';
+  for (var i = 0; i < H.length; i++) s += '<li><a href="' + H[i] + '">' + L[i + 1] + '</a></li>';
+  s += '</ul><p class="nb-h nb-h2">' + L[9] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[10] + '</a></li></ul>';
+  m.innerHTML = s;
+  var bg = bar.querySelector(".nb-bg"), tog = bar.querySelector(".nb-tog");
+  bg.setAttribute("aria-label", en ? "Menu" : "選單"); tog.setAttribute("aria-label", en ? "Light or dark" : "切換深淺色");
+  bg.onclick = function () { var o = m.hidden; m.hidden = !o; bg.classList.toggle("on", o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) bg.click(); });
+  tog.onclick = function () { var old = document.querySelector("header.top .theme, button.theme"); if (old) old.click(); else {
+    var r = document.documentElement, d = r.dataset.theme === "dark" || (!r.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    r.dataset.theme = d ? "light" : "dark"; try { localStorage.setItem("sdl-theme", r.dataset.theme); } catch (e) {} } };
+})();
+</script>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="../../">← Fu Sheng-Lan</a>
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Finding shopping districts automatically</h1>
 <p class="sub">Clustering the coordinates of 21,209 stores and checking against 148 hand-drawn districts.</p>
-<p class="byline">Data: 21,209 OpenStreetMap shops (ODbL) + 148 hand-drawn Birthday Deals districts · updated 2026-12-11</p>
+<p class="byline">Data: 21,209 OpenStreetMap shops (ODbL) + 148 hand-drawn Birthday Deals districts · updated 2026-12-15</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-venues.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a class="on" href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
@@ -422,9 +487,9 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 </section><section class="card"><h2>Method and parameters</h2><figure class="dg"><div class="dg-flow"><div class="dg-s"><b>21,209 stores</b><small>Latitude and longitude</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s"><b>DBSCAN</b><small>Haversine distance, sped up with BallTree</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s dg-hi"><b>At least 3 brands</b><small>Several branches of one brand are not a district</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s"><b>Checked against 148 hand-drawn districts</b><small>The settings with the best match win</small></div></div><figcaption>Unsupervised learning has no ground truth, so the hand-drawn districts serve as the acceptance test.</figcaption></figure>
 <p>DBSCAN with haversine distance (great-circle distance, not treating lat/long as flat coordinates), backed by a BallTree. Two parameters to sweep: <code>eps</code> is how close counts as a neighbour, and <code>min_samples</code> is how many stores make a cluster.</p>
 <p>Plus one domain rule: <b>a district needs at least 3 different brands</b>. Density alone would call five branches of the same tea chain on one street a district, but that's an expansion strategy, not a district.</p>
-<table class="metrics"><thead><tr><th>eps / min_samples</th><th>Clusters</th>
+<div class="tsc"><table class="metrics"><thead><tr><th>eps / min_samples</th><th>Clusters</th>
 <th>Stores covered</th><th>Match with manual districts</th><th>Median stores per cluster</th></tr></thead>
-<tbody><tr><th scope="row">100 m / 4</th><td>991</td><td>31.5%</td><td>77.7%</td><td>5</td></tr><tr><th scope="row">100 m / 6</th><td>339</td><td>14.9%</td><td>50.7%</td><td>8</td></tr><tr><th scope="row">100 m / 8</th><td>117</td><td>6.5%</td><td>27.7%</td><td>9</td></tr><tr><th scope="row">150 m / 4</th><td>1149</td><td>50.1%</td><td>79.7%</td><td>6</td></tr><tr><th scope="row">150 m / 6</th><td>568</td><td>32.6%</td><td>69.6%</td><td>8</td></tr><tr><th scope="row">150 m / 8</th><td>278</td><td>20.2%</td><td>52.0%</td><td>11</td></tr><tr><th scope="row">200 m / 4</th><td>1033</td><td>62.8%</td><td>64.2%</td><td>6</td></tr><tr><th scope="row">200 m / 6</th><td>616</td><td>47.7%</td><td>64.9%</td><td>9</td></tr><tr><th scope="row">200 m / 8</th><td>397</td><td>35.1%</td><td>54.7%</td><td>12</td></tr><tr><th scope="row">300 m / 4</th><td>731</td><td>77.8%</td><td>33.8%</td><td>7</td></tr><tr><th scope="row">300 m / 6</th><td>504</td><td>68.9%</td><td>32.4%</td><td>11</td></tr><tr><th scope="row">300 m / 8</th><td>382</td><td>59.8%</td><td>31.8%</td><td>14</td></tr></tbody></table>
+<tbody><tr><th scope="row">100 m / 4</th><td>991</td><td>31.5%</td><td>77.7%</td><td>5</td></tr><tr><th scope="row">100 m / 6</th><td>339</td><td>14.9%</td><td>50.7%</td><td>8</td></tr><tr><th scope="row">100 m / 8</th><td>117</td><td>6.5%</td><td>27.7%</td><td>9</td></tr><tr><th scope="row">150 m / 4</th><td>1149</td><td>50.1%</td><td>79.7%</td><td>6</td></tr><tr><th scope="row">150 m / 6</th><td>568</td><td>32.6%</td><td>69.6%</td><td>8</td></tr><tr><th scope="row">150 m / 8</th><td>278</td><td>20.2%</td><td>52.0%</td><td>11</td></tr><tr><th scope="row">200 m / 4</th><td>1033</td><td>62.8%</td><td>64.2%</td><td>6</td></tr><tr><th scope="row">200 m / 6</th><td>616</td><td>47.7%</td><td>64.9%</td><td>9</td></tr><tr><th scope="row">200 m / 8</th><td>397</td><td>35.1%</td><td>54.7%</td><td>12</td></tr><tr><th scope="row">300 m / 4</th><td>731</td><td>77.8%</td><td>33.8%</td><td>7</td></tr><tr><th scope="row">300 m / 6</th><td>504</td><td>68.9%</td><td>32.4%</td><td>11</td></tr><tr><th scope="row">300 m / 8</th><td>382</td><td>59.8%</td><td>31.8%</td><td>14</td></tr></tbody></table></div>
 <p><b>A bigger radius matched worse.</b> Raising eps from 150 m to 300 m lifted store coverage from 50% to 78%, but the match with manual districts fell from 79.7% to 33.8%. Neighbouring blocks merged into one blob and its centre drifted away from the real district. The radius has to sit in the middle.</p>
 <p>The pick was <b>eps = 150 m, min_samples = 4</b>: the highest match with manual districts, with ties broken by store coverage. Silhouette score wasn't used because it only measures how cleanly clusters separate, not whether they are districts.</p>
 </section><section class="card"><h2>Results</h2>
@@ -516,15 +581,15 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 <p><b>Everything the manual work missed is outside Taipei and New Taipei.</b> Taichung had 19 by hand and 203 found automatically; Tainan 6 vs 82. That's the gap automation fills, and the 148 hand-drawn districts stay as they are.</p>
 </section><section class="card"><h2>The misses are the interesting part</h2>
 <p>30 manual districts weren't matched. Listed out, they share one pattern:</p>
-<table class="metrics"><thead><tr><th>Manual district</th><th>City/county</th>
-<th>Distance to nearest automatic cluster</th></tr></thead><tbody><tr><th scope="row">Mitsui Outlet Park Tainan (Guiren)</th><td>Tainan City</td><td>4,456 m</td></tr><tr><th scope="row">Dream Mall, Kaohsiung</th><td>Kaohsiung City</td><td>1,995 m</td></tr><tr><th scope="row">Carrefour Rende, Tainan</th><td>Tainan City</td><td>1,541 m</td></tr><tr><th scope="row">Showtime Gangshan</th><td>Kaohsiung City</td><td>1,443 m</td></tr><tr><th scope="row">Carrefour Xinying, Tainan</th><td>Tainan City</td><td>1,358 m</td></tr><tr><th scope="row">Carrefour Fengshan, Kaohsiung</th><td>Kaohsiung City</td><td>1,310 m</td></tr><tr><th scope="row">Zhong'an Rd, Kaohsiung (to confirm)</th><td>Kaohsiung City</td><td>1,210 m</td></tr><tr><th scope="row">Metrowalk, Zhongli</th><td>Taoyuan City</td><td>1,000 m</td></tr></tbody></table>
+<div class="tsc"><table class="metrics"><thead><tr><th>Manual district</th><th>City/county</th>
+<th>Distance to nearest automatic cluster</th></tr></thead><tbody><tr><th scope="row">Mitsui Outlet Park Tainan (Guiren)</th><td>Tainan City</td><td>4,456 m</td></tr><tr><th scope="row">Dream Mall, Kaohsiung</th><td>Kaohsiung City</td><td>1,995 m</td></tr><tr><th scope="row">Carrefour Rende, Tainan</th><td>Tainan City</td><td>1,541 m</td></tr><tr><th scope="row">Showtime Gangshan</th><td>Kaohsiung City</td><td>1,443 m</td></tr><tr><th scope="row">Carrefour Xinying, Tainan</th><td>Tainan City</td><td>1,358 m</td></tr><tr><th scope="row">Carrefour Fengshan, Kaohsiung</th><td>Kaohsiung City</td><td>1,310 m</td></tr><tr><th scope="row">Zhong'an Rd, Kaohsiung (to confirm)</th><td>Kaohsiung City</td><td>1,210 m</td></tr><tr><th scope="row">Metrowalk, Zhongli</th><td>Taoyuan City</td><td>1,000 m</td></tr></tbody></table></div>
 <p><b>Nearly all are large suburban malls</b> (outlets, Dream Mall, Carrefour, Showtime). There's no dense cluster of shops around them, so a density method can't find them: fifty shops in one building are a single dot on the map.</p>
 <p>So <b>there are two kinds of district</b>: street districts (found by density) and single-site ones (one building is the district). The second kind needs other signals, such as the OSM <code>shop=mall</code> tag or floor area. Density clustering was never meant to handle it.</p>
 </section><section class="card"><h2>Data structures: why brute force won't do</h2>
 <p>Clustering needs neighbours first. Comparing 21,209 stores pairwise is 224 million distance calculations, O(n²) by brute force. A BallTree splits space into nested balls and brings each query down to O(log n).</p>
 <div class="stats"><div class="stat"><div class="stat-label">Brute force</div><div class="stat-value">55.5 s</div><div class="stat-sub">Measured 0.277 s on a 1,500-store subset, then scaled</div></div><div class="stat"><div class="stat-label">BallTree</div><div class="stat-value">2.6 s</div><div class="stat-sub">Build 0.021 s + query 2.612 s</div></div><div class="stat" data-tone="good"><div class="stat-label">Speed-up</div><div class="stat-value">21.1×</div><div class="stat-sub">Find the 20 nearest stores for each store</div></div></div>
 <p>Sweeping 12 parameter sets means recomputing neighbours 12 times. Brute force would take over ten minutes; BallTree takes 24 seconds. Fast runs are what make trying more settings practical.</p>
-</section><section class="card"><h2>Skills used</h2><table class="tools"><tbody><tr><th scope="row">Clustering</th><td>Grouped stores that are close together and span enough brands into districts (DBSCAN)</td></tr><tr><th scope="row">Speed</th><td>Used a spatial index for neighbours: 21,209 stores went from 55.5 s to 2.6 s, so more settings could be tried</td></tr><tr><th scope="row">Validation</th><td>Used the 148 hand-drawn districts as the answer key and measured how many were found</td></tr><tr><th scope="row">Rules</th><td>At least three brands per district, ruling out fake districts of one brand repeated down a street</td></tr></tbody></table></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://tw-deals.pages.dev/">Deals Map (store data source)</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo">Clustering and benchmark code</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/README.md">Notes and licence (OpenStreetMap ODbL)</a></li></ul></section><section class="card"><h2>How it's used in the product</h2>
+</section><section class="card"><h2>Skills used</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">Clustering</th><td>Grouped stores that are close together and span enough brands into districts (DBSCAN)</td></tr><tr><th scope="row">Speed</th><td>Used a spatial index for neighbours: 21,209 stores went from 55.5 s to 2.6 s, so more settings could be tried</td></tr><tr><th scope="row">Validation</th><td>Used the 148 hand-drawn districts as the answer key and measured how many were found</td></tr><tr><th scope="row">Rules</th><td>At least three brands per district, ruling out fake districts of one brand repeated down a street</td></tr></tbody></table></div></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://tw-deals.pages.dev/">Deals Map (store data source)</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo">Clustering and benchmark code</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/README.md">Notes and licence (OpenStreetMap ODbL)</a></li></ul></section><section class="card"><h2>How it's used in the product</h2>
 <ul class="plain">
 <li><b>Fill in outside the big cities first.</b> Taipei's manual districts are detailed enough. The value of automation is in Taichung, Tainan, Changhua and Hsinchu, which haven't been drawn by hand.</li>
 <li><b>Treat automatic districts as drafts.</b> A person still has to name them. "Taipei cluster 17" means nothing to anyone; "Zhongshan Station · Nanjing W. Rd" is useful.</li>
@@ -681,21 +746,19 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;flex:none!important;align-self:auto!important;object-fit:contain}
 .msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
 .msc-box{position:relative}
-.msc-peek{position:absolute;left:10%;bottom:100%;height:64px;margin-bottom:-4px;transform-origin:50% 100%}
-.msc-end{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-end!important;padding-top:20px}.msc-sleep{height:84px;margin:0 4px -4px 0}
-.msc-hug,.msc-flat{height:74px;margin:18px 6px -14px auto;transform-origin:50% 100%}
-.msc-flat{height:60px}
+.msc-peek{position:absolute;left:10%;bottom:100%;height:62px;margin-bottom:-4px;transform-origin:50% 100%}
+.msc-hug,.msc-flat{height:62px;margin:18px 6px -14px auto;transform-origin:50% 100%}
 .msc-on{animation:mscHop .5s ease}
 @keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
 .msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
 @keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 :root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
-@media (max-width:640px){.msc-hug,.msc-flat{height:52px}.msc-sleep{height:62px}.msc-peek{height:44px}}
+@media (max-width:640px){.msc-hug,.msc-flat,.msc-peek{height:48px}}
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
 </style>
-<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-sleep" decoding="async" loading="lazy" src="../../img/mascot/sleep.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
+<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -704,11 +767,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   // 1. 頁尾線上探頭
   var ft = document.querySelector("footer");
   if (ft) box(ft).appendChild(take("peek"));
-  // 2. 頁面最後、頁尾前面，靠右睡覺（自己佔一行，不疊在別的東西上）
-  var end = document.createElement("div"); end.className = "msc-end" + (document.querySelector(".wrap") ? " wrap" : "");
-  end.appendChild(take("sleep"));
-  if (ft) ft.parentNode.insertBefore(end, ft); else document.body.appendChild(end);
-  // 3. 中段的標題前面：抱竹子；再後面一個標題：趴扁（標題夠多才放），一樣自己佔一行
+  // 2. 中段某個標題前面放趴扁那隻（自己佔一行）。兩隻同高，只放兩隻，不堆在頁尾
+  var mn = document.querySelector("main") || document.body;
   var hs = [].filter.call(mn.querySelectorAll("h2"), function (h) {
     var p = h.parentElement, d = p && getComputedStyle(p).display;
     return h.offsetParent !== null && h.getBoundingClientRect().width > 260 && d !== "flex" && d !== "grid" &&
@@ -726,7 +786,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
         var e = els[i]; if (e.contains(m) || m.contains(e)) continue;
         var q = e.getBoundingClientRect();
         if (q.width && q.height && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom - 8) {
-          (m.parentNode.classList.contains("msc-end") ? m.parentNode : m).remove(); return; }
+          m.remove(); return; }
       }
     });
   }
@@ -735,6 +795,40 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
     var m = e.target.closest && e.target.closest("[class^='msc-']"); if (!m || m.classList.contains("msc-box")) return;
     m.classList.remove("msc-on"); void m.offsetWidth; m.classList.add("msc-on");
   });
+})();
+</script>
+<style>
+.fab2{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;z-index:60}
+.fab2 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;color:#e0ad3a;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.fab2 button.show{opacity:1;visibility:visible;transform:none}
+.fab2 button:hover{background:#e0ad3a;color:#15140f}
+.fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}
+@media print{.fab2{display:none!important}}
+</style>
+<script>
+(function () {
+  if (document.getElementById("toTop")) return;
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var box = document.createElement("div"); box.className = "fab2";
+  box.innerHTML = '<button type="button" class="t" aria-label="' + (en ? "Back to top" : "回到最上面") + '" title="' + (en ? "Back to top" : "回到最上面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'
+    + '<button type="button" class="e" aria-label="' + (en ? "Jump to bottom" : "到最下面") + '" title="' + (en ? "Jump to bottom" : "到最下面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>';
+  document.body.appendChild(box);
+  var t = box.querySelector(".t"), e = box.querySelector(".e");
+  var smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  t.onclick = function () { scrollTo({ top: 0, behavior: smooth }); };
+  e.onclick = function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth }); };
+  function f() {
+    var h = document.documentElement, y = h.scrollTop || document.body.scrollTop, max = h.scrollHeight - h.clientHeight;
+    var long = max > h.clientHeight * 0.5;
+    t.classList.toggle("show", long && y > 300);
+    e.classList.toggle("show", long && max - y > 300);
+  }
+  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
 })();
 </script>
 </body></html>

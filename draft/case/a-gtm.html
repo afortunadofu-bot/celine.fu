@@ -176,6 +176,7 @@ a{color:inherit}
   font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted);margin-right:14px;
   font-variant-numeric:tabular-nums}
 .menu-cases a:hover{color:var(--accent)}
+.mc-k{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--muted);margin:4px 0 0 28px;letter-spacing:.02em}
 .menu-list{list-style:none;margin:0;padding:0}
 .menu-list li{border-top:1px solid var(--line)}
 .menu-list a{display:block;padding:12px 0;text-decoration:none;font-size:15px;color:var(--ink-2)}
@@ -443,6 +444,19 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   .hns{gap:26px 36px}
 }
 
+.fx-tabs{display:flex;flex-wrap:wrap;gap:0;margin:12px 0 6px;border-bottom:1px solid var(--line)}
+.fx-tabs span,.fx-lg span{font-size:12.5px;padding:6px 11px;border:1px solid var(--line);border-bottom:0;margin:0 -1px -1px 0;color:var(--muted);background:transparent}
+.fx-tabs span.in{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--gold)}
+.fx-lg{display:flex;gap:14px;margin:0 0 12px!important}.fx-lg span{border:0;padding:0 0 0 16px;position:relative}
+.fx-lg span::before{content:"";position:absolute;left:0;top:50%;width:10px;height:3px;margin-top:-1px;background:var(--line)}
+.fx-lg span.in::before{background:var(--gold)}
+.fx-tw{overflow-x:auto}.fx-sheet table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+.fx-sheet th,.fx-sheet td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.fx-sheet thead th{font-size:12px;color:var(--muted);font-weight:500}
+.fx-sheet tr.tot th,.fx-sheet tr.tot td{border-top:1.5px solid var(--ink);font-weight:700}
+.fx-mask{display:block;height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 28%,transparent) 0 4px,color-mix(in srgb,var(--ink) 14%,transparent) 4px 8px)}
+.fx-sheet tr.tot .fx-mask{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--gold) 70%,transparent) 0 4px,color-mix(in srgb,var(--gold) 35%,transparent) 4px 8px)}
+
 .fx{container-type:inline-size;color:var(--ink);font-size:14px;line-height:1.6}
 .fx p{margin:0}
 .fx small{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -472,7 +486,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .fx-track{display:block;height:6px;background:var(--line);margin-top:9px;border-radius:3px;overflow:hidden}
 .fx-track span{display:block;height:100%;min-width:3px;background:var(--ink);border-radius:3px}
 .fx-fun li.on .fx-track span{background:var(--gold)}
-@container (max-width:460px){.fx-fun li{grid-template-columns:3.6em 1fr;gap:0 12px}.fx-num{font-size:22px}.fx-fun em{grid-column:2;padding:4px 0 0}}
+@container (max-width:460px){.fx-fun li{grid-template-columns:4.4em 1fr;gap:0 12px}.fx-num{font-size:22px}.fx-fun em{grid-column:2;padding:4px 0 0}}
 /* 時間軸 */
 .fx-tl-g{display:grid;grid-template-columns:4fr 1fr;column-gap:3px;position:relative;padding-top:4px}
 .fx-tl-a{grid-column:1;padding-right:18px}.fx-tl-b{grid-column:2;color:var(--gold-d);align-self:end;padding-left:12px}
@@ -558,7 +572,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
   <div class="wrap menu-in">
     <div class="menu-col">
       <p class="menu-h"><span class="zh">精選案例</span><span class="en">Selected cases</span></p>
-      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">第一件機電大案</span><span class="en">First MEP project</span></a></li><li><a href="../case/j-public.html"><span class="zh">材料送審自動化</span><span class="en">Submittal automation</span></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日</span><span class="en">Birthday Deals</span></a></li><li><a href="../case/a-gtm.html" aria-current="page"><span class="zh">新創募資名單</span><span class="en">Investor shortlist</span></a></li><li><a href="../index.html#rest"><span class="zh">其他案例與作品 →</span><span class="en">More work →</span></a></li></ol>
+      <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">帶起公司第一件機電大案</span><span class="en">Ran the company&#x27;s first MEP project</span><small class="mc-k"><span class="zh">企業轉型 · 集星資通</span><span class="en">Business transition · JustXtar</span></small></a></li><li><a href="../case/j-public.html"><span class="zh">公共工程送審文件自動化</span><span class="en">Automated public-works submittals</span><small class="mc-k"><span class="zh">公部門送審 · 集星資通</span><span class="en">Public sector · JustXtar</span></small></a></li><li><a href="../case/s-birthday.html"><span class="zh">壽星日：自己做的優惠網站</span><span class="en">Birthday Deals, my own product</span><small class="mc-k"><span class="zh">自有產品 · 小數據所</span><span class="en">Own product · Small Data Office</span></small></a></li><li><a href="../case/a-gtm.html" aria-current="page"><span class="zh">新創募資：3,303 筆名單先找誰</span><span class="en">Startup fundraising shortlist</span><small class="mc-k"><span class="zh">策略與募資 · AirQuant</span><span class="en">Strategy · AirQuant</span></small></a></li><li><a href="../index.html#rest"><span class="zh">另外 4 件案例，和其他作品 →</span><span class="en">4 more cases and other work →</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
       <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
@@ -892,6 +906,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   .cz{margin-top:64px}
 }
 .cs-nb .nb-v{font-size:clamp(30px,3.6vw,46px)}
+@media (max-width:480px){.cs-nb .nb-v{font-size:min(30px,15.5cqi,8vw)}.nb-c{min-width:0}}
 .cs-nb .nb-l{font-weight:400;color:var(--muted);font-size:13.5px;max-width:15em}
 .cs-tl{margin:72px 0 40px;padding-left:46px}
 .cs-tl .tl-rail{background:var(--line)}
@@ -940,12 +955,12 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <section class="cz-meta rv"><dl><div><dt><span class="zh">公司</span><span class="en">Company</span></dt><dd><span class="zh">AirQuant</span><span class="en">AirQuant</span></dd></div><div><dt><span class="zh">角色</span><span class="en">Role</span></dt><dd><span class="zh">共同創辦人 · 策略暨成長負責人</span><span class="en">Co-Founder · Head of Strategy &amp; Growth</span></dd></div><div><dt><span class="zh">時間</span><span class="en">Timeline</span></dt><dd>2025.12 — 2026.03</dd></div><div><dt><span class="zh">負責範圍</span><span class="en">Scope</span></dt><dd class="cz-tags"><span class="tag"><span class="zh">產品與成長</span><span class="en">Product &amp; Growth</span></span></dd></div><div class="cz-wide"><dt><span class="zh">技能</span><span class="en">Skills</span></dt><dd class="cz-sk"><span class="sk"><span class="zh">商業開發</span><span class="en">Business development</span></span><span class="sk"><span class="zh">市場進入策略 (GTM)</span><span class="en">Go-to-market strategy</span></span><span class="sk"><span class="zh">募資簡報</span><span class="en">Fundraising decks</span></span><span class="sk"><span class="zh">投資人關係 (IR)</span><span class="en">Investor relations</span></span><span class="sk"><span class="zh">網路爬蟲</span><span class="en">Web scraping</span></span><span class="sk"><span class="zh">分群分析 (Clustering)</span><span class="en">Clustering</span></span><span class="sk">Python</span></dd></div><div class="cz-wide"><dt><span class="zh">做法</span><span class="en">Methods</span></dt><dd><span class="zh">爬蟲與合併、分群與打分、聯繫分級、募資文件、投資人追蹤</span><span class="en">Scraping and merging, Clustering and scoring, Outreach tiers, Fundraising documents, Investor tracking</span></dd></div></dl></section>
   <section class="cz cz-bg rv"><div class="cz-hd"><span class="cz-lab">BACKGROUND</span><h2><span class="zh">背景</span><span class="en">Background</span></h2></div><div class="cz-body"><p><span class="zh">量化交易新創，模型剛做好我就加入，是第一批負責業務的人。原本的成員都只懂技術，東西做得出來，但對外一份材料都沒有，投資人會議是 0。</span><span class="en">A quant-trading start-up. I joined right after the model was built, in the first group doing sales. Everyone else was technical: the product worked, but there was no outward material and no investor meetings.</span></p></div></section>
   <section class="cz cz-ch rv"><div class="cz-hd"><span class="cz-lab">CHALLENGES</span><h2><span class="zh">挑戰</span><span class="en">Challenges</span></h2></div><ol class="cz-cards cz-n3"><li class="cz-c"><span class="cz-cn">01</span><h3><span class="zh">對外材料是 0</span><span class="en">Nothing to show investors</span></h3><p><span class="zh">東西做得出來，但對外一份材料都沒有，投資人會議是 0。</span><span class="en">The product worked, but there were no external materials and zero investor meetings.</span></p></li><li class="cz-c"><span class="cz-cn">02</span><h3><span class="zh">講不出投資人在意的事</span><span class="en">Speaking the wrong language</span></h3><p><span class="zh">團隊講得出 Sharpe 跟回撤，但不知道投資人在意這個階段投不投、一張票開多少。</span><span class="en">The team could explain Sharpe and drawdown, not whether an investor does this stage or how big a cheque they write.</span></p></li><li class="cz-c"><span class="cz-cn">03</span><h3><span class="zh">不知道先找誰</span><span class="en">No idea who to call first</span></h3><p><span class="zh">全世界這麼多投資人，沒有任何優先順序。</span><span class="en">Thousands of investors worldwide and no order to approach them.</span></p></li></ol></section>
-  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">先找對人</span><span class="en">Who to call</span></h3><p><span class="zh">寫爬蟲把 OpenVC、DocSend、Mercury 和歐洲科技創投清單抓下來，合成一張 3,303 筆的表，欄位統一成國家、投資階段、單筆金額上下限、關注產業。再用產業描述的文字特徵加數值欄位做 KMeans 分群，依「投不投種子輪」「開不開得出 100 萬美元的票」「有沒有投過量化或金融科技」打分。</span><span class="en">Scraped OpenVC, DocSend, Mercury and a European tech-VC list into one 3,303-row table with the same columns: country, stage, min and max cheque, sectors. Clustered with KMeans on text and numeric features, then scored on seed-stage fit, ability to write a US$1M cheque, and past quant or fintech deals.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-fun" role="img" aria-label="投資人名單從 3,303 筆篩到第一波 300 位，再到 10 位以上進入追蹤"><p class="fx-t">3,303 筆，一路篩到先找誰</p><ol><li><span class="fx-num">3,303</span><div class="fx-body"><b>全部資料</b><small>四個資料庫合併</small><span class="fx-track"><span style="width:100.00%"></span></span></div><em></em></li><li><span class="fx-num">364</span><div class="fx-body"><b>Tier 1</b><small>投種子輪、開得出 100 萬美元</small><span class="fx-track"><span style="width:11.02%"></span></span></div><em>留下 11%</em></li><li><span class="fx-num">300</span><div class="fx-body"><b>第一波聯繫</b><small>依分數排序</small><span class="fx-track"><span style="width:9.08%"></span></span></div><em>留下 82%</em></li><li class="on"><span class="fx-num">10+</span><div class="fx-body"><b>進入追蹤</b><small>記下階段和成交機率</small><span class="fx-track"><span style="width:0.60%"></span></span></div><em></em></li></ol><p class="fx-foot">被拒絕也記下理由和卡在哪個階段，下一輪才知道先補哪一塊</p></div></div><div class="en"><div class="fx fx-fun" role="img" aria-label="Investor list filtered from 3,303 to a first wave of 300, then 10+ in follow-up"><p class="fx-t">3,303 records down to who to call first</p><ol><li><span class="fx-num">3,303</span><div class="fx-body"><b>All records</b><small>Four databases merged</small><span class="fx-track"><span style="width:100.00%"></span></span></div><em></em></li><li><span class="fx-num">364</span><div class="fx-body"><b>Tier 1</b><small>Seed investors writing US$1M tickets</small><span class="fx-track"><span style="width:11.02%"></span></span></div><em>11% kept</em></li><li><span class="fx-num">300</span><div class="fx-body"><b>First wave</b><small>Ranked by score</small><span class="fx-track"><span style="width:9.08%"></span></span></div><em>82% kept</em></li><li class="on"><span class="fx-num">10+</span><div class="fx-body"><b>In follow-up</b><small>Stage and likelihood tracked</small><span class="fx-track"><span style="width:0.60%"></span></span></div><em></em></li></ol><p class="fx-foot">Rejections logged with reason and stage, so the next round knows what to fix first</p></div></div><p class="figcap"><span class="zh">3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。長度照實際比例。</span><span class="en">3,303 records filtered to a first wave of 300, then 10+ in active follow-up. Bar lengths are to scale.</span></p></div></div></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">分級</span><span class="en">Tiers</span></h3><p><span class="zh">Tier 1 是分數前 20%、投種子輪又開得出 100 萬美元的，共 364 位，先打；Tier 2 有 1,117 位，至少投過量化、金融科技、AI 或數據其中一種；其餘 1,818 位放 Tier 3 慢慢接觸。</span><span class="en">Tier 1: top 20% by score, seed-stage and able to write US$1M, 364 investors to call first. Tier 2: 1,117 with at least one quant, fintech, AI or data deal. Tier 3: the remaining 1,818, for slower outreach.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 3</span><h3><span class="zh">準備材料</span><span class="en">Materials</span></h3><p><span class="zh">37 頁白皮書加 Pitch Deck，把量化模型改寫成投資人讀得懂的財務說明。同一份文件分三層：高層看三分鐘的結論、投資經理看標準化的財務指標、做技術盡職調查的看模型細節。</span><span class="en">A 37-page white paper and pitch deck that translate the model into an investor&#x27;s financial story, in three layers: a three-minute conclusion for executives, standard metrics for investment managers, model detail for technical due diligence.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-tier" role="img" aria-label="一份白皮書分三層，服務三種讀者"><p class="fx-t">一份白皮書，分三層寫</p><div class="fx-2"><ol><li style="--d:0" class="on"><span class="fx-ix">01</span><div><b>C-level</b><small>三分鐘看完結論</small></div></li><li style="--d:1"><span class="fx-ix">02</span><div><b>投資經理</b><small>標準化財務指標</small></div></li><li style="--d:2"><span class="fx-ix">03</span><div><b>技術盡職調查</b><small>模型細節與附錄</small></div></li></ol><p class="fx-side">改一次，三種讀者同時更新；不用維護三個版本，也不會互相矛盾</p></div></div></div><div class="en"><div class="fx fx-tier" role="img" aria-label="One white paper in three layers for three readers"><p class="fx-t">One white paper, three layers</p><div class="fx-2"><ol><li style="--d:0" class="on"><span class="fx-ix">01</span><div><b>C-level</b><small>The conclusion in three minutes</small></div></li><li style="--d:1"><span class="fx-ix">02</span><div><b>Investment managers</b><small>Standardised financial metrics</small></div></li><li style="--d:2"><span class="fx-ix">03</span><div><b>Technical due diligence</b><small>Model details and appendix</small></div></li></ol><p class="fx-side">Edit once and all three readers get the update. One version, so nothing contradicts.</p></div></div></div><p class="figcap"><span class="zh">一份白皮書分三層，服務三種讀者。</span><span class="en">One white paper in three layers for three kinds of reader.</span></p></div></div></li></ol></section>
+  <section class="cz cz-steps"><div class="cz-hd"><span class="cz-lab">PROCESS</span><h2><span class="zh">過程</span><span class="en">Process</span></h2></div><ol class="cz-sts"><li class="cz-st rv"><span class="cz-sn">STEP 1</span><h3><span class="zh">先找對人</span><span class="en">Who to call</span></h3><p><span class="zh">寫爬蟲把 OpenVC、DocSend、Mercury 和歐洲科技創投清單抓下來，合成一張 3,303 筆的表，欄位統一成國家、投資階段、單筆金額上下限、關注產業。再用產業描述的文字特徵加數值欄位做 KMeans 分群，依「投不投種子輪」「單筆金額夠不夠大」「有沒有投過量化或金融科技」打分。</span><span class="en">Scraped OpenVC, DocSend, Mercury and a European tech-VC list into one 3,303-row table with the same columns: country, stage, min and max cheque, sectors. Clustered with KMeans on text and numeric features, then scored on seed-stage fit, cheque size, and past quant or fintech deals.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-fun" role="img" aria-label="投資人名單從 3,303 筆篩到第一波 300 位，再到 10 位以上進入追蹤"><p class="fx-t">3,303 筆，一路篩到先找誰</p><ol><li><span class="fx-num">3,303</span><div class="fx-body"><b>全部資料</b><small>四個資料庫合併</small><span class="fx-track"><span style="width:100.00%"></span></span></div><em></em></li><li><span class="fx-num">364</span><div class="fx-body"><b>Tier 1</b><small>投種子輪、開得出 100 萬美元</small><span class="fx-track"><span style="width:11.02%"></span></span></div><em>留下 11%</em></li><li><span class="fx-num">300</span><div class="fx-body"><b>第一波聯繫</b><small>依分數排序</small><span class="fx-track"><span style="width:9.08%"></span></span></div><em>留下 82%</em></li><li class="on"><span class="fx-num">10+</span><div class="fx-body"><b>進入追蹤</b><small>記下階段和成交機率</small><span class="fx-track"><span style="width:0.60%"></span></span></div><em></em></li></ol><p class="fx-foot">被拒絕也記下理由和卡在哪個階段，下一輪才知道先補哪一塊</p></div></div><div class="en"><div class="fx fx-fun" role="img" aria-label="Investor list filtered from 3,303 to a first wave of 300, then 10+ in follow-up"><p class="fx-t">3,303 records down to who to call first</p><ol><li><span class="fx-num">3,303</span><div class="fx-body"><b>All records</b><small>Four databases merged</small><span class="fx-track"><span style="width:100.00%"></span></span></div><em></em></li><li><span class="fx-num">364</span><div class="fx-body"><b>Tier 1</b><small>Seed investors writing US$1M tickets</small><span class="fx-track"><span style="width:11.02%"></span></span></div><em>11% kept</em></li><li><span class="fx-num">300</span><div class="fx-body"><b>First wave</b><small>Ranked by score</small><span class="fx-track"><span style="width:9.08%"></span></span></div><em>82% kept</em></li><li class="on"><span class="fx-num">10+</span><div class="fx-body"><b>In follow-up</b><small>Stage and likelihood tracked</small><span class="fx-track"><span style="width:0.60%"></span></span></div><em></em></li></ol><p class="fx-foot">Rejections logged with reason and stage, so the next round knows what to fix first</p></div></div><p class="figcap"><span class="zh">3,303 筆資料一路篩到第一波 300 位、再到 10 位以上進入追蹤。長度照實際比例。</span><span class="en">3,303 records filtered to a first wave of 300, then 10+ in active follow-up. Bar lengths are to scale.</span></p></div></div></li><li class="cz-st rv"><span class="cz-sn">STEP 2</span><h3><span class="zh">分級</span><span class="en">Tiers</span></h3><p><span class="zh">Tier 1 是分數前 20%、投種子輪、單筆金額也夠大的，共 364 位，先打；Tier 2 有 1,117 位，至少投過量化、金融科技、AI 或數據其中一種；其餘 1,818 位放 Tier 3 慢慢接觸。</span><span class="en">Tier 1: top 20% by score, seed-stage with a large enough cheque, 364 investors to call first. Tier 2: 1,117 with at least one quant, fintech, AI or data deal. Tier 3: the remaining 1,818, for slower outreach.</span></p></li><li class="cz-st rv"><span class="cz-sn">STEP 3</span><h3><span class="zh">準備材料</span><span class="en">Materials</span></h3><p><span class="zh">37 頁白皮書加 Pitch Deck，把量化模型改寫成投資人讀得懂的財務說明。同一份文件分三層：高層看三分鐘的結論、投資經理看標準化的財務指標、做技術盡職調查的看模型細節。</span><span class="en">A 37-page white paper and pitch deck that translate the model into an investor&#x27;s financial story, in three layers: a three-minute conclusion for executives, standard metrics for investment managers, model detail for technical due diligence.</span></p><div class="cz-media"><div class="figwrap"><div class="zh"><div class="fx fx-tier" role="img" aria-label="一份白皮書分三層，服務三種讀者"><p class="fx-t">一份白皮書，分三層寫</p><div class="fx-2"><ol><li style="--d:0" class="on"><span class="fx-ix">01</span><div><b>C-level</b><small>三分鐘看完結論</small></div></li><li style="--d:1"><span class="fx-ix">02</span><div><b>投資經理</b><small>標準化財務指標</small></div></li><li style="--d:2"><span class="fx-ix">03</span><div><b>技術盡職調查</b><small>模型細節與附錄</small></div></li></ol><p class="fx-side">改一次，三種讀者同時更新；不用維護三個版本，也不會互相矛盾</p></div></div></div><div class="en"><div class="fx fx-tier" role="img" aria-label="One white paper in three layers for three readers"><p class="fx-t">One white paper, three layers</p><div class="fx-2"><ol><li style="--d:0" class="on"><span class="fx-ix">01</span><div><b>C-level</b><small>The conclusion in three minutes</small></div></li><li style="--d:1"><span class="fx-ix">02</span><div><b>Investment managers</b><small>Standardised financial metrics</small></div></li><li style="--d:2"><span class="fx-ix">03</span><div><b>Technical due diligence</b><small>Model details and appendix</small></div></li></ol><p class="fx-side">Edit once and all three readers get the update. One version, so nothing contradicts.</p></div></div></div><p class="figcap"><span class="zh">一份白皮書分三層，服務三種讀者。</span><span class="en">One white paper in three layers for three kinds of reader.</span></p></div></div></li></ol></section>
   
   <div class="dkxs"><p class="dkxs-h"><span class="zh">實際做出來的文件（節錄）</span><span class="en">The actual documents (excerpts)</span></p>
   <section class="dkx rv">
     <div class="dkx-h">
-      <div><h3><span class="zh">Pitch Deck 完整版</span><span class="en">Pitch deck, full version</span></h3><p class="dkx-n"><span class="zh">問題、解法、方法論都寫進去，細節放附錄。</span><span class="en">Problem, solution and method in full, with an appendix for the detail-minded.</span><span class="dkx-c"><span class="zh">節錄 19 頁</span><span class="en">19 pages excerpted</span></span></p></div>
+      <div><h3><span class="zh">Pitch Deck 完整版</span><span class="en">Pitch deck, full version</span></h3><p class="dkx-n"><span class="zh">問題和解法的完整版。核心模型和金額的頁面已遮住。</span><span class="en">The full problem-and-solution story. Pages on the core model and figures are masked.</span><span class="dkx-c"><span class="zh">節錄 19 頁</span><span class="en">19 pages excerpted</span></span></p></div>
     </div>
     <div class="dkx-w">
       <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -955,7 +970,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   </section>
   <section class="dkx rv">
     <div class="dkx-h">
-      <div><h3><span class="zh">投資人白皮書</span><span class="en">Investor whitepaper</span></h3><p class="dkx-n"><span class="zh">給要做盡職調查的人：模組怎麼運作、為什麼這樣設計。</span><span class="en">For due diligence: how each module works and why.</span><span class="dkx-c"><span class="zh">節錄 10 頁</span><span class="en">10 pages excerpted</span></span></p></div>
+      <div><h3><span class="zh">投資人白皮書</span><span class="en">Investor whitepaper</span></h3><p class="dkx-n"><span class="zh">給要做盡職調查的人看的版本。技術章節屬於公司機密，這裡遮住，只留架構和目錄。</span><span class="en">The due-diligence version. Technical chapters are company-confidential and masked here; the structure and contents remain.</span><span class="dkx-c"><span class="zh">節錄 10 頁</span><span class="en">10 pages excerpted</span></span></p></div>
     </div>
     <div class="dkx-w">
       <button type="button" class="dkx-b dkx-prev" aria-label="往前"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
@@ -964,7 +979,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     </div>
   </section><p class="dkxs-f"><span class="zh">績效數字、估值、募資條件與團隊頁已拿掉；這些是作品節錄，不是投資邀約，不提供下載。</span><span class="en">Performance figures, valuation, deal terms and team pages removed. Portfolio excerpts, not an offer.</span></p></div>
   <section class="cz cz-res rv"><div class="cz-hd"><span class="cz-lab">OUTCOME</span><h2><span class="zh">結果</span><span class="en">Outcome</span></h2></div><div class="nb cs-nb"><div class="nb-c"><span class="nb-v"><span data-n="4">4</span></span><span class="zh nb-l">個投資人資料庫合併</span><span class="en nb-l">investor databases merged</span></div><div class="nb-c"><span class="nb-v"><span data-n="364">364</span></span><span class="zh nb-l">位 Tier 1 優先聯繫</span><span class="en nb-l">Tier-1 investors</span></div><div class="nb-c"><span class="nb-v"><span data-n="37">37</span></span><span class="zh nb-l">頁白皮書</span><span class="en nb-l">page white paper</span></div></div><p class="cz-rl"><span class="zh">從不知道找誰，變成一份分好級的名單，第一波排了 300 位。10 位以上進入投資人追蹤表，每個人在哪個階段、成交機率多少，都記在同一個地方。</span><span class="en">From not knowing who to call to a tiered list with 300 in the first wave. 10+ investors moved into the tracker, with stage and odds recorded in one place.</span></p></section>
-  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row"><span class="zh">爬蟲與合併</span><span class="en">Scraping and merging</span></th><td><span class="zh">OpenVC、DocSend、Mercury、歐洲科技創投四個來源，統一成國家、階段、金額、產業同一套欄位，共 3,303 筆</span><span class="en">Four sources (OpenVC, DocSend, Mercury, a European tech VC list) unified into country, stage, ticket and sector: 3,303 records</span></td></tr><tr><th scope="row"><span class="zh">分群與打分</span><span class="en">Clustering and scoring</span></th><td><span class="zh">產業描述轉成文字特徵，加上金額與階段做 KMeans 分群；再依種子輪、100 萬美元票、量化／金融科技經驗打分</span><span class="en">Sector descriptions turned into text features, plus ticket and stage, for KMeans; then scored on seed stage, US$1M tickets and quant/fintech experience</span></td></tr><tr><th scope="row"><span class="zh">聯繫分級</span><span class="en">Outreach tiers</span></th><td><span class="zh">Tier 1 364 位、Tier 2 1,117 位、Tier 3 1,818 位；第一波 300 位</span><span class="en">Tier 1: 364, Tier 2: 1,117, Tier 3: 1,818; first wave of 300</span></td></tr><tr><th scope="row"><span class="zh">募資文件</span><span class="en">Fundraising documents</span></th><td><span class="zh">37 頁白皮書與簡報，一份文件分三層給三種讀者</span><span class="en">37-page white paper and deck, one document in three layers for three readers</span></td></tr><tr><th scope="row"><span class="zh">投資人追蹤</span><span class="en">Investor tracking</span></th><td><span class="zh">三個洽談階段加上成交機率分數</span><span class="en">Three conversation stages plus a likelihood score</span></td></tr></tbody></table></div></div>
+  <div class="rv"><div class="tools-b"><p class="tools-h"><span class="zh">實際做了什麼</span><span class="en">What I actually did</span></p><table class="tools-t"><tbody><tr><th scope="row"><span class="zh">爬蟲與合併</span><span class="en">Scraping and merging</span></th><td><span class="zh">OpenVC、DocSend、Mercury、歐洲科技創投四個來源，統一成國家、階段、金額、產業同一套欄位，共 3,303 筆</span><span class="en">Four sources (OpenVC, DocSend, Mercury, a European tech VC list) unified into country, stage, ticket and sector: 3,303 records</span></td></tr><tr><th scope="row"><span class="zh">分群與打分</span><span class="en">Clustering and scoring</span></th><td><span class="zh">產業描述轉成文字特徵，加上金額與階段做 KMeans 分群；再依種子輪、大額單筆、量化／金融科技經驗打分</span><span class="en">Sector descriptions turned into text features, plus ticket and stage, for KMeans; then scored on seed stage, cheque size and quant/fintech experience</span></td></tr><tr><th scope="row"><span class="zh">聯繫分級</span><span class="en">Outreach tiers</span></th><td><span class="zh">Tier 1 364 位、Tier 2 1,117 位、Tier 3 1,818 位；第一波 300 位</span><span class="en">Tier 1: 364, Tier 2: 1,117, Tier 3: 1,818; first wave of 300</span></td></tr><tr><th scope="row"><span class="zh">募資文件</span><span class="en">Fundraising documents</span></th><td><span class="zh">37 頁白皮書與簡報，一份文件分三層給三種讀者</span><span class="en">37-page white paper and deck, one document in three layers for three readers</span></td></tr><tr><th scope="row"><span class="zh">投資人追蹤</span><span class="en">Investor tracking</span></th><td><span class="zh">三個洽談階段加上成交機率分數</span><span class="en">Three conversation stages plus a likelihood score</span></td></tr></tbody></table></div></div>
 </main>
 <nav class="cx-pn"><div class="cx-pn-in"><a class="pn" href="s-birthday.html"><span class="pn-k">← PREV</span><span class="zh">壽星日：台灣生日優惠整理站</span><span class="en">Birthday Deals</span></a><a class="pn pn-r" href="j-sourcing.html"><span class="pn-k">NEXT →</span><span class="zh">4,000 萬機電標案：20 家下包整併成一份執行合約</span><span class="en">Consolidated 20+ subcontractors into one execution contract</span></a></div></nav>
 <script>
@@ -1033,7 +1048,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
-     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-11</p>
+     <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-15</p>
 </footer>
 <script>
 (function () {
@@ -1290,7 +1305,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 </script>
 <div class="egg-t" id="eggT" role="status" aria-live="polite"></div>
 <style>
-.egg-t{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:9999;
+.egg-t{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:9999;
   max-width:min(88vw,420px);padding:11px 18px;border-radius:14px;background:#15140f;color:#f4efe4;border:1px solid rgba(214,177,88,.55);
   font-size:14px;line-height:1.5;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .egg-t.on{opacity:1;transform:translate(-50%,0)}
@@ -1303,7 +1318,7 @@ html.egg-disco body{animation:eggDisco .25s linear 8}
 .egg-flash{position:fixed;inset:0;background:#fff;z-index:9998;pointer-events:none;animation:eggFlash .6s ease-out forwards}
 @keyframes eggFlash{from{opacity:.95}to{opacity:0}}
 html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
-.egg-run{position:fixed;left:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9997;pointer-events:none;display:flex;align-items:flex-end;gap:8px;
+.egg-run{position:fixed;left:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9997;pointer-events:none;display:flex;align-items:flex-end;gap:8px;
   animation:eggRun 14s linear forwards;color:#d6b158}
 .egg-run svg{width:34px;height:34px;overflow:visible}
 .egg-run .lg1{animation:eggLeg .42s ease-in-out infinite alternate;transform-origin:17px 22px}
@@ -1479,12 +1494,18 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
   addEventListener("beforeprint", function () { say("要印的話，最下面有履歷 PDF，比較省紙。", "Printing? The résumé PDF at the bottom uses less paper."); });
 
   // 16. 往下滑過一半：一個小人搬著長條圖跑過去（每頁一次）
-  var RUN = [["搬資料中，借過。", "Moving data, excuse me."], ["這張圖要送去校對。", "Taking this chart to proofreading."],
-             ["你繼續看，我只是路過。", "Keep reading. Just passing through."], ["案子又多一件，先跑了。", "Another project came in. Gotta run."],
-             ["數字是真的，我去對帳。", "The numbers are real. Off to reconcile."]];
+  var RUN = [["這張圖借我一下，馬上還。", "Borrowing this chart. Back in a sec."],
+             ["Excel 第 47 版，終於定稿。", "Spreadsheet version 47. Final. Really."],
+             ["廠商說明天交貨，我去確認是哪個明天。", "Vendor says it ships tomorrow. Checking which tomorrow."],
+             ["小數點對過三次了，安心。", "Decimal points checked three times. All good."],
+             ["會議記錄寄出去了，換下一場。", "Minutes sent. On to the next meeting."]];
   var ran = false;
   function runner() {
     if (still || ran) return; ran = true;
+    // 不要每頁都跑：同一次瀏覽最多出現一次，而且只有三分之一的機會
+    try { if (sessionStorage.getItem("egg-run")) return; } catch (x) {}
+    if (Math.random() > 0.34) return;
+    try { sessionStorage.setItem("egg-run", "1"); } catch (x) {}
     var r = RUN[Math.floor(Math.random() * RUN.length)];
     var d = document.createElement("div"); d.className = "egg-run"; d.setAttribute("aria-hidden", "true");
     d.innerHTML = '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
@@ -1505,7 +1526,8 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
              ["底部到了。這裡風景普通，作品在上面。", "Bottom reached. The view is average. The work is up there."],
              ["恭喜解鎖成就：看完一整頁。", "Achievement unlocked: read an entire page."]];
   var foot = document.querySelector("footer");
-  if (foot && "IntersectionObserver" in window) {
+  // 不要每頁都有：作品牆這種已經有收尾的頁面不放，其他頁四成機率
+  if (foot && "IntersectionObserver" in window && !document.querySelector(".gl-end") && Math.random() < 0.4) {
     var e2 = END[Math.floor(Math.random() * END.length)];
     var p = document.createElement("p"); p.className = "egg-end";
     p.innerHTML = '<b>✋</b> <span class="zh">' + e2[0] + '</span><span class="en">' + e2[1] + '</span>';
@@ -1542,21 +1564,19 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
 img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;flex:none!important;align-self:auto!important;object-fit:contain}
 .msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
 .msc-box{position:relative}
-.msc-peek{position:absolute;left:10%;bottom:100%;height:64px;margin-bottom:-4px;transform-origin:50% 100%}
-.msc-end{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-end!important;padding-top:20px}.msc-sleep{height:84px;margin:0 4px -4px 0}
-.msc-hug,.msc-flat{height:74px;margin:18px 6px -14px auto;transform-origin:50% 100%}
-.msc-flat{height:60px}
+.msc-peek{position:absolute;left:10%;bottom:100%;height:62px;margin-bottom:-4px;transform-origin:50% 100%}
+.msc-hug,.msc-flat{height:62px;margin:18px 6px -14px auto;transform-origin:50% 100%}
 .msc-on{animation:mscHop .5s ease}
 @keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
 .msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
 @keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 :root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
-@media (max-width:640px){.msc-hug,.msc-flat{height:52px}.msc-sleep{height:62px}.msc-peek{height:44px}}
+@media (max-width:640px){.msc-hug,.msc-flat,.msc-peek{height:48px}}
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
 </style>
-<div id="mscBank" hidden><img class="msc-peek" src="../../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-sleep" src="../../img/mascot/sleep.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+<div id="mscBank" hidden><img class="msc-peek" src="../../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -1565,11 +1585,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   // 1. 頁尾線上探頭
   var ft = document.querySelector("footer");
   if (ft) box(ft).appendChild(take("peek"));
-  // 2. 頁面最後、頁尾前面，靠右睡覺（自己佔一行，不疊在別的東西上）
-  var end = document.createElement("div"); end.className = "msc-end" + (document.querySelector(".wrap") ? " wrap" : "");
-  end.appendChild(take("sleep"));
-  if (ft) ft.parentNode.insertBefore(end, ft); else document.body.appendChild(end);
-  // 3. 中段的標題前面：抱竹子；再後面一個標題：趴扁（標題夠多才放），一樣自己佔一行
+  // 2. 中段某個標題前面放趴扁那隻（自己佔一行）。兩隻同高，只放兩隻，不堆在頁尾
+  var mn = document.querySelector("main") || document.body;
   var hs = [].filter.call(mn.querySelectorAll("h2"), function (h) {
     var p = h.parentElement, d = p && getComputedStyle(p).display;
     return h.offsetParent !== null && h.getBoundingClientRect().width > 260 && d !== "flex" && d !== "grid" &&
@@ -1587,7 +1604,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
         var e = els[i]; if (e.contains(m) || m.contains(e)) continue;
         var q = e.getBoundingClientRect();
         if (q.width && q.height && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom - 8) {
-          (m.parentNode.classList.contains("msc-end") ? m.parentNode : m).remove(); return; }
+          m.remove(); return; }
       }
     });
   }
@@ -1598,6 +1615,41 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   });
 })();
 </script>
+<style>
+.fab2{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;z-index:60}
+.fab2 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;color:#e0ad3a;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.fab2 button.show{opacity:1;visibility:visible;transform:none}
+.fab2 button:hover{background:#e0ad3a;color:#15140f}
+.fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}
+@media print{.fab2{display:none!important}}
+</style>
+<script>
+(function () {
+  if (document.getElementById("toTop")) return;
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var box = document.createElement("div"); box.className = "fab2";
+  box.innerHTML = '<button type="button" class="t" aria-label="' + (en ? "Back to top" : "回到最上面") + '" title="' + (en ? "Back to top" : "回到最上面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'
+    + '<button type="button" class="e" aria-label="' + (en ? "Jump to bottom" : "到最下面") + '" title="' + (en ? "Jump to bottom" : "到最下面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>';
+  document.body.appendChild(box);
+  var t = box.querySelector(".t"), e = box.querySelector(".e");
+  var smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  t.onclick = function () { scrollTo({ top: 0, behavior: smooth }); };
+  e.onclick = function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth }); };
+  function f() {
+    var h = document.documentElement, y = h.scrollTop || document.body.scrollTop, max = h.scrollHeight - h.clientHeight;
+    var long = max > h.clientHeight * 0.5;
+    t.classList.toggle("show", long && y > 300);
+    e.classList.toggle("show", long && max - y > 300);
+  }
+  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
+})();
+</script>
+
 <script>
 (function () {
   var SEL = "a[data-back], a.back, a.brand, .ctx a, .jump a, a.nbh-b, .nbh-x a, .nbh-nav a";

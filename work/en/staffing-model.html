@@ -9,6 +9,66 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 }
 </script>
 </head><body><a class="lang-sw" href="../staffing-model.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
+<style>
+.nbar{position:sticky;top:0;z-index:40;background:#15140f;color:#f3efe6;border-bottom:1px solid rgba(255,255,255,.08)}
+.nbar-in{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbar a{color:inherit;text-decoration:none}
+.nb-name{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.nb-r{display:flex;align-items:center;gap:14px;font-size:14px}
+.nb-l{opacity:.55;padding:6px 2px}.nb-l.on{opacity:1;font-weight:700}
+.nb-sep{opacity:.4}
+.nb-tog{background:none;border:0;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:6px 4px}
+.nb-bg{background:none;border:0;cursor:pointer;padding:8px 2px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.nb-bg span{display:block;width:22px;height:2px;background:#f3efe6;transition:transform .2s}
+.nb-bg.on span:first-child{transform:translateY(3.5px) rotate(45deg)}.nb-bg.on span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nb-menu{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:39;background:#15140f;color:#f3efe6;overflow:auto;padding:28px max(20px,env(safe-area-inset-left)) 60px}
+.nb-menu[hidden]{display:none}
+.nb-menu ul{list-style:none;margin:0 auto;padding:0;max-width:1100px}
+.nb-menu li{border-bottom:1px solid rgba(255,255,255,.1)}
+.nb-menu a{display:block;padding:16px 0;font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(20px,3vw,26px)}
+.nb-menu a:hover{color:#e0ad3a}
+.nb-menu .nb-h{max-width:1100px;margin:0 auto 6px;font-size:12px;letter-spacing:.16em;color:#e0ad3a;text-transform:uppercase}
+.nb-menu .nb-h2{margin-top:30px}
+/* 舊的浮動切換鈕與標題區裡的 ◐ 交給上方列 */
+body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) header.top .brand{display:none!important}
+@media print{.nbar,.nb-menu{display:none!important}}
+</style>
+<div class="nbar"><div class="nbar-in">
+<a class="nb-name" data-k="home" href="#">Fu Sheng-Lan</a>
+<span class="nb-r">
+<a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+<button class="nb-tog" type="button">◐</button>
+<button aria-expanded="false" class="nb-bg" type="button"><span></span><span></span></button>
+</span>
+</div></div>
+<nav class="nb-menu" hidden=""></nav>
+<script>
+(function () {
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var path = location.pathname, file = path.split("/").pop() || "index.html";
+  var inEn = /\/work\/en\//.test(path), root = inEn ? "../../" : "../", work = inEn ? "../" : "";
+  var bar = document.querySelector(".nbar");
+  bar.querySelector('[data-k="home"]').href = root + "index.html";
+  var zh = bar.querySelector('[data-k="zh"]'), ee = bar.querySelector('[data-k="en"]');
+  zh.textContent = "中文";
+  zh.href = inEn ? "../" + file : file; ee.href = inEn ? file : "en/" + file;
+  (en ? ee : zh).classList.add("on");
+  var L = en ? ["Pages", "Home", "Selected cases", "Live demos", "Analysis and writing", "Design and photography", "Gallery", "About", "Contact and résumé", "Analysis notes", "All notes"]
+             : ["頁面", "首頁", "精選案例", "可以點開的作品", "分析筆記與文章", "設計與攝影", "單位與作品牆", "關於我", "聯絡與履歷", "分析筆記", "全部筆記"];
+  var H = [root + "index.html", root + "index.html#featured", root + "index.html#demos", root + "blog/", root + "design.html", root + "gallery.html", root + "index.html#about", root + "index.html#contact"];
+  var m = document.querySelector(".nb-menu"), s = '<p class="nb-h">' + L[0] + '</p><ul>';
+  for (var i = 0; i < H.length; i++) s += '<li><a href="' + H[i] + '">' + L[i + 1] + '</a></li>';
+  s += '</ul><p class="nb-h nb-h2">' + L[9] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[10] + '</a></li></ul>';
+  m.innerHTML = s;
+  var bg = bar.querySelector(".nb-bg"), tog = bar.querySelector(".nb-tog");
+  bg.setAttribute("aria-label", en ? "Menu" : "選單"); tog.setAttribute("aria-label", en ? "Light or dark" : "切換深淺色");
+  bg.onclick = function () { var o = m.hidden; m.hidden = !o; bg.classList.toggle("on", o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) bg.click(); });
+  tog.onclick = function () { var old = document.querySelector("header.top .theme, button.theme"); if (old) old.click(); else {
+    var r = document.documentElement, d = r.dataset.theme === "dark" || (!r.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    r.dataset.theme = d ? "light" : "dark"; try { localStorage.setItem("sdl-theme", r.dataset.theme); } catch (e) {} } };
+})();
+</script>
 <header class="nbh">
 <a class="nbh-b" href="../../">← Fu Sheng-Lan</a>
 <p class="nbh-k">ANALYSIS NOTES</p>
@@ -715,21 +775,19 @@ h1,h2,h3{font-family:ui-monospace,SFMono-Regular,Consolas,"Noto Sans Mono","Noto
 img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;flex:none!important;align-self:auto!important;object-fit:contain}
 .msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
 .msc-box{position:relative}
-.msc-peek{position:absolute;left:10%;bottom:100%;height:64px;margin-bottom:-4px;transform-origin:50% 100%}
-.msc-end{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-end!important;padding-top:20px}.msc-sleep{height:84px;margin:0 4px -4px 0}
-.msc-hug,.msc-flat{height:74px;margin:18px 6px -14px auto;transform-origin:50% 100%}
-.msc-flat{height:60px}
+.msc-peek{position:absolute;left:10%;bottom:100%;height:62px;margin-bottom:-4px;transform-origin:50% 100%}
+.msc-hug,.msc-flat{height:62px;margin:18px 6px -14px auto;transform-origin:50% 100%}
 .msc-on{animation:mscHop .5s ease}
 @keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
 .msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
 @keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 :root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
-@media (max-width:640px){.msc-hug,.msc-flat{height:52px}.msc-sleep{height:62px}.msc-peek{height:44px}}
+@media (max-width:640px){.msc-hug,.msc-flat,.msc-peek{height:48px}}
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
 </style>
-<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-sleep" decoding="async" loading="lazy" src="../../img/mascot/sleep.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
+<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -738,11 +796,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   // 1. 頁尾線上探頭
   var ft = document.querySelector("footer");
   if (ft) box(ft).appendChild(take("peek"));
-  // 2. 頁面最後、頁尾前面，靠右睡覺（自己佔一行，不疊在別的東西上）
-  var end = document.createElement("div"); end.className = "msc-end" + (document.querySelector(".wrap") ? " wrap" : "");
-  end.appendChild(take("sleep"));
-  if (ft) ft.parentNode.insertBefore(end, ft); else document.body.appendChild(end);
-  // 3. 中段的標題前面：抱竹子；再後面一個標題：趴扁（標題夠多才放），一樣自己佔一行
+  // 2. 中段某個標題前面放趴扁那隻（自己佔一行）。兩隻同高，只放兩隻，不堆在頁尾
+  var mn = document.querySelector("main") || document.body;
   var hs = [].filter.call(mn.querySelectorAll("h2"), function (h) {
     var p = h.parentElement, d = p && getComputedStyle(p).display;
     return h.offsetParent !== null && h.getBoundingClientRect().width > 260 && d !== "flex" && d !== "grid" &&
@@ -760,7 +815,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
         var e = els[i]; if (e.contains(m) || m.contains(e)) continue;
         var q = e.getBoundingClientRect();
         if (q.width && q.height && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom - 8) {
-          (m.parentNode.classList.contains("msc-end") ? m.parentNode : m).remove(); return; }
+          m.remove(); return; }
       }
     });
   }
@@ -770,4 +825,39 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
     m.classList.remove("msc-on"); void m.offsetWidth; m.classList.add("msc-on");
   });
 })();
-</script></body></html>
+</script>
+<style>
+.fab2{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;z-index:60}
+.fab2 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;color:#e0ad3a;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.fab2 button.show{opacity:1;visibility:visible;transform:none}
+.fab2 button:hover{background:#e0ad3a;color:#15140f}
+.fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}
+@media print{.fab2{display:none!important}}
+</style>
+<script>
+(function () {
+  if (document.getElementById("toTop")) return;
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var box = document.createElement("div"); box.className = "fab2";
+  box.innerHTML = '<button type="button" class="t" aria-label="' + (en ? "Back to top" : "回到最上面") + '" title="' + (en ? "Back to top" : "回到最上面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'
+    + '<button type="button" class="e" aria-label="' + (en ? "Jump to bottom" : "到最下面") + '" title="' + (en ? "Jump to bottom" : "到最下面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>';
+  document.body.appendChild(box);
+  var t = box.querySelector(".t"), e = box.querySelector(".e");
+  var smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  t.onclick = function () { scrollTo({ top: 0, behavior: smooth }); };
+  e.onclick = function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth }); };
+  function f() {
+    var h = document.documentElement, y = h.scrollTop || document.body.scrollTop, max = h.scrollHeight - h.clientHeight;
+    var long = max > h.clientHeight * 0.5;
+    t.classList.toggle("show", long && y > 300);
+    e.classList.toggle("show", long && max - y > 300);
+  }
+  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
+})();
+</script>
+</body></html>

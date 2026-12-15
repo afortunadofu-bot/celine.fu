@@ -227,9 +227,12 @@ ul.plain b{color:var(--ink)}
   table{table-layout:fixed}
   /* 欄寬先定死，格子裡的長字串就只要在撐不下時斷行，不會斷在半個英文字中間 */
   table th, table td{overflow-wrap:break-word}
-  table.metrics th:first-child, table.metrics td:first-child{width:30%}
-  table.metrics th:nth-child(2), table.metrics td:nth-child(2){width:44%}
-  table.metrics th:last-child, table.metrics td:last-child{width:26%}
+  /* 三欄的表才把欄寬定死；欄多的表在手機上改左右捲動，不然中間幾欄會被擠成 0 寬 */
+  table.metrics:not(:has(th:nth-child(4))) th:first-child, table.metrics:not(:has(th:nth-child(4))) td:first-child{width:30%}
+  table.metrics:not(:has(th:nth-child(4))) th:nth-child(2), table.metrics:not(:has(th:nth-child(4))) td:nth-child(2){width:44%}
+  table.metrics:not(:has(th:nth-child(4))) th:last-child, table.metrics:not(:has(th:nth-child(4))) td:last-child{width:26%}
+  table:has(thead th:nth-child(4)){table-layout:auto}
+  table:has(thead th:nth-child(4)) th, table:has(thead th:nth-child(4)) td{white-space:nowrap}
   /* 窄螢幕上那顆圓角膠囊會被擠成五行，乾脆只留文字 */
   .pending{white-space:normal; display:inline; border:0; padding:0;
     border-radius:0}
@@ -345,6 +348,8 @@ html.egg-grow .chart .bar,html.egg-grow .chart .bar-dim,html.egg-grow .chart .ba
 @media (prefers-reduced-motion:reduce){.nh-w i,.is-home .top h1,.nmq-t{animation:none}}
 @media (max-width:620px){.top{padding:30px 0 26px}.nmq{margin-bottom:18px}.nmq-t span{font-size:13px}}
 
+.tsc{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tsc>table{margin-bottom:0}
 .dg{margin:22px 0 26px}
 .dg figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
 .dg-flow{display:flex;align-items:stretch;gap:0;counter-reset:dg}
@@ -401,6 +406,68 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 </head>
 <body class="is-note"><a class="lang-sw" href="en/birthday-deals.html" lang="en" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">English</a>
 <div class="prog" id="prog"></div>
+
+<style>
+.nbar{position:sticky;top:0;z-index:40;background:#15140f;color:#f3efe6;border-bottom:1px solid rgba(255,255,255,.08)}
+.nbar-in{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left));height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbar a{color:inherit;text-decoration:none}
+.nb-name{font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.nb-r{display:flex;align-items:center;gap:14px;font-size:14px}
+.nb-l{opacity:.55;padding:6px 2px}.nb-l.on{opacity:1;font-weight:700}
+.nb-sep{opacity:.4}
+.nb-tog{background:none;border:0;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:6px 4px}
+.nb-bg{background:none;border:0;cursor:pointer;padding:8px 2px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.nb-bg span{display:block;width:22px;height:2px;background:#f3efe6;transition:transform .2s}
+.nb-bg.on span:first-child{transform:translateY(3.5px) rotate(45deg)}.nb-bg.on span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.nb-menu{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:39;background:#15140f;color:#f3efe6;overflow:auto;padding:28px max(20px,env(safe-area-inset-left)) 60px}
+.nb-menu[hidden]{display:none}
+.nb-menu ul{list-style:none;margin:0 auto;padding:0;max-width:1100px}
+.nb-menu li{border-bottom:1px solid rgba(255,255,255,.1)}
+.nb-menu a{display:block;padding:16px 0;font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(20px,3vw,26px)}
+.nb-menu a:hover{color:#e0ad3a}
+.nb-menu .nb-h{max-width:1100px;margin:0 auto 6px;font-size:12px;letter-spacing:.16em;color:#e0ad3a;text-transform:uppercase}
+.nb-menu .nb-h2{margin-top:30px}
+/* 舊的浮動切換鈕與標題區裡的 ◐ 交給上方列 */
+body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) header.top .brand{display:none!important}
+@media print{.nbar,.nb-menu{display:none!important}}
+</style>
+<div class="nbar"><div class="nbar-in">
+  <a class="nb-name" href="#" data-k="home">Fu Sheng-Lan</a>
+  <span class="nb-r">
+    <a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+    <button class="nb-tog" type="button">◐</button>
+    <button class="nb-bg" type="button" aria-expanded="false"><span></span><span></span></button>
+  </span>
+</div></div>
+<nav class="nb-menu" hidden></nav>
+<script>
+(function () {
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var path = location.pathname, file = path.split("/").pop() || "index.html";
+  var inEn = /\/work\/en\//.test(path), root = inEn ? "../../" : "../", work = inEn ? "../" : "";
+  var bar = document.querySelector(".nbar");
+  bar.querySelector('[data-k="home"]').href = root + "index.html";
+  var zh = bar.querySelector('[data-k="zh"]'), ee = bar.querySelector('[data-k="en"]');
+  zh.textContent = "中文";
+  zh.href = inEn ? "../" + file : file; ee.href = inEn ? file : "en/" + file;
+  (en ? ee : zh).classList.add("on");
+  var L = en ? ["Pages", "Home", "Selected cases", "Live demos", "Analysis and writing", "Design and photography", "Gallery", "About", "Contact and résumé", "Analysis notes", "All notes"]
+             : ["頁面", "首頁", "精選案例", "可以點開的作品", "分析筆記與文章", "設計與攝影", "單位與作品牆", "關於我", "聯絡與履歷", "分析筆記", "全部筆記"];
+  var H = [root + "index.html", root + "index.html#featured", root + "index.html#demos", root + "blog/", root + "design.html", root + "gallery.html", root + "index.html#about", root + "index.html#contact"];
+  var m = document.querySelector(".nb-menu"), s = '<p class="nb-h">' + L[0] + '</p><ul>';
+  for (var i = 0; i < H.length; i++) s += '<li><a href="' + H[i] + '">' + L[i + 1] + '</a></li>';
+  s += '</ul><p class="nb-h nb-h2">' + L[9] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[10] + '</a></li></ul>';
+  m.innerHTML = s;
+  var bg = bar.querySelector(".nb-bg"), tog = bar.querySelector(".nb-tog");
+  bg.setAttribute("aria-label", en ? "Menu" : "選單"); tog.setAttribute("aria-label", en ? "Light or dark" : "切換深淺色");
+  bg.onclick = function () { var o = m.hidden; m.hidden = !o; bg.classList.toggle("on", o); bg.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) bg.click(); });
+  tog.onclick = function () { var old = document.querySelector("header.top .theme, button.theme"); if (old) old.click(); else {
+    var r = document.documentElement, d = r.dataset.theme === "dark" || (!r.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    r.dataset.theme = d ? "light" : "dark"; try { localStorage.setItem("sdl-theme", r.dataset.theme); } catch (e) {} } };
+})();
+</script>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../">← 傅聖嵐 Fu Sheng-Lan</a>
@@ -408,7 +475,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     
     <h1>壽星日 Birthday Deals</h1>
     <p class="sub">台灣各品牌的生日優惠，可以篩選、收藏、記錄自己省下多少。</p>
-    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-12-11</p>
+    <p class="byline"><a class="live-btn" href="https://birthdaydeals.celine-fu-work.workers.dev/">開啟線上產品 ↗</a>　2026-08 開站，154 個版本　·　角色：企劃／開發／分析　·　更新 2026-12-15</p>
     <p class="ctx">這頁是計算過程。<a href="../case/s-birthday.html">這個案子的背景與結果 →</a></p>
     <nav class="jump"><a href="index.html">目錄</a><a href="birthday-deals.html" class="on">壽星日</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
@@ -422,7 +489,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   <p>這一頁講的是分析的部分：這個產品該看哪些數字、我實際算出了什麼、
     算完之後改了什麼。完整的 SQL 跟圖表在
     <a href="sql-report.html">九題報告</a>那一頁。</p>
-</section><section class="card"><h2>這個產品該看哪些數字</h2><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>19 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">來源：站內事件表（管理員限定）</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></section><section class="card"><h2>分析一：供給面</h2>
+</section><section class="card"><h2>這個產品該看哪些數字</h2><div class="tsc"><table class="metrics"><thead><tr><th>指標</th><th>怎麼算</th><th>現況／來源</th></tr></thead><tbody><tr><th scope="row">供給：優惠數</th><td>approved 狀態的優惠筆數</td><td>581 筆（2026-11-22）</td></tr><tr><th scope="row">供給：縣市覆蓋</th><td>每個縣市拿得到幾筆（含全台連鎖）</td><td>388 ↔ 67 筆</td></tr><tr><th scope="row">供給：能當天用的比例</th><td>免費入會且不用提前登錄的占比</td><td>26%</td></tr><tr><th scope="row">品質：官方來源比例</th><td>最佳來源是品牌官方的占比</td><td>24%</td></tr><tr><th scope="row">品質：複查延遲</th><td>今天減去 last_checked</td><td>23 天</td></tr><tr><th scope="row">品質：過期未下架</th><td>validity_type=fixed 且 valid_until 已過</td><td>5 / 28 筆</td></tr><tr><th scope="row">需求：回報使用</th><td>回報「我用過了」的次數（offer_stats）</td><td>4,784 次</td></tr><tr><th scope="row">需求：兌換成功率</th><td>回報成功 ÷ 全部回報</td><td>98%</td></tr><tr><th scope="row">需求：收藏</th><td>被加進願望清單的次數（wishlist_counts）</td><td>11,205 次</td></tr><tr><th scope="row">需求：留言</th><td>每筆優惠底下的留言數</td><td>109 則</td></tr><tr><th scope="row">需求：到站與漏斗</th><td>site_events 的 pageview → 點開 → 外連，以 session 去重</td><td><span class="pending">來源：站內事件表（管理員限定）</span></td></tr><tr><th scope="row">成本：Egress</th><td>Supabase 每月送出的位元組</td><td>上一個週期超過 5 GB 額度</td></tr><tr><th scope="row">成本：固定成本</th><td>快取過期回源一輪的量 × 一天幾輪 × 幾個機房</td><td>約 180 KB／輪</td></tr></tbody></table></div></section><section class="card"><h2>分析一：供給面</h2>
   <p>完整的九題在<a href="sql-report.html">報告那一頁</a>，這裡只留跟產品決策有關的三個。</p>
   <h3>住在哪裡，差 5.8 倍</h3>
   <p>住台北市的壽星有 388 個優惠可選，
@@ -716,7 +783,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
     回訪對這個產品特別重要：生日一年一次，要看的是「隔年還會不會回來」，
     次日留存在這裡沒有意義。</p>
   <p class="note">公開的只有彙總。個人層級的事件不離開資料庫，也不進版控。</p>
-</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品最重要的是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能</h2><table class="tools"><tbody><tr><th scope="row">SQL</th><td>把 581 筆優惠放進資料庫，一題一題問：哪一類最划算、多少要提前辦、各縣市差多少</td></tr><tr><th scope="row">Python</th><td>把網站的原始資料整理成可以分析的表格，再自動產出這幾頁</td></tr><tr><th scope="row">指標設計</th><td>決定要看哪些數字：有多少優惠（供給）、大家用不用（需求）、資料可不可信（品質）、跑不跑得起來（成本）</td></tr><tr><th scope="row">成本分析</th><td>資料庫流量超額時，量出每個功能各用掉多少，先砍最大的那一個</td></tr><tr><th scope="row">資料治理</th><td>優惠來源分等級、過期自動下架，都是從分析結果訂出來的規則</td></tr><tr><th scope="row">圖表</th><td>這頁的圖都是自己畫的，沒用現成套件</td></tr></tbody></table></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>這份分析的邊界</h2>
+</section><section class="card"><h2>決策紀錄（節錄）</h2><ol class="timeline"><li><div class="tl-head"><span class="tl-ver">v129</span><span class="tl-what">快取 10 分鐘 → 30 分鐘</span></div><p class="tl-why">成本分析的直接結果：上游請求一天 144 → 48 次。代價是新優惠最多晚 30 分鐘出現，對一個「一年用一次」的產品可以接受。</p></li><li><div class="tl-head"><span class="tl-ver">v132</span><span class="tl-what">優惠清單從 <code>select=*</code> 改成逐欄點名</span></div><p class="tl-why">量完才發現有五個欄位前端一個都沒讀。146 → 128 KB。順手加了一條測試：view 以後加欄位沒跟著改，測試就會紅。</p></li><li><div class="tl-head"><span class="tl-ver">v133</span><span class="tl-what">標「全台」但其實沒那麼全台的，改成實際有分店的縣市</span></div><p class="tl-why">門市資料跟優惠的 regions 欄位對不起來，是縣市覆蓋那一題算出來的。影響的是使用者在自己縣市看到的清單準不準。</p></li><li><div class="tl-head"><span class="tl-ver">v144</span><span class="tl-what">自動上架：老手的新投稿不用再等審核</span></div><p class="tl-why">投稿審核是人工瓶頸。先看投稿者過去的紀錄，再決定要不要擋。</p></li><li><div class="tl-head"><span class="tl-ver">v167</span><span class="tl-what">「我省下多少」收成一個數字，排到「我送出過的」前面</span></div><p class="tl-why">這個產品最重要的是「幫你算省下多少」，版面要讓它第一眼就看得到。</p></li><li><div class="tl-head"><span class="tl-ver">v168–v172</span><span class="tl-what">資料庫停掉時，自動掛「系統更新中」、錯誤訊息一律中文</span></div><p class="tl-why">停權期間使用者看到的是英文錯誤。可靠性也是產品的一部分：壞掉的時候要壞得像話。</p></li></ol></section><section class="card"><h2>用到的技能</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">SQL</th><td>把 581 筆優惠放進資料庫，一題一題問：哪一類最划算、多少要提前辦、各縣市差多少</td></tr><tr><th scope="row">Python</th><td>把網站的原始資料整理成可以分析的表格，再自動產出這幾頁</td></tr><tr><th scope="row">指標設計</th><td>決定要看哪些數字：有多少優惠（供給）、大家用不用（需求）、資料可不可信（品質）、跑不跑得起來（成本）</td></tr><tr><th scope="row">成本分析</th><td>資料庫流量超額時，量出每個功能各用掉多少，先砍最大的那一個</td></tr><tr><th scope="row">資料治理</th><td>優惠來源分等級、過期自動下架，都是從分析結果訂出來的規則</td></tr><tr><th scope="row">圖表</th><td>這頁的圖都是自己畫的，沒用現成套件</td></tr></tbody></table></div></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">壽星日（線上站）</a></li><li><a href="sql-report.html">十一題 SQL 報告</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis">ETL 與查詢的原始碼</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals">產品原始碼</a></li></ul></section><section class="card"><h2>這份分析的邊界</h2>
   <ul class="plain">
     <li><b>這份報告不含漏斗與回訪。</b>「到站 → 點開 → 外連 → 回報」這條路徑
       與隔年的回訪率，要用管理員限定的事件表才算得出來，不在這份公開報告的範圍。</li>
@@ -876,21 +943,19 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;flex:none!important;align-self:auto!important;object-fit:contain}
 .msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
 .msc-box{position:relative}
-.msc-peek{position:absolute;left:10%;bottom:100%;height:64px;margin-bottom:-4px;transform-origin:50% 100%}
-.msc-end{display:flex!important;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-end!important;padding-top:20px}.msc-sleep{height:84px;margin:0 4px -4px 0}
-.msc-hug,.msc-flat{height:74px;margin:18px 6px -14px auto;transform-origin:50% 100%}
-.msc-flat{height:60px}
+.msc-peek{position:absolute;left:10%;bottom:100%;height:62px;margin-bottom:-4px;transform-origin:50% 100%}
+.msc-hug,.msc-flat{height:62px;margin:18px 6px -14px auto;transform-origin:50% 100%}
 .msc-on{animation:mscHop .5s ease}
 @keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
 .msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
 @keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 :root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
-@media (max-width:640px){.msc-hug,.msc-flat{height:52px}.msc-sleep{height:62px}.msc-peek{height:44px}}
+@media (max-width:640px){.msc-hug,.msc-flat,.msc-peek{height:48px}}
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
 </style>
-<div id="mscBank" hidden><img class="msc-peek" src="../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-sleep" src="../img/mascot/sleep.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+<div id="mscBank" hidden><img class="msc-peek" src="../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -899,11 +964,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   // 1. 頁尾線上探頭
   var ft = document.querySelector("footer");
   if (ft) box(ft).appendChild(take("peek"));
-  // 2. 頁面最後、頁尾前面，靠右睡覺（自己佔一行，不疊在別的東西上）
-  var end = document.createElement("div"); end.className = "msc-end" + (document.querySelector(".wrap") ? " wrap" : "");
-  end.appendChild(take("sleep"));
-  if (ft) ft.parentNode.insertBefore(end, ft); else document.body.appendChild(end);
-  // 3. 中段的標題前面：抱竹子；再後面一個標題：趴扁（標題夠多才放），一樣自己佔一行
+  // 2. 中段某個標題前面放趴扁那隻（自己佔一行）。兩隻同高，只放兩隻，不堆在頁尾
+  var mn = document.querySelector("main") || document.body;
   var hs = [].filter.call(mn.querySelectorAll("h2"), function (h) {
     var p = h.parentElement, d = p && getComputedStyle(p).display;
     return h.offsetParent !== null && h.getBoundingClientRect().width > 260 && d !== "flex" && d !== "grid" &&
@@ -921,7 +983,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
         var e = els[i]; if (e.contains(m) || m.contains(e)) continue;
         var q = e.getBoundingClientRect();
         if (q.width && q.height && q.right > r.left + 8 && q.left < r.right - 8 && q.bottom > r.top + 8 && q.top < r.bottom - 8) {
-          (m.parentNode.classList.contains("msc-end") ? m.parentNode : m).remove(); return; }
+          m.remove(); return; }
       }
     });
   }
@@ -932,4 +994,39 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   });
 })();
 </script>
+<style>
+.fab2{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:10px;z-index:60}
+.fab2 button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;color:#e0ad3a;
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.fab2 button.show{opacity:1;visibility:visible;transform:none}
+.fab2 button:hover{background:#e0ad3a;color:#15140f}
+.fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}
+@media print{.fab2{display:none!important}}
+</style>
+<script>
+(function () {
+  if (document.getElementById("toTop")) return;
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var box = document.createElement("div"); box.className = "fab2";
+  box.innerHTML = '<button type="button" class="t" aria-label="' + (en ? "Back to top" : "回到最上面") + '" title="' + (en ? "Back to top" : "回到最上面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>'
+    + '<button type="button" class="e" aria-label="' + (en ? "Jump to bottom" : "到最下面") + '" title="' + (en ? "Jump to bottom" : "到最下面") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>';
+  document.body.appendChild(box);
+  var t = box.querySelector(".t"), e = box.querySelector(".e");
+  var smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  t.onclick = function () { scrollTo({ top: 0, behavior: smooth }); };
+  e.onclick = function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: smooth }); };
+  function f() {
+    var h = document.documentElement, y = h.scrollTop || document.body.scrollTop, max = h.scrollHeight - h.clientHeight;
+    var long = max > h.clientHeight * 0.5;
+    t.classList.toggle("show", long && y > 300);
+    e.classList.toggle("show", long && max - y > 300);
+  }
+  addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
+})();
+</script>
+
 </body></html>
