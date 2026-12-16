@@ -2262,6 +2262,16 @@
      "href": "https://github.com/afortunadofu-bot/bandary-app",
      "zh": "Bandary 原始碼",
      "en": "Bandary source"
+    },
+    {
+     "href": "work/bandary.html",
+     "zh": "Bandary 指標筆記",
+     "en": "Bandary metrics notes"
+    },
+    {
+     "href": "work/relatestats.html",
+     "zh": "RelateStats 筆記",
+     "en": "RelateStats notes"
     }
    ],
    "skills": [
