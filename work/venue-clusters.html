@@ -614,7 +614,32 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
   <p>參數要掃 12 組，每一組都要重算一次鄰居。
     用暴力法這一題要跑十分鐘以上，用 BallTree 是 24 秒。
     跑得快，才有辦法多試幾組參數。</p>
-</section><section class="card"><h2>用到的技能</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">分群</th><td>用店家的經緯度，把靠得近、品牌又夠多的店圈成商圈（DBSCAN）</td></tr><tr><th scope="row">加速</th><td>用空間索引找鄰居，21,209 家店從 55.5 秒降到 2.6 秒，才有辦法多試幾組參數</td></tr><tr><th scope="row">驗收</th><td>拿人工圈好的 148 個商圈當標準答案，算自動找到幾成</td></tr><tr><th scope="row">規則</th><td>一個商圈至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈</td></tr></tbody></table></div></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://tw-deals.pages.dev/">好康地圖（店家資料來源）</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo">分群與效能對照的程式</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/README.md">說明與授權（OpenStreetMap ODbL）</a></li></ul></section><section class="card"><h2>產品上怎麼用</h2>
+</section><section class="card"><h2>程式碼：分群和驗收</h2><p>經緯度直接用 haversine 距離跑 DBSCAN；驗收時拿每個人工商圈去找最近的自動群，中心點落在半徑加 250 公尺內才算找到。</p><pre><code>def run_dbscan(coords_rad, eps_m, min_samples):
+    db = DBSCAN(eps=eps_m / EARTH_M, min_samples=min_samples,
+                metric=&quot;haversine&quot;, algorithm=&quot;ball_tree&quot;)
+    return db.fit_predict(coords_rad)
+
+
+def match_to_manual(clusters, venues, slack_m=250):
+    &quot;&quot;&quot;人工圈的商圈，自動分群有沒有找到？
+
+    判定：自動群的中心點落在人工商圈的半徑 + slack 之內就算對上。
+    slack 是因為人工的中心點是「這個商圈的地標」（百貨門口、捷運站），
+    自動的中心點是店家的重心，本來就不會剛好同一點。&quot;&quot;&quot;
+    hits, misses = [], []
+    for v in venues:
+        best, best_d = None, None
+        for c in clusters:
+            d = haversine_m(v[&quot;lat&quot;], v[&quot;lng&quot;], c[&quot;lat&quot;], c[&quot;lng&quot;])
+            if best_d is None or d &lt; best_d:
+                best, best_d = c, d
+        ok = best_d is not None and best_d &lt;= (v.get(&quot;radius_m&quot;) or 200) + slack_m
+        (hits if ok else misses).append({
+            &quot;name&quot;: v[&quot;name&quot;], &quot;county&quot;: v[&quot;county&quot;],
+            &quot;distance_m&quot;: round(best_d) if best_d is not None else None,
+            &quot;n_stores&quot;: best[&quot;n_stores&quot;] if (ok and best) else None,
+        })
+    return hits, misses</code></pre><p class="note">檔案：<a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/cluster.py"><code>geo/cluster.py</code> ↗</a></p></section><section class="card"><h2>用到的技能</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">分群</th><td>用店家的經緯度，把靠得近、品牌又夠多的店圈成商圈（DBSCAN）</td></tr><tr><th scope="row">加速</th><td>用空間索引找鄰居，21,209 家店從 55.5 秒降到 2.6 秒，才有辦法多試幾組參數</td></tr><tr><th scope="row">驗收</th><td>拿人工圈好的 148 個商圈當標準答案，算自動找到幾成</td></tr><tr><th scope="row">規則</th><td>一個商圈至少三個不同品牌，排掉「同一條街五家同品牌」的假商圈</td></tr></tbody></table></div></section><section class="card"><h2>連結</h2><ul class="links"><li><a href="https://tw-deals.pages.dev/">好康地圖（店家資料來源）</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/geo">分群與效能對照的程式</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/blob/main/geo/README.md">說明與授權（OpenStreetMap ODbL）</a></li></ul></section><section class="card"><h2>產品上怎麼用</h2>
   <ul class="plain">
     <li><b>先補六都以外。</b>雙北的人工商圈已經夠細，自動分群派得上用場的是台中、台南、
       彰化、新竹這些手工還沒做到的地方。</li>
