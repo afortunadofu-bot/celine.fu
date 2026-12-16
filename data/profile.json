@@ -235,8 +235,8 @@
    "period": "2026.05 —",
    "current": true,
    "note": {
-    "zh": "三個上架產品與背後的分析",
-    "en": "Three shipped products and the analysis behind them"
+    "zh": "自己做的 app、網站，和背後的分析",
+    "en": "My own apps and sites, and the analysis behind them"
    },
    "url": "https://afortunadofu-bot.github.io/celinefubrandpage/"
   }
@@ -487,7 +487,7 @@
     "en": "Scored every proposal against a structured cost-and-scope framework, then negotiated consolidation into one execution contract."
    },
    "r": {
-    "zh": "20 家以上的下包整併成單一執行合約，範圍責任歸屬在簽約時就清楚。",
+    "zh": "20 家以上的下包併成一份執行合約，誰做哪一塊在簽約時就分清楚。",
     "en": "20+ subcontractors consolidated into one execution contract, with scope ownership finally unambiguous."
    },
    "featured": 5,
@@ -1152,7 +1152,7 @@
     "en": "Put committed, certified and collected amounts for all 20+ projects into one monthly cash-flow view."
    },
    "r": {
-    "zh": "管理層第一次能在同一張表看到「已發包／已計價／已收款」；各團隊自己對照相依關係，不用等開會。",
+    "zh": "主管第一次在同一張表看到「已發包／已計價／已收款」；各組自己對得出誰在等誰，不用等開會。",
     "en": "Management gained a single view of committed vs. billed vs. collected cash; teams self-align on dependencies instead of waiting for the meeting."
    },
    "featured": 6,
@@ -1741,7 +1741,7 @@
     "en": "Where to set up in Asia: six jurisdictions compared"
    },
    "result": {
-    "zh": "董事會用它決定設點地點與成本結構。",
+    "zh": "董事會拿它來決定設在哪裡、成本怎麼抓。",
     "en": "Became the board's primary input for the location and cost-structure decision."
    },
    "s": {
@@ -1817,7 +1817,7 @@
    },
    "result": {
     "zh": "產品重新定位，對 LP 的說法也跟著改。",
-    "en": "Drove product repositioning and restructured LP outreach."
+    "en": "The product was repositioned, and the pitch to LPs changed with it."
    },
    "s": {
     "zh": "團隊對產品要講給誰聽，意見不一。",
@@ -1899,8 +1899,8 @@
     "en": "Generic sponsorship decks with near-zero brand fit."
    },
    "a": {
-    "zh": "每家贊助商各自分析受眾與 KPI，提出量得到成效的曝光方案。",
-    "en": "Audience KPI profiling per sponsor, with measurable exposure packages."
+    "zh": "每家贊助商分開看它要的受眾和 KPI，給一份算得出效果的曝光方案。",
+    "en": "Looked at each sponsor's audience and KPIs separately and offered exposure they could measure."
    },
    "r": {
     "zh": "5+ 品牌合作，活動成本降低 30%。",
@@ -2219,7 +2219,7 @@
     "en": "Both shipped on Google Play."
    },
    "s": {
-    "zh": "看團的紀錄散在票根跟限動裡；而通訊軟體上花掉的注意力沒有人在算。",
+    "zh": "看團的紀錄散在票根跟限動裡；花在通訊軟體上的注意力，也沒人在算。",
     "en": "Gig history lives in ticket stubs; attention spent in chat apps goes uncounted."
    },
    "a": {
@@ -2573,7 +2573,7 @@
     "en": "Answers questions like “any department-store spend-and-get deals in Taipei this week?” from 588 offers, citing a news source for every line; 93% of 30 test questions found the right offer."
    },
    "s": {
-    "zh": "優惠越來越多，使用者要的是直接問「現在有什麼咖啡買一送一」。",
+    "zh": "優惠一多，使用者想直接問「現在有什麼咖啡買一送一」，不想自己翻。",
     "en": "With hundreds of offers, users want to just ask what's on right now."
    },
    "a": {
