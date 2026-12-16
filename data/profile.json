@@ -2502,6 +2502,61 @@
    }
   },
   {
+   "id": "s-llm",
+   "org": "studio",
+   "period": "2026.11",
+   "caps": [
+    "data",
+    "product"
+   ],
+   "title": {
+    "zh": "好康地圖：每天用 LLM 把新聞整理成優惠，人審過才上架",
+    "en": "Deals Map: a daily LLM pipeline that turns news into offers, approved by a person before going live"
+   },
+   "result": {
+    "zh": "每天自動跑，不合格的資料在上架前就被擋下。",
+    "en": "Runs daily; malformed records are stopped before they reach users."
+   },
+   "s": {
+    "zh": "好康地圖要收全台灣有檔期的優惠，來源是每天的新聞，一則一則手動整理跟不上。",
+    "en": "Deals Map collects time-limited offers across Taiwan from daily news, too many to transcribe by hand."
+   },
+   "a": {
+    "zh": "GitHub Actions 每天爬新聞，用 Claude API 的結構化輸出（JSON schema）轉成優惠資料；再用程式檢查品牌、分類、起訖日期，不合格的整筆丟掉並記錄，合格的進人工審核佇列，核准才上架，過期自動下架。",
+    "en": "GitHub Actions crawls news daily and the Claude API with structured outputs (JSON schema) turns each article into offer records. Code then checks brand, category and date order, drops and logs bad rows, and sends the rest to a human review queue; approved offers go live and expire automatically."
+   },
+   "r": {
+    "zh": "流程用 79 支 Python 自動化測試守住；模型只負責整理，上不上架由人決定。",
+    "en": "The pipeline is guarded by 79 automated Python tests. The model only structures the data; a person decides what goes live."
+   },
+   "link": "https://tw-deals.pages.dev/",
+   "links": [
+    {
+     "href": "https://tw-deals.pages.dev/",
+     "zh": "好康地圖",
+     "en": "Deals Map"
+    },
+    {
+     "href": "https://github.com/afortunadofu-bot/tw-deals/tree/main/crawler",
+     "zh": "爬蟲與擷取程式",
+     "en": "Crawler and extraction code"
+    }
+   ],
+   "skills": [
+    "LLM 應用",
+    "Claude API",
+    "網路爬蟲",
+    "CI/CD",
+    "自動化測試",
+    "自動化流程",
+    "Python"
+   ],
+   "name": {
+    "zh": "好康地圖 LLM 擷取流程",
+    "en": "Deals Map LLM pipeline"
+   }
+  },
+  {
    "id": "s-rag",
    "org": "studio",
    "period": "2026.12",
@@ -3813,8 +3868,8 @@
     "en": "An idea nobody has built yet"
    },
    "v": {
-    "zh": "我自己做了三個上架的產品，壽星日累計超過 30 萬次瀏覽。",
-    "en": "I built and shipped three products on my own; Birthday Deals has passed 300,000 page views."
+    "zh": "我自己做了五個上線的產品，壽星日累計超過 30 萬次瀏覽。",
+    "en": "I built and shipped five products on my own; Birthday Deals has passed 300,000 page views."
    },
    "href": "case/s-birthday.html"
   },
