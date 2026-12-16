@@ -3188,7 +3188,8 @@
     "en": "Budget, spend and progress side by side; overruns surface first."
    },
    "frame": "browser",
-   "case": "s-helper"
+   "case": "s-helper",
+   "long": "img/demo/helper-demo-long.jpg"
   },
   {
    "img": "img/demo/ops-demo.jpg",
@@ -3200,7 +3201,8 @@
     "en": "Enter cash and due dates; it shows which week runs short."
    },
    "frame": "browser",
-   "case": "s-helper"
+   "case": "s-helper",
+   "long": "img/demo/ops-long.jpg"
   },
   {
    "img": "img/demo/helper.jpg",
@@ -3212,7 +3214,8 @@
     "en": "A freelance site for submittals, billing and cost reports."
    },
    "frame": "browser",
-   "case": "s-helper"
+   "case": "s-helper",
+   "long": "img/demo/helper-long.jpg"
   },
   {
    "img": "img/demo/brand.jpg",
