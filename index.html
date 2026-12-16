@@ -606,6 +606,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
         <li><a href="blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a></li>
         <li><a href="design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
         <li><a href="gallery.html"><span class="zh">單位與作品牆</span><span class="en">Gallery</span></a></li>
+        <li><a href="marketing.html"><span class="zh">行銷、公關與社群</span><span class="en">Marketing, PR and social</span></a></li>
         <li><a href="index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
         <li><a href="index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
@@ -998,7 +999,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .trs-n{display:flex;gap:12px;align-items:center;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 .trs-n button{font:500 12px "IBM Plex Mono",monospace;padding:5px 12px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
 .trs-n button:hover{background:var(--ink);color:var(--page)}
-@media (max-width:620px){.trs{height:380px}.tr-l{height:44px;font-size:16px}.tr-m{height:38px;font-size:14px}.tr-s{height:32px;font-size:12.5px}}
+@media (max-width:620px){.trs{height:300px}.tr{gap:5px;padding:0 10px 0 22px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}.tr::before{left:9px;width:6px;height:6px;margin-top:-3px}.tr i{font-size:8.5px}.tr-l{height:34px;font-size:14px}.tr-m{height:30px;font-size:12.5px}.tr-s{height:26px;font-size:11.5px;padding-left:20px}}
 </style>
 <script>(function(){
   // 吊牌：簡單的 2D 物理（重力、牆、互相堆疊），抓起來丟會飛、點一下會跳
@@ -1006,15 +1007,15 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   var els=[].slice.call(box.querySelectorAll(".tr")), B=[], W=0, H=0, raf=0, drag=null, seen=false;
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function size(){
-    W=box.clientWidth; var pad=16, gap=10, rw=pad, rows=1, rh=0;
+    W=box.clientWidth; var nar=W<500, pad=nar?10:16, gap=nar?6:10, rw=pad, rows=1, rh=0;
     els.forEach(function(el){ var w=el.offsetWidth; rh=Math.max(rh,el.offsetHeight); if(rw+w+pad>W){ rows++; rw=pad; } rw+=w+gap; });
-    H=Math.round(pad*2+rows*(rh+6)+60); box.style.height=H+"px";
+    H=Math.round(pad*2+rows*(rh+(nar?3:6))+(nar?36:60)); box.style.height=H+"px";
   }
   function body(el){ return {el:el,w:el.offsetWidth,h:el.offsetHeight,x:0,y:0,vx:0,vy:0,r:0,rest:(Math.random()-.5)*5}; }
   function draw(b){ b.el.style.transform="translate3d("+b.x.toFixed(1)+"px,"+b.y.toFixed(1)+"px,0) rotate("+b.r.toFixed(2)+"deg)"; }
   function tidy(){
     // 不動的版本：從底部一層層排好
-    var pad=16, gap=10, x=pad, y=H-pad, rowH=0, order=B.slice().sort(function(){return Math.random()-.5;});
+    var nar=W<500, pad=nar?10:16, gap=nar?6:10, x=pad, y=H-pad, rowH=0, order=B.slice().sort(function(){return Math.random()-.5;});
     order.forEach(function(b){ if(x+b.w+pad>W){ x=pad; y-=rowH+6; rowH=0; } b.x=x; b.y=y-b.h; b.r=b.rest; rowH=Math.max(rowH,b.h); x+=b.w+gap; draw(b); });
   }
   function pour(){
@@ -1275,14 +1276,14 @@ button.sk2:hover,button.sk2[aria-expanded=true]{border-color:var(--gold);color:v
     <div class="bh"><h2><span class="zh">約杯咖啡</span><span class="en">Grab a coffee</span></h2></div>
     <div class="pc-w">
       <div class="pc-l">
-        <p class="pc-msg"><span class="zh">想聊工作機會、約杯咖啡，或只是想認識一下，都歡迎寫給我，我會回信。</span>
-          <span class="en">A job, a coffee, or just saying hello. Write me a line and I'll write back.</span></p>
+        <p class="pc-msg"><span class="zh">找工作、接案、合作、演講，或只是想認識一下，都歡迎寫給我，我會回信。</span>
+          <span class="en">A job, a freelance project, working together, a talk, or just saying hello. Write me a line and I'll write back.</span></p>
         <p class="pc-sig">— Celine</p>
       </div>
       <div class="pc-p"><form class="pc" id="pcForm" data-to="afortunado.fu@gmail.com" data-ep="">
         <p class="pc-hd"><b>CELINE.FU</b><span class="zh">點單</span><span class="en">ORDER</span></p>
         <p class="pc-no" aria-hidden="true"><span>TABLE 01</span><span id="pcDate">2026</span></p>
-        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼（可以複選）</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作或接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作或接案</span><span class="en">A project together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label></fieldset>
+        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼（可以複選）</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label></fieldset>
         <label class="pc-f"><span class="zh">備註</span><span class="en">Notes</span><textarea name="m" rows="3" required></textarea></label>
         <label class="pc-f pc-in"><span class="zh">稱呼</span><span class="en">Name</span><input name="n" autocomplete="name" required></label>
         <label class="pc-f pc-in"><span>Email</span><input name="e" type="email" autocomplete="email"></label>

@@ -461,12 +461,12 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
   zh.textContent = "中文";
   zh.href = inEn ? "../" + file : file; ee.href = inEn ? file : "en/" + file;
   (en ? ee : zh).classList.add("on");
-  var L = en ? ["Pages", "Home", "Selected cases", "Live demos", "Analysis and writing", "Design and photography", "Gallery", "About", "Contact and résumé", "Analysis notes", "All notes"]
-             : ["頁面", "首頁", "精選案例", "可以點開的作品", "分析筆記與文章", "設計與攝影", "單位與作品牆", "關於我", "聯絡與履歷", "分析筆記", "全部筆記"];
-  var H = [root + "index.html", root + "index.html#featured", root + "index.html#demos", root + "blog/", root + "design.html", root + "gallery.html", root + "index.html#about", root + "index.html#contact"];
+  var L = en ? ["Pages", "Home", "Selected cases", "Live demos", "Analysis and writing", "Design and photography", "Gallery", "Marketing, PR and social", "About", "Contact and résumé", "Analysis notes", "All notes"]
+             : ["頁面", "首頁", "精選案例", "可以點開的作品", "分析筆記與文章", "設計與攝影", "單位與作品牆", "行銷、公關與社群", "關於我", "聯絡與履歷", "分析筆記", "全部筆記"];
+  var H = [root + "index.html", root + "index.html#featured", root + "index.html#demos", root + "blog/", root + "design.html", root + "gallery.html", root + "marketing.html", root + "index.html#about", root + "index.html#contact"];
   var m = document.querySelector(".nb-menu"), s = '<p class="nb-h">' + L[0] + '</p><ul>';
   for (var i = 0; i < H.length; i++) s += '<li><a href="' + H[i] + '">' + L[i + 1] + '</a></li>';
-  s += '</ul><p class="nb-h nb-h2">' + L[9] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[10] + '</a></li></ul>';
+  s += '</ul><p class="nb-h nb-h2">' + L[10] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[11] + '</a></li></ul>';
   m.innerHTML = s;
   var bg = bar.querySelector(".nb-bg"), tog = bar.querySelector(".nb-tog");
   bg.setAttribute("aria-label", en ? "Menu" : "選單"); tog.setAttribute("aria-label", en ? "Light or dark" : "切換深淺色");
@@ -483,7 +483,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Eleven SQL questions on Birthday Deals data</h1>
 <p class="sub">Eleven SQL questions about Taiwan's birthday offers</p>
-<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-16 14:32 (UTC+8)</p>
+<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-16 14:44 (UTC+8)</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a class="on" href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
