@@ -93,6 +93,7 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 - `links/` 是放在 IG／Threads 簡介用的連結頁（像 Linktree）：個人網頁、壽星日、請我喝杯咖啡三顆按鈕，前兩個帶 utm_source=links
 - 不放本人照片，頂端用網站的 F 記號
+- 加 LinkedIn 按鈕（放在咖啡上面）
 
 ### 2026-12-16　大學活動移到頁尾
 
