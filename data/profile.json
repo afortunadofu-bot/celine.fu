@@ -3476,6 +3476,80 @@
       "zh": "隱私",
       "en": "Privacy"
      }
+    ],
+    "process": [
+     {
+      "k": {
+       "zh": "想解決什麼",
+       "en": "The problem"
+      },
+      "v": [
+       {
+        "zh": "我想知道自己的注意力花在誰身上：每個人在 LINE、IG、Messenger 上傳了多少訊息、我在聊天室停了多久。",
+        "en": "I wanted to see who my attention goes to: how much each person messages me on LINE, Instagram and Messenger, and how long I stay in each chat."
+       }
+      ]
+     },
+     {
+      "k": {
+       "zh": "先定好的限制",
+       "en": "Constraints set first"
+      },
+      "v": [
+       {
+        "zh": "不 root 手機、不碰通訊軟體的資料庫，只用通知和無障礙服務來算。",
+        "en": "No rooting and no touching the messaging apps' databases: only notifications and the accessibility service."
+       },
+       {
+        "zh": "資料只存在手機裡，app 不要網路權限。",
+        "en": "Data stays on the phone; the app asks for no network permission."
+       },
+       {
+        "zh": "在聊天室停留一次最多算 30 分鐘，開著不動不會把數字灌大。",
+        "en": "A single chat visit counts for at most 30 minutes, so leaving a chat open does not inflate the numbers."
+       }
+      ]
+     },
+     {
+      "k": {
+       "zh": "查了什麼",
+       "en": "What I looked into"
+      },
+      "v": [
+       {
+        "zh": "同一個人在 LINE 叫「王小明」、在 IG 叫「Ming_Wang」，數字會拆成兩個人，所以做了帳號合併。",
+        "en": "The same person is 'Wang Hsiao-ming' on LINE and 'Ming_Wang' on Instagram, which splits their numbers in two. Hence account merging."
+       },
+       {
+        "zh": "LINE 和 IG 的群組通知格式不一樣，要先拆出真正發言的人，群組才排得出誰最常講話。",
+        "en": "LINE and Instagram format group notifications differently; the actual sender has to be pulled out before a group can be ranked by who talks most."
+       }
+      ]
+     },
+     {
+      "k": {
+       "zh": "畫面規則",
+       "en": "Screen rules"
+      },
+      "v": [
+       {
+        "zh": "人名一律只佔一行，太長就縮成「…」，右邊的時間一定看得到。",
+        "en": "Names stay on one line and truncate with '…', so the time on the right is always visible."
+       },
+       {
+        "zh": "一個人用好幾個 app 時，來源標籤改成橫向滑動，不會擠成直排。",
+        "en": "When someone uses several apps, the source tags scroll sideways instead of stacking."
+       },
+       {
+        "zh": "自訂標籤自動配一組互補色，使用者不用自己挑色碼。",
+        "en": "Custom tags get a matching colour pair automatically; nobody has to pick hex codes."
+       },
+       {
+        "zh": "分享卡有三種風格（霓虹暗夜、極簡白、玻璃感），讓人願意發出去。",
+        "en": "Share cards come in three styles (neon night, minimal white, glass) so people want to post them."
+       }
+      ]
+     }
     ]
    },
    {
@@ -3511,7 +3585,115 @@
       "zh": "活動",
       "en": "Events"
      }
+    ],
+    "process": [
+     {
+      "k": {
+       "zh": "為誰做",
+       "en": "Who it is for"
+      },
+      "v": [
+       {
+        "zh": "先從我自己開始：2022 到 2025 年我去了 45 場演出（14、7、9、15 場），我先把這些場次整理成一張表，再決定 app 要記什麼、統計頁要算什麼。",
+        "en": "I started with myself: 45 shows from 2022 to 2025 (14, 7, 9 and 15 a year). I put them all in one table first, then decided what the app should record and what the stats page should count."
+       },
+       {
+        "zh": "整理時發現演出不只一種：專場、音樂節（一天好幾團）、見面會、免費活動，所以新增時先選類型，音樂節可以填好幾位藝人。",
+        "en": "Sorting them showed the shows were not all alike: solo concerts, festivals with many acts a day, fan meetings, free events. So you pick a type first, and a festival can list several artists."
+       }
+      ]
+     },
+     {
+      "k": {
+       "zh": "先定好的限制",
+       "en": "Constraints set first"
+      },
+      "v": [
+       {
+        "zh": "分享圖要能直接發 IG 限時動態，所以票根匯出用 9:16。",
+        "en": "Shared images go straight to Instagram Stories, so ticket exports are 9:16."
+       },
+       {
+        "zh": "分享圖上的字不用放大就要看得到，四周留白，同一張圖不放重複的資訊。",
+        "en": "Text on a shared image must be readable without zooming, with margins all round and nothing repeated on the same card."
+       }
+      ]
+     }
+    ],
+    "changes": [
+     {
+      "zh": "「全部、未來、過去」和年份切換各佔一整列",
+      "en": "Past/future filter and the year stepper each took a full row"
+     },
+     {
+      "zh": "併成同一列，加一顆「回到現在」",
+      "en": "Merged into one row, plus a 'back to now' button"
+     },
+     {
+      "zh": "輸入框和背景分不太出來",
+      "en": "Input boxes blended into the background"
+     },
+     {
+      "zh": "淺底方塊，點進去時框線變成主題色",
+      "en": "A light box that takes the theme colour when focused"
+     },
+     {
+      "zh": "票根上的字大小固定，資訊一多就擠",
+      "en": "Ticket text had a fixed size and got cramped"
+     },
+     {
+      "zh": "加字級滑桿（70%–140%），預覽和匯出看到的一樣",
+      "en": "A text-size slider (70–140%); preview and export match"
+     },
+     {
+      "zh": "排版樣式的內文只有 22–26 級，發出去偏小",
+      "en": "Layout styles used 22–26 pt body text, too small once posted"
+     },
+     {
+      "zh": "五種樣式全部放大到 30–34 級",
+      "en": "All five styles raised to 30–34 pt"
+     },
+     {
+      "zh": "分享圖疊一層白色半透明框，選色鈕以紅色為主",
+      "en": "Shared images had a white translucent overlay and a red-heavy colour button"
+     },
+     {
+      "zh": "拿掉白框只留照片，選色改用主題色漸層",
+      "en": "Overlay removed, photo only; the colour button uses the theme gradient"
+     }
     ]
+   }
+  ],
+  "ui_think": [
+   {
+    "k": {
+     "zh": "誰在什麼時候看",
+     "en": "Who looks, and when"
+    },
+    "v": {
+     "zh": "Bandary 的分享圖是發在 IG 限動、在手機上看，所以是 9:16、字要大；RelateStats 的排行榜一行一個人，名字再長也要讓右邊的時間看得到。",
+     "en": "Bandary's shared images are seen on phones in Stories, so 9:16 with big text. RelateStats ranks one person per row, so however long the name, the time on the right must stay visible."
+    }
+   },
+   {
+    "k": {
+     "zh": "什麼不能做",
+     "en": "What is off limits"
+    },
+    "v": {
+     "zh": "不 root、不讀聊天內容、資料不離開手機。限制先定好，功能和畫面才在範圍裡長。",
+     "en": "No rooting, no reading message content, no data leaving the phone. Constraints first; features and screens grow inside them."
+    }
+   },
+   {
+    "k": {
+     "zh": "先用自己的資料排",
+     "en": "Lay it out with my own data"
+    },
+    "v": {
+     "zh": "Bandary 的統計頁和版面，是拿我自己 45 場演出的紀錄去排的：哪裡擠、哪個數字沒意義，先在自己的資料上看出來。",
+     "en": "Bandary's stats page and layouts were built on my own record of 45 shows: what got cramped, which numbers meant nothing, showed up on my own data first."
+    }
    }
   ]
  },
