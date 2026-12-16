@@ -3188,7 +3188,6 @@
     "en": "Budget, spend and progress side by side; overruns surface first."
    },
    "frame": "browser",
-   "embed": "https://engineering-helper-tw.netlify.app/demo/?demo",
    "case": "s-helper"
   },
   {
@@ -3201,7 +3200,6 @@
     "en": "Enter cash and due dates; it shows which week runs short."
    },
    "frame": "browser",
-   "embed": "https://ops-helper-tw.netlify.app/demo/?demo",
    "case": "s-helper"
   },
   {
@@ -3214,7 +3212,6 @@
     "en": "A freelance site for submittals, billing and cost reports."
    },
    "frame": "browser",
-   "embed": "https://engineering-helper-tw.netlify.app/",
    "case": "s-helper"
   },
   {
