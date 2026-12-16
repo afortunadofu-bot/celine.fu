@@ -61,7 +61,7 @@
    "en": "concurrent projects",
    "note": {
     "zh": "合計約 9,000 萬元，占公司 2026 年業績六成",
-    "en": "about NT$90M, 60% of 2026 company revenue"
+    "en": "about NT$90M (≈US$2.8M), 60% of 2026 company revenue"
    }
   },
   {
@@ -70,26 +70,26 @@
    "en": "largest package",
    "note": {
     "zh": "20 家以上下包整併成單一執行合約",
-    "en": "20+ subcontractors into one contract"
+    "en": "≈US$1.25M; 20+ subcontractors under one contract"
    },
    "value_en": "NT$40M"
   },
   {
-   "value": "4",
-   "zh": "個待過的組織",
-   "en": "organisations",
+   "value": "364",
+   "zh": "家優先接觸的投資人",
+   "en": "investors to call first",
    "note": {
-    "zh": "系統整合、創投、新創、校園活動",
-    "en": "SI, VC, startup, campus events"
+    "zh": "從 3,303 筆投資人資料篩出來",
+    "en": "narrowed from 3,303 records"
    }
   },
   {
-   "value": "3",
-   "zh": "個自己上架的產品",
-   "en": "shipped products",
+   "value": "5",
+   "zh": "個自己做、已上線的產品",
+   "en": "products I built and shipped",
    "note": {
-    "zh": "另外寫了八份分析筆記",
-    "en": "plus eight analysis notes"
+    "zh": "壽星日累計超過 30 萬次瀏覽",
+    "en": "Birthday Deals: 300,000+ page views"
    }
   }
  ],
@@ -255,7 +255,7 @@
    },
    "result": {
     "zh": "2026 年公司業績約 1.4 億元，其中約 9,000 萬元是我負責的案子，大約六成。",
-    "en": "Of the company's roughly NT$140M revenue in 2026, about NT$90M, around 60%, came from projects I ran."
+    "en": "Of the company's roughly NT$140M (≈US$4.4M) revenue in 2026, about NT$90M (≈US$2.8M), around 60%, came from projects I ran."
    },
    "s": {
     "zh": "公司原本只做軟體，開始轉做智慧建築、智慧工廠這類機電整合案。第一件機電案，也是金額最大的一件，交給我。",
@@ -944,7 +944,7 @@
    ],
    "title": {
     "zh": "兩個案場的材料送審：先統一範本再自動產出",
-    "en": "Material submittals for two sites: one template, then generated automatically"
+    "en": "Material submittals for two sites: one template, then automated"
    },
    "result": {
     "zh": "桃園案 19 本送審，到 12 月 7 日已核定 9 本。",
@@ -968,10 +968,10 @@
     "en": "Public sector · JustXtar"
    },
    "big": {
-    "v": "9 本",
-    "zh": "桃園案已核定（共 19 本）",
-    "en": "approved on the Taoyuan project (of 19)",
-    "v_en": "9"
+    "v": "19 本",
+    "v_en": "19",
+    "zh": "桃園案送審，全部由我撰寫",
+    "en": "Taoyuan submittals, all written by me"
    },
    "stats": [
     {
@@ -2063,6 +2063,17 @@
       "img:0",
       "img:1"
      ]
+    },
+    {
+     "k": {
+      "zh": "怎麼迭代",
+      "en": "How it iterates"
+     },
+     "v": {
+      "zh": "使用者回饋一批批進來（10/29 一次 15 件），先整理成待辦、依影響排序，再拆成小版本發布，每版寫更新紀錄。效能改版先做 A/B 原型實測（各 7 次取中位數）：主程式拆檔後首頁解析時間從 1.17 秒降到 0.63 秒，上線；另一項快了一倍，但量不到首次繪製，決定先不上。回訪自己定義指標：兩次打開隔 30 分鐘以上才算新的一次造訪，近 30 天活躍會員有 61% 回訪 2 次以上、平均每人 4.8 次（2026.12）。",
+      "en": "Feedback arrives in batches (15 items on 29 Oct alone). It becomes a backlog ranked by impact, then ships as small releases, each with a changelog entry. Performance changes get an A/B prototype test first (median of 7 runs): splitting out the main script cut page parse time from 1.17 s to 0.63 s and shipped; another change was twice as fast but its first paint could not be measured, so it was held back. Return visits use my own definition (a new visit only after a 30-minute gap): 61% of members active in the last 30 days came back 2+ times, 4.8 visits each on average (Dec 2026)."
+     },
+     "sec": "step"
     },
     {
      "k": {
@@ -3880,7 +3891,7 @@
    },
    "v": {
     "zh": "我跟 20 多家下包議價、併成一份合約，也跟公家機關跑送審。",
-    "en": "I negotiated with 20+ subcontractors into one contract, and handle approvals with public agencies."
+    "en": "I negotiated with 20+ subcontractors and brought them under one contract. I also handle approvals with public agencies."
    },
    "href": "case/j-sourcing.html"
   }
