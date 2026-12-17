@@ -215,13 +215,13 @@
    "zh": "國立清華大學梅竹工作會",
    "en": "NTHU Meichu Games Committee",
    "role": {
-    "zh": "活動策畫總召 · 行銷長",
-    "en": "Campaign Director · Head of Marketing"
+    "zh": "活動策畫 · 行銷長",
+    "en": "Event planning · Head of Marketing"
    },
    "period": "2024 — 2025",
    "note": {
-    "zh": "清大千人跨校活動",
-    "en": "1,000-person inter-university event, NTHU"
+    "zh": "清大、交大跨校音樂祭，約 500 人",
+    "en": "NTHU × NYCU music festival, about 500 people"
    }
   },
   {
@@ -1857,8 +1857,8 @@
     "en": "Delivered on time at 4.8/5 satisfaction."
    },
    "s": {
-    "zh": "千人規模、30 多個組別、5 家以上贊助商，沒有統一的進度追蹤。",
-    "en": "1,000 people, 30+ teams, 5+ sponsors, zero unified tracking."
+    "zh": "約 500 人、30 多個組別、5 家以上贊助商，沒有統一的進度追蹤。",
+    "en": "About 500 people, 30+ teams, 5+ sponsors, no shared progress tracking."
    },
    "a": {
     "zh": "一張共用的進度表，每個里程碑指定負責人，每週開站立會議。",
@@ -1875,8 +1875,8 @@
     "時程管控"
    ],
    "name": {
-    "zh": "梅竹音樂祭總召：清大、交大合辦的千人跨校音樂節",
-    "en": "Meichu Music Festival lead: a 1,000-person NTHU × NYCU festival"
+    "zh": "梅竹音樂祭：清大、交大合辦的跨校音樂祭，約 500 人",
+    "en": "Meichu Music Festival: an NTHU × NYCU festival of about 500 people"
    }
   },
   {
@@ -3265,8 +3265,8 @@
    "zh": "國立清華大學梅竹工作會",
    "en": "NTHU Meichu Games Committee",
    "role": {
-    "zh": "活動策畫總召 · 行銷長",
-    "en": "Campaign director · Head of marketing"
+    "zh": "活動策畫 · 行銷長",
+    "en": "Event planning · Head of marketing"
    },
    "note": {
     "zh": "辦梅竹賽宣傳活動、梅竹音樂祭和校園酒精路跑，也做周邊商品和宣傳。路跑拉到自強基金會、新竹市政府青年局、紅牛、雪坊優格等贊助。",
