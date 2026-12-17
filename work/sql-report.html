@@ -485,7 +485,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
     
     <h1>SQL 十一題：壽星日資料</h1>
     <p class="sub">台灣生日優惠資料，用 SQL 問十一個問題</p>
-    <p class="byline">資料：壽星日 <code>offers.json</code>（最後查證 2026-11-22）＋ Google Places 門市彙總　·　工具：SQLite ＋ Python 標準庫　·　產出 2026-12-16 14:44（UTC+8）</p>
+    <p class="byline">資料：壽星日 <code>offers.json</code>（最後查證 2026-11-22）＋ Google Places 門市彙總　·　工具：SQLite ＋ Python 標準庫　·　產出 2026-12-17 15:16（UTC+8）</p>
     <p class="ctx">這頁是計算過程。<a href="../case/s-birthday.html">這個案子的背景與結果 →</a></p>
     <nav class="jump"><a href="index.html">目錄</a><a href="birthday-deals.html">壽星日</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html" class="on">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>
@@ -779,7 +779,7 @@ select l.access,
 <section class="card" id="q5">
   <div class="qno">Q5</div>
   <h2>這些優惠是誰說的？多久沒複查了？</h2>
-  <p class="answer"><b>只有 24% 的優惠有品牌官方背書。</b>有 39% 的優惠，最好的來源只是部落格懶人包或社群貼文；其中社群貼文那 130 筆的人工複查率是 78%。複查的狀況是：186 筆從來沒查過，查過的裡面中位數是 98 天前，236 筆超過 90 天。這一節看的是資料本身可不可靠，跟優惠大不大沒關係。</p>
+  <p class="answer"><b>只有 24% 的優惠有品牌官方背書。</b>有 39% 的優惠，最好的來源只是部落格懶人包或社群貼文；其中社群貼文那 130 筆的人工複查率是 78%。複查的狀況是：186 筆從來沒查過，查過的裡面中位數是 99 天前，241 筆超過 90 天。這一節看的是資料本身可不可靠，跟優惠大不大沒關係。</p>
   <p class="caption">以「最可信來源」分組的優惠筆數</p><svg class="chart" viewBox="0 0 720 202" role="img" aria-label="優惠的最佳來源可信度分佈" preserveAspectRatio="xMidYMid meet">
 <line class="grid" x1="158.0" y1="6" x2="158.0" y2="174"/>
 <text class="tick" x="158.0" y="190" text-anchor="middle">0</text>
@@ -854,7 +854,7 @@ select tier_label,
        max(days_since_check)                                   as days_since_check
   from t
  group by tier_label, tier
- order by tier;</code></pre></details><details class="tablebox"><summary>看完整表格</summary><div class="tsc"><table class="data"><thead><tr><th>最佳來源</th><th>筆數</th><th>占比 %</th><th>複查過</th><th>複查率 %</th><th>平均面額</th><th>平均來源數</th><th>幾天沒查</th></tr></thead><tbody><tr><td>1 品牌官方</td><td>141</td><td>24.3</td><td>99</td><td>70</td><td>158</td><td>1.3</td><td>134</td></tr><tr><td>2 新聞媒體</td><td>3</td><td>0.5</td><td>3</td><td>100</td><td>473</td><td>1</td><td>134</td></tr><tr><td>3 部落格懶人包</td><td>97</td><td>16.7</td><td>85</td><td>88</td><td>187</td><td>1.1</td><td>134</td></tr><tr><td>4 社群貼文</td><td>130</td><td>22.4</td><td>102</td><td>78</td><td>205</td><td>1</td><td>134</td></tr><tr><td>未標註</td><td>14</td><td>2.4</td><td>9</td><td>64</td><td>170</td><td>1</td><td>98</td></tr><tr><td>未標註</td><td>196</td><td>33.7</td><td>89</td><td>45</td><td>158</td><td>0</td><td>121</td></tr></tbody></table></div></details></div>
+ order by tier;</code></pre></details><details class="tablebox"><summary>看完整表格</summary><div class="tsc"><table class="data"><thead><tr><th>最佳來源</th><th>筆數</th><th>占比 %</th><th>複查過</th><th>複查率 %</th><th>平均面額</th><th>平均來源數</th><th>幾天沒查</th></tr></thead><tbody><tr><td>1 品牌官方</td><td>141</td><td>24.3</td><td>99</td><td>70</td><td>158</td><td>1.3</td><td>135</td></tr><tr><td>2 新聞媒體</td><td>3</td><td>0.5</td><td>3</td><td>100</td><td>473</td><td>1</td><td>135</td></tr><tr><td>3 部落格懶人包</td><td>97</td><td>16.7</td><td>85</td><td>88</td><td>187</td><td>1.1</td><td>135</td></tr><tr><td>4 社群貼文</td><td>130</td><td>22.4</td><td>102</td><td>78</td><td>205</td><td>1</td><td>135</td></tr><tr><td>未標註</td><td>14</td><td>2.4</td><td>9</td><td>64</td><td>170</td><td>1</td><td>99</td></tr><tr><td>未標註</td><td>196</td><td>33.7</td><td>89</td><td>45</td><td>158</td><td>0</td><td>122</td></tr></tbody></table></div></details></div>
 </section>
 <section class="card" id="q6">
   <div class="qno">Q6</div>
@@ -1231,7 +1231,7 @@ select bv.q                                                as store_quartile,
   <div class="qno">Q9</div>
   <h2>哪幾筆已經不能用了？</h2>
   <p class="answer"><b>28 筆限期檔期裡，22 筆沒辦法自動下架。</b>5 筆已經過期還掛在上面，17 筆連迄日都沒寫。沒有迄日，程式就不知道什麼時候該收。檔期會自己走，靠人記得下架一定會漏，所以這一欄是必填。這一節列的是要處理的清單。</p>
-  <p class="caption">28 筆限期檔期的現況（狀態同時有圖示與文字，不只靠顏色）</p><div class="tsc"><table class="data"><thead><tr><th>狀態</th><th>品牌</th><th>類別</th><th>檔期</th><th>面額</th><th>來源層級</th></tr></thead><tbody><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>順成蛋糕</td><td>甜點烘焙</td><td class="num">2026-08-01 → 2026-08-28</td><td class="num">200</td><td class="num">3</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>藝奇日式料理</td><td>餐廳</td><td class="num">2026-07-25 → 2026-08-31</td><td class="num">100</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>NÜDOO 拉麵</td><td>餐廳</td><td class="num">2026-05-01 → 2026-08-31</td><td class="num">—</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>金炭火燒肉餐廳</td><td>燒肉</td><td class="num">2026-09-01 → 2026-09-30</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>Nonla越是式洗髮</td><td>其他</td><td class="num">2026-10-01 → 2026-10-31</td><td class="num">—</td><td class="num">—</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>原燒日式燒肉/Oh my!原燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>六福村主題遊樂園</td><td>娛樂樂園</td><td class="num">— → 沒寫</td><td class="num">999</td><td class="num">2</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>王品牛排</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>夏慕尼新香榭鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">170</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>TASTy 西堤牛排</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>陶板屋和風洋食</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>品田牧場</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">50</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>莆田 PUTIEN</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>青花驕</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>享鴨 烤鴨與中華料理</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>丰禾台味風格料理</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">180</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>和牛涮日式鍋物放題</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">120</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>肉次方燒肉放題</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>尬鍋台式潮鍋</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>阪前鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>就饗鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>金咕친구韓式原塊烤肉</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>品東西自助百匯</td><td>其他</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>翰品酒店-港都茶樓</td><td>餐廳</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>老四川</td><td>火鍋</td><td class="num">— → 2026-12-31</td><td class="num">328</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>台中海洋館</td><td>娛樂樂園</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>好食多涮涮鍋（南西店）</td><td>火鍋</td><td class="num">2025-04-01 → 2026-12-31</td><td class="num">350</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>235巷義大利麵</td><td>餐廳</td><td class="num">2026-08-01 → 2036-08-31</td><td class="num">—</td><td class="num">1</td></tr></tbody></table></div>
+  <p class="caption">28 筆限期檔期的現況（狀態同時有圖示與文字，不只靠顏色）</p><div class="tsc"><table class="data"><thead><tr><th>狀態</th><th>品牌</th><th>類別</th><th>檔期</th><th>面額</th><th>來源層級</th></tr></thead><tbody><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>順成蛋糕</td><td>甜點烘焙</td><td class="num">2026-08-01 → 2026-08-28</td><td class="num">200</td><td class="num">3</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>藝奇日式料理</td><td>餐廳</td><td class="num">2026-07-25 → 2026-08-31</td><td class="num">100</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>NÜDOO 拉麵</td><td>餐廳</td><td class="num">2026-05-01 → 2026-08-31</td><td class="num">—</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>金炭火燒肉餐廳</td><td>燒肉</td><td class="num">2026-09-01 → 2026-09-30</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="critical">✕ 已過期</span></td><td>Nonla越是式洗髮</td><td>其他</td><td class="num">2026-10-01 → 2026-10-31</td><td class="num">—</td><td class="num">—</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>原燒日式燒肉/Oh my!原燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>六福村主題遊樂園</td><td>娛樂樂園</td><td class="num">— → 沒寫</td><td class="num">999</td><td class="num">2</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>王品牛排</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>夏慕尼新香榭鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">170</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>TASTy 西堤牛排</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>陶板屋和風洋食</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">70</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>品田牧場</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">50</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>莆田 PUTIEN</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>青花驕</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>享鴨 烤鴨與中華料理</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">150</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>丰禾台味風格料理</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">180</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>和牛涮日式鍋物放題</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">120</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>肉次方燒肉放題</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>尬鍋台式潮鍋</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">80</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>阪前鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">200</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>就饗鐵板燒</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 沒寫迄日</span></td><td>金咕친구韓式原塊烤肉</td><td>餐廳</td><td class="num">— → 沒寫</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 14 天內到期</span></td><td>品東西自助百匯</td><td>其他</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 14 天內到期</span></td><td>翰品酒店-港都茶樓</td><td>餐廳</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 14 天內到期</span></td><td>老四川</td><td>火鍋</td><td class="num">— → 2026-12-31</td><td class="num">328</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 14 天內到期</span></td><td>台中海洋館</td><td>娛樂樂園</td><td class="num">— → 2026-12-31</td><td class="num">—</td><td class="num">1</td></tr><tr><td><span class="pill" data-tone="warning">！ 14 天內到期</span></td><td>好食多涮涮鍋（南西店）</td><td>火鍋</td><td class="num">2025-04-01 → 2026-12-31</td><td class="num">350</td><td class="num">4</td></tr><tr><td><span class="pill" data-tone="good">✓ 進行中</span></td><td>235巷義大利麵</td><td>餐廳</td><td class="num">2026-08-01 → 2036-08-31</td><td class="num">—</td><td class="num">1</td></tr></tbody></table></div>
   <div class="foot"><details class="sqlbox"><summary>看這一題的 SQL<code>queries/09_expiry_watch.sql</code></summary><pre><code>-- Q9 哪幾筆已經不能用了？（資料維運清單）
 --
 -- validity_type = &#x27;fixed&#x27; 的優惠是限期檔期，有 valid_from／valid_until；
@@ -1370,7 +1370,7 @@ select category,
   <div class="qno">Q11</div>
   <h2>哪幾筆回報失敗最多？</h2>
   <p class="answer"><b>4 筆要排進下一輪複查。</b>條件是回報三次以上、成功率低於 80%，回報太少不能下結論，一個人說失敗可能只是他那天運氣不好。整體成功率 98%，所以這張清單短是正常的。</p>
-  <p class="caption">回報三次以上、成功率低於 80% 的優惠</p><div class="tsc"><table class="data"><thead><tr><th>品牌</th><th>類別</th><th>回報數</th><th>成功率 %</th><th>收藏</th><th>最後使用</th><th>幾天前</th><th>來源層級</th></tr></thead><tbody><tr><td>LINE禮物</td><td>其他</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>31</td><td>—</td></tr><tr><td>人从众厚切牛排館</td><td>餐廳</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>63</td><td>1</td></tr><tr><td>235巷義大利麵</td><td>餐廳</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>38</td><td>1</td></tr><tr><td>雞湯大叔</td><td>餐廳</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>58</td><td>4</td></tr></tbody></table></div>
+  <p class="caption">回報三次以上、成功率低於 80% 的優惠</p><div class="tsc"><table class="data"><thead><tr><th>品牌</th><th>類別</th><th>回報數</th><th>成功率 %</th><th>收藏</th><th>最後使用</th><th>幾天前</th><th>來源層級</th></tr></thead><tbody><tr><td>LINE禮物</td><td>其他</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>32</td><td>—</td></tr><tr><td>人从众厚切牛排館</td><td>餐廳</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>64</td><td>1</td></tr><tr><td>235巷義大利麵</td><td>餐廳</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>39</td><td>1</td></tr><tr><td>雞湯大叔</td><td>餐廳</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>59</td><td>4</td></tr></tbody></table></div>
   <div class="foot"><details class="sqlbox"><summary>看這一題的 SQL<code>queries/11_offer_health.sql</code></summary><pre><code>-- Q11 哪幾筆優惠「寫得好看但用不到」？（需求面，要 --live 才有資料）
 --
 -- 使用者回報「我用過了」的時候會標成功或失敗，offer_stats 把它算成 success_rate。
@@ -1424,7 +1424,7 @@ having coalesce(d.success_rate, 100) &lt; 80
   <h2>資料限制</h2>
   <p class="answer">這份分析不能拿來說什麼，先寫在前面。</p>
   <ul class="limits">
-    <li><b>資料來源與時間。</b>優惠是 2026-12-16 從線上資料庫的公開 view
+    <li><b>資料來源與時間。</b>優惠是 2026-12-17 從線上資料庫的公開 view
       （<code>offers_public</code>）抓下來的 581 筆已核可優惠，
       最後一筆查證日 2026-11-22。沒有 fetch 的時候會退回 repo 裡的
       2026-08 快照（139 筆），頁面上的日期會跟著變。</li>
@@ -1470,6 +1470,48 @@ having coalesce(d.success_rate, 100) &lt; 80
     root.dataset.theme = dark ? 'light' : 'dark';
     try { localStorage.setItem('sdl-theme', root.dataset.theme); } catch (e) {}
   });
+})();
+</script>
+<div class="scr" id="scr" aria-hidden="true"><i class="scr-t"></i><b class="scr-b"></b></div><style>/* 右緣捲動條：上下滑時亮起來、旁邊顯示現在在哪一區；按住可以一路拖（她 2026-12-17 要的） */
+.scr{position:fixed;right:max(2px,env(safe-area-inset-right));top:84px;bottom:190px;width:26px;z-index:16;pointer-events:none;opacity:0;transition:opacity .25s}
+.scr.on,.scr.drag{opacity:1}
+.scr.long{opacity:.35}.scr.long .scr-t{pointer-events:auto}.scr.long:not(.on):not(.drag) .scr-b{display:none}
+.scr-t{position:absolute;top:0;right:0;width:26px;height:56px;cursor:grab;touch-action:none;display:block}
+.scr-t::before{content:"";position:absolute;right:5px;top:0;bottom:0;width:5px;border-radius:3px;background:#e0ad3a;box-shadow:0 0 0 1px rgba(21,20,15,.3);transition:width .15s}
+.scr.drag .scr-t::before{width:9px}
+.scr-b{position:absolute;right:34px;top:14px;white-space:nowrap;font-size:13px;font-weight:600;line-height:1;background:#15140f;color:#f4efe4;
+  padding:8px 12px;border-radius:16px;border:1px solid rgba(224,173,58,.45);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.scr-b:empty{display:none}
+@media (prefers-reduced-motion:reduce){.scr,.scr-t::before{transition:none}}</style><script>
+(function(){
+var R=document.documentElement; if(R.classList.contains("emb")) return;
+var box=document.getElementById("scr"); if(!box) return;
+var th=box.querySelector(".scr-t"), bb=box.querySelector(".scr-b"), drag=false, hideT=0, secs=[];
+function vis(e){ return e.offsetHeight>0&&!e.closest("dialog,.lb,nav,header,footer"); }
+// 有 id 的區塊（含 h2）優先；不夠三個就改用頁面上的 h2 當標記（案例頁、分析筆記）
+function collect(){ secs=[].filter.call(document.querySelectorAll("section[id],.blk[id]"),function(s){ return s.querySelector("h2")&&vis(s); });
+  if(secs.length<3) secs=[].filter.call(document.querySelectorAll("h2"),vis);
+  if(secs.length<3) secs=[].filter.call(document.querySelectorAll("main h2,main h3,article h2,article h3"),vis); }
+function name(s){ var h=/^H[23]$/.test(s.tagName)?s:s.querySelector("h2"); return (h.innerText||h.textContent).replace(/\s+/g," ").trim().slice(0,20); }
+function top0(){ return (R.dataset.lang||R.lang||"").indexOf("en")===0?"Top":"開頭"; }
+function cur(){ var y=innerHeight*.35, c=null; secs.forEach(function(s){ if(s.getBoundingClientRect().top<=y) c=s; }); return c; }
+function room(){ var r=box.getBoundingClientRect(); return {top:r.top, h:Math.max(1,r.height-th.offsetHeight)}; }
+function draw(){ var max=R.scrollHeight-innerHeight; if(max<=0) return; var p=Math.min(1,Math.max(0,scrollY/max)), y=p*room().h;
+  th.style.transform="translateY("+y+"px)"; bb.style.transform="translateY("+y+"px)"; var c=cur(); bb.textContent=secs.length?(c?name(c):top0()):""; }
+function show(){ if(R.scrollHeight-innerHeight<innerHeight*.6) return; box.classList.add("on"); clearTimeout(hideT); if(!drag) hideT=setTimeout(function(){ box.classList.remove("on"); },1100); }
+collect();
+function longp(){ box.classList.toggle("long", R.scrollHeight-innerHeight>=innerHeight*.6); }
+longp(); addEventListener("load",function(){ collect(); longp(); draw(); });
+new MutationObserver(function(){ draw(); }).observe(R,{attributes:true,attributeFilter:["data-lang","lang"]});
+addEventListener("scroll",function(){ draw(); show(); },{passive:true});
+addEventListener("resize",function(){ collect(); longp(); draw(); });
+function to(e){ var r=room(), p=Math.max(0,Math.min(1,(e.clientY-r.top-th.offsetHeight/2)/r.h)); window.__jumpT=Date.now();
+  window.scrollTo({top:p*(R.scrollHeight-innerHeight),behavior:"instant"}); }
+th.addEventListener("pointerdown",function(e){ drag=true; collect(); box.classList.add("drag"); try{ th.setPointerCapture(e.pointerId); }catch(_){ } e.preventDefault(); show(); });
+th.addEventListener("pointermove",function(e){ if(drag) to(e); });
+function end(){ if(!drag) return; drag=false; box.classList.remove("drag"); show(); }
+th.addEventListener("pointerup",end); th.addEventListener("pointercancel",end);
+draw();
 })();
 </script>
 <script>
@@ -1593,16 +1635,16 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
 .msc-peek,.msc-sleep,.msc-hug,.msc-flat{display:block;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none}
 .msc-box{position:relative}
 .msc-peek{position:absolute;left:10%;bottom:100%;height:62px;margin-bottom:-4px;transform-origin:50% 100%}
-.msc-hug,.msc-flat{height:62px;margin:18px 6px -14px auto;transform-origin:50% 100%}
+.msc-hug,.msc-flat{height:62px;margin:18px 6px 2px auto;transform-origin:50% 100%}
 .msc-on{animation:mscHop .5s ease}
 @keyframes mscHop{30%{transform:translateY(-8px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
-.msc-peek:hover,.msc-hug:hover{animation:mscTilt .7s ease-in-out}
+.msc-peek:hover,.msc-hug:hover,.msc-flat:hover,.msc-sleep:hover{animation:mscTilt .7s ease-in-out}
 @keyframes mscTilt{30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
 :root[data-theme="dark"] [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]) [class^="msc-"]:not(.msc-box){filter:drop-shadow(0 0 .7px #f4efe4) drop-shadow(0 0 .7px #f4efe4)}}
 @media (max-width:640px){.msc-hug,.msc-flat,.msc-peek{height:48px}}
 @media print{[class^="msc-"]{display:none!important}}
-@media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover{animation:none}}
+@media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover,.msc-flat:hover,.msc-sleep:hover{animation:none}}
 </style>
 <div id="mscBank" hidden><img class="msc-peek" src="../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <script>

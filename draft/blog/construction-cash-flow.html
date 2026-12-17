@@ -106,17 +106,6 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .ld-bar i{display:block;height:100%;width:100%;background:#e0ad3a;transform-origin:left;transform:scaleX(0);animation:ldbar .4s cubic-bezier(.6,.1,.2,1) forwards}
 .ld-t{font-size:12px;letter-spacing:.2em;opacity:.55;margin-top:4px}
 @keyframes ldbar{to{transform:scaleX(1)}}
-/* 右緣捲動條：上下滑時亮起來、旁邊顯示現在在哪一區；按住可以一路拖（她 2026-12-17 要的） */
-.scr{position:fixed;right:max(2px,env(safe-area-inset-right));top:84px;bottom:190px;width:26px;z-index:16;pointer-events:none;opacity:0;transition:opacity .25s}
-.scr.on,.scr.drag{opacity:1}
-.scr.on .scr-t,.scr.drag .scr-t{pointer-events:auto}
-.scr-t{position:absolute;top:0;right:0;width:26px;height:56px;cursor:grab;touch-action:none;display:block}
-.scr-t::before{content:"";position:absolute;right:5px;top:0;bottom:0;width:5px;border-radius:3px;background:#e0ad3a;box-shadow:0 0 0 1px rgba(21,20,15,.3);transition:width .15s}
-.scr.drag .scr-t::before{width:9px}
-.scr-b{position:absolute;right:34px;top:14px;white-space:nowrap;font-size:13px;font-weight:600;line-height:1;background:#15140f;color:#f4efe4;
-  padding:8px 12px;border-radius:16px;border:1px solid rgba(224,173,58,.45);box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.scr-b:empty{display:none}
-@media (prefers-reduced-motion:reduce){.scr,.scr-t::before{transition:none}}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
   z-index:17;display:flex;flex-direction:column;gap:10px}
 .fab button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(224,173,58,.45);background:#15140f;
@@ -1119,23 +1108,39 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   <button type="button" id="toTop" title="回到最上面" aria-label="回到最上面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
   <button type="button" id="toEnd" title="到最下面" aria-label="到最下面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg></button>
 </div>
-<div class="scr" id="scr" aria-hidden="true"><i class="scr-t"></i><b class="scr-b"></b></div>
-<script>
+<div class="scr" id="scr" aria-hidden="true"><i class="scr-t"></i><b class="scr-b"></b></div><style>/* 右緣捲動條：上下滑時亮起來、旁邊顯示現在在哪一區；按住可以一路拖（她 2026-12-17 要的） */
+.scr{position:fixed;right:max(2px,env(safe-area-inset-right));top:84px;bottom:190px;width:26px;z-index:16;pointer-events:none;opacity:0;transition:opacity .25s}
+.scr.on,.scr.drag{opacity:1}
+.scr.long{opacity:.35}.scr.long .scr-t{pointer-events:auto}.scr.long:not(.on):not(.drag) .scr-b{display:none}
+.scr-t{position:absolute;top:0;right:0;width:26px;height:56px;cursor:grab;touch-action:none;display:block}
+.scr-t::before{content:"";position:absolute;right:5px;top:0;bottom:0;width:5px;border-radius:3px;background:#e0ad3a;box-shadow:0 0 0 1px rgba(21,20,15,.3);transition:width .15s}
+.scr.drag .scr-t::before{width:9px}
+.scr-b{position:absolute;right:34px;top:14px;white-space:nowrap;font-size:13px;font-weight:600;line-height:1;background:#15140f;color:#f4efe4;
+  padding:8px 12px;border-radius:16px;border:1px solid rgba(224,173,58,.45);box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.scr-b:empty{display:none}
+@media (prefers-reduced-motion:reduce){.scr,.scr-t::before{transition:none}}</style><script>
 (function(){
 var R=document.documentElement; if(R.classList.contains("emb")) return;
 var box=document.getElementById("scr"); if(!box) return;
 var th=box.querySelector(".scr-t"), bb=box.querySelector(".scr-b"), drag=false, hideT=0, secs=[];
-function collect(){ secs=[].filter.call(document.querySelectorAll("section[id],.blk[id]"),function(s){ return s.querySelector("h2")&&s.offsetHeight>0; }); }
-function name(s){ var h=s.querySelector("h2"); return (h.innerText||h.textContent).replace(/\s+/g," ").trim().slice(0,20); }
-function top0(){ var z=document.querySelector(".zh"); return z&&getComputedStyle(z).display==="none"?"Top":"開頭"; }
+function vis(e){ return e.offsetHeight>0&&!e.closest("dialog,.lb,nav,header,footer"); }
+// 有 id 的區塊（含 h2）優先；不夠三個就改用頁面上的 h2 當標記（案例頁、分析筆記）
+function collect(){ secs=[].filter.call(document.querySelectorAll("section[id],.blk[id]"),function(s){ return s.querySelector("h2")&&vis(s); });
+  if(secs.length<3) secs=[].filter.call(document.querySelectorAll("h2"),vis);
+  if(secs.length<3) secs=[].filter.call(document.querySelectorAll("main h2,main h3,article h2,article h3"),vis); }
+function name(s){ var h=/^H[23]$/.test(s.tagName)?s:s.querySelector("h2"); return (h.innerText||h.textContent).replace(/\s+/g," ").trim().slice(0,20); }
+function top0(){ return (R.dataset.lang||R.lang||"").indexOf("en")===0?"Top":"開頭"; }
 function cur(){ var y=innerHeight*.35, c=null; secs.forEach(function(s){ if(s.getBoundingClientRect().top<=y) c=s; }); return c; }
 function room(){ var r=box.getBoundingClientRect(); return {top:r.top, h:Math.max(1,r.height-th.offsetHeight)}; }
 function draw(){ var max=R.scrollHeight-innerHeight; if(max<=0) return; var p=Math.min(1,Math.max(0,scrollY/max)), y=p*room().h;
-  th.style.transform="translateY("+y+"px)"; bb.style.transform="translateY("+y+"px)"; var c=cur(); bb.textContent=c?name(c):top0(); }
-function show(){ box.classList.add("on"); clearTimeout(hideT); if(!drag) hideT=setTimeout(function(){ box.classList.remove("on"); },1100); }
-collect(); if(secs.length<3){ box.remove(); return; }
+  th.style.transform="translateY("+y+"px)"; bb.style.transform="translateY("+y+"px)"; var c=cur(); bb.textContent=secs.length?(c?name(c):top0()):""; }
+function show(){ if(R.scrollHeight-innerHeight<innerHeight*.6) return; box.classList.add("on"); clearTimeout(hideT); if(!drag) hideT=setTimeout(function(){ box.classList.remove("on"); },1100); }
+collect();
+function longp(){ box.classList.toggle("long", R.scrollHeight-innerHeight>=innerHeight*.6); }
+longp(); addEventListener("load",function(){ collect(); longp(); draw(); });
+new MutationObserver(function(){ draw(); }).observe(R,{attributes:true,attributeFilter:["data-lang","lang"]});
 addEventListener("scroll",function(){ draw(); show(); },{passive:true});
-addEventListener("resize",function(){ collect(); draw(); });
+addEventListener("resize",function(){ collect(); longp(); draw(); });
 function to(e){ var r=room(), p=Math.max(0,Math.min(1,(e.clientY-r.top-th.offsetHeight/2)/r.h)); window.__jumpT=Date.now();
   window.scrollTo({top:p*(R.scrollHeight-innerHeight),behavior:"instant"}); }
 th.addEventListener("pointerdown",function(e){ drag=true; collect(); box.classList.add("drag"); try{ th.setPointerCapture(e.pointerId); }catch(_){ } e.preventDefault(); show(); });
@@ -1157,7 +1162,7 @@ draw();
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/"><span class="zh">小數據所</span><span class="en">Small Data Office</span></a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
-  <p class="stay"><span class="zh">你已經停留了 <b id="staySec">0</b> 秒 · 蓋了 <b id="stpN">0</b> 個章</span><span class="en">You've been here <b id="staySec2">0</b>s</span><button type="button" class="stay-q" id="stayQ" aria-expanded="false" aria-controls="stayP" title="哪裡有彩蛋？">?</button></p><div class="stay-p" id="stayP" hidden><p><span class="zh">這個網站藏了一些彩蛋</span><span class="en">Things hidden on this site</span></p><ol><li><span class="zh">在頁面上（不是輸入框）直接打 sql、hire、cake、coffee、figma 這幾個字</span><span class="en">Type sql, hire, cake, coffee or figma anywhere on the page (not in a box)</span></li><li><span class="zh">鍵盤：↑↑↓↓←→←→ B A</span><span class="en">Keyboard: ↑↑↓↓←→←→ B A</span></li><li><span class="zh">深淺色開關連按好幾下</span><span class="en">Flick the light/dark switch a few times</span></li><li><span class="zh">首頁大頭照連點五下</span><span class="en">Tap the home-page photo five times</span></li><li><span class="zh">頁尾「內容由 data/profile.json 產生」連點三下</span><span class="en">Triple-tap the footer line about profile.json</span></li><li><span class="zh">打開開發者工具看 console</span><span class="en">Open the developer console</span></li><li><span class="zh">首頁吊牌：點碰在一起的同色吊牌</span><span class="en">Home page tags: tap same-colour tags that touch</span></li><li><span class="zh">單位與作品牆最下面有一台扭蛋機</span><span class="en">There's a capsule machine at the bottom of the Gallery</span></li><li><span class="zh">點過的區塊會蓋章，蓋滿看看</span><span class="en">Every section you click gets stamped. Try to fill them all</span></li><li><span class="zh">點熊貓，牠會講話</span><span class="en">Tap the panda. It talks</span></li><li><span class="zh">左上角的名字連點三下</span><span class="en">Triple-tap the name in the top-left corner</span></li><li><span class="zh">首頁的 CELINE FU 大字可以抓起來拖</span><span class="en">Grab and drag the big CELINE FU letters</span></li><li><span class="zh">首頁最上面的大數字點一下</span><span class="en">Tap a big number at the top of the home page</span></li><li><span class="zh">在空白處點兩下</span><span class="en">Double-tap any empty space</span></li><li><span class="zh">手機搖一搖（在首頁）</span><span class="en">Shake your phone on the home page</span></li><li><span class="zh">待滿三分鐘</span><span class="en">Stay for three minutes</span></li><li><span class="zh">還有幾個不說，自己找</span><span class="en">A few more I won't tell you about</span></li></ol></div>
+  <p class="stay"><span class="zh">你已經停留了 <b id="staySec">0</b> 秒 · 蓋了 <b id="stpN">0</b> 個章</span><span class="en">You've been here <b id="staySec2">0</b>s</span><button type="button" class="stay-q" id="stayQ" aria-expanded="false" aria-controls="stayP" title="哪裡有彩蛋？">?</button></p><div class="stay-p" id="stayP" hidden><p><span class="zh">這個網站藏了一些彩蛋</span><span class="en">Things hidden on this site</span></p><ol><li><span class="zh">在頁面上亂打字，或按一組很經典的方向鍵</span><span class="en">Type on the page, or try a famous arrow-key combo</span></li><li><span class="zh">名字、照片、開關，多點幾下</span><span class="en">Tap names, photos and switches more than once</span></li><li><span class="zh">看起來不能動的東西，抓抓看</span><span class="en">Try dragging things that look fixed</span></li><li><span class="zh">滑得特別快、待得特別久</span><span class="en">Scroll really fast, or stay a while</span></li><li><span class="zh">拿手機的話，搖一搖</span><span class="en">On a phone, give it a shake</span></li><li><span class="zh">熊貓、扭蛋機、吊牌都可以玩</span><span class="en">The panda, the capsule machine and the tags all do something</span></li><li><span class="zh">其他的自己找</span><span class="en">The rest you'll have to find</span></li></ol></div>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
      <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-17</p>
 </footer>
