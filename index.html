@@ -812,7 +812,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .hx-f{display:grid;gap:6px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;animation:hxFade .5s .3s both}
 .hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}.hx-f dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.hx-f dd a:hover{color:var(--gold)}
 .hx-btns{margin:30px 0 0;animation:hxFade .5s .3s both}
-@media (max-width:620px){.hx-t{display:flex;flex-direction:column}.hx-t>.hx-btns{order:1;margin-top:20px}.hx-t>.hx-f{order:2}}
+.hx-s2{display:none}
+@media (max-width:620px){.hx-t>.hx-s{display:none}.hx-s2{display:block;margin:22px 0 0}.hx-t{display:flex;flex-direction:column}.hx-t>.hx-btns{order:1;margin-top:20px}.hx-t>.hx-f{order:2}}
 .hx .btn{background:var(--gold);color:var(--night);border:1px solid var(--gold);font-weight:700}
 .hx .btn:hover{background:var(--cream);border-color:var(--cream)}
 .hx .btn.ghost{background:none;color:var(--cream);border-color:#4d4840}
@@ -941,6 +942,7 @@ setTimeout(function(){pc.scrollIntoView({behavior:still?"auto":"smooth",block:"c
       </div>
     </div>
     <div class="hx-p" id="hxP"><img src="img/me-hero.jpg" alt="傅聖嵐" width="880" height="1100"></div>
+    <p class="hx-s hx-s2" aria-hidden="true"><span class="zh">清大經濟系，修過計量經濟。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。</span><span class="en">B.A. Economics, NTHU, with econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python.</span></p>
   </div>
 </section>
 <div class="mq" aria-hidden="true"><div class="mq-t"><span>SOURCING &amp; NEGOTIATION</span><span>RISK &amp; CONTROLS</span><span>CASH FLOW &amp; FINANCE</span><span>DATA &amp; ANALYSIS</span><span>DELIVERY</span><span>PUBLIC SECTOR</span><span>CROSS-BORDER</span><span>PRODUCT &amp; GROWTH</span><span>SOURCING &amp; NEGOTIATION</span><span>RISK &amp; CONTROLS</span><span>CASH FLOW &amp; FINANCE</span><span>DATA &amp; ANALYSIS</span><span>DELIVERY</span><span>PUBLIC SECTOR</span><span>CROSS-BORDER</span><span>PRODUCT &amp; GROWTH</span></div></div>
