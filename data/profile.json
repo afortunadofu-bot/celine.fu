@@ -4060,8 +4060,8 @@
     "en": "Lots of data, no clear decision"
    },
    "v": {
-    "zh": "我把 3,303 筆投資人資料篩成 364 位先聯繫的名單；分析自己寫 SQL 和 Python。",
-    "en": "I narrowed 3,303 investor records to 364 to call first, and I write my own SQL and Python."
+    "zh": "我寫過 8 份 SQL 和 Python 分析，從投資人分群到工時試算，每份都附上查詢和程式。",
+    "en": "I've written eight analyses in SQL and Python, from investor segments to staffing estimates, each with the queries and code attached."
    },
    "href": "case/a-gtm.html"
   },
@@ -4112,6 +4112,38 @@
    "date": "2026-12",
    "until": "2029-12",
    "logo": "img/logo/google.svg"
+  }
+ ],
+ "hero_facts": [
+  {
+   "k": {
+    "zh": "現職",
+    "en": "Now"
+   },
+   "v": {
+    "zh": "集星資通　業務專案經理（2025.11 起）",
+    "en": "Justxtar, Business Project Manager (since Nov 2025)"
+   }
+  },
+  {
+   "k": {
+    "zh": "學歷",
+    "en": "Education"
+   },
+   "v": {
+    "zh": "國立清華大學 經濟學系　2021–2025",
+    "en": "B.A. Economics, National Tsing Hua University, 2021–2025"
+   }
+  },
+  {
+   "k": {
+    "zh": "地點",
+    "en": "Based in"
+   },
+   "v": {
+    "zh": "台北 · 新竹 · 台中 · 遠端",
+    "en": "Taipei · Hsinchu · Taichung · Remote"
+   }
   }
  ]
 }

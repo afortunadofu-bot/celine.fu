@@ -778,6 +778,8 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 @keyframes hxSweep{from{background-size:0 .38em}}
 .hx-s{color:var(--dim);font-size:15.5px;line-height:1.9;max-width:36em;margin:0;animation:hxFade .9s 1.1s both}
 @keyframes hxFade{from{opacity:0;transform:translateY(10px)}}
+.hx-f{display:grid;gap:6px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;animation:hxFade .9s 1.3s both}
+.hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}
 .hx-btns{margin:30px 0 0;animation:hxFade .9s 1.25s both}
 .hx .btn{background:var(--gold);color:var(--night);border:1px solid var(--gold);font-weight:700}
 .hx .btn:hover{background:var(--cream);border-color:var(--cream)}
@@ -894,6 +896,7 @@ addEventListener("pointermove",mv);addEventListener("pointerup",up);});})();</sc
 .hx-w.hx-go~.hx-c .hx-hl{animation:hxSweep 1s calc(var(--n,9)*75ms + 1.1s) cubic-bezier(.6,0,.2,1) both}</style>
       <h1 class="hx-c"><span class="zh">白天管二十件案子，<mark class="hx-hl">下班自己寫 app 上架</mark>。</span><span class="en">Twenty projects by day. After hours <mark class="hx-hl">I write and ship my own apps</mark>.</span></h1>
       <p class="hx-s"><span class="zh">清大經濟系，修過計量經濟。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。</span><span class="en">B.A. Economics, NTHU, with econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python.</span></p>
+      <dl class="hx-f"><div><dt><span class="zh">現職</span><span class="en">Now</span></dt><dd><span class="zh">集星資通　業務專案經理（2025.11 起）</span><span class="en">Justxtar, Business Project Manager (since Nov 2025)</span></dd></div><div><dt><span class="zh">學歷</span><span class="en">Education</span></dt><dd><span class="zh">國立清華大學 經濟學系　2021–2025</span><span class="en">B.A. Economics, National Tsing Hua University, 2021–2025</span></dd></div><div><dt><span class="zh">地點</span><span class="en">Based in</span></dt><dd><span class="zh">台北 · 新竹 · 台中 · 遠端</span><span class="en">Taipei · Hsinchu · Taichung · Remote</span></dd></div></dl>
       <div class="btns hx-btns">
         <a class="btn zh" href="files/celine-fu-resume-zh.pdf" download>下載履歷 PDF</a>
         <a class="btn en" href="files/celine-fu-resume-en.pdf" download>Download résumé (PDF)</a>
@@ -934,7 +937,7 @@ addEventListener("pointermove",mv);addEventListener("pointerup",up);});})();</sc
       <p class="bn"><span class="zh">碰到下面這幾種事可以找我，每一條都附了我做過的案子。</span>
         <span class="en">Whatever your field, these are the problems I can take on. Each one links to work I've done.</span></p></div>
     <p class="swipe-h" aria-hidden="true"><span class="zh">左右滑看更多 →</span><span class="en">Swipe for more →</span></p>
-    <div class="hp"><a class="hp-c" href="#featured"><p class="hp-k"><span class="zh">案子很多、很亂</span><span class="en">Too many projects, all at once</span></p><p class="hp-v"><span class="zh">我同時管過 20 多件工程案，從發包、送審一路跟到收款，合計約 9,000 萬。</span><span class="en">I&#x27;ve run 20+ construction projects at once, from procurement and approvals to getting paid, about NT$90M in total.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/a-gtm.html"><p class="hp-k"><span class="zh">資料一大堆，不知道怎麼用</span><span class="en">Lots of data, no clear decision</span></p><p class="hp-v"><span class="zh">我把 3,303 筆投資人資料篩成 364 位先聯繫的名單；分析自己寫 SQL 和 Python。</span><span class="en">I narrowed 3,303 investor records to 364 to call first, and I write my own SQL and Python.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/s-birthday.html"><p class="hp-k"><span class="zh">有想法，沒人做出來</span><span class="en">An idea nobody has built yet</span></p><p class="hp-v"><span class="zh">我自己做了五個上線的產品，壽星日累計超過 30 萬次瀏覽。</span><span class="en">I built and shipped five products on my own; Birthday Deals has passed 300,000 page views.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/j-sourcing.html"><p class="hp-k"><span class="zh">要跟很多方談</span><span class="en">Many parties to negotiate with</span></p><p class="hp-v"><span class="zh">我跟 20 多家下包議價、併成一份合約，也跟公家機關跑送審。</span><span class="en">I negotiated with 20+ subcontractors and brought them under one contract. I also handle approvals with public agencies.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a></div>
+    <div class="hp"><a class="hp-c" href="#featured"><p class="hp-k"><span class="zh">案子很多、很亂</span><span class="en">Too many projects, all at once</span></p><p class="hp-v"><span class="zh">我同時管過 20 多件工程案，從發包、送審一路跟到收款，合計約 9,000 萬。</span><span class="en">I&#x27;ve run 20+ construction projects at once, from procurement and approvals to getting paid, about NT$90M in total.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/a-gtm.html"><p class="hp-k"><span class="zh">資料一大堆，不知道怎麼用</span><span class="en">Lots of data, no clear decision</span></p><p class="hp-v"><span class="zh">我寫過 8 份 SQL 和 Python 分析，從投資人分群到工時試算，每份都附上查詢和程式。</span><span class="en">I&#x27;ve written eight analyses in SQL and Python, from investor segments to staffing estimates, each with the queries and code attached.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/s-birthday.html"><p class="hp-k"><span class="zh">有想法，沒人做出來</span><span class="en">An idea nobody has built yet</span></p><p class="hp-v"><span class="zh">我自己做了五個上線的產品，壽星日累計超過 30 萬次瀏覽。</span><span class="en">I built and shipped five products on my own; Birthday Deals has passed 300,000 page views.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a><a class="hp-c" href="case/j-sourcing.html"><p class="hp-k"><span class="zh">要跟很多方談</span><span class="en">Many parties to negotiate with</span></p><p class="hp-v"><span class="zh">我跟 20 多家下包議價、併成一份合約，也跟公家機關跑送審。</span><span class="en">I negotiated with 20+ subcontractors and brought them under one contract. I also handle approvals with public agencies.</span></p><span class="hp-go"><span class="zh">看做過的 →</span><span class="en">See the work →</span></span></a></div>
   </section>
 <style>
 .hp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -2231,6 +2234,9 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
 .pv-o{font-size:13px;color:var(--gold,#a87b22)}.pv-x{font-size:26px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:2px 8px}
 .pv-d iframe{flex:1;width:100%;border:0}
 @media (max-width:620px){.pv-d{width:100vw;height:92vh;margin:auto 0 0;border-radius:14px 14px 0 0}}
+.swipe-h{gap:10px!important}.swipe-h::after{content:attr(data-n);font:500 11px "IBM Plex Mono",monospace;color:var(--muted);order:-1;margin-right:auto}
+.sw-b{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#ccc);background:var(--card,transparent);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 0 2px}
+.sw-b:disabled{opacity:.35;cursor:default}.sw-b:not(:disabled):active{transform:scale(.92)}
 .bname.egg-jump{display:inline-block;animation:eggJump .6s cubic-bezier(.3,1.8,.5,1)}
 @keyframes eggJump{30%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 .nb-v.egg-roll{display:inline-block;animation:eggRoll .7s ease}
@@ -2304,6 +2310,27 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
       dlg.querySelector(".pv-o").href = full; fr.src = u.href; document.documentElement.style.overflow = "hidden"; dlg.showModal();
     });
   }
+  // 左右滑的那幾排：提示字兩邊加 ‹ › 按鈕，滑鼠也可以拖
+  [].forEach.call(document.querySelectorAll(".swipe-h"), function (h) {
+    var row = h.nextElementSibling; while (row && !/\b(hp|fcs|dms|bds|prs)\b/.test(row.className)) row = row.nextElementSibling;
+    if (!row || h.querySelector(".sw-b")) return;
+    function cur() { var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
+      [].forEach.call(row.children, function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; }
+    function to(i) { var c = row.children[i]; if (!c) return; row.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - row.clientWidth / 2, behavior: "smooth" }); }
+    function step(d) { var n = row.children.length, i = cur() + d; to(i >= n ? 0 : Math.max(0, i)); }
+    var a = document.createElement("button"), b = document.createElement("button");
+    a.type = b.type = "button"; a.className = b.className = "sw-b"; a.textContent = "‹"; b.textContent = "›";
+    a.setAttribute("aria-label", "上一張 Previous"); b.setAttribute("aria-label", "下一張 Next");
+    a.onclick = function (e) { e.stopPropagation(); step(-1); }; b.onclick = function (e) { e.stopPropagation(); step(1); };
+    h.removeAttribute("aria-hidden"); h.insertBefore(a, h.firstChild); h.appendChild(b);
+    function sync() { var i = cur(); a.disabled = i === 0; h.setAttribute("data-n", (i + 1) + " / " + row.children.length); }
+    row.addEventListener("scroll", sync, { passive: true }); sync();
+    var x0 = null, s0 = 0, mv = 0;
+    row.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || getComputedStyle(row).overflowX === "visible") return; x0 = e.clientX; s0 = row.scrollLeft; mv = 0; row.style.scrollSnapType = "none"; });
+    addEventListener("pointermove", function (e) { if (x0 === null) return; mv = e.clientX - x0; if (Math.abs(mv) > 4) row.scrollLeft = s0 - mv; });
+    addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; row.style.scrollSnapType = ""; if (Math.abs(mv) > 30) step(mv < 0 ? 1 : -1); });
+    row.addEventListener("click", function (e) { if (Math.abs(mv) > 8) { e.preventDefault(); e.stopPropagation(); mv = 0; } }, true);
+  });
   var q = document.getElementById("stayQ"), p = document.getElementById("stayP");
   if (q) q.addEventListener("click", function () { var o = q.getAttribute("aria-expanded") === "true"; q.setAttribute("aria-expanded", !o); p.hidden = o; });
 })();
