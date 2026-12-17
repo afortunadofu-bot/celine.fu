@@ -1003,8 +1003,93 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <div class="mk-go"><a href="design.html"><span class="zh">設計作品 →</span><span class="en">Design work →</span></a><a href="photo.html"><span class="zh">活動與舞台攝影 →</span><span class="en">Event and stage photos →</span></a>
       <a href="https://afortunadofu-bot.github.io/celinefubrandpage/" target="_blank" rel="noopener"><span class="zh">小數據所品牌頁 ↗</span><span class="en">Small Data Lab ↗</span></a></div>
   </section>
-  <div class="mk-end"><p><span class="zh">想找人經營社群、辦活動或寫贊助提案，寫信給我。</span><span class="en">Need someone for social, an event or a sponsorship deck? Write to me.</span></p>
-    <div class="mk-go"><a href="mailto:afortunado.fu@gmail.com"><span class="zh">寫信給我 →</span><span class="en">Email me →</span></a><a href="index.html#postcard"><span class="zh">用點單留言 →</span><span class="en">Leave a note →</span></a></div></div>
+  <div class="mk-end"><p><span class="zh">想找人經營社群、辦活動或寫贊助提案，填這張點單寄給我。</span><span class="en">Need someone for social, an event or a sponsorship deck? Send me this slip.</span></p>
+    
+  <div class="pc-w" id="postcard">
+      <div class="pc-p"><form class="pc" id="pcForm" data-to="afortunado.fu@gmail.com" data-ep="">
+        <p class="pc-hd"><b>CELINE.FU</b><span class="zh">點單</span><span class="en">ORDER</span></p>
+        <p class="pc-no" aria-hidden="true"><span>TABLE 01</span><span id="pcDate">2026</span></p>
+        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？可以勾好幾個</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label></fieldset>
+        <p class="pc-tip"><span class="zh">勾一個想聊的。</span><span class="en">Tick one.</span></p>
+        <div class="pc-more" id="pcMore">
+        <label class="pc-f"><span class="zh">備註</span><span class="en">Notes</span><textarea name="m" rows="2" required></textarea></label>
+        <label class="pc-f pc-in"><span class="zh">稱呼</span><span class="en">Name</span><input name="n" autocomplete="name" required></label>
+        <label class="pc-f pc-in"><span>Email</span><input name="e" type="email" autocomplete="email"></label>
+        <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b>$0</b></p>
+        <button class="pc-go" type="submit"><span class="zh">送出點單</span><span class="en">Place order</span></button>
+        </div>
+        <p class="pc-ok" id="pcOk" aria-live="polite"></p>
+        <p class="pc-bc" aria-hidden="true"><i></i><span>THANK YOU · 謝謝光臨</span><em class="pc-bye">In case I don't see you, good afternoon, good evening, and good night.</em></p>
+      </form></div>
+  </div>
+<style>
+.pc-w{display:grid;grid-template-columns:1fr minmax(320px,400px);gap:56px;align-items:center}
+.pc-msg{margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(22px,2.4vw,30px);line-height:1.6;color:var(--ink)}
+.pc-sig{margin:16px 0 0;font-family:"IBM Plex Mono",monospace;color:var(--gold-d);font-size:15px}
+.pc-p{filter:drop-shadow(0 14px 22px rgba(0,0,0,.18)) drop-shadow(0 0 1px rgba(0,0,0,.35));transform:rotate(1.2deg)}
+.pc{--pp:#fffdf7;position:relative;margin:0;padding:26px 26px 34px;background:var(--pp);color:#15140f;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;
+  
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.pc-hd{margin:0;display:flex;justify-content:center;align-items:baseline;gap:10px}
+.pc-hd b{font-family:"Archivo Black",sans-serif;font-size:22px;letter-spacing:.02em}.pc-hd span{font-size:12px;letter-spacing:.2em}
+.pc-no{display:flex;justify-content:space-between;margin:10px 0 0;padding-bottom:12px;border-bottom:1.5px dashed #15140f;font-size:11.5px;letter-spacing:.08em;color:#6b6556}
+.pc-ts{border:0;margin:0;padding:14px 0 10px;border-bottom:1.5px dashed #15140f}
+.pc-ts legend{padding:0;margin-bottom:8px;font-size:11.5px;color:#6b6556}
+.pc-t{position:relative;display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer}
+.pc-t input{position:absolute;opacity:0;pointer-events:none}
+.pc-box{flex:none;width:14px;height:14px;border:1.5px solid #15140f;display:grid;place-items:center}
+.pc-t input:checked~.pc-box{background:#15140f}.pc-t input:checked~.pc-box::after{content:"";width:6px;height:6px;background:#e0ad3a}
+.pc-t input:focus-visible~.pc-box{outline:2px solid #e0ad3a;outline-offset:2px}
+.pc-dots{flex:1;min-width:16px;border-bottom:1.5px dotted #b9b2a2;transform:translateY(-3px)}
+.pc-qty{color:#b9b2a2}.pc-t input:checked~.pc-qty{color:#15140f;font-weight:600}
+.pc-f{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:11.5px;color:#6b6556}
+.pc-in{flex-direction:row;align-items:baseline;gap:10px}.pc-in>span{flex:none;width:4.5em}
+.pc-f input,.pc-f textarea{font:inherit;font-size:14px;color:#15140f;background:transparent;border:0;border-bottom:1.5px solid #d9d2c2;padding:5px 2px;resize:vertical;width:100%}
+.pc-f textarea{border:1.5px solid #d9d2c2;padding:8px}
+.pc-f input:focus,.pc-f textarea:focus{outline:0;border-color:#15140f}
+.pc-sum{display:flex;align-items:baseline;gap:10px;margin:16px 0 0;padding-top:12px;border-top:1.5px dashed #15140f;font-weight:600}
+.pc-sum b{font-family:"Archivo Black",sans-serif;font-size:18px}
+.pc-go{display:block;width:100%;margin-top:16px;height:46px;font:600 14px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;border:0;background:#15140f;color:#e0ad3a;cursor:pointer}
+.pc-go:hover{background:#2b2920}
+.pc-ok{margin:8px 0 0;min-height:1.3em;font-size:12px;color:#3f7a4f}
+.pc-bc{margin:6px 0 0;text-align:center;font-size:10.5px;letter-spacing:.14em;color:#6b6556}
+.pc-bc i{display:block;height:34px;margin:0 auto 6px;width:78%;
+  background:repeating-linear-gradient(90deg,#15140f 0 2px,transparent 2px 4px,#15140f 4px 5px,transparent 5px 8px,#15140f 8px 11px,transparent 11px 12px,#15140f 12px 13px,transparent 13px 17px)}
+.pc-w{display:block}
+.pc-more{max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .5s ease,opacity .35s,visibility 0s .5s}
+.pc.has .pc-more{max-height:640px;opacity:1;visibility:visible;transition:max-height .5s ease,opacity .35s}
+.pc.has .pc-tip{display:none}
+.pc-tip{margin:12px 0 0;font-size:12px;color:#6b6556;text-align:center}
+.pc-bye{display:block;margin-top:6px;font-style:italic;font-size:11px;letter-spacing:0;text-transform:none;color:#6b6556}
+@media (max-width:820px){.pc-p{transform:none}}
+/* 手機：點單壓短，選項排兩欄、拿掉桌號和條碼 */
+@media (max-width:620px){.pc{padding:18px 16px 26px}.pc-no,.pc-bc i{display:none}.pc-hd b{font-size:19px}
+  .pc-ts{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:10px 0 8px}.pc-ts legend{grid-column:1/-1}
+  .pc-t{padding:4px 0;gap:7px;font-size:12.5px}.pc-dots,.pc-qty{display:none}
+  .pc-f{margin-top:9px}.pc-f textarea{min-height:58px}.pc-sum{margin-top:12px;padding-top:9px}.pc-go{height:42px;margin-top:12px}.pc-bc{margin-top:8px}}
+</style>
+<script>(function(){
+  var f=document.getElementById("pcForm"); if(!f) return;
+  f.addEventListener("change",function(){ f.classList.toggle("has", !!f.querySelector("input[name=t]:checked")); });
+  var d=new Date(), dd=document.getElementById("pcDate"); if(dd) dd.textContent=d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2);
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var zh=document.documentElement.dataset.lang!=="en";
+    var t=[].map.call(f.querySelectorAll("input[name=t]:checked"),function(x){return x.value;});
+    var n=f.n.value.trim(), m=f.m.value.trim(), e=f.e.value.trim();
+    var subj="[約咖啡] "+(t.length?t.join("、"):"打聲招呼")+" — "+n;
+    var body=m+"\n\n— "+n+(e?"\n回信地址："+e:"")+"\n（從 celine.fu 的點單寄出）";
+    var ok=document.getElementById("pcOk");
+    if(f.dataset.ep){
+      fetch(f.dataset.ep,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)})
+        .then(function(r){ if(!r.ok) throw 0; ok.textContent=zh?"收到點單了，謝謝你！":"Order received. Thank you!"; f.reset(); })
+        .catch(function(){ location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body); });
+      return;
+    }
+    location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    ok.textContent=zh?"已經幫你開好寄信視窗，按送出就寄到了。":"Your mail app should open with the card filled in. Just hit send.";
+  });
+})();</script></div>
 </main><script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
