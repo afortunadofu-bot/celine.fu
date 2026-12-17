@@ -5,16 +5,16 @@
   "en": "Fu Sheng-Lan"
  },
  "tagline": {
-  "zh": "同時管二十件案子。從發包、送審一路跟到收款。",
-  "en": "Twenty projects at once, from procurement and permits to getting paid."
+  "zh": "白天管二十件案子，下班自己寫 app 上架。",
+  "en": "Twenty projects by day. After hours I write and ship my own apps."
  },
  "tagline_hl": {
-  "zh": "從發包、送審一路跟到收款",
-  "en": "from procurement and permits to getting paid"
+  "zh": "下班自己寫 app 上架",
+  "en": "I write and ship my own apps"
  },
  "sub": {
-  "zh": "清大經濟系，修過計量經濟。白天在系統整合公司做公家標案、發包議價和金流；下班自己做 app，資料用 SQL 和 Python 自己分析。",
-  "en": "B.A. Economics, NTHU, with econometrics. By day I handle public tenders, subcontractor pricing and cash flow at a systems integrator. After work I build my own apps and analyse their data in SQL and Python."
+  "zh": "清大經濟系，修過計量經濟。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。",
+  "en": "B.A. Economics, NTHU, with econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
  },
  "contact": {
   "email": "afortunado.fu@gmail.com",
@@ -56,6 +56,25 @@
  },
  "headline": [
   {
+   "value": "5",
+   "zh": "個自己做、已上線的產品",
+   "en": "products I built and shipped",
+   "note": {
+    "zh": "兩支 app 上架 Google Play，一個 Chrome 擴充功能",
+    "en": "two apps on Google Play, one Chrome extension"
+   }
+  },
+  {
+   "value": "30 萬+",
+   "value_en": "300K+",
+   "zh": "壽星日累計瀏覽",
+   "en": "Birthday Deals page views",
+   "note": {
+    "zh": "自己寫、自己維護、自己看數據的網站",
+    "en": "a site I write, run and measure myself"
+   }
+  },
+  {
    "value": "20+",
    "zh": "同時管理的專案",
    "en": "concurrent projects",
@@ -65,31 +84,12 @@
    }
   },
   {
-   "value": "4,000 萬",
-   "zh": "單案最大發包金額",
-   "en": "largest package",
+   "value": "3",
+   "zh": "張 Google 證照",
+   "en": "Google certifications",
    "note": {
-    "zh": "20 家以上下包整併成單一執行合約",
-    "en": "≈US$1.25M; 20+ subcontractors under one contract"
-   },
-   "value_en": "NT$40M"
-  },
-  {
-   "value": "364",
-   "zh": "家優先接觸的投資人",
-   "en": "investors to call first",
-   "note": {
-    "zh": "從 3,303 筆投資人資料篩出來",
-    "en": "narrowed from 3,303 records"
-   }
-  },
-  {
-   "value": "5",
-   "zh": "個自己做、已上線的產品",
-   "en": "products I built and shipped",
-   "note": {
-    "zh": "壽星日累計超過 30 萬次瀏覽",
-    "en": "Birthday Deals: 300,000+ page views"
+    "zh": "GA4、Campaign Manager 360、Gemini",
+    "en": "GA4, Campaign Manager 360, Gemini"
    }
   }
  ],
@@ -3097,27 +3097,27 @@
  ],
  "approach": [
   {
-   "zh": "先講清楚要做什麼",
-   "en": "Define before you dive",
+   "zh": "範圍先寫清楚，再開始比價",
+   "en": "Pin down scope before comparing prices",
    "body": {
-    "zh": "動工前我先把範圍寫下來。範圍沒講清楚，後面做得再快也可能是白做。",
-    "en": "The most expensive project mistake is building precisely the wrong thing. I lock scope in writing before anyone starts work."
+    "zh": "4,000 萬的標案，20 幾家下包各報各的，範圍互相重疊，價格根本沒辦法比。我先把工項整理成同一張表、寫清楚誰包哪一塊，才開始議價，最後整併成一份執行合約。",
+    "en": "On a NT$40M tender, 20-odd subcontractors quoted overlapping scopes, so the prices weren't comparable. I put every line item into one sheet and assigned each piece before negotiating, then merged it all into one contract."
    }
   },
   {
-   "zh": "拆開來找卡點",
-   "en": "Break into testable layers",
+   "zh": "出問題先查數字，再動手改",
+   "en": "Check the numbers before fixing anything",
    "body": {
-    "zh": "案子延了，我先分成範圍、廠商、送審、金流四塊去查，看是哪一塊卡住。",
-    "en": "\"Why is this late?\" → scope vs. vendor vs. approval vs. cash. Separating the layers finds the real blocker instead of chasing symptoms."
+    "zh": "壽星日有一次流量超過免費額度。我沒有先關功能，而是先查是哪一塊在吃流量，只改那裡，之後每天用量少了 25%，網站照常開著。",
+    "en": "Birthday Deals once went over its free bandwidth. Instead of switching features off, I found which part was using it and fixed only that. Daily usage fell 25% and the site stayed up."
    }
   },
   {
-   "zh": "回報時附上要誰決定什麼",
-   "en": "Every report asks for a call",
+   "zh": "回報一定附上「要誰決定什麼」",
+   "en": "Every update ends with the decision I need",
    "body": {
-    "zh": "我寫的進度報告，最後一段固定寫兩件事：需要誰決定什麼，最晚哪一天要決定。",
-    "en": "A status update that changes no decision is noise. Every report I send ends with: here is the call I need from you, and by when."
+    "zh": "同時跟二十件案子，老闆沒空看細節。所以我的進度報告最後一段固定寫：需要誰決定什麼、最晚哪一天，看完就能回覆，不用再開一次會。",
+    "en": "With twenty projects running, my manager has no time for detail. So every report ends with who needs to decide what, and by when. It can be answered on the spot, without another meeting."
    }
   }
  ],
@@ -3709,8 +3709,8 @@
  },
  "about": {
   "lede": {
-   "zh": "清大經濟系畢業，修過計量經濟。大學時辦過梅竹音樂祭、拉贊助、當百人營隊的副召集人，也幫社團做海報和拍照。畢業後做過資產管理公司的數據分析實習、量化交易新創的募資，現在在系統整合公司管機電標案。",
-   "en": "Economics at National Tsing Hua University, with econometrics. At university I ran the Meichu Music Festival, raised sponsorship, co-led a hundred-person camp, and made posters and photos for clubs. Since then: a data-analysis internship at an asset manager, fundraising at a quant start-up, and now MEP tenders at a systems integrator."
+   "zh": "清大經濟系畢業，修過計量經濟。大學時辦過梅竹音樂祭、拉贊助、當百人營隊的副召集人，也幫社團做海報和拍照。畢業後做過資產管理公司的數據分析實習、量化交易新創的募資，現在在系統整合公司管專案和標案，下班自己寫 app、做網站。",
+   "en": "Economics at National Tsing Hua University, with econometrics. At university I planned the Meichu Music Festival, raised sponsorship, co-led a hundred-person camp, and made posters and photos for clubs. Since then: a data-analysis internship at an asset manager, fundraising at a quant start-up, and now projects and tenders at a systems integrator, with my own apps and sites after work."
   },
   "rows": [
    {
