@@ -84,12 +84,12 @@
    }
   },
   {
-   "value": "3",
-   "zh": "張 Google 證照",
-   "en": "Google certifications",
+   "value": "154",
+   "zh": "個版本上線，92 支回歸測試",
+   "en": "releases shipped, 92 regression tests",
    "note": {
-    "zh": "GA4、Campaign Manager 360、Gemini",
-    "en": "GA4, Campaign Manager 360, Gemini"
+    "zh": "壽星日從企劃、前後端到資料分析，一個人做",
+    "en": "Birthday Deals: product, front and back end, data, all solo"
    }
   }
  ],
