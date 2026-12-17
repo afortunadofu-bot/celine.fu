@@ -208,7 +208,7 @@ h2.sec{font-size:26px;margin-bottom:6px}
 .roles{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .roles li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .roles li:last-child{border-bottom:0}
-.roles .v{font-family:var(--mono);color:var(--ink2);white-space:nowrap}
+.roles .v{font-family:var(--mono);color:var(--ink2);text-align:right;min-width:0}.roles li>span:first-child{flex:none}
 
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
@@ -267,7 +267,7 @@ svg text{font-family:var(--mono);fill:var(--ink2)}
 footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
 footer ol{padding-left:20px} footer li{margin-bottom:6px}
 @media (max-width:720px){
-  .calc{grid-template-columns:1fr}
+  .calc{grid-template-columns:minmax(0,1fr)}.calc>.panel{min-width:0}
   header.hero .inner{padding:38px 20px 30px}
   .wrap{padding:0 18px 72px}
 }
