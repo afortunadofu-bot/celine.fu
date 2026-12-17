@@ -545,7 +545,9 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 .fx-one{margin:12px 0 8px}.fx-one i{display:block;height:12px;background:var(--gold);border-radius:3px}
 .fc-fig .fx{font-size:12px}
 </style>
-<script>try{if(!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("emb")</script>
+<style>.emb .bar,.emb .foot,.emb .ld,.emb .prog,.emb .skip,.emb [class^="msc-"],.emb .pill-nav,.emb .fab,.emb .stp,.emb .stay{display:none!important}.emb body{padding-top:0!important}</style>
+<script>try{if(!document.documentElement.classList.contains("emb")&&!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 
 </head>
 <body>
@@ -805,6 +807,9 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   .nb-c+.nb-c{padding-left:0}.nb-c:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
 /* 手機：長的卡片區改成左右滑，首頁不用滑那麼久 */
 @media (max-width:620px){.fcs,.dms,.bds,.hp{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-24px;margin-right:-24px;padding:8px 24px 16px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fcs::-webkit-scrollbar,.dms::-webkit-scrollbar,.bds::-webkit-scrollbar,.hp::-webkit-scrollbar{display:none}.fcs>*,.dms>*,.bds>*,.hp>*{flex:0 0 84%!important;max-width:84%;scroll-snap-align:center;margin:0!important}.swipe-h{display:flex!important}#skills .sks{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-right:-24px;padding-right:24px}#skills .sks>*{flex:none}#skills .skg{margin-bottom:14px}}
+@media (max-width:620px){#skills .skg{display:grid!important;grid-template-columns:78px 1fr;align-items:center;gap:8px;margin-bottom:0;padding:10px 0!important}#skills .skg h3{margin:0;font-size:12.5px;line-height:1.35}
+.tl .tl-i:not(.now) .tl-n{display:none}.tl .tl-pj{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.tl .tl-pj>*{flex:none}.tl .tl-pj::-webkit-scrollbar{display:none}
+#about .ab-lede{font-size:16px;line-height:1.75}}
 .swipe-h{display:none;justify-content:flex-end;align-items:center;gap:6px;margin:-4px 0 4px;font-size:12px;color:var(--muted)}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -1146,7 +1151,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <a href="https://afortunadofu-bot.github.io/celinefubrandpage/"><span class="zh">小數據所</span><span class="en">Small Data Office</span></a>
   </p>
   <p class="foot-soc"><a href="mailto:afortunado.fu@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg></a><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg></a><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg></a></p>
-  <p class="stay"><span class="zh">你已經停留了 <b id="staySec">0</b> 秒 · 蓋了 <b id="stpN">0</b> 個章</span><span class="en">You've been here <b id="staySec2">0</b>s</span><button type="button" class="stay-q" id="stayQ" aria-expanded="false" aria-controls="stayP" title="哪裡有彩蛋？">?</button></p><div class="stay-p" id="stayP" hidden><p><span class="zh">這個網站藏了一些彩蛋</span><span class="en">Things hidden on this site</span></p><ol><li><span class="zh">在頁面上（不是輸入框）直接打 sql、hire、cake、coffee、figma 這幾個字</span><span class="en">Type sql, hire, cake, coffee or figma anywhere on the page (not in a box)</span></li><li><span class="zh">鍵盤：↑↑↓↓←→←→ B A</span><span class="en">Keyboard: ↑↑↓↓←→←→ B A</span></li><li><span class="zh">深淺色開關連按好幾下</span><span class="en">Flick the light/dark switch a few times</span></li><li><span class="zh">首頁大頭照連點五下</span><span class="en">Tap the home-page photo five times</span></li><li><span class="zh">頁尾「內容由 data/profile.json 產生」連點三下</span><span class="en">Triple-tap the footer line about profile.json</span></li><li><span class="zh">打開開發者工具看 console</span><span class="en">Open the developer console</span></li><li><span class="zh">首頁吊牌：點碰在一起的同色吊牌</span><span class="en">Home page tags: tap same-colour tags that touch</span></li><li><span class="zh">單位與作品牆最下面有一台扭蛋機</span><span class="en">There's a capsule machine at the bottom of the Gallery</span></li><li><span class="zh">點過的區塊會蓋章，蓋滿看看</span><span class="en">Every section you click gets stamped. Try to fill them all</span></li><li><span class="zh">點熊貓，牠會講話</span><span class="en">Tap the panda. It talks</span></li><li><span class="zh">左上角的名字連點三下</span><span class="en">Triple-tap the name in the top-left corner</span></li><li><span class="zh">首頁最上面的大數字點一下</span><span class="en">Tap a big number at the top of the home page</span></li><li><span class="zh">在空白處點兩下</span><span class="en">Double-tap any empty space</span></li><li><span class="zh">手機搖一搖（在首頁）</span><span class="en">Shake your phone on the home page</span></li><li><span class="zh">待滿三分鐘</span><span class="en">Stay for three minutes</span></li><li><span class="zh">還有幾個不說，自己找</span><span class="en">A few more I won't tell you about</span></li></ol></div>
+  <p class="stay"><span class="zh">你已經停留了 <b id="staySec">0</b> 秒 · 蓋了 <b id="stpN">0</b> 個章</span><span class="en">You've been here <b id="staySec2">0</b>s</span><button type="button" class="stay-q" id="stayQ" aria-expanded="false" aria-controls="stayP" title="哪裡有彩蛋？">?</button></p><div class="stay-p" id="stayP" hidden><p><span class="zh">這個網站藏了一些彩蛋</span><span class="en">Things hidden on this site</span></p><ol><li><span class="zh">在頁面上（不是輸入框）直接打 sql、hire、cake、coffee、figma 這幾個字</span><span class="en">Type sql, hire, cake, coffee or figma anywhere on the page (not in a box)</span></li><li><span class="zh">鍵盤：↑↑↓↓←→←→ B A</span><span class="en">Keyboard: ↑↑↓↓←→←→ B A</span></li><li><span class="zh">深淺色開關連按好幾下</span><span class="en">Flick the light/dark switch a few times</span></li><li><span class="zh">首頁大頭照連點五下</span><span class="en">Tap the home-page photo five times</span></li><li><span class="zh">頁尾「內容由 data/profile.json 產生」連點三下</span><span class="en">Triple-tap the footer line about profile.json</span></li><li><span class="zh">打開開發者工具看 console</span><span class="en">Open the developer console</span></li><li><span class="zh">首頁吊牌：點碰在一起的同色吊牌</span><span class="en">Home page tags: tap same-colour tags that touch</span></li><li><span class="zh">單位與作品牆最下面有一台扭蛋機</span><span class="en">There's a capsule machine at the bottom of the Gallery</span></li><li><span class="zh">點過的區塊會蓋章，蓋滿看看</span><span class="en">Every section you click gets stamped. Try to fill them all</span></li><li><span class="zh">點熊貓，牠會講話</span><span class="en">Tap the panda. It talks</span></li><li><span class="zh">左上角的名字連點三下</span><span class="en">Triple-tap the name in the top-left corner</span></li><li><span class="zh">首頁的 CELINE FU 大字可以抓起來拖</span><span class="en">Grab and drag the big CELINE FU letters</span></li><li><span class="zh">首頁最上面的大數字點一下</span><span class="en">Tap a big number at the top of the home page</span></li><li><span class="zh">在空白處點兩下</span><span class="en">Double-tap any empty space</span></li><li><span class="zh">手機搖一搖（在首頁）</span><span class="en">Shake your phone on the home page</span></li><li><span class="zh">待滿三分鐘</span><span class="en">Stay for three minutes</span></li><li><span class="zh">還有幾個不說，自己找</span><span class="en">A few more I won't tell you about</span></li></ol></div>
   <p class="foot-note"><span class="zh">內容由 <code>data/profile.json</code> 產生</span>
      <span class="en">Generated from <code>data/profile.json</code></span>　·　2026-12-17</p>
 </footer>
@@ -1674,6 +1679,13 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
 .stay-q[aria-expanded="true"]{background:var(--gold,#e0ad3a);color:#15140f;border-color:var(--gold,#e0ad3a)}
 .stay-p{max-width:560px;margin:12px auto 0;padding:16px 20px;border:1px dashed var(--line,#ccc);border-radius:10px;font-size:13.5px;line-height:1.75;color:var(--ink-2,#333);text-align:left}
 .stay-p ol{margin:6px 0 0;padding-left:20px}.stay-p p{margin:0;font-weight:700}
+.pv-d{width:min(1000px,94vw);height:min(88vh,900px);max-width:none;max-height:none;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--bg,#fff);box-shadow:0 30px 80px rgba(0,0,0,.35);display:none;flex-direction:column}
+.pv-d[open]{display:flex;animation:pvIn .28s cubic-bezier(.2,.9,.3,1.2)}.pv-d::backdrop{background:rgba(15,14,10,.55);backdrop-filter:blur(3px)}
+@keyframes pvIn{from{transform:translateY(24px) scale(.97);opacity:0}}
+.pv-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line,#ddd)}
+.pv-o{font-size:13px;color:var(--gold,#a87b22)}.pv-x{font-size:26px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:2px 8px}
+.pv-d iframe{flex:1;width:100%;border:0}
+@media (max-width:620px){.pv-d{width:100vw;height:92vh;margin:auto 0 0;border-radius:14px 14px 0 0}}
 .bname.egg-jump{display:inline-block;animation:eggJump .6s cubic-bezier(.3,1.8,.5,1)}
 @keyframes eggJump{30%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
 .nb-v.egg-roll{display:inline-block;animation:eggRoll .7s ease}
@@ -1731,6 +1743,22 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
     if (g > 38 && Date.now() - lastShake > 2500) { lastShake = Date.now(); var b = document.getElementById("trsShake"); if (b) b.click(); say("搖得好。吊牌重新倒了一次。", "Nice shake. The tags got poured again."); } });
   // 8. 停留滿 3 分鐘
   setTimeout(function () { var w = document.querySelector(".stay"); if (w) w.classList.add("egg-gold"); say("已經三分鐘了，比一般人看履歷久很多。謝謝你。", "Three minutes. Longer than most people read a résumé. Thank you."); }, 180000);
+  // 短頁面（行銷、攝影）在首頁用彈出視窗開，不換頁
+  if (!document.documentElement.classList.contains("emb")) {
+    var dlg = document.createElement("dialog"); dlg.className = "pv-d";
+    dlg.innerHTML = '<div class="pv-h"><a class="pv-o" target="_blank" rel="noopener"><span class="zh">開成整頁 ↗</span><span class="en">Open full page ↗</span></a><button type="button" class="pv-x" aria-label="關閉 Close">×</button></div><iframe title="preview"></iframe>';
+    document.body.appendChild(dlg);
+    var fr = dlg.querySelector("iframe");
+    dlg.querySelector(".pv-x").onclick = function () { dlg.close(); };
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { fr.src = "about:blank"; document.documentElement.style.overflow = ""; });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+      var u = new URL(a.href, location.href); if (u.origin !== location.origin || !/\/(marketing|photo)\.html$/.test(u.pathname)) return;
+      e.preventDefault(); var full = u.href; u.searchParams.set("embed", "1");
+      dlg.querySelector(".pv-o").href = full; fr.src = u.href; document.documentElement.style.overflow = "hidden"; dlg.showModal();
+    });
+  }
   var q = document.getElementById("stayQ"), p = document.getElementById("stayP");
   if (q) q.addEventListener("click", function () { var o = q.getAttribute("aria-expanded") === "true"; q.setAttribute("aria-expanded", !o); p.hidden = o; });
 })();
