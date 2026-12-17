@@ -220,7 +220,7 @@
    },
    "period": "2024 — 2025",
    "note": {
-    "zh": "清大、交大跨校音樂祭，約 500 人",
+    "zh": "清大、交大跨校音樂祭，觀眾約 500 人",
     "en": "NTHU × NYCU music festival, about 500 people"
    }
   },
@@ -1857,8 +1857,8 @@
     "en": "Delivered on time at 4.8/5 satisfaction."
    },
    "s": {
-    "zh": "約 500 人、30 多個組別、5 家以上贊助商，沒有統一的進度追蹤。",
-    "en": "About 500 people, 30+ teams, 5+ sponsors, no shared progress tracking."
+    "zh": "觀眾約 500 人、30 多個組別、5 家以上贊助商，沒有統一的進度追蹤。",
+    "en": "An audience of about 500, 30+ teams, 5+ sponsors, no shared progress tracking."
    },
    "a": {
     "zh": "一張共用的進度表，每個里程碑指定負責人，每週開站立會議。",
@@ -1875,7 +1875,7 @@
     "時程管控"
    ],
    "name": {
-    "zh": "梅竹音樂祭：清大、交大合辦的跨校音樂祭，約 500 人",
+    "zh": "梅竹音樂祭：清大、交大合辦的跨校音樂祭，觀眾約 500 人",
     "en": "Meichu Music Festival: an NTHU × NYCU festival of about 500 people"
    }
   },
@@ -4131,8 +4131,8 @@
     "en": "Freelance"
    },
    "v": {
-    "zh": "社群小編、活動與贊助提案、網站和 app、成效報表，可遠端 →",
-    "en": "Social media, events and sponsorship decks, websites and apps, performance reports. Remote OK →"
+    "zh": "社群小編、活動與贊助提案、網站和 app、成效報表 →",
+    "en": "Social media, events and sponsorship decks, websites and apps, performance reports →"
    },
    "href": "marketing.html"
   },
