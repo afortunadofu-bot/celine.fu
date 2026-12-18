@@ -62,6 +62,10 @@
    "note": {
     "zh": "兩支 app 上架 Google Play，一個 Chrome 擴充功能",
     "en": "two apps on Google Play, one Chrome extension"
+   },
+   "why": {
+    "zh": "沒有團隊，企劃、寫程式、上架到上線後的維護都是我自己。兩支 app 過了 Google Play 審核，Chrome 擴充也在商店上，任何人都裝得到，不是作業或 demo。",
+    "en": "No team: I planned, coded, shipped and maintain all five myself. Both apps passed Google Play review and the extension is on the Chrome Web Store, so anyone can install them. Not coursework, not demos."
    }
   },
   {
@@ -72,6 +76,10 @@
    "note": {
     "zh": "自己寫、自己維護、自己看數據的網站",
     "en": "a site I write, run and measure myself"
+   },
+   "why": {
+    "zh": "一個人做的網站，背後沒有公司：14.9 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次，全部跑在免費方案上。",
+    "en": "A one-person site with no company behind it: 149,000 devices, 11,205 saves and 4,784 user reports, all running on free tiers."
    }
   },
   {
@@ -81,6 +89,10 @@
    "note": {
     "zh": "合計約 9,000 萬元，占公司 2026 年業績六成",
     "en": "about NT$90M (≈US$2.8M), 60% of 2026 company revenue"
+   },
+   "why": {
+    "zh": "單案從 30 萬到 4,000 萬都有，而且是同時在跑。公司 2026 年業績約 1.4 億，其中約 9,000 萬是我手上的案子，兩件 4,000 萬的從開案跟到交付。",
+    "en": "Projects ranged from NT$0.3M to NT$40M, all running at once. Of the company's roughly NT$140M revenue in 2026, about NT$90M came from my projects, including two NT$40M jobs I took from kickoff to handover."
    }
   },
   {
@@ -90,6 +102,10 @@
    "note": {
     "zh": "478 份站內問卷，平均滿意度 4.6／5",
     "en": "478 in-site survey responses, 4.6/5 average satisfaction"
+   },
+   "why": {
+    "zh": "NPS 的範圍是 -100 到 100，一般 50 以上就算很好。478 份問卷裡，推薦者 68%、批評者只有 8%。",
+    "en": "NPS runs from −100 to 100, and anything above 50 is generally considered excellent. Of 478 responses, 68% were promoters and only 8% detractors."
    }
   }
  ],

@@ -97,6 +97,8 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 - 英文全面校稿（1,275 句）：約 50 處改成較通順的商業用語（例：What I can do for you → How I can help、NPS 寫全名、案例說明改成 the challenge / my approach / the outcome）；統一名稱 JustXtar、Small Data Office、GoodBand、Economics Student Association、white paper
 - 頁尾「?」彩蛋提示拿掉兩句：「按一組很經典的方向鍵」和「名字、照片、開關，多點幾下」，只留「在頁面上亂打字」等提示。
 - 頁尾「內容由 data/profile.json 產生 · 日期」改成「© 2026 Celine Fu」，全站一起改。
+- 首頁四個大數字：點一下（電腦版滑鼠移上去也可以）會跳出一小段，說這個數字厲害在哪；右上角加了小「?」提示可以點。原本點數字會重數一次的彩蛋拿掉。
+- 「左右滑看更多」的五排（我能幫你做什麼、案例、作品、活動、新聞）一律預設自動往下一張循環，手碰過停 5 秒再繼續；系統開「減少動態」也照樣會跑。修掉兩段動畫互搶造成的倒退。
 
 ### 2026-12-17　捲動條全站都有、彩蛋提示改模糊
 

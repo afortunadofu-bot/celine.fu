@@ -824,6 +824,16 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .nb-u{font-family:var(--serif);font-weight:900;font-size:.46em;margin-left:.18em;letter-spacing:0}
 .nb-l{display:block;font-weight:700;font-size:14px;margin-top:12px}
 .nb-n{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.6}
+.nb-has{position:relative;cursor:pointer;outline:0}
+.nb-i{position:absolute;top:22px;right:14px;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font:700 10.5px/16px var(--sans,sans-serif);text-align:center;transition:.2s}
+.nb-has:hover .nb-i,.nb-has.open .nb-i,.nb-has:focus-visible .nb-i{background:var(--gold,#e0ad3a);border-color:var(--gold,#e0ad3a);color:#15140f}
+.nb-why{position:absolute;z-index:30;top:calc(100% - 6px);left:0;width:min(310px,86vw);padding:14px 16px;border-radius:10px;background:var(--ink,#15140f);color:var(--paper,#faf8f3);
+  font-size:13px;line-height:1.7;box-shadow:0 12px 30px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
+.nb-has:last-child .nb-why{left:auto;right:0}
+.nb-has.open .nb-why,.nb-has:focus-visible .nb-why{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.nb-has:hover .nb-why{opacity:1;visibility:visible;transform:none}}
+:root[data-theme="dark"] .nb-why{background:#f3efe6;color:#15140f}
+@media (max-width:760px){.nb-has .nb-why{left:0;right:auto}.nb-has:nth-child(even) .nb-why{left:auto;right:0}.nb-i{top:18px;right:8px}}
 @media (max-width:760px){.nb{grid-template-columns:1fr 1fr}.nb-c{border-right:0;border-bottom:1px solid var(--line);padding:22px 12px 18px 0}
   .nb-c+.nb-c{padding-left:0}.nb-c:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
 /* 手機：長的卡片區改成左右滑，首頁不用滑那麼久 */
@@ -948,7 +958,7 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
 </style>
 
 <main class="wrap" id="main">
-  <section class="nb rv"><div class="nb-c"><span class="nb-v"><span data-n="5">5</span></span><span class="zh nb-l">個自己做、已上線的產品</span><span class="en nb-l">products I built and shipped</span><span class="zh nb-n">兩支 app 上架 Google Play，一個 Chrome 擴充功能</span><span class="en nb-n">two apps on Google Play, one Chrome extension</span></div><div class="nb-c"><span class="nb-v"><span class="zh"><span data-n="30">30</span><small class="nb-u">萬+</small></span><span class="en">300K+</span></span><span class="zh nb-l">壽星日累計瀏覽</span><span class="en nb-l">Birthday Deals page views</span><span class="zh nb-n">自己寫、自己維護、自己看數據的網站</span><span class="en nb-n">a site I write, run and measure myself</span></div><div class="nb-c"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">同時管理的專案</span><span class="en nb-l">concurrent projects</span><span class="zh nb-n">合計約 9,000 萬元，占公司 2026 年業績六成</span><span class="en nb-n">about NT$90M (≈US$2.8M), 60% of 2026 company revenue</span></div><div class="nb-c"><span class="nb-v"><span data-n="60">60</span></span><span class="zh nb-l">壽星日 NPS（使用者推薦分數）</span><span class="en nb-l">Birthday Deals Net Promoter Score (NPS)</span><span class="zh nb-n">478 份站內問卷，平均滿意度 4.6／5</span><span class="en nb-n">478 in-site survey responses, 4.6/5 average satisfaction</span></div></section>
+  <section class="nb rv"><div class="nb-c nb-has" tabindex="0" role="button" aria-expanded="false"><span class="nb-v"><span data-n="5">5</span></span><span class="zh nb-l">個自己做、已上線的產品</span><span class="en nb-l">products I built and shipped</span><span class="zh nb-n">兩支 app 上架 Google Play，一個 Chrome 擴充功能</span><span class="en nb-n">two apps on Google Play, one Chrome extension</span><span class="nb-why" role="tooltip"><span class="zh">沒有團隊，企劃、寫程式、上架到上線後的維護都是我自己。兩支 app 過了 Google Play 審核，Chrome 擴充也在商店上，任何人都裝得到，不是作業或 demo。</span><span class="en">No team: I planned, coded, shipped and maintain all five myself. Both apps passed Google Play review and the extension is on the Chrome Web Store, so anyone can install them. Not coursework, not demos.</span></span><span class="nb-i" aria-hidden="true">?</span></div><div class="nb-c nb-has" tabindex="0" role="button" aria-expanded="false"><span class="nb-v"><span class="zh"><span data-n="30">30</span><small class="nb-u">萬+</small></span><span class="en">300K+</span></span><span class="zh nb-l">壽星日累計瀏覽</span><span class="en nb-l">Birthday Deals page views</span><span class="zh nb-n">自己寫、自己維護、自己看數據的網站</span><span class="en nb-n">a site I write, run and measure myself</span><span class="nb-why" role="tooltip"><span class="zh">一個人做的網站，背後沒有公司：14.9 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次，全部跑在免費方案上。</span><span class="en">A one-person site with no company behind it: 149,000 devices, 11,205 saves and 4,784 user reports, all running on free tiers.</span></span><span class="nb-i" aria-hidden="true">?</span></div><div class="nb-c nb-has" tabindex="0" role="button" aria-expanded="false"><span class="nb-v"><span data-n="20">20</span>+</span><span class="zh nb-l">同時管理的專案</span><span class="en nb-l">concurrent projects</span><span class="zh nb-n">合計約 9,000 萬元，占公司 2026 年業績六成</span><span class="en nb-n">about NT$90M (≈US$2.8M), 60% of 2026 company revenue</span><span class="nb-why" role="tooltip"><span class="zh">單案從 30 萬到 4,000 萬都有，而且是同時在跑。公司 2026 年業績約 1.4 億，其中約 9,000 萬是我手上的案子，兩件 4,000 萬的從開案跟到交付。</span><span class="en">Projects ranged from NT$0.3M to NT$40M, all running at once. Of the company&#x27;s roughly NT$140M revenue in 2026, about NT$90M came from my projects, including two NT$40M jobs I took from kickoff to handover.</span></span><span class="nb-i" aria-hidden="true">?</span></div><div class="nb-c nb-has" tabindex="0" role="button" aria-expanded="false"><span class="nb-v"><span data-n="60">60</span></span><span class="zh nb-l">壽星日 NPS（使用者推薦分數）</span><span class="en nb-l">Birthday Deals Net Promoter Score (NPS)</span><span class="zh nb-n">478 份站內問卷，平均滿意度 4.6／5</span><span class="en nb-n">478 in-site survey responses, 4.6/5 average satisfaction</span><span class="nb-why" role="tooltip"><span class="zh">NPS 的範圍是 -100 到 100，一般 50 以上就算很好。478 份問卷裡，推薦者 68%、批評者只有 8%。</span><span class="en">NPS runs from −100 to 100, and anything above 50 is generally considered excellent. Of 478 responses, 68% were promoters and only 8% detractors.</span></span><span class="nb-i" aria-hidden="true">?</span></div></section>
 
   <section class="blk" id="help">
     <div class="bh"><h2><span class="zh">我能幫你做什麼</span><span class="en">How I can help</span></h2>
@@ -2478,10 +2488,14 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
   if (bn) bn.addEventListener("click", function (e) { if (home) e.preventDefault(); bc++; clearTimeout(bt); bt = setTimeout(function () { bc = 0; }, 700);
     if (bc === 3) { e.preventDefault(); bc = 0; bn.classList.remove("egg-jump"); void bn.offsetWidth; bn.classList.add("egg-jump"); say("叫我嗎？我在這。", "You called? I'm here."); }
     else if (bc > 1) e.preventDefault(); });
-  // 5. 首頁大數字點一下：重新數一次
-  [].forEach.call(document.querySelectorAll(".nb-c"), function (c) { c.style.cursor = "pointer"; c.addEventListener("click", function () {
-    var v = c.querySelector(".nb-v"); if (!v || still) return; v.classList.remove("egg-roll"); void v.offsetWidth; v.classList.add("egg-roll");
-    say("數字是真的，再數幾次都一樣。", "The number is real. Count it again, same result."); }); });
+  // 5. 首頁大數字：點一下打開「這個數字厲害在哪」，再點或點別處就關（2026-12-18 取代原本的重數彩蛋）
+  var nbs = [].slice.call(document.querySelectorAll(".nb-has"));
+  function nbSet(c, o) { c.classList.toggle("open", o); c.setAttribute("aria-expanded", o); }
+  nbs.forEach(function (c) {
+    c.addEventListener("click", function () { var o = !c.classList.contains("open"); nbs.forEach(function (x) { nbSet(x, false); }); nbSet(c, o); });
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.click(); } else if (e.key === "Escape") nbSet(c, false); });
+  });
+  if (nbs.length) document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".nb-has")) return; nbs.forEach(function (x) { nbSet(x, false); }); });
   // 6. 雙擊空白處：冒出一顆星星
   document.addEventListener("dblclick", function (e) { if (still || e.target.closest("a,button,input,textarea,img,.tr,.pt")) return;
     var s = document.createElement("span"); s.className = "egg-star"; s.textContent = ["★", "✦", "♪", "✿"][Math.floor(Math.random() * 4)];
@@ -2499,11 +2513,10 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
     if (!row || h.querySelector(".sw-b")) return;
     function cur() { var mid = row.scrollLeft + row.clientWidth / 2, best = 0, bd = 1e9;
       [].forEach.call(row.children, function (c, i) { var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; }
-    var auto = 0;
+    var auto = 0, anim = 0;
     function to(i) { var c = row.children[i]; if (!c) return; var x1 = Math.max(0, Math.min(row.scrollWidth - row.clientWidth, c.offsetLeft + c.offsetWidth / 2 - row.clientWidth / 2)), x0 = row.scrollLeft, t0 = 0;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { row.scrollLeft = x1; return; }
-      row.style.scrollSnapType = "none"; auto = Date.now();
-      requestAnimationFrame(function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 240), q = 1 - Math.pow(1 - k, 3); row.scrollLeft = x0 + (x1 - x0) * q;
+      row.style.scrollSnapType = "none"; auto = Date.now(); var me = ++anim;  // 同一時間只跑一段動畫，不然兩段會互搶
+      requestAnimationFrame(function f(t) { if (me !== anim) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 420), q = 1 - Math.pow(1 - k, 3); row.scrollLeft = x0 + (x1 - x0) * q;
         if (k < 1) requestAnimationFrame(f); else row.style.scrollSnapType = ""; }); }
     function step(d) { var n = row.children.length, i = cur() + d; to(i >= n ? 0 : Math.max(0, i)); }
     var a = document.createElement("button"), b = document.createElement("button");
@@ -2523,17 +2536,17 @@ html.egg-gray body{filter:grayscale(1) contrast(.9);transition:filter .4s}
     var touched = 0, seen = false, first = true;
     var finger = 0;
     ["touchstart", "pointerdown"].forEach(function (ev) { row.addEventListener(ev, function () { finger = Date.now(); }, { passive: true }); });
-    row.addEventListener("scroll", function () { var now = Date.now(); if (now - auto > 400 && now - finger < 2000) touched = now; }, { passive: true });
+    row.addEventListener("scroll", function () { var now = Date.now(); if (now - auto > 700 && now - finger < 2000) touched = now; }, { passive: true });
     ["wheel", "keydown"].forEach(function (ev) { row.addEventListener(ev, function () { touched = Date.now(); }, { passive: true }); });
     a.addEventListener("click", function () { touched = Date.now(); }); b.addEventListener("click", function () { touched = Date.now(); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { var was = seen; seen = es[0].intersectionRatio > .3;
-      if (seen && !was && first) { first = false; setTimeout(tick, 900); } }, { threshold: [0, .3, .6, 1] }).observe(row);
+      if (seen && !was && first) { first = false; setTimeout(tick, 400); } }, { threshold: [0, .3, .6, 1] }).observe(row);
     function tick() {
-      if (!seen || document.hidden || Date.now() - touched < 8000 || document.querySelector("dialog[open]")) return;
+      if (!seen || document.hidden || Date.now() - auto < 900 || Date.now() - touched < 5000 || document.querySelector("dialog[open]")) return;
       if (getComputedStyle(row).overflowX === "visible" || row.scrollWidth <= row.clientWidth + 4) return;
       step(1);
     }
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(tick, 2800);
+    setInterval(tick, 2600);  // 她 2026-12-18：左右滑的列一律預設自動循環
   });
   var q = document.getElementById("stayQ"), p = document.getElementById("stayP");
   if (q) q.addEventListener("click", function () { var o = q.getAttribute("aria-expanded") === "true"; q.setAttribute("aria-expanded", !o); p.hidden = o; });
