@@ -84,12 +84,12 @@
    }
   },
   {
-   "value": "154",
-   "zh": "個版本上線，92 支回歸測試",
-   "en": "releases shipped, 92 regression tests",
+   "value": "60",
+   "zh": "壽星日 NPS（使用者推薦分數）",
+   "en": "Birthday Deals NPS (would-recommend score)",
    "note": {
-    "zh": "壽星日從企劃、前後端到資料分析，一個人做",
-    "en": "Birthday Deals: product, front and back end, data, all solo"
+    "zh": "478 份站內問卷，平均滿意度 4.6／5",
+    "en": "478 in-site survey responses, 4.6/5 average satisfaction"
    }
   }
  ],
