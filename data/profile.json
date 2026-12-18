@@ -13,8 +13,8 @@
   "en": "I write and ship my own apps"
  },
  "sub": {
-  "zh": "清大經濟系，修過計量經濟。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。",
-  "en": "B.A. in Economics from NTHU, with coursework in econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
+  "zh": "清大經濟系，修過計量經濟、演算法和人工智慧。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。",
+  "en": "B.A. in Economics from NTHU, with coursework in econometrics, algorithms and AI. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
  },
  "contact": {
   "email": "afortunado.fu@gmail.com",
@@ -3736,8 +3736,8 @@
  },
  "about": {
   "lede": {
-   "zh": "清大經濟系畢業，修過計量經濟。大學時辦過梅竹音樂祭、拉贊助、當 150 人營隊的副召集人，也幫社團做海報和拍照；大四在資產管理公司做數據分析實習。畢業後做量化交易新創的募資，現在在系統整合公司管專案和標案，下班自己寫 app、做網站。",
-   "en": "Economics at National Tsing Hua University, with econometrics. At university I planned the Meichu Music Festival, raised sponsorship, co-led a 150-person camp, made posters and photos for clubs, and in my final year did a data-analysis internship at an asset manager. Since graduating: fundraising at a quant start-up, and now projects and tenders at a systems integrator, with my own apps and sites after work."
+   "zh": "清大經濟系畢業，修過計量經濟、演算法和人工智慧：計量讓我會用迴歸看數據背後的原因，演算法和 AI 讓我自己寫得出程式、做得出會自動分類的模型。大學時辦過梅竹音樂祭、拉贊助、當 150 人營隊的副召集人，也幫社團做海報和拍照；大四在資產管理公司做數據分析實習。畢業後做量化交易新創的募資，現在在系統整合公司管專案和標案，下班自己寫 app、做網站。",
+   "en": "Economics at National Tsing Hua University, with coursework in econometrics, algorithms and AI: econometrics taught me to read data with regression, and algorithms and AI are why I can write my own code and build models that classify data on their own. At university I planned the Meichu Music Festival, raised sponsorship, co-led a 150-person camp, made posters and photos for clubs, and in my final year did a data-analysis internship at an asset manager. Since graduating: fundraising at a quant start-up, and now projects and tenders at a systems integrator, with my own apps and sites after work."
   },
   "rows": [
    {
