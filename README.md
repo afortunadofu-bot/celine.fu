@@ -94,6 +94,7 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 - 手機版作品預覽：整頁截圖放大 1.8 倍、上下左右都能滑；直接操作的預覽從 50% 放到 70%，字看得清楚
 - 精選案例卡恢復同高（剩下的空白放在卡片底部，不夾在圖和字中間）
 - 全站 41 頁：重新整理就回到頁面最上面，網址後面的 #錨點 一起拿掉
+- 英文全面校稿（1,275 句）：約 50 處改成較通順的商業用語（例：What I can do for you → How I can help、NPS 寫全名、案例說明改成 the challenge / my approach / the outcome）；統一名稱 JustXtar、Small Data Office、GoodBand、Economics Student Association、white paper
 
 ### 2026-12-17　捲動條全站都有、彩蛋提示改模糊
 

@@ -6,7 +6,7 @@
  },
  "tagline": {
   "zh": "白天管二十件案子，下班自己寫 app 上架。",
-  "en": "Twenty projects by day. After hours I write and ship my own apps."
+  "en": "Managing 20+ projects by day; building and shipping my own apps after hours."
  },
  "tagline_hl": {
   "zh": "下班自己寫 app 上架",
@@ -14,7 +14,7 @@
  },
  "sub": {
   "zh": "清大經濟系，修過計量經濟。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。",
-  "en": "B.A. Economics, NTHU, with econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
+  "en": "B.A. in Economics from NTHU, with coursework in econometrics. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
  },
  "contact": {
   "email": "afortunado.fu@gmail.com",
@@ -86,7 +86,7 @@
   {
    "value": "60",
    "zh": "壽星日 NPS（使用者推薦分數）",
-   "en": "Birthday Deals NPS (would-recommend score)",
+   "en": "Birthday Deals Net Promoter Score (NPS)",
    "note": {
     "zh": "478 份站內問卷，平均滿意度 4.6／5",
     "en": "478 in-site survey responses, 4.6/5 average satisfaction"
@@ -138,8 +138,8 @@
  "orgs": [
   {
    "id": "justxtar",
-   "zh": "集星資通股份有限公司 Justxtar",
-   "en": "Justxtar",
+   "zh": "集星資通股份有限公司 JustXtar",
+   "en": "JustXtar",
    "role": {
     "zh": "業務專案經理 · 資訊系統整合",
     "en": "Business Project Manager · Systems Integration"
@@ -148,7 +148,7 @@
    "current": true,
    "note": {
     "zh": "軟體新創轉做機電整合；客戶包含台電、桃園市政府、台泥、伊甸基金會",
-    "en": "Software start-up moving into MEP integration; clients incl. Taipower, Taoyuan City Government, Taiwan Cement, Eden Foundation"
+    "en": "Software start-up moving into MEP integration; clients include Taipower, Taoyuan City Government, Taiwan Cement, Eden Foundation"
    },
    "url": "https://www.justxtar.com/",
    "projects": [
@@ -178,7 +178,7 @@
     },
     {
      "zh": "Computex 智慧廁所",
-     "en": "Smart restroom at Computex"
+     "en": "Smart restroom showcase at COMPUTEX"
     }
    ]
   },
@@ -230,7 +230,7 @@
    "en": "Small Data Office",
    "role": {
     "zh": "獨立開發 · 自有產品",
-    "en": "Solo build · own products"
+    "en": "Founder · independent products"
    },
    "period": "2026.05 —",
    "current": true,
@@ -972,7 +972,7 @@
     "v": "19 本",
     "v_en": "19",
     "zh": "桃園案送審，全部由我撰寫",
-    "en": "Taoyuan submittals, all written by me"
+    "en": "Taoyuan submittals, all prepared by me"
    },
    "stats": [
     {
@@ -1021,7 +1021,7 @@
      },
      "v": {
       "zh": "退件理由每次不同，所以我把每一次的意見逐條記下來、對回規範條文，累積成一份清單。下一本送出去之前，先照這份清單自己檢查一遍。",
-      "en": "Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new book gets checked against it before it goes out."
+      "en": "Since the reasons kept changing, I logged every comment and mapped it back to the spec clause, building up a checklist. Each new volume gets checked against it before it goes out."
      },
      "sec": "step"
     },
@@ -1046,7 +1046,7 @@
      },
      "v": {
       "zh": "範本統一、改成自動產出之後，送審快很多。桃園案 19 本到 12 月 7 日已核定 9 本。",
-      "en": "With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan books were approved by 7 December."
+      "en": "With the template and generator in place, submittals moved much faster. 9 of the 19 Taoyuan volumes were approved by 7 December."
      },
      "sec": "res"
     }
@@ -1409,7 +1409,7 @@
      },
      "v": {
       "zh": "量化交易新創，模型剛做好我就加入，是第一批負責業務的人。原本的成員都只懂技術，東西做得出來，但對外一份材料都沒有，投資人會議是 0。",
-      "en": "A quant-trading start-up. I joined right after the model was built, in the first group doing sales. Everyone else was technical: the product worked, but there was no outward material and no investor meetings."
+      "en": "A quant-trading start-up. I joined right after the model was built, in the first group doing sales. Everyone else was technical: the product worked, but there were no external materials and no investor meetings."
      },
      "sec": "bg"
     },
@@ -1583,7 +1583,7 @@
     },
     {
      "zh": "投資人白皮書",
-     "en": "Investor whitepaper",
+     "en": "Investor white paper",
      "note": {
       "zh": "給要做盡職調查的人看的版本。技術章節屬於公司機密，這裡遮住，只留架構和目錄。",
       "en": "The due-diligence version. Technical chapters are company-confidential and masked here; the structure and contents remain."
@@ -1689,7 +1689,7 @@
     {
      "href": "../case/a-gtm.html",
      "zh": "逐頁看白皮書與簡報",
-     "en": "Browse the whitepaper and decks"
+     "en": "Browse the white paper and decks"
     }
    ],
    "name": {
@@ -1722,7 +1722,7 @@
    },
    "r": {
     "zh": "下一波要先找哪一群，看表上的數字決定。",
-    "en": "Which group to approach next is decided by the numbers in the sheet."
+    "en": "The data now decides which group to approach next."
    },
    "skills": [
     "機器學習",
@@ -1872,7 +1872,7 @@
    },
    "r": {
     "zh": "如期交付，滿意度 4.8/5。",
-    "en": "On time, 4.8/5."
+    "en": "Delivered on time; 4.8/5 satisfaction."
    },
    "skills": [
     "活動企劃",
@@ -2597,7 +2597,7 @@
    ],
    "title": {
     "zh": "優惠問答機器人：只根據新聞回答",
-    "en": "A deals Q&A bot that answers only from real news, never makes one up"
+    "en": "A deals Q&A bot that answers only from published news and never invents offers"
    },
    "result": {
     "zh": "從 588 筆優惠裡回答「這週台北有什麼百貨滿額送」這種問題，每句話都附新聞出處；30 題測試有 93% 找得到正確優惠。",
@@ -2900,7 +2900,7 @@
    },
    "r": {
     "zh": "每收 100 元的估驗要付出去 86 元。施工期墊錢不是虧損，是在還簽約時收的訂金。順帶抓出四個待確認項目。",
-    "en": "Per NT$100 billed, NT$86 goes out. The gap is the deposit being paid back. Four open items came up along the way."
+    "en": "For every NT$100 billed, NT$86 goes out. The gap is the deposit being paid back. Four open items came up along the way."
    },
    "link": "work/billing-forecast.html",
    "links": [
@@ -2944,7 +2944,7 @@
    },
    "result": {
     "zh": "拿這份去跟長官報告要多找哪幾類人、哪些要駐點；小型案 2.5–3.5 人、中型 5–6.5 人、大型 11–16 人，可以依各案調整。",
-    "en": "Used it to tell management which roles to hire and which must be on site: 2.5–3.5 people for a small project, 5–6.5 mid-size, 11–16 large, adjustable per project."
+    "en": "Gave management a clear answer on which roles to hire and which must be on site: 2.5–3.5 people for a small project, 5–6.5 mid-size, 11–16 large, adjustable per project."
    },
    "s": {
     "zh": "公司剛從軟體轉做機電，沒有帶過工務所，也還沒編人力預算，不知道一個案子要配幾個人；現有成員大多不熟工程現場。",
@@ -2956,7 +2956,7 @@
    },
    "r": {
     "zh": "中型案裡工地主任與工務行政都落在 130 小時上下，佔一人月 150 小時的九成，所以中型案最容易「看起來人夠、實際上天天加班」。另外現場人力的尖峰在結構期、行政文件的尖峰在裝修期，兩條曲線不同步，不能用同一條排人。",
-    "en": "On a mid-size project both the site manager and the site admin land around 130 hours, nine tenths of a 150-hour person-month. Field headcount peaks during structure, paperwork peaks during fit-out, and the two do not coincide."
+    "en": "On a mid-size project both the site manager and the site admin land around 130 hours, about 90% of a 150-hour person-month. Field headcount peaks during structure, paperwork peaks during fit-out, and the two do not coincide."
    },
    "links": [
     {
@@ -3084,7 +3084,7 @@
    },
    "a": {
     "zh": "每件作品都拆成當時卡在哪、我做了什麼、最後的數字。工程標案、新創募資、自己的產品、設計和攝影都放在同一個網站。藏了一些沒什麼用的彩蛋，想讓人記得這個人有點好玩。之前做過一版動畫很多的，熱鬧但讀不下去，這版只留捲動時的小動作。整站由一支 Python 程式從一個 JSON 檔產生，中英文一起出。",
-    "en": "Every piece is broken down into where it was stuck, what I did and the numbers at the end. Engineering tenders, start-up fundraising, my own products, design and photography sit on one site to show more than one side of me. A few pointless easter eggs are hidden around, so people remember there is someone a bit playful behind it. An earlier version had lots of animation; it looked busy and was hard to read, so this one keeps only small scroll effects. The whole site is generated by one Python script from one JSON file, in both languages."
+    "en": "Every piece is broken down into the challenge, what I did and the measurable outcome. Engineering tenders, start-up fundraising, my own products, design and photography sit on one site to show more than one side of me. A few playful easter eggs are hidden around the site, a reminder that there is a real person behind it. An earlier version had lots of animation; it looked busy and was hard to read, so this one keeps only small scroll effects. The whole site is generated by one Python script from one JSON file, in both languages."
    },
    "r": {
     "zh": "排法、文字和產生網站的程式，都是我自己做的。",
@@ -3197,7 +3197,7 @@
    "en": "Deals Map",
    "note": {
     "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
-    "en": "New deals crawled daily, sorted by moments like breakfast or last day."
+    "en": "New deals collected daily and grouped by occasion, from breakfast offers to last-day sales."
    },
    "frame": "browser",
    "long": "img/demo/twdeals-long.jpg",
@@ -3221,7 +3221,7 @@
    "en": "RelateStats",
    "note": {
     "zh": "算你把時間花在誰身上；沒有網路權限，資料不離開手機。",
-    "en": "Who you spend your attention on; no network permission, data stays on the phone."
+    "en": "See who gets your time and attention; no network access, so data never leaves the phone."
    },
    "frame": "phone",
    "shots": [
@@ -3438,7 +3438,7 @@
      {
       "img": "img/design/p07.jpg",
       "zh": "清大經濟系學會粉專貼文",
-      "en": "NTHU Economics association posts"
+      "en": "NTHU Economics Student Association posts"
      },
      {
       "img": "img/design/p08.jpg",
@@ -3713,7 +3713,7 @@
     },
     "v": {
      "zh": "Bandary 的統計頁和版面，是拿我自己 45 場演出的紀錄去排的：哪裡擠、哪個數字沒意義，先在自己的資料上看出來。",
-     "en": "Bandary's stats page and layouts were built on my own record of 45 shows: what got cramped, which numbers meant nothing, showed up on my own data first."
+     "en": "Bandary's stats page and layouts were built on my own record of 45 shows: cramped layouts and meaningless numbers showed up in my own data first."
     }
    }
   ]
@@ -4057,11 +4057,11 @@
   {
    "k": {
     "zh": "案子很多、很亂",
-    "en": "Too many projects, all at once"
+    "en": "Too many projects running at once"
    },
    "v": {
     "zh": "我同時管過 20 多件工程案，從發包、送審一路跟到收款，合計約 9,000 萬。",
-    "en": "I've run 20+ construction projects at once, from procurement and approvals to getting paid, about NT$90M in total."
+    "en": "I've run 20+ construction projects at once, from procurement and approvals to billing and collection, about NT$90M in total."
    },
    "href": "#featured"
   },
@@ -4133,7 +4133,7 @@
    },
    "v": {
     "zh": "集星資通　業務專案經理（2025.11 起）",
-    "en": "Justxtar, Business Project Manager (since Nov 2025)"
+    "en": "JustXtar, Business Project Manager (since Nov 2025)"
    }
   },
   {
