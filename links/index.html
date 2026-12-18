@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#15140f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 :root{--bg:#15140f;--card:#1f1d17;--line:#34302557;--ink:#f3efe4;--ink2:#b3ab98;--gold:#c9a24d}
@@ -71,5 +71,10 @@ footer{margin-top:40px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;co
 
   <footer>© 2026 CELINE FU</footer>
 </main>
+<script>
+// 簡介連結加 ?s=threads／?s=ig，按鈕的 utm_source 就換成那個來源，GA4 才分得出是從脆還是 IG 來的
+(function(){var s=(location.search.match(/[?&]s=([a-z0-9_-]{1,20})/i)||[])[1];if(!s)return;
+[].forEach.call(document.querySelectorAll('a[href*="utm_source=links"]'),function(a){a.href=a.href.replace("utm_source=links","utm_source="+s.toLowerCase());});})();
+</script>
 </body>
 </html>

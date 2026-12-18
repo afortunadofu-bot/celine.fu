@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#15140f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Archivo+Black&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -553,7 +553,7 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
 <style>.emb .bar,.emb .foot,.emb .ld,.emb .prog,.emb .skip,.emb [class^="msc-"],.emb .pill-nav,.emb .fab,.emb .stp,.emb .stay{display:none!important}.emb body{padding-top:0!important}</style>
 <script>try{if(!document.documentElement.classList.contains("emb")&&!sessionStorage.getItem("fsl-ld")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ld-on")}catch(e){}</script>
 
-</head>
+<style>:where(img){height:auto}</style></head>
 <body>
 <a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
 <div class="prog" id="prog"></div>
@@ -822,7 +822,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 /* 手機：長的卡片區改成左右滑，首頁不用滑那麼久 */
 @media (max-width:620px){.fcs,.dms,.bds,.hp{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-24px;margin-right:-24px;padding:8px 24px 16px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fcs::-webkit-scrollbar,.dms::-webkit-scrollbar,.bds::-webkit-scrollbar,.hp::-webkit-scrollbar{display:none}.fcs>*,.dms>*,.bds>*,.hp>*{flex:0 0 84%!important;max-width:84%;scroll-snap-align:center;margin:0!important}.swipe-h{display:flex!important}#skills .sks{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-right:-24px;padding-right:24px}#skills .sks>*{flex:none}#skills .skg{margin-bottom:14px}}
 @media (max-width:620px){#skills .skg{display:grid!important;grid-template-columns:78px 1fr;align-items:center;gap:8px;margin-bottom:0;padding:10px 0!important}#skills .skg h3{margin:0;font-size:12.5px;line-height:1.35}
-.tl .tl-n{font-size:12px}#featured{margin-top:0!important;padding-top:36px!important}#featured>.bh{margin-bottom:18px}#featured .fc{padding:16px 18px!important;gap:12px!important}#featured .fc-img{max-height:104px;overflow:hidden}#featured .fc-img img{max-height:104px;width:100%;object-fit:contain}#featured .fc-t h3{font-size:19px!important;line-height:1.35}#featured .fc-sk{display:none}#featured .fc-big{margin-bottom:6px}#featured .fc .kicker{margin-bottom:4px}.tl .tl-pj{flex-wrap:wrap;gap:5px}.tl .tl-pjk{flex-basis:100%;margin:0 0 1px}.tl .tl-pjc{font-size:11.5px;padding:2px 9px}
+.tl .tl-n{font-size:12px}.fab{display:none!important}#skills .skg{display:block!important;padding:10px 0!important}#skills .skg h3{margin:0 0 6px!important}#skills .skg .sks{-webkit-mask-image:none!important;mask-image:none!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;will-change:scroll-position;display:grid!important;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:max-content;gap:6px!important;justify-content:start}#featured{margin-top:0!important;padding-top:36px!important}#featured>.bh{margin-bottom:18px}#featured .fc{padding:16px 18px!important;gap:12px!important}#featured .fc-img{max-height:104px;overflow:hidden}#featured .fc-img img{max-height:104px;width:100%;object-fit:contain}#featured .fc-t h3{font-size:19px!important;line-height:1.35}#featured .fc-sk{display:none}#featured .fc-big{margin-bottom:6px}#featured .fc .kicker{margin-bottom:4px}.tl .tl-pj{flex-wrap:wrap;gap:5px}.tl .tl-pjk{flex-basis:100%;margin:0 0 1px}.tl .tl-pjc{font-size:11.5px;padding:2px 9px}
 #about .ab-lede{font-size:16px;line-height:1.75}.row-m .row-t{max-width:calc(100% - 26px)}.row-m .row-pg{margin-left:-10px;align-self:flex-start;padding-top:4px}}
 .swipe-h{display:none;justify-content:flex-end;align-items:center;gap:6px;margin:-4px 0 4px;font-size:12px;color:var(--muted)}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -1874,7 +1874,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover,.msc-flat:hover,.msc-sleep:hover{animation:none}}
 </style>
-<div id="mscBank" hidden><img class="msc-peek" src="../../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+<div id="mscBank" hidden><img width="128" height="119" class="msc-peek" src="../../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img width="201" height="123" class="msc-flat" src="../../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -1921,6 +1921,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
 .fab2 button.show{opacity:1;visibility:visible;transform:none}
 .fab2 button:hover{background:#e0ad3a;color:#15140f}
+/* 手機：底部導覽列和右緣捲動條已經夠用，上下圓鈕會蓋到內容（測速報告 2026-12-18） */
+@media (max-width:620px){.fab2{display:none!important}}
 .fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#15140f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 :root{
   color-scheme: light;
@@ -413,7 +413,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   if (!localStorage.getItem("cf-v")) { localStorage.setItem("cf-v", "1"); fetch(u + "visitors", o).catch(function () {}); }
 } catch (e) {} })();
 </script>
-</head>
+<style>:where(img){height:auto}</style></head>
 <body class="is-note"><a class="lang-sw" href="en/bi-dashboards.html" lang="en" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">English</a>
 <div class="prog" id="prog"></div>
 
@@ -510,7 +510,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
   <p>資料庫裡存的是英文代碼（<code>free_min</code>、<code>ocard</code>），匯出時就換成中文
     （免費（有低消）、OCard），看報表的人不用再查代碼。</p>
 <figure class="dg"><div class="dg-flow"><div class="dg-s"><b>分析資料庫</b><small>SQLite</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s"><b>bi/export_bi.py</b><small>代碼換成中文</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-s dg-hi"><b>offers ／ offer_county ／ counties</b><small>三張 CSV</small></div><i class="dg-a" aria-hidden="true"></i><div class="dg-split"><div class="dg-s"><b>Power BI</b><small>offer_county 當橋接表，雙向篩選</small></div><div class="dg-s"><b>Tableau</b><small>先合併成 offers_flat，用 COUNTD 去重</small></div></div></div><figcaption>同一批 CSV 餵兩個工具，最後四個數字互相對帳。</figcaption></figure><figure class="dg"><div class="dg-flow"><div class="dg-s"><b>offers</b><small>一筆優惠一列</small></div><i class="dg-a" aria-hidden="true"><span>雙向篩選</span></i><div class="dg-s dg-hi"><b>offer_county</b><small>優惠 × 縣市，橋接表</small></div><i class="dg-a" aria-hidden="true"><span>單向</span></i><div class="dg-s"><b>counties</b><small>22 個縣市</small></div></div><figcaption>Power BI 的多對多模型：選「北部」時，類別和優惠型態的圖才會跟著變。</figcaption></figure></section><section class="card"><h2>Power BI 版</h2>
-  <figure class="shot"><img src="img/bi/powerbi.jpg" alt="Power BI 儀表板：壽星日優惠總覽" loading="lazy">
+  <figure class="shot"><img width="1355" height="730" src="img/bi/powerbi.jpg" alt="Power BI 儀表板：壽星日優惠總覽" loading="lazy">
     <figcaption>Power BI Desktop 畫面。右上角可以依區域篩選，所有圖一起連動。</figcaption></figure>
   <p><b>資料模型</b>：一筆優惠可以在很多縣市用，一個縣市也有很多優惠，是多對多。
     中間放 offer_county 當橋接表，接到 offers 的那條關聯設成雙向篩選，
@@ -526,7 +526,7 @@ DIVIDE (
   <p>整個專案存成 PBIP，模型和每張圖都是純文字檔，用 Python 產生（<code>bi/build_pbip.py</code>），
     可以進版本控制，改了什麼看 diff 就知道。</p>
 </section><section class="card"><h2>Tableau 版</h2>
-  <figure class="shot"><img src="img/bi/tableau.jpg" alt="Tableau 儀表板：壽星日優惠總覽" loading="lazy">
+  <figure class="shot"><img width="1920" height="930" src="img/bi/tableau.jpg" alt="Tableau 儀表板：壽星日優惠總覽" loading="lazy">
     <figcaption>Tableau Public 畫面，讀的是 offers_flat。</figcaption></figure>
   <p>Tableau 讀的是攤平後的 offers_flat：一筆優惠在幾個縣市可用，就重複幾列。
     這樣做縣市那張圖最簡單，代價是其他數字都不能直接加總，全台連鎖會被算 22 次。
@@ -768,7 +768,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover,.msc-flat:hover,.msc-sleep:hover{animation:none}}
 </style>
-<div id="mscBank" hidden><img class="msc-peek" src="../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="msc-flat" src="../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+<div id="mscBank" hidden><img width="128" height="119" class="msc-peek" src="../img/mascot/hug.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><img width="201" height="123" class="msc-flat" src="../img/mascot/flat.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -815,6 +815,8 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
 .fab2 button.show{opacity:1;visibility:visible;transform:none}
 .fab2 button:hover{background:#e0ad3a;color:#15140f}
+/* 手機：底部導覽列和右緣捲動條已經夠用，上下圓鈕會蓋到內容（測速報告 2026-12-18） */
+@media (max-width:620px){.fab2{display:none!important}}
 .fab2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.fab2{right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.fab2 button{width:42px;height:42px}}
 @media (prefers-reduced-motion:reduce){.fab2 button{transition:none}}
