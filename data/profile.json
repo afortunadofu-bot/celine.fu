@@ -1872,7 +1872,9 @@
     "活動企劃",
     "專案管理",
     "跨部門協作",
-    "時程管控"
+    "時程管控",
+    "影片剪輯",
+    "Lightroom"
    ],
    "name": {
     "zh": "梅竹音樂祭：清大、交大合辦的跨校音樂祭，觀眾約 500 人",
@@ -3136,17 +3138,17 @@
    "case": "s-birthday"
   },
   {
-   "img": "img/demo/twdeals.jpg",
-   "href": "https://tw-deals.pages.dev/",
-   "zh": "好康地圖",
-   "en": "Deals Map",
+   "img": "img/demo/helper-demo.jpg",
+   "href": "https://engineering-helper-tw.netlify.app/demo/?demo",
+   "zh": "工程成本控管（試用版）",
+   "en": "Construction cost control (demo)",
    "note": {
-    "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
-    "en": "New deals crawled daily, sorted by moments like breakfast or last day."
+    "zh": "預算、已花、完成比例放在一起看，哪個項目超支會先跳出來。",
+    "en": "Budget, spend and progress side by side; overruns surface first."
    },
    "frame": "browser",
-   "long": "img/demo/twdeals-long.jpg",
-   "case": "s-venues"
+   "case": "s-helper",
+   "long": "img/demo/helper-demo-long.jpg"
   },
   {
    "img": "img/demo/bandary.jpg",
@@ -3168,6 +3170,43 @@
    "case": "s-apps"
   },
   {
+   "img": "img/demo/ops-demo.jpg",
+   "href": "https://ops-helper-tw.netlify.app/demo/?demo",
+   "zh": "資金流量表（試用版）",
+   "en": "Cash-flow forecast (demo)",
+   "note": {
+    "zh": "輸入存款和收付款日期，算出哪一週錢會不夠。",
+    "en": "Enter cash and due dates; it shows which week runs short."
+   },
+   "frame": "browser",
+   "case": "s-helper",
+   "long": "img/demo/ops-long.jpg"
+  },
+  {
+   "img": "img/demo/twdeals.jpg",
+   "href": "https://tw-deals.pages.dev/",
+   "zh": "好康地圖",
+   "en": "Deals Map",
+   "note": {
+    "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
+    "en": "New deals crawled daily, sorted by moments like breakfast or last day."
+   },
+   "frame": "browser",
+   "long": "img/demo/twdeals-long.jpg",
+   "case": "s-venues"
+  },
+  {
+   "img": "img/demo/costline.jpg",
+   "href": "https://chromewebstore.google.com/search/Costline",
+   "zh": "Costline（Chrome 擴充）",
+   "en": "Costline (Chrome extension)",
+   "note": {
+    "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
+    "en": "How far each holding is from your cost basis, with an intraday sparkline."
+   },
+   "frame": "browser"
+  },
+  {
    "img": "img/demo/relatestats.jpg",
    "href": "https://play.google.com/store/apps/details?id=com.relatestats.app",
    "zh": "RelateStats 社交時間統計",
@@ -3187,43 +3226,6 @@
     "img/ui/rs-07.jpg"
    ],
    "case": "s-apps"
-  },
-  {
-   "img": "img/demo/costline.jpg",
-   "href": "https://chromewebstore.google.com/search/Costline",
-   "zh": "Costline（Chrome 擴充）",
-   "en": "Costline (Chrome extension)",
-   "note": {
-    "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
-    "en": "How far each holding is from your cost basis, with an intraday sparkline."
-   },
-   "frame": "browser"
-  },
-  {
-   "img": "img/demo/helper-demo.jpg",
-   "href": "https://engineering-helper-tw.netlify.app/demo/?demo",
-   "zh": "工程成本控管（試用版）",
-   "en": "Construction cost control (demo)",
-   "note": {
-    "zh": "預算、已花、完成比例放在一起看，哪個項目超支會先跳出來。",
-    "en": "Budget, spend and progress side by side; overruns surface first."
-   },
-   "frame": "browser",
-   "case": "s-helper",
-   "long": "img/demo/helper-demo-long.jpg"
-  },
-  {
-   "img": "img/demo/ops-demo.jpg",
-   "href": "https://ops-helper-tw.netlify.app/demo/?demo",
-   "zh": "資金流量表（試用版）",
-   "en": "Cash-flow forecast (demo)",
-   "note": {
-    "zh": "輸入存款和收付款日期，算出哪一週錢會不夠。",
-    "en": "Enter cash and due dates; it shows which week runs short."
-   },
-   "frame": "browser",
-   "case": "s-helper",
-   "long": "img/demo/ops-long.jpg"
   },
   {
    "img": "img/demo/helper.jpg",
