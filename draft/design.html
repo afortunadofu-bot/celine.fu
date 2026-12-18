@@ -1377,6 +1377,17 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
   root.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { fwd(); e.preventDefault(); } if (e.key === "ArrowLeft") { back(); e.preventDefault(); } });
   mq.addEventListener("change", function () { if (!mq.matches && cur % 2) cur += 1; paint(); });
   paint();
+  // 捲到冊子時自己翻一頁，讓人知道這是可以翻的（她 2026-12-18）；只翻一次，使用者先動過就不翻
+  var touched = false; root.addEventListener("pointerdown", function () { touched = true; }); root.addEventListener("keydown", function () { touched = true; });
+  if (!still.matches) {
+    var bk = root.querySelector(".fb-book"), done = false;
+    function chk() {
+      if (done) return; var r = bk.getBoundingClientRect(), vh = innerHeight;
+      if (r.top < vh * 0.55 && r.bottom > vh * 0.45) { done = true; removeEventListener("scroll", chk);
+        setTimeout(function () { if (!touched && cur === first()) fwd(); }, 500); }
+    }
+    addEventListener("scroll", chk, { passive: true }); chk();
+  }
 })();
 </script>
 <script>
