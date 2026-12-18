@@ -76,6 +76,13 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .dm-go{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}.lk-s{grid-column:2;font-size:12.5px;color:var(--muted)}
 .lk-go{grid-row:1/span 2;grid-column:3;color:var(--gold-d);font-size:14px}
 .ct-lk{grid-column:1/-1;margin-top:8px}
+.slp{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.slp-s{padding-top:24px}
+.slp-k{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--muted)}.slp-k2{margin-top:28px}
+.slp-m{display:inline-block;font-family:var(--serif);font-weight:900;font-size:clamp(19px,1.9vw,24px);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold);overflow-wrap:anywhere}
+.slp-m:hover{color:var(--gold-d)}
+.lk.lk-col{grid-template-columns:1fr;max-width:380px}
+@media (max-width:860px){.slp{grid-template-columns:1fr}.slp-s{padding-top:0}.lk.lk-col{max-width:none}}
 .ct-hb{grid-column:1/-1}.ct-hb .ct-k2{margin-top:0}
 @media (min-width:821px){.ap2s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}}
 .foot-soc{display:flex;gap:14px;margin:0 0 10px}
@@ -169,7 +176,7 @@ a{color:inherit}
 .menu{position:fixed;inset:0;padding-top:49px;background:var(--page);z-index:17;overflow:auto}.menu-x{position:absolute;top:62px;right:max(20px,calc((100vw - 1100px)/2));background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;padding:0;font:inherit;font-size:20px;line-height:1;color:var(--ink-2);cursor:pointer}.menu-x:hover{border-color:var(--accent);color:var(--accent)}
 .menu-in{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding-top:54px;padding-bottom:54px}
 .menu-h{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  margin:0 0 18px;font-weight:600}
+  margin:0 0 18px;font-weight:600}.menu-h2{margin-top:36px}
 .menu-cases{list-style:none;counter-reset:mc;margin:0;padding:0}
 .menu-cases li{border-top:1px solid var(--line)}
 .menu-cases a{display:block;padding:15px 0;text-decoration:none;font-family:var(--serif);
@@ -582,14 +589,17 @@ details.row[open] .row-x::before,details.row[open] .row-x::after{background:#151
       <ol class="menu-cases"><li><a href="../case/j-portfolio.html"><span class="zh">帶起公司第一件機電大案</span><span class="en">Ran the company&#x27;s first MEP project</span><small class="mc-k"><span class="zh">企業轉型 · 集星資通</span><span class="en">Business transition · JustXtar</span></small></a></li><li><a href="../case/j-public.html"><span class="zh">公共工程送審文件自動化</span><span class="en">Automated public-works submittals</span><small class="mc-k"><span class="zh">公部門送審 · 集星資通</span><span class="en">Public sector · JustXtar</span></small></a></li><li><a href="../case/s-birthday.html" aria-current="page"><span class="zh">壽星日：自己做的優惠網站</span><span class="en">Birthday Deals, my own product</span><small class="mc-k"><span class="zh">自有產品 · 小數據所</span><span class="en">Own product · Small Data Office</span></small></a></li><li><a href="../case/a-gtm.html"><span class="zh">新創募資：3,303 筆名單先找誰</span><span class="en">Startup fundraising shortlist</span><small class="mc-k"><span class="zh">策略與募資 · AirQuant</span><span class="en">Strategy · AirQuant</span></small></a></li><li><a href="../index.html#rest"><span class="zh">另外 4 件案例，和其他作品 →</span><span class="en">4 more cases and other work →</span></a></li></ol>
     </div>
     <div class="menu-col menu-col-2">
-      <p class="menu-h"><span class="zh">頁面</span><span class="en">Pages</span></p>
+      <p class="menu-h"><span class="zh">其他頁面</span><span class="en">More pages</span></p>
       <ul class="menu-list">
-        <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
-        <li><a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a></li>
+        <li><a href="../marketing.html"><span class="zh">行銷、公關與社群</span><span class="en">Marketing, PR and social</span></a></li>
         <li><a href="../design.html"><span class="zh">設計與攝影</span><span class="en">Design and photography</span></a></li>
         <li><a href="../gallery.html"><span class="zh">單位與作品牆</span><span class="en">Gallery</span></a></li>
-        <li><a href="../marketing.html"><span class="zh">行銷、公關與社群</span><span class="en">Marketing, PR and social</span></a></li>
+        <li><a href="../blog/"><span class="zh">分析筆記與文章</span><span class="en">Analysis and writing</span></a></li>
+      </ul>
+      <p class="menu-h menu-h2"><span class="zh">首頁段落</span><span class="en">On the home page</span></p>
+      <ul class="menu-list">
         <li><a href="../index.html#about"><span class="zh">關於我</span><span class="en">About</span></a></li>
+        <li><a href="../index.html#demos"><span class="zh">可以點開的作品</span><span class="en">Live demos</span></a></li>
         <li><a href="../index.html#contact"><span class="zh">聯絡與履歷</span><span class="en">Contact and résumé</span></a></li>
       </ul>
     </div>
