@@ -255,6 +255,21 @@
     "en": "My own apps and sites, and the analysis behind them"
    },
    "url": "https://afortunadofu-bot.github.io/celinefubrandpage/"
+  },
+  {
+   "id": "nthu-camp",
+   "zh": "清大科管院潛力新苗營",
+   "en": "NTHU College of Technology Management youth camp",
+   "role": {
+    "zh": "副召集人",
+    "en": "Deputy convenor"
+   },
+   "period": "2023",
+   "note": {
+    "zh": "150 人規模營隊",
+    "en": "A 150-person camp"
+   },
+   "no_tl": true
   }
  ],
  "work": [
@@ -1867,9 +1882,7 @@
   {
    "id": "m-event",
    "org": "meichu",
-   "caps": [
-    "delivery"
-   ],
+   "caps": [],
    "title": {
     "zh": "帶 30 多人、5 家以上贊助商，如期辦完",
     "en": "30+ people and 5+ sponsors, delivered on time"
@@ -1883,8 +1896,8 @@
     "en": "About 5,000 attendees and 5+ sponsors, with no shared progress tracking."
    },
    "a": {
-    "zh": "一張共用的進度表，每個里程碑指定負責人，每週開站立會議。",
-    "en": "One shared schedule, milestone accountability, weekly standups."
+    "zh": "一張共用的進度表，每個里程碑指定負責人。",
+    "en": "One shared schedule with an owner for every milestone."
    },
    "r": {
     "zh": "如期交付，滿意度 4.8/5。",
@@ -1902,6 +1915,44 @@
    "name": {
     "zh": "梅竹音樂祭：清大、交大合辦的跨校音樂祭，觀眾約 5,000 人次",
     "en": "Meichu Music Festival: an NTHU × NYCU festival with about 5,000 attendees"
+   }
+  },
+  {
+   "id": "m-camp",
+   "org": "nthu-camp",
+   "caps": [
+    "delivery"
+   ],
+   "title": {
+    "zh": "副召集人：帶 40 人團隊辦 150 人的營隊",
+    "en": "Deputy convenor: a 40-person crew running a 150-person camp"
+   },
+   "result": {
+    "zh": "150 人的營隊辦完，整場細流是我寫的。",
+    "en": "A 150-person camp delivered; I wrote the full run-of-show."
+   },
+   "s": {
+    "zh": "清大科管院的營隊，150 人規模，工作團隊 40 人。",
+    "en": "A 150-person camp run by NTHU's College of Technology Management, with a 40-person crew."
+   },
+   "a": {
+    "zh": "當副召集人協調各組，寫整場活動的細流；粉專貼文、獎狀和營手冊也是我做的。",
+    "en": "As deputy convenor I coordinated the teams and wrote the full run-of-show; I also made the social posts, certificates and camp handbook."
+   },
+   "r": {
+    "zh": "營隊照流程辦完，細流、營手冊和獎狀都在現場用上。",
+    "en": "The camp ran to the plan, using the run-of-show, handbook and certificates I produced."
+   },
+   "skills": [
+    "活動企劃",
+    "專案管理",
+    "跨部門協作",
+    "時程管控",
+    "Canva"
+   ],
+   "name": {
+    "zh": "清大科管院潛力新苗營：150 人規模營隊",
+    "en": "NTHU Technology Management youth camp: 150 participants"
    }
   },
   {
