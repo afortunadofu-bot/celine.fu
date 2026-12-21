@@ -650,7 +650,7 @@ details.row>summary{padding:14px 44px 14px 0}
 .dk .exs li{border-color:#3a372f}.dk .ex-k{color:var(--gold)}.dk .ex-o{color:var(--cream)}.dk .ex-r,.dk .ex-n{color:var(--dim)}
 .ct{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
 .ct h2{margin:0 0 18px}.ct>*{min-width:0}.ct-r .pc{max-width:100%;box-sizing:border-box}.ct-in{margin:-6px 0 18px;font-size:15px;line-height:1.7;color:var(--ink-2)}.ct-k2{margin-top:30px}
-.ct-mail{display:inline-block;font-family:var(--serif);font-size:clamp(22px,3vw,30px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;word-break:break-all}
+.ct-mail{display:inline-block;max-width:100%;font-family:var(--serif);font-size:clamp(19px,1.9vw,24px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;overflow-wrap:anywhere}
 .ct-m{margin:14px 0 22px;font-size:14.5px;color:var(--muted)}.ct-m span{margin:0 8px}.ct-m a{color:inherit}
 .ct-k{font-size:12px;letter-spacing:.12em;color:var(--gold-d);margin:6px 0 10px;text-transform:uppercase}
 .ap2{border-top:1px solid var(--line)}.ap2:last-child{border-bottom:1px solid var(--line)}
@@ -812,7 +812,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .hx-s{color:var(--dim);font-size:15.5px;line-height:1.9;max-width:36em;margin:0;animation:hxFade .5s .2s both}
 @keyframes hxFade{from{opacity:0;transform:translateY(10px)}}
 .hx-f{display:grid;gap:6px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;animation:hxFade .5s .3s both}
-.hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}.hx-f dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.hx-f dd a:hover{color:var(--gold)}
+.hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}html[data-lang=en] .hx-f div{grid-template-columns:6.2em 1fr}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}.hx-f dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.hx-f dd a:hover{color:var(--gold)}
 .hx-btns{margin:30px 0 0;animation:hxFade .5s .3s both}
 .hx-s2{display:none}
 @media (max-width:620px){.hx-t>.hx-s{display:none}.hx-s2{display:block;margin:22px 0 0}.hx-t{display:flex;flex-direction:column}.hx-t>.hx-btns{order:1;margin-top:20px}.hx-t>.hx-f{order:2}}
@@ -1075,13 +1075,13 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
       <div class="pc-p"><form class="pc" id="pcForm" data-to="afortunado.fu@gmail.com" data-ep="">
         <p class="pc-hd"><b>CELINE.FU</b><span class="zh">點單</span><span class="en">ORDER</span></p>
         <p class="pc-no" aria-hidden="true"><span>TABLE 01</span><span id="pcDate">2026</span></p>
-        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？可以勾好幾個</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label></fieldset>
+        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？可以勾好幾個</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label></fieldset>
         <p class="pc-tip"><span class="zh">勾一個想聊的。</span><span class="en">Tick one.</span></p>
         <div class="pc-more" id="pcMore">
         <label class="pc-f"><span class="zh">備註</span><span class="en">Notes</span><textarea name="m" rows="2" required></textarea></label>
         <label class="pc-f pc-in"><span class="zh">稱呼</span><span class="en">Name</span><input name="n" autocomplete="name" required></label>
         <label class="pc-f pc-in"><span>Email</span><input name="e" type="email" autocomplete="email"></label>
-        <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b>$0</b></p>
+        <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b id="pcSum">$0</b></p>
         <button class="pc-go" type="submit"><span class="zh">送出點單</span><span class="en">Place order</span></button>
         </div>
         <p class="pc-ok" id="pcOk" aria-live="polite"></p>
@@ -1117,7 +1117,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .pc-sum b{font-family:"Archivo Black",sans-serif;font-size:18px}
 .pc-go{display:block;width:100%;margin-top:16px;height:46px;font:600 14px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;border:0;background:#15140f;color:#e0ad3a;cursor:pointer}
 .pc-go:hover{background:#2b2920}
-.pc-ok{margin:8px 0 0;min-height:1.3em;font-size:12px;color:#3f7a4f}
+.pc-ok{margin:8px 0 0;min-height:1.3em;font-size:12px;color:#3f7a4f}.pc-ok a,.pc-cp{color:#15140f;font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#e0ad3a;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
 .pc-bc{margin:6px 0 0;text-align:center;font-size:10.5px;letter-spacing:.14em;color:#6b6556}
 .pc-bc i{display:block;height:34px;margin:0 auto 6px;width:78%;
   background:repeating-linear-gradient(90deg,#15140f 0 2px,transparent 2px 4px,#15140f 4px 5px,transparent 5px 8px,#15140f 8px 11px,transparent 11px 12px,#15140f 12px 13px,transparent 13px 17px)}
@@ -1136,7 +1136,9 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 </style>
 <script>(function(){
   var f=document.getElementById("pcForm"); if(!f) return;
-  f.addEventListener("change",function(){ f.classList.toggle("has", !!f.querySelector("input[name=t]:checked")); });
+  // 小計跟著勾的數量跳，一項算一杯咖啡 $120（嵐 2026-12-21：小計要有錢）
+  var sum=document.getElementById("pcSum");
+  f.addEventListener("change",function(){ var n=f.querySelectorAll("input[name=t]:checked").length; f.classList.toggle("has", n>0); if(sum) sum.textContent="$"+(n*120).toLocaleString("en-US"); });
   var d=new Date(), dd=document.getElementById("pcDate"); if(dd) dd.textContent=d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2);
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -1152,8 +1154,16 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
         .catch(function(){ location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body); });
       return;
     }
-    location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
-    ok.textContent=zh?"已經幫你開好寄信視窗，按送出就寄到了。":"Your mail app should open with the card filled in. Just hit send.";
+    var mt="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    // 電腦多半沒設定郵件程式，mailto 按了沒反應（嵐 2026-12-21：電腦版送不出來）→ 電腦上給 Gmail 網頁版、郵件程式、複製三條路
+    if(matchMedia("(pointer:fine)").matches){
+      var gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(f.dataset.to)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+      ok.innerHTML=(zh?"選一個寄出去：":"Pick how to send it: ")+'<a href="'+gm+'" target="_blank" rel="noopener">'+(zh?"用 Gmail 寄":"Gmail")+'</a> · <a href="'+mt+'">'+(zh?"用電腦的郵件程式":"Mail app")+'</a> · <button type="button" class="pc-cp">'+(zh?"複製內容":"Copy text")+'</button>';
+      var cp=ok.querySelector(".pc-cp"); cp.addEventListener("click",function(){ var t=f.dataset.to+"\n"+subj+"\n\n"+body; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cp.textContent=zh?"已複製，貼到信裡寄給 "+f.dataset.to:"Copied. Paste it into an email to "+f.dataset.to; },function(){ cp.textContent=f.dataset.to; }); });
+      return;
+    }
+    location.href=mt;
+    ok.textContent=zh?"寄信視窗打開了，按送出就寄到。":"Your mail app should open with the slip filled in. Just hit send.";
   });
 })();</script><div class="slp-s"><p class="slp-k"><span class="zh">不想填單，直接寫信也可以</span><span class="en">Or just email me</span></p><a class="slp-m" href="mailto:afortunado.fu@gmail.com">afortunado.fu<wbr>@gmail.com</a><p class="slp-k slp-k2"><span class="zh">其他找得到我的地方</span><span class="en">Elsewhere</span></p><ul class="lk lk-col"><li><a href="https://www.linkedin.com/in/sheng-lan-fu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h3v10.5h-3zM6 4.3a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.45h.04c.4-.76 1.39-1.56 2.86-1.56 3.06 0 3.62 2.01 3.62 4.63v5.98h-3v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8v5.4H10z"/></svg><span class="lk-t"><span class="zh">LinkedIn</span><span class="en">LinkedIn</span></span><span class="lk-s">sheng-lan-fu</span><span class="lk-go" aria-hidden="true">↗</span></a></li><li><a href="https://www.threads.net/@lavender_0806" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg><span class="lk-t"><span class="zh">Threads</span><span class="en">Threads</span></span><span class="lk-s">@lavender_0806</span><span class="lk-go" aria-hidden="true">↗</span></a></li><li><a href="https://www.instagram.com/lavender_0806/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="dot"/></svg><span class="lk-t"><span class="zh">Instagram</span><span class="en">Instagram</span></span><span class="lk-s">@lavender_0806</span><span class="lk-go" aria-hidden="true">↗</span></a></li><li><a href="https://www.threads.net/@dayscount" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><path d="M16.6 11.3c-.3-2.6-2-3.9-4.4-3.9-2.2 0-3.6 1-4.1 2.4M16.6 11.3c-2.9-.6-6.6-.2-6.6 2.3 0 1.4 1.3 2.2 2.8 2.1 2.6-.1 3.6-2 3.8-4.4zM16.6 11.3c2.1.5 3.4 1.8 3.4 3.6 0 3.2-3.2 5.6-8 5.6-5.2 0-8.5-3.4-8.5-8.5S6.8 3.5 12 3.5c3.9 0 6.5 1.8 7.6 4.7"/></svg><span class="lk-t"><span class="zh">小數據所 Threads</span><span class="en">Small Data Office</span></span><span class="lk-s">@dayscount</span><span class="lk-go" aria-hidden="true">↗</span></a></li></ul></div></div></div>
 </main><script>
@@ -1363,7 +1373,19 @@ draw();
     if (m) a.setAttribute("href", m[1] + "en/" + (m[2] || "") + (m[3] || ""));
   }, true);
   document.querySelectorAll(".lang").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.set, true); });
+    b.addEventListener("click", function () {
+      // 切語言後字數不同、版面高度會變：記住畫面上方那一塊，切完捲回同一個位置（嵐 2026-12-21：點一下就跑了）
+      var el = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight * .3, 220)), top0 = 0;
+      if (el && el.closest("header")) el = null;
+      while (el && el.closest(".zh,.en")) el = el.closest(".zh,.en").parentElement;
+      if (el === document.body || el === document.documentElement || scrollY < 40) el = null;
+      if (el) top0 = el.getBoundingClientRect().top;
+      setLang(b.dataset.set, true);
+      if (el && el.isConnected && el.offsetParent !== null) {
+        var R = document.documentElement, sb = R.style.scrollBehavior; R.style.scrollBehavior = "auto";
+        scrollBy(0, el.getBoundingClientRect().top - top0); R.style.scrollBehavior = sb;
+      }
+    });
   });
   var tg = document.querySelector(".tog");
   try { var s = localStorage.getItem("sdl-theme"); if (s) root.dataset.theme = s; } catch (e) {}

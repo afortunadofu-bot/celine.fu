@@ -414,7 +414,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 } catch (e) {} })();
 </script>
 <style>:where(img){height:auto}</style><script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='reload')return;history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)});}catch(e){}})();</script></head>
-<body class="is-note"><a class="lang-sw" href="en/bandary.html" lang="en" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">English</a>
+<body class="is-note">
 <div class="prog" id="prog"></div>
 
 <style>
@@ -431,12 +431,19 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
 .nb-bg.on span:first-child{transform:translateY(3.5px) rotate(45deg)}.nb-bg.on span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .nb-menu{position:fixed;top:56px;left:0;right:0;bottom:0;z-index:39;background:#15140f;color:#f3efe6;overflow:auto;padding:28px max(20px,env(safe-area-inset-left)) 60px}
 .nb-menu[hidden]{display:none}
+body:has(.nb-menu:not([hidden])) :is(.sp-cue,.fab2){display:none!important}
 .nb-menu ul{list-style:none;margin:0 auto;padding:0;max-width:1100px}
 .nb-menu li{border-bottom:1px solid rgba(255,255,255,.1)}
-.nb-menu a{display:block;padding:16px 0;font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(20px,3vw,26px)}
+.nb-menu a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;color:inherit;text-decoration:none;font-family:"Noto Serif TC",Georgia,serif;font-weight:700;font-size:clamp(17px,2vw,21px)}
+.nb-menu a::after{content:"→";font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:14px;opacity:.35;transition:transform .2s,opacity .2s}
+.nb-menu a:hover::after{opacity:1;transform:translateX(4px)}
+/* 選單排成三欄（嵐 2026-12-21：漢堡展開很醜，原本是瀏覽器預設的藍色底線字） */
+.nb-cols{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+@media (max-width:760px){.nb-cols{grid-template-columns:1fr}}
 .nb-menu a:hover{color:#e0ad3a}
 .nb-menu .nb-h{max-width:1100px;margin:0 auto 6px;font-size:12px;letter-spacing:.16em;color:#e0ad3a;text-transform:uppercase}
 .nb-menu .nb-h2{margin-top:30px}
+.nb-cols .nb-h{margin:0 0 10px}.nb-cols .nb-h2{margin-top:0}@media (max-width:760px){.nb-cols .nb-h2{margin-top:28px}}
 /* 舊的浮動切換鈕與標題區裡的 ◐ 交給上方列 */
 body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) header.top .brand{display:none!important}
 @media print{.nbar,.nb-menu{display:none!important}}
@@ -466,11 +473,11 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
   // 分兩組：獨立頁面、首頁裡的段落（她 2026-12-18：混在一起怪）
   var H = [root + "index.html", root + "marketing.html", root + "design.html", root + "gallery.html", root + "blog/"],
       H2 = [root + "index.html#featured", root + "index.html#about", root + "index.html#demos", root + "index.html#contact"];
-  var m = document.querySelector(".nb-menu"), s = '<p class="nb-h">' + L[0] + '</p><ul>';
+  var m = document.querySelector(".nb-menu"), s = '<div class="nb-cols"><div><p class="nb-h">' + L[0] + '</p><ul>';
   for (var i = 0; i < H.length; i++) s += '<li><a href="' + H[i] + '">' + L[i + 1] + '</a></li>';
-  s += '</ul><p class="nb-h nb-h2">' + L[6] + '</p><ul>';
+  s += '</ul></div><div><p class="nb-h nb-h2">' + L[6] + '</p><ul>';
   for (var j = 0; j < H2.length; j++) s += '<li><a href="' + H2[j] + '">' + L[j + 7] + '</a></li>';
-  s += '</ul><p class="nb-h nb-h2">' + L[11] + '</p><ul><li><a href="' + (inEn ? "index.html" : "index.html") + '">' + L[12] + '</a></li></ul>';
+  s += '</ul></div><div><p class="nb-h nb-h2">' + L[11] + '</p><ul><li><a href="index.html">' + L[12] + '</a></li></ul></div></div>';
   m.innerHTML = s;
   var bg = bar.querySelector(".nb-bg"), tog = bar.querySelector(".nb-tog");
   bg.setAttribute("aria-label", en ? "Menu" : "選單"); tog.setAttribute("aria-label", en ? "Light or dark" : "切換深淺色");
@@ -489,7 +496,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
     
     <h1>Bandary 聽團曆</h1>
     <p class="sub">台灣聽團仔的演出記錄：追場次、每日選歌、好友日曆、免費活動共享。</p>
-    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-12-18</p>
+    <p class="byline">Google Play 已上架　·　版本 1.117.2　·　角色：企劃／開發／上架　·　更新 2026-12-21</p>
     <p class="ctx">這頁是計算過程。<a href="../index.html#r-s-apps">這個案子的背景與結果 →</a></p>
     <nav class="jump"><a href="index.html">目錄</a><a href="birthday-deals.html">壽星日</a><a href="bandary.html" class="on">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML 預填</a><a href="venue-clusters.html">商圈聚類</a><a href="billing-forecast.html">請款預估</a><a href="sql-report.html">SQL 報告</a></nav>
     <button class="theme" type="button" aria-label="切換深淺色">◐</button>

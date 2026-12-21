@@ -630,7 +630,7 @@ details.row>summary{padding:14px 44px 14px 0}
 .dk .exs li{border-color:#3a372f}.dk .ex-k{color:var(--gold)}.dk .ex-o{color:var(--cream)}.dk .ex-r,.dk .ex-n{color:var(--dim)}
 .ct{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
 .ct h2{margin:0 0 18px}.ct>*{min-width:0}.ct-r .pc{max-width:100%;box-sizing:border-box}.ct-in{margin:-6px 0 18px;font-size:15px;line-height:1.7;color:var(--ink-2)}.ct-k2{margin-top:30px}
-.ct-mail{display:inline-block;font-family:var(--serif);font-size:clamp(22px,3vw,30px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;word-break:break-all}
+.ct-mail{display:inline-block;max-width:100%;font-family:var(--serif);font-size:clamp(19px,1.9vw,24px);text-decoration:none;border-bottom:2px solid var(--gold);color:inherit;overflow-wrap:anywhere}
 .ct-m{margin:14px 0 22px;font-size:14.5px;color:var(--muted)}.ct-m span{margin:0 8px}.ct-m a{color:inherit}
 .ct-k{font-size:12px;letter-spacing:.12em;color:var(--gold-d);margin:6px 0 10px;text-transform:uppercase}
 .ap2{border-top:1px solid var(--line)}.ap2:last-child{border-bottom:1px solid var(--line)}
@@ -792,7 +792,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .hx-s{color:var(--dim);font-size:15.5px;line-height:1.9;max-width:36em;margin:0;animation:hxFade .5s .2s both}
 @keyframes hxFade{from{opacity:0;transform:translateY(10px)}}
 .hx-f{display:grid;gap:6px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px;animation:hxFade .5s .3s both}
-.hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}.hx-f dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.hx-f dd a:hover{color:var(--gold)}
+.hx-f div{display:grid;grid-template-columns:4.5em 1fr;gap:10px}html[data-lang=en] .hx-f div{grid-template-columns:6.2em 1fr}.hx-f dt{color:var(--gold);font-weight:600;letter-spacing:.06em}.hx-f dd{margin:0;color:var(--dim)}.hx-f dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.hx-f dd a:hover{color:var(--gold)}
 .hx-btns{margin:30px 0 0;animation:hxFade .5s .3s both}
 .hx-s2{display:none}
 @media (max-width:620px){.hx-t>.hx-s{display:none}.hx-s2{display:block;margin:22px 0 0}.hx-t{display:flex;flex-direction:column}.hx-t>.hx-btns{order:1;margin-top:20px}.hx-t>.hx-f{order:2}}
@@ -925,10 +925,10 @@ addEventListener("pointermove",mv);addEventListener("pointerup",up);});})();</sc
 .hx-w.hx-go~.hx-c .hx-hl{animation:hxSweep .55s calc(var(--n,9)*35ms + .25s) cubic-bezier(.6,0,.2,1) both}</style>
       <h1 class="hx-c"><span class="zh">白天管二十件案子，<mark class="hx-hl">下班自己寫 app 上架</mark>。</span><span class="en">Managing 20+ projects by day; building and shipping my own apps after hours.</span></h1>
       <p class="hx-s"><span class="zh">清大經濟系畢業。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。</span><span class="en">B.A. in Economics from NTHU. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python.</span></p>
-      <script>(function(){var a=document.getElementById("heroCt");if(!a)return;a.addEventListener("click",function(e){
+      <script>addEventListener("DOMContentLoaded",function(){var a=document.getElementById("heroCt");if(!a)return;a.addEventListener("click",function(e){
 var c=document.getElementById("contact"),pc=document.getElementById("postcard");if(!c||!pc)return;e.preventDefault();
-var still=matchMedia("(prefers-reduced-motion: reduce)").matches;window.__jumpT=Date.now();var R=document.documentElement,sb=R.style.scrollBehavior;R.style.scrollBehavior="auto";c.scrollIntoView({block:"start"});R.style.scrollBehavior=sb;c.classList.remove("ct-hi");void c.offsetWidth;c.classList.add("ct-hi");history.replaceState(null,"","#contact");
-setTimeout(function(){pc.scrollIntoView({behavior:still?"auto":"smooth",block:"center"});var f=pc.querySelector(".pc")||pc;f.classList.remove("pc-hi");void f.offsetWidth;f.classList.add("pc-hi");},still?0:1100);});})();</script>
+window.__jumpT=Date.now();var R=document.documentElement,sb=R.style.scrollBehavior;R.style.scrollBehavior="auto";c.scrollIntoView({block:"start"});R.style.scrollBehavior=sb;c.classList.remove("ct-hi");void c.offsetWidth;c.classList.add("ct-hi");history.replaceState(null,"","#contact");
+var pp=pc.querySelector(".pc-p");if(pp&&window.__moShow)window.__moShow(pp);});});</script>
       <style>.ct-hi .ct-l{animation:hxFade .6s ease both}.pc-hi{animation:pcHi 1.4s cubic-bezier(.3,1.5,.5,1)}@keyframes pcHi{0%{transform:translateY(40px) rotate(-3deg);opacity:.3}45%{transform:translateY(-8px) rotate(1.5deg);opacity:1}70%{transform:rotate(-.8deg)}}</style>
       <dl class="hx-f"><div><dt><span class="zh">現職</span><span class="en">Now</span></dt><dd><span class="zh">集星資通　業務專案經理（2025.11 起）</span><span class="en">JustXtar, Business Project Manager (since Nov 2025)</span></dd></div><div><dt><span class="zh">接案</span><span class="en">Freelance</span></dt><dd><a href="marketing.html"><span class="zh">社群小編、活動與贊助提案、網站和 app、成效報表 →</span><span class="en">Social media, events and sponsorship decks, websites and apps, performance reports →</span></a></dd></div><div><dt><span class="zh">學歷</span><span class="en">Education</span></dt><dd><span class="zh">國立清華大學 經濟學系　2021–2025</span><span class="en">B.A. Economics, National Tsing Hua University, 2021–2025</span></dd></div><div><dt><span class="zh">地點</span><span class="en">Based in</span></dt><dd><span class="zh">台北 · 新竹 · 台中 · 遠端</span><span class="en">Taipei · Hsinchu · Taichung · Remote</span></dd></div></dl>
       <div class="btns hx-btns">
@@ -1054,7 +1054,8 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
       <form class="trs-add" id="trsAdd" autocomplete="off"><label for="trsIn"><span class="zh">你覺得我還有什麼特質？貼一張上去，大家都看得到（訪客貼的是紅色，紅的碰在一起也能消）</span><span class="en">What else am I like? Add a tag everyone can see (visitor tags are red, and red ones clear together too)</span></label>
         <div class="trs-ar"><input id="trsIn" name="t" maxlength="10" required placeholder="例如：很會排行程">
         <button type="submit"><span class="zh">貼上去</span><span class="en">Add</span></button></div>
-        <p class="trs-ok" id="trsOk" aria-live="polite"></p></form></div>
+        <p class="trs-ok" id="trsOk" aria-live="polite"></p></form>
+      <p class="trs-mine" id="trsMine" hidden></p></div>
 <style>
 .trs-w{grid-column:1/-1;margin-top:8px}
 .trs-w:not(.played) .trs-add{display:none}.trs-w.played .trs-add{animation:trsIn .45s ease both}@keyframes trsIn{from{opacity:0;transform:translateY(8px)}}
@@ -1074,13 +1075,16 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
 .trs-cl{display:flex;gap:6px}.trs-cl label{cursor:pointer}.trs-cl input{position:absolute;opacity:0;width:1px;height:1px}.trs-cl i{display:block;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink)}
 .trs-cl i.tr-c{background:#f3efe6}.trs-cl i.tr-g{background:#e0ad3a}.trs-cl i.tr-k{background:#2e2b23}.trs-cl input:checked+i{box-shadow:0 0 0 3px var(--page),0 0 0 5px var(--ink)}.trs-cl input:focus-visible+i{outline:2px solid var(--gold);outline-offset:4px}
 .trs-ar button{height:38px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:var(--page);font-weight:700;cursor:pointer}
-.trs-ok{margin:8px 0 0;font-size:13px;color:var(--muted)}.trs-ok a{color:var(--ink);font-weight:700}
+.trs-ok{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.trs-mine{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0;font-size:12.5px}.trs-mh{color:var(--muted);margin-right:4px}.trs-ad{flex-basis:100%;margin-top:6px;color:#c9563f;font-weight:700}
+.trs-mc{display:inline-flex;align-items:center;gap:2px;padding:2px 4px 2px 10px;border-radius:999px;background:#c9563f;color:#fff6ea}
+.trs-x{width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:15px;line-height:1;cursor:pointer}.trs-x:hover{background:rgba(0,0,0,.2)}.trs-x:disabled{opacity:.4}.trs-ok a{color:var(--ink);font-weight:700}
 .trs-n{display:flex;gap:12px;align-items:center;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
 .trs-n button{font:500 12px "IBM Plex Mono",monospace;padding:5px 12px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
 .trs-n button:hover{background:var(--ink);color:var(--page)}
 .tr.can{animation:trCan 1.1s ease-in-out infinite;cursor:pointer}.tr.can::before{background:#d8452f;animation:trDot 1.1s ease-in-out infinite}
 @keyframes trCan{50%{filter:brightness(1.18) saturate(1.15)}}@keyframes trDot{50%{transform:scale(1.7)}}
-.trs-tip{position:absolute;z-index:11;pointer-events:none;transform:translate(-50%,-100%);background:#f3efe6;color:#15140f;font-size:12px;font-weight:600;padding:4px 9px;border-radius:4px;white-space:nowrap;animation:trsUp 1.6s ease-out forwards}
+.trs-tip{position:absolute;z-index:11;pointer-events:none;transform:translate(-50%,-100%);background:#f3efe6;color:#15140f;font-size:12px;font-weight:600;padding:6px 11px;border-radius:4px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:trsTip 3.4s ease-out forwards}@keyframes trsTip{0%{opacity:0;transform:translate(-50%,-80%)}8%,82%{opacity:1;transform:translate(-50%,-100%)}100%{opacity:0;transform:translate(-50%,-130%)}}
 .trs-sc{margin-left:auto;font:600 12px "IBM Plex Mono",monospace;color:var(--gold-d)}
 .tr.pop{transition:transform .32s cubic-bezier(.5,-.6,.6,1),opacity .32s;opacity:0;pointer-events:none}
 .trs-got{margin:10px 0 0;font-size:13.5px;line-height:1.9;color:var(--ink-2);min-height:1.9em}
@@ -1100,7 +1104,7 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
   box.addEventListener("pointerdown",function(e){ if(e.target.closest(".tr")) played(); });
   var shk=document.getElementById("trsShake"); if(shk) shk.addEventListener("click",function(){ played(); });
   function mk(t,c,w){ var el=document.createElement("span"); el.className="tr tr-v tr-s"; var i=document.createElement("i"); i.innerHTML=(w==="訪")?'<span class="zh">訪</span><span class="en">G</span>':'<span class="zh">你</span><span class="en">U</span>'; el.appendChild(i); el.appendChild(document.createTextNode(t)); box.appendChild(el); return el; }
-  var mine=[]; try{ mine=JSON.parse(localStorage.getItem("cf-tags")||"[]"); }catch(_){} mine.forEach(function(m){ mk(m.t,m.c); });
+  var mine=[]; try{ mine=JSON.parse(localStorage.getItem("cf-tags")||"[]"); }catch(_){} mine.forEach(function(m){ mk(m.t,m.c).dataset.mine=m.t; });
   var els=[].slice.call(box.querySelectorAll(".tr")), B=[], W=0, H=0, raf=0, drag=null, seen=false;
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function size(){
@@ -1190,7 +1194,7 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
   function mark(){ var seenB=[]; B.forEach(function(b){ b.el.classList.remove("can"); });
     var any=false; B.forEach(function(b){ if(seenB.indexOf(b)>=0) return; var g=group(b); g.forEach(function(x){ seenB.push(x); }); var solo=g.length<2&&!B.some(function(o){ return o!==b&&o.c===b.c; }); if(g.length>1||solo){ any=true; g.forEach(function(x){ x.el.classList.add("can"); }); } });
     if(!any&&B.length&&got.length&&gotEl&&!gotEl.querySelector(".none")) gotEl.insertAdjacentHTML("afterbegin",'<b class="none"><span class="zh">沒有能消的了，拖同色的靠在一起，或按「再倒一次」。</span><span class="en">Nothing left to clear. Drag matching colours together, or pour again.</span></b><br>'); }
-  function tip(b,z,e){ var now=Date.now(); if(now-tipT<1200) return; tipT=now; var f=document.createElement("span"); f.className="trs-tip"; f.innerHTML='<span class="zh">'+z+'</span><span class="en">'+e+'</span>'; f.style.left=(b.x+b.w/2)+"px"; f.style.top=Math.max(24,b.y)+"px"; box.appendChild(f); setTimeout(function(){ f.remove(); },1600); }
+  function tip(b,z,e){ var now=Date.now(); if(now-tipT<3000) return; tipT=now; var f=document.createElement("span"); f.className="trs-tip"; f.innerHTML='<span class="zh">'+z+'</span><span class="en">'+e+'</span>'; f.style.left=(b.x+b.w/2)+"px"; f.style.top=Math.max(24,b.y)+"px"; box.appendChild(f); setTimeout(function(){ f.remove(); },3400); }
   function touch(a,b){ var t=8; return a.x<b.x+b.w+t&&b.x<a.x+a.w+t&&a.y<b.y+b.h+t&&b.y<a.y+a.h+t; }
   function group(s){ var g=[s], q=[s]; while(q.length){ var x=q.pop(); B.forEach(function(o){ if(o.c===s.c&&g.indexOf(o)<0&&touch(x,o)){ g.push(o); q.push(o); } }); } return g; }
   function pop(s){
@@ -1233,22 +1237,56 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
   }
   box.addEventListener("pointerup",up); box.addEventListener("pointercancel",up); box.addEventListener("lostpointercapture",up);
   function drop(t,c,w){ var el=mk(t,c,w); els.push(el); var b=body(el); ALL.push(b); B.push(b); size();
-    b.x=16+Math.random()*Math.max(1,W-b.w-32); b.y=-b.h-20-Math.random()*120; draw(b); if(still){ tidy(); mark(); } else if(seen) go(); }
-  var API=box.dataset.api, KEY=box.dataset.key, H0={apikey:KEY,Authorization:"Bearer "+KEY};
-  if(API&&KEY) fetch(API+"/rest/v1/portfolio_tags?select=label,color&order=id.desc&limit=30",{headers:H0,referrerPolicy:"no-referrer"})
+    b.x=16+Math.random()*Math.max(1,W-b.w-32); b.y=-b.h-20-Math.random()*120; draw(b); if(still){ tidy(); mark(); } else if(seen) go(); return b; }
+  var API=box.dataset.api, KEY=box.dataset.key, H0={apikey:KEY,Authorization:"Bearer "+KEY}, srv=[];
+  function J(o){ return Object.assign({"Content-Type":"application/json"},H0,o||{}); }
+  function rpc(fn,args){ return fetch(API+"/rest/v1/rpc/"+fn,{method:"POST",headers:J(),referrerPolicy:"no-referrer",body:JSON.stringify(args)}).then(function(r){ return r.ok?r.json():false; }).catch(function(){ return false; }); }
+  // 從框裡拿掉一張（物理清單一起清）
+  function rm(el){ var i=els.indexOf(el); if(i<0){ if(el) el.remove(); return; } var b=ALL[i]; els.splice(i,1); ALL.splice(i,1); B=B.filter(function(x){ return x!==b; }); el.remove(); size(); if(still) tidy(); else go(); mark(); }
+  if(API&&KEY) fetch(API+"/rest/v1/portfolio_tags?select=id,label,color&order=id.desc&limit=30",{headers:H0,referrerPolicy:"no-referrer"})
     .then(function(r){ return r.ok?r.json():[]; }).then(function(a){ var n=document.getElementById("trsCnt");
-      a.forEach(function(x){ if(!/^[cgk]$/.test(x.color)) return; if(mine.some(function(m){ return m.t===x.label; })) return; drop(String(x.label).slice(0,10),x.color,"訪"); });
-      if(n&&a.length) n.textContent=a.length; }).catch(function(){});
+      a.forEach(function(x){ if(!/^[cgk]$/.test(x.color)) return; var m=mine.filter(function(m){ return m.t===x.label; })[0]; if(m){ if(!m.id) m.id=x.id; return; } var b=drop(String(x.label).slice(0,10),x.color,"訪"); srv.push({id:x.id,t:x.label,el:b.el}); });
+      if(n&&a.length) n.textContent=a.length; listMine(); }).catch(function(){});
+  // 她 2026-12-21（嵐的回饋）：貼的人可以刪掉自己貼的；管理員可以刪任何一張
+  var mineEl=document.getElementById("trsMine"), admin="";
+  function del(t,go2){ return '<button type="button" class="trs-x" data-'+go2+'="'+t+'" aria-label="刪掉">×</button>'; }
+  function listMine(){
+    if(!mineEl) return; var h="";
+    if(mine.length) h+='<span class="trs-mh"><span class="zh">你貼的</span><span class="en">Yours</span></span>'+mine.map(function(m,i){ return '<span class="trs-mc">'+esc(m.t)+del(i,"mi")+'</span>'; }).join("");
+    if(admin){ h+='<span class="trs-mh trs-ad"><span class="zh">管理：訪客吊牌</span><span class="en">Admin: visitor tags</span></span>'+(srv.length?srv.map(function(x,i){ return '<span class="trs-mc">'+esc(x.t)+del(i,"si")+'</span>'; }).join(""):'<span class="trs-mc">—</span>'); }
+    mineEl.innerHTML=h; mineEl.hidden=!h;
+  }
+  function save(){ try{ localStorage.setItem("cf-tags",JSON.stringify(mine.map(function(m){ return {t:m.t,c:m.c,id:m.id,k:m.k}; }).slice(-12))); }catch(_){} }
+  if(mineEl) mineEl.addEventListener("click",function(e){
+    var bt=e.target.closest(".trs-x"); if(!bt) return; var ok=document.getElementById("trsOk");
+    if(bt.dataset.mi!=null){ var m=mine[+bt.dataset.mi]; if(!m) return; bt.disabled=true;
+      var p=(API&&KEY&&m.id&&m.k)?rpc("portfolio_tag_remove",{p_id:m.id,p_token:m.k}):Promise.resolve(null);
+      p.then(function(r){ rm(m._el); mine.splice(mine.indexOf(m),1); save(); listMine();
+        if(ok) ok.innerHTML=r===true?'<span class="zh">刪掉了，其他人也看不到了。</span><span class="en">Removed for everyone.</span>':'<span class="zh">從你這邊拿掉了。這張是舊的，其他人那邊要等我手動撤。</span><span class="en">Removed on your side. Older tags are cleared by hand for everyone else.</span>'; });
+    } else if(bt.dataset.si!=null){ var x=srv[+bt.dataset.si]; if(!x) return; bt.disabled=true;
+      rpc("portfolio_tag_admin_remove",{p_id:x.id,p_pass:admin}).then(function(r){ if(r===true){ rm(x.el); srv.splice(srv.indexOf(x),1); } else bt.disabled=false; listMine(); }); }
+  });
+  // 管理員：網址加 #tags-admin，輸入暗號（暗號只在這個分頁記著，關掉就忘）
+  function askAdmin(){ if(!API||!KEY||location.hash!=="#tags-admin") return; var pw=""; try{ pw=sessionStorage.getItem("cf-adm")||""; }catch(_){}
+    if(!pw) pw=prompt("吊牌管理暗號")||""; if(!pw) return;
+    rpc("portfolio_admin_ok",{p_pass:pw}).then(function(r){ if(r===true){ admin=pw; try{ sessionStorage.setItem("cf-adm",pw); }catch(_){} box.parentNode.classList.add("played"); listMine(); box.scrollIntoView({block:"center"}); } else { try{ sessionStorage.removeItem("cf-adm"); }catch(_){} alert("暗號不對"); } }); }
+  addEventListener("hashchange",askAdmin); setTimeout(askAdmin,600);
+  mine.forEach(function(m){ m._el=els.filter(function(el){ return el.dataset.mine===m.t; })[0]; }); listMine();
   var fa=document.getElementById("trsAdd");
   if(fa) fa.addEventListener("submit",function(e){
     e.preventDefault(); var t=fa.t.value.replace(/\s+/g," ").trim().slice(0,10), c="c", ok=document.getElementById("trsOk"); if(!t) return;
     if(/https?:|www\.|\.(com|tw|net)|@/i.test(t)){ ok.innerHTML='<span class="zh">吊牌上不能放網址或帳號。</span><span class="en">No links or handles on tags.</span>'; return; }
-    drop(t,c); mine.push({t:t,c:c}); try{ localStorage.setItem("cf-tags",JSON.stringify(mine.slice(-12))); }catch(_){}
+    var k=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()), m={t:t,c:c,k:k};
+    m._el=drop(t,c).el; m._el.dataset.mine=t; mine.push(m); save(); listMine();
     fa.t.value=""; ok.innerHTML='<span class="zh">貼上去了。</span><span class="en">Added.</span>';
     if(!API||!KEY) return;
-    fetch(API+"/rest/v1/portfolio_tags",{method:"POST",headers:Object.assign({"Content-Type":"application/json",Prefer:"return=minimal"},H0),referrerPolicy:"no-referrer",body:JSON.stringify({label:t,color:c})})
-      .then(function(r){ ok.innerHTML=r.ok?'<span class="zh">貼上去了，之後來的人也看得到。</span><span class="en">Added. Everyone who visits will see it.</span>':'<span class="zh">貼上去了，不過現在只有你看得到（剛剛沒存成功）。</span><span class="en">Added, but only you can see it for now.</span>'; })
-      .catch(function(){ ok.innerHTML='<span class="zh">貼上去了，不過現在只有你看得到（網路沒接上）。</span><span class="en">Added, but only you can see it for now.</span>'; });
+    function post(withKey){ var body={label:t,color:c}; if(withKey) body.owner_hash=k;
+      return fetch(API+"/rest/v1/portfolio_tags?select=id",{method:"POST",headers:J({Prefer:"return=representation"}),referrerPolicy:"no-referrer",body:JSON.stringify(body)}); }
+    post(true).then(function(r){ return r.ok?r:post(false); })  // 資料庫還沒加刪除欄位時，退回舊的寫法
+      .then(function(r){ if(!r.ok) throw 0; return r.json().catch(function(){ return []; }); })
+      .then(function(a){ if(a&&a[0]&&a[0].id){ m.id=a[0].id; save(); }
+        ok.innerHTML='<span class="zh">貼上去了，之後來的人也看得到。貼錯了按下面的 × 刪掉。</span><span class="en">Added. Everyone who visits will see it. Tap × below to remove it.</span>'; })
+      .catch(function(){ ok.innerHTML='<span class="zh">貼上去了，不過現在只有你看得到（剛剛沒存成功）。</span><span class="en">Added, but only you can see it for now.</span>'; });
   });
 })();</script>
   </section>
@@ -1393,7 +1431,7 @@ button.sk2:hover,button.sk2[aria-expanded=true]{border-color:var(--gold);color:v
 .bd-more{font-style:normal;font:500 11px/1 "IBM Plex Mono",monospace;color:var(--gold-d);margin-top:6px}
 .bd-d{width:min(560px,94vw);max-height:88vh;padding:0;border:1.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);overflow:auto}
 .bd-d[open]{animation:pvIn .28s cubic-bezier(.2,.9,.3,1.2)}.bd-d::backdrop{background:rgba(15,14,10,.55);backdrop-filter:blur(3px)}
-.bd-dx{position:sticky;top:8px;float:right;margin:8px 8px 0 0;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;z-index:2}
+.bd-dx{position:sticky;top:8px;display:block;margin:8px 8px -42px auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;z-index:2}
 .bd-db{padding:0 0 22px}.bd-db figure{margin:0}
 .bd-car{position:relative}
 .bd-cv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.bd-cv::-webkit-scrollbar{display:none}
@@ -1404,7 +1442,7 @@ button.sk2:hover,button.sk2[aria-expanded=true]{border-color:var(--gold);color:v
 .bd-cp{left:10px}.bd-cn{right:10px}.bd-cb:disabled{opacity:0;pointer-events:none}
 .bd-cc{position:absolute;right:12px;top:10px;margin:0;padding:2px 9px;border-radius:10px;background:rgba(21,20,15,.72);color:#f3efe6;font:600 11.5px "IBM Plex Mono",monospace}
 .bd-xm{margin:16px 22px 0;font:500 12px "IBM Plex Mono",monospace;color:var(--gold-d)}
-.bd-db h3{margin:6px 22px 0;font-family:var(--serif);font-size:22px;line-height:1.35}
+.bd-db>.bd-xm:first-child{margin-top:20px}.bd-db>.bd-xm:first-child,.bd-db>.bd-xm:first-child+h3{padding-right:44px}.bd-db h3{margin:6px 22px 0;font-family:var(--serif);font-size:22px;line-height:1.35}
 .bd-db dl{margin:14px 22px 0;display:grid;gap:12px}.bd-db dt{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--muted)}.bd-db dd{margin:3px 0 0;font-size:15px;line-height:1.7}
 .bd-xl{margin:16px 22px 0;display:flex;flex-direction:column;gap:8px}.bd-xl a{font-weight:700;color:var(--ink)}.bd-xl .bd-cs{background:var(--gold);color:#15140f;padding:10px 14px;border-radius:8px;text-decoration:none}
 @keyframes pvIn{from{transform:translateY(24px) scale(.97);opacity:0}}
@@ -1564,13 +1602,13 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
       <div class="pc-p"><form class="pc" id="pcForm" data-to="afortunado.fu@gmail.com" data-ep="">
         <p class="pc-hd"><b>CELINE.FU</b><span class="zh">點單</span><span class="en">ORDER</span></p>
         <p class="pc-no" aria-hidden="true"><span>TABLE 01</span><span id="pcDate">2026</span></p>
-        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？可以勾好幾個</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">×1</span></label></fieldset>
+        <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？可以勾好幾個</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty">$120</span></label></fieldset>
         <p class="pc-tip"><span class="zh">勾一個想聊的。</span><span class="en">Tick one.</span></p>
         <div class="pc-more" id="pcMore">
         <label class="pc-f"><span class="zh">備註</span><span class="en">Notes</span><textarea name="m" rows="2" required></textarea></label>
         <label class="pc-f pc-in"><span class="zh">稱呼</span><span class="en">Name</span><input name="n" autocomplete="name" required></label>
         <label class="pc-f pc-in"><span>Email</span><input name="e" type="email" autocomplete="email"></label>
-        <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b>$0</b></p>
+        <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b id="pcSum">$0</b></p>
         <button class="pc-go" type="submit"><span class="zh">送出點單</span><span class="en">Place order</span></button>
         </div>
         <p class="pc-ok" id="pcOk" aria-live="polite"></p>
@@ -1606,7 +1644,7 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
 .pc-sum b{font-family:"Archivo Black",sans-serif;font-size:18px}
 .pc-go{display:block;width:100%;margin-top:16px;height:46px;font:600 14px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;border:0;background:#15140f;color:#e0ad3a;cursor:pointer}
 .pc-go:hover{background:#2b2920}
-.pc-ok{margin:8px 0 0;min-height:1.3em;font-size:12px;color:#3f7a4f}
+.pc-ok{margin:8px 0 0;min-height:1.3em;font-size:12px;color:#3f7a4f}.pc-ok a,.pc-cp{color:#15140f;font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#e0ad3a;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
 .pc-bc{margin:6px 0 0;text-align:center;font-size:10.5px;letter-spacing:.14em;color:#6b6556}
 .pc-bc i{display:block;height:34px;margin:0 auto 6px;width:78%;
   background:repeating-linear-gradient(90deg,#15140f 0 2px,transparent 2px 4px,#15140f 4px 5px,transparent 5px 8px,#15140f 8px 11px,transparent 11px 12px,#15140f 12px 13px,transparent 13px 17px)}
@@ -1625,7 +1663,9 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
 </style>
 <script>(function(){
   var f=document.getElementById("pcForm"); if(!f) return;
-  f.addEventListener("change",function(){ f.classList.toggle("has", !!f.querySelector("input[name=t]:checked")); });
+  // 小計跟著勾的數量跳，一項算一杯咖啡 $120（嵐 2026-12-21：小計要有錢）
+  var sum=document.getElementById("pcSum");
+  f.addEventListener("change",function(){ var n=f.querySelectorAll("input[name=t]:checked").length; f.classList.toggle("has", n>0); if(sum) sum.textContent="$"+(n*120).toLocaleString("en-US"); });
   var d=new Date(), dd=document.getElementById("pcDate"); if(dd) dd.textContent=d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2);
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -1641,8 +1681,16 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
         .catch(function(){ location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body); });
       return;
     }
-    location.href="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
-    ok.textContent=zh?"已經幫你開好寄信視窗，按送出就寄到了。":"Your mail app should open with the card filled in. Just hit send.";
+    var mt="mailto:"+f.dataset.to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+    // 電腦多半沒設定郵件程式，mailto 按了沒反應（嵐 2026-12-21：電腦版送不出來）→ 電腦上給 Gmail 網頁版、郵件程式、複製三條路
+    if(matchMedia("(pointer:fine)").matches){
+      var gm="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(f.dataset.to)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+      ok.innerHTML=(zh?"選一個寄出去：":"Pick how to send it: ")+'<a href="'+gm+'" target="_blank" rel="noopener">'+(zh?"用 Gmail 寄":"Gmail")+'</a> · <a href="'+mt+'">'+(zh?"用電腦的郵件程式":"Mail app")+'</a> · <button type="button" class="pc-cp">'+(zh?"複製內容":"Copy text")+'</button>';
+      var cp=ok.querySelector(".pc-cp"); cp.addEventListener("click",function(){ var t=f.dataset.to+"\n"+subj+"\n\n"+body; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cp.textContent=zh?"已複製，貼到信裡寄給 "+f.dataset.to:"Copied. Paste it into an email to "+f.dataset.to; },function(){ cp.textContent=f.dataset.to; }); });
+      return;
+    }
+    location.href=mt;
+    ok.textContent=zh?"寄信視窗打開了，按送出就寄到。":"Your mail app should open with the slip filled in. Just hit send.";
   });
 })();</script>
     </div>
@@ -1741,12 +1789,15 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
   tag(".ab>div, .ab>dl, .ab-r","up",false);
   tag(".pc-l","up",false); tag(".pc-p","print",false);
   tag(".jy-w","up",false); tag(".tl-pj","up",true);
+  // 點單印完就把裁切拿掉；動畫沒跑完（分頁在背景、瀏覽器省電）也不會卡在看不見（嵐 2026-12-21 回報電腦版跑掉）
+  function show(el){ el.classList.add("mo-in"); if(el.getAttribute("data-mo")==="print"){ var f=el.querySelector(".pc"); setTimeout(function(){ if(f) f.style.clipPath="none"; },1700); } }
+  window.__moShow=show;
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("mo-in"); io.unobserve(e.target); } });
+    es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
   },{threshold:.12, rootMargin:"0px 0px -6% 0px"});
   document.querySelectorAll("[data-mo]").forEach(function(el){ io.observe(el); });
   // 已經在畫面上方（重新整理停在中間）的直接顯示，不要往回播
-  document.querySelectorAll("[data-mo]").forEach(function(el){ if(el.getBoundingClientRect().bottom<0) el.classList.add("mo-in"); });
+  document.querySelectorAll("[data-mo]").forEach(function(el){ if(el.getBoundingClientRect().bottom<0) show(el); });
   // 作品卡的整頁長圖：進到畫面就自己慢慢往下捲，到底停一下再回頂端；滑鼠移上去暫停，自己動過就交給使用者
   document.querySelectorAll(".bw-scroll").forEach(function(b){
     var on=false, hold=false, done=false, wait=1200, last=0, pos=0;
@@ -2006,7 +2057,19 @@ draw();
     if (m) a.setAttribute("href", m[1] + "en/" + (m[2] || "") + (m[3] || ""));
   }, true);
   document.querySelectorAll(".lang").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.dataset.set, true); });
+    b.addEventListener("click", function () {
+      // 切語言後字數不同、版面高度會變：記住畫面上方那一塊，切完捲回同一個位置（嵐 2026-12-21：點一下就跑了）
+      var el = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight * .3, 220)), top0 = 0;
+      if (el && el.closest("header")) el = null;
+      while (el && el.closest(".zh,.en")) el = el.closest(".zh,.en").parentElement;
+      if (el === document.body || el === document.documentElement || scrollY < 40) el = null;
+      if (el) top0 = el.getBoundingClientRect().top;
+      setLang(b.dataset.set, true);
+      if (el && el.isConnected && el.offsetParent !== null) {
+        var R = document.documentElement, sb = R.style.scrollBehavior; R.style.scrollBehavior = "auto";
+        scrollBy(0, el.getBoundingClientRect().top - top0); R.style.scrollBehavior = sb;
+      }
+    });
   });
   var tg = document.querySelector(".tog");
   try { var s = localStorage.getItem("sdl-theme"); if (s) root.dataset.theme = s; } catch (e) {}
