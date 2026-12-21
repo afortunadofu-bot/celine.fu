@@ -194,7 +194,7 @@
     },
     {
      "zh": "Computex 智慧廁所",
-     "en": "Smart restroom showcase at COMPUTEX"
+     "en": "COMPUTEX smart restroom"
     }
    ]
   },
@@ -222,7 +222,7 @@
     "zh": "共同創辦人 · 策略暨成長負責人",
     "en": "Co-Founder · Head of Strategy & Growth"
    },
-   "period": "2025.12 — 2026.03",
+   "period": "2025.12–2026.03",
    "note": {
     "zh": "量化交易新創",
     "en": "Quant trading startup"
@@ -236,7 +236,7 @@
     "zh": "數據分析實習生 · 創投",
     "en": "Data Analytics Intern · Venture Capital"
    },
-   "period": "2025.01 — 2025.10",
+   "period": "2025.01–2025.10",
    "note": {
     "zh": "Web3 與數位資產投資",
     "en": "Web3 & digital assets"
@@ -250,7 +250,7 @@
     "zh": "活動策畫 · 行銷長",
     "en": "Event planning · Head of Marketing"
    },
-   "period": "2024 — 2025",
+   "period": "2024–2025",
    "note": {
     "zh": "清大、交大跨校音樂祭，觀眾約 5,000 人次",
     "en": "NTHU × NYCU music festival, about 5,000 attendees"
@@ -298,7 +298,7 @@
    },
    "r": {
     "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元。兩件 4,000 萬元的案子從開案跟到交付。",
-    "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M. Two NT$40M projects held from kickoff to delivery."
+    "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M. I took two NT$40M projects from kickoff to delivery."
    },
    "skills": [
     "專案管理",
@@ -404,7 +404,7 @@
      },
      "v": {
       "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元，大約六成。兩件 4,000 萬元的案子從開案跟到交付。",
-      "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. Two NT$40M projects held from kickoff to delivery."
+      "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. I took two NT$40M projects from kickoff to delivery."
      },
      "sec": "res"
     }
@@ -516,11 +516,11 @@
    },
    "a": {
     "zh": "做一張成本與範圍的評分表，逐份審報價，再議價整併成一份執行合約。",
-    "en": "Scored every proposal against a structured cost-and-scope framework, then negotiated consolidation into one execution contract."
+    "en": "Built one scoring sheet for cost and scope, went through every quote, then negotiated them into one execution contract."
    },
    "r": {
     "zh": "20 家以上的下包併成一份執行合約，誰做哪一塊在簽約時就分清楚。",
-    "en": "20+ subcontractors consolidated into one execution contract, with scope ownership finally unambiguous."
+    "en": "20+ subcontractors consolidated into one execution contract, with who does what settled at signing."
    },
    "featured": 5,
    "kicker": {
@@ -591,7 +591,7 @@
      },
      "v": {
       "zh": "先不比總價，把每一份報價拆回「成本 × 範圍」兩個軸。做一張評分表，每個工項逐一對照：誰有報、報多少、含不含輔料與測試、介面由誰負責。拆完才看得出來，價差大多出在各家認定的範圍不一樣，單價差得不多。",
-      "en": "Instead of comparing totals, I decomposed every quote onto two axes: cost and scope. A structured scoring sheet listed each work item against every bid: who quoted it, at what price, whether consumables and testing were included, who owned the interface. Once decomposed, it was clear that most of the spread came from differing scope assumptions, not unit prices."
+      "en": "Instead of comparing totals, I broke every quote down by cost and scope. One scoring sheet listed each work item against every bid: who quoted it, at what price, whether consumables and testing were included, who owned the interface. Broken down, most of the price gap turned out to come from different scope assumptions, not unit prices."
      },
      "sec": "step",
      "media": [
@@ -605,7 +605,7 @@
      },
      "v": {
       "zh": "議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。",
-      "en": "The sheet became the shared language for negotiation: overlaps were put on the table so vendors knew I could see exactly what each had quoted; scope was then re-cut cleanly and consolidated into one execution contract."
+      "en": "I negotiated with that sheet on the table: overlaps were laid out so vendors knew I could see what each had quoted. Then I re-cut the scope cleanly and merged it into one execution contract."
      },
      "sec": "step",
      "media": [
@@ -1171,7 +1171,7 @@
    ],
    "title": {
     "zh": "公司第一套跨專案金流與排程管控",
-    "en": "The company's first portfolio-wide control layer"
+    "en": "The company's first cash and schedule sheet across all projects"
    },
    "result": {
     "zh": "所有案子的錢和進度第一次放進同一張表，內部期限固定比合約早一週。",
@@ -1179,15 +1179,15 @@
    },
    "s": {
     "zh": "原本沒有一張表看得到所有案子的金流和排程，進度只在每週開會時口頭講。",
-    "en": "No shared view of project cash or schedule. Status lived in a weekly verbal meeting."
+    "en": "No one sheet showed every project's cash or schedule. Progress was only reported out loud at the weekly meeting."
    },
    "a": {
     "zh": "把 20+ 個專案的「已發包／已計價／已收款」整理成同一張表，按月對現金流。",
-    "en": "Put committed, certified and collected amounts for all 20+ projects into one monthly cash-flow view."
+    "en": "Put committed, billed and collected amounts for all 20+ projects into one monthly cash-flow view."
    },
    "r": {
     "zh": "主管第一次在同一張表看到「已發包／已計價／已收款」；各組自己對得出誰在等誰，不用等開會。",
-    "en": "Management gained a single view of committed vs. billed vs. collected cash; teams self-align on dependencies instead of waiting for the meeting."
+    "en": "For the first time my manager saw committed, billed and collected in one sheet; teams can see who is waiting on whom without waiting for the meeting."
    },
    "featured": 6,
    "kicker": {
@@ -1236,7 +1236,7 @@
      },
      "v": {
       "zh": "沒有一張表看得到所有案子的金流和排程。進度只在每週開會時口頭講，收款落後或相依卡住，往往等到開會才知道。",
-      "en": "No portfolio-wide view of cash or schedule. Status lived in a weekly verbal meeting, so late collections and blocked dependencies surfaced only at that meeting."
+      "en": "No one sheet showed every project's cash or schedule. Progress was only reported out loud at the weekly meeting, so late payments and blocked work came up only there."
      },
      "sec": "ch"
     },
@@ -1261,7 +1261,7 @@
      },
      "v": {
       "zh": "把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表，全部專案共用一組專案編號，管理層與各專案看的是同一份。",
-      "en": "Committed, certified and collected amounts plus payment timing for every project in one monthly report, joined on a single project key so management and project teams read the same source."
+      "en": "Committed, billed and collected amounts plus payment timing for every project in one monthly report, with one project numbering so management and project teams read the same figures."
      },
      "sec": "step",
      "media": [
@@ -1274,8 +1274,8 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "管理層第一次能在一張表上看到所有專案；團隊自己對照相依關係，不用等每週會議。內部期限固定壓在契約里程碑前一週。",
-      "en": "Management gained a single view; teams self-align on dependencies instead of waiting for the meeting. Internal deadlines now sit a week ahead of contractual milestones."
+      "zh": "主管第一次在一張表上看到所有案子；各組自己對得出誰在等誰，不用等週會。內部期限固定壓在契約里程碑前一週。",
+      "en": "For the first time management could see every project in one sheet; teams can see who is waiting on whom without waiting for the meeting. Internal deadlines now sit a week ahead of contractual milestones."
      },
      "sec": "res"
     },
@@ -1286,7 +1286,7 @@
      },
      "v": {
       "zh": "後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
-      "en": "The same logic later became a full billing-forecast and cash-flow analysis for a single project, charted end to end, de-identified and published in the portfolio."
+      "en": "I later used the same approach for one project's billing forecast and cash-flow analysis. It is de-identified and in the analysis notes."
      },
      "sec": "ext",
      "media": [
@@ -1319,7 +1319,7 @@
      "k": "現金流",
      "v": "每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表",
      "k_en": "Cash flow",
-     "v_en": "Contracted, billed and collected for every project, plus payment schedules, in one monthly report"
+     "v_en": "Committed, billed and collected for every project, plus payment schedules, in one monthly report"
     },
     {
      "k": "跨案對照",
@@ -1779,7 +1779,7 @@
    },
    "result": {
     "zh": "董事會拿它來決定設在哪裡、成本怎麼抓。",
-    "en": "Became the board's primary input for the location and cost-structure decision."
+    "en": "The board used it to decide where to set up and how to budget for it."
    },
    "s": {
     "zh": "Web3 亞洲分公司要不要設：20+ 份文件、6 個司法管轄區、3 種語言、4 種格式。",
@@ -1816,7 +1816,7 @@
    },
    "result": {
     "zh": "每案 5 份以上散在 PDF、網頁、報表裡的資料，整理成可以互相比較的數字。",
-    "en": "5+ unstructured sources per project turned into decision-ready metrics."
+    "en": "5+ sources per deal, scattered across PDFs, web pages and reports, turned into numbers that can be compared."
    },
    "s": {
     "zh": "資料散在 PDF、網頁、報表裡，每次都要重做一次。",
@@ -1824,7 +1824,7 @@
    },
    "a": {
     "zh": "用 Python 把資料抓下來清乾淨，順便做資產分類、資金流向對照和風險評分。",
-    "en": "Built pipelines with financial logic applied throughout: asset categorisation, fund-flow mapping, risk quantification."
+    "en": "Pulled and cleaned the data in Python, then added asset categories, fund-flow mapping and a risk score."
    },
    "r": {
     "zh": "同樣的分析下一案可以直接重跑。",
@@ -1972,7 +1972,7 @@
    },
    "s": {
     "zh": "原本的贊助提案是通用版，跟各家品牌幾乎對不上。",
-    "en": "Generic sponsorship decks with near-zero brand fit."
+    "en": "One generic sponsorship deck that fit almost none of the brands."
    },
    "a": {
     "zh": "每家贊助商分開看它要的受眾和 KPI，給一份算得出效果的曝光方案。",
@@ -2370,7 +2370,7 @@
   {
    "id": "s-venues",
    "org": "studio",
-   "period": "2026.09 — 2026.11",
+   "period": "2026.09–2026.11",
    "caps": [
     "data"
    ],
@@ -2486,7 +2486,7 @@
      },
      "v": {
       "zh": "對不上的 30 個全是郊區大型購物中心。一棟樓裡五十家店，在地圖上只是一個點，密度法本來就抓不到。所以商圈其實分兩種：街區型和購物中心型，後者要另外處理。",
-      "en": "All 30 misses are suburban malls: fifty shops in one building is a single point on the map. There are two kinds of district, not one weak model."
+      "en": "All 30 misses are suburban malls: fifty shops in one building is a single point on the map. So there are two kinds of district, street and mall, and malls need their own method."
      },
      "sec": "step"
     },
@@ -2497,7 +2497,7 @@
      },
      "v": {
       "zh": "台中人工 19 個、自動 203 個；台南 6 對 82。手工做不動的縣市，自動分群補上了。",
-      "en": "Taichung: 19 manual versus 203 automatic; Tainan 6 versus 82. Automation filled exactly the gap manual work could not reach."
+      "en": "Taichung: 19 manual versus 203 automatic; Tainan 6 versus 82. Clustering covered the counties nobody had time to draw by hand."
      },
      "sec": "res",
      "media": [
@@ -3011,7 +3011,7 @@
    },
    "result": {
     "zh": "拿這份去跟長官報告要多找哪幾類人、哪些要駐點；小型案 2.5–3.5 人、中型 5–6.5 人、大型 11–16 人，可以依各案調整。",
-    "en": "Gave management a clear answer on which roles to hire and which must be on site: 2.5–3.5 people for a small project, 5–6.5 mid-size, 11–16 large, adjustable per project."
+    "en": "I took this to management to show which roles to hire and which must be on site: 2.5–3.5 people for a small project, 5–6.5 mid-size, 11–16 large, adjustable per project."
    },
    "s": {
     "zh": "公司剛從軟體轉做機電，沒有帶過工務所，也還沒編人力預算，不知道一個案子要配幾個人；現有成員大多不熟工程現場。",
@@ -3151,11 +3151,11 @@
    },
    "a": {
     "zh": "每件作品都拆成當時卡在哪、我做了什麼、最後的數字。工程標案、新創募資、自己的產品、設計和攝影都放在同一個網站。藏了一些沒什麼用的彩蛋，想讓人記得這個人有點好玩。之前做過一版動畫很多的，熱鬧但讀不下去，這版只留捲動時的小動作。整站由一支 Python 程式從一個 JSON 檔產生，中英文一起出。",
-    "en": "Every piece is broken down into the challenge, what I did and the measurable outcome. Engineering tenders, start-up fundraising, my own products, design and photography sit on one site to show more than one side of me. A few playful easter eggs are hidden around the site, a reminder that there is a real person behind it. An earlier version had lots of animation; it looked busy and was hard to read, so this one keeps only small scroll effects. The whole site is generated by one Python script from one JSON file, in both languages."
+    "en": "Every piece is written as where it was stuck, what I did and the numbers at the end. Engineering tenders, start-up fundraising, my own products, design and photography all sit on one site. I hid a few useless easter eggs, hoping people remember I'm a bit fun. An earlier version had lots of animation; it looked busy and was hard to read, so this one keeps only small scroll effects. The whole site is generated by one Python script from one JSON file, in both languages."
    },
    "r": {
     "zh": "排法、文字和產生網站的程式，都是我自己做的。",
-    "en": "The site itself is the sample: what goes where, what it says and how it is built were all my calls."
+    "en": "The layout, the words and the script that builds the site are all mine."
    },
    "skills": [
     "產品定位",
@@ -3338,7 +3338,7 @@
     "zh": "社團",
     "en": "Club"
    },
-   "period": "2024 — 2025",
+   "period": "2024–2025",
    "zh": "國立清華大學梅竹工作會",
    "en": "NTHU Meichu Games Committee",
    "role": {
@@ -3355,7 +3355,7 @@
     "zh": "社團",
     "en": "Club"
    },
-   "period": "2024 — 2025",
+   "period": "2024–2025",
    "zh": "清華大學音樂文化發展社",
    "en": "NTHU Music Culture Development Club",
    "role": {
@@ -3389,7 +3389,7 @@
     "zh": "社團",
     "en": "Club"
    },
-   "period": "2022 — 2023",
+   "period": "2022–2023",
    "zh": "清華大學經濟系學會",
    "en": "NTHU Economics Student Association",
    "role": {
@@ -3406,7 +3406,7 @@
     "zh": "志工",
     "en": "Volunteer"
    },
-   "period": "2024 — 2025",
+   "period": "2024–2025",
    "zh": "風神祭",
    "en": "Fengshen Festival",
    "role": {
@@ -3515,7 +3515,7 @@
      {
       "img": "img/design/p09.jpg",
       "zh": "潛力新苗探索成長營獎狀與營手冊",
-      "en": "Youth camp certificates and booklet"
+      "en": "Youth camp certificates and handbook"
      }
     ]
    }
@@ -3641,7 +3641,7 @@
     ]
    },
    {
-    "zh": "Bandary 聽團歷",
+    "zh": "Bandary 聽團曆",
     "en": "Bandary",
     "note": {
      "zh": "把看過的演出、票根和照片收在一起，再用行事曆和統計回頭看。",
@@ -3797,8 +3797,8 @@
      "en": "School"
     },
     "v": {
-     "zh": "國立清華大學 經濟學系　2021 — 2025",
-     "en": "National Tsing Hua University, B.A. Economics, 2021 — 2025"
+     "zh": "國立清華大學 經濟學系　2021–2025",
+     "en": "National Tsing Hua University, B.A. Economics, 2021–2025"
     }
    },
    {
