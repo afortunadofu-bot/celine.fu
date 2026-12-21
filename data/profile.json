@@ -13,7 +13,7 @@
   "en": "I write and ship my own apps"
  },
  "sub": {
-  "zh": "清大經濟系畢業。白天在系統整合公司管專案、標案和金流；下班自己做產品，從寫程式、上架到用 SQL 和 Python 看數據，都自己來。",
+  "zh": "清大經濟系畢業。白天在系統整合公司管專案、標案和金流；下班自己做產品，寫程式、上架到用 SQL 和 Python 看數據都自己來。",
   "en": "B.A. in Economics from NTHU. By day I run projects, tenders and cash flow at a systems integrator. After work I build my own products, from code and release to reading the data in SQL and Python."
  },
  "contact": {
@@ -64,7 +64,7 @@
     "en": "two apps on Google Play, one Chrome extension"
    },
    "why": {
-    "zh": "沒有團隊，企劃、寫程式、上架到上線後的維護都是我自己。兩支 app 過了 Google Play 審核，Chrome 擴充也在商店上，任何人都裝得到，不是作業或 demo。",
+    "zh": "沒有團隊，企劃、寫程式、上架到上線後的維護都是我自己。兩支 app 過了 Google Play 審核，Chrome 擴充也上了商店。任何人都裝得到，不是作業或 demo。",
     "en": "No team: I planned, coded, shipped and maintain all five myself. Both apps passed Google Play review and the extension is on the Chrome Web Store, so anyone can install them. Not coursework, not demos."
    }
   },
@@ -78,7 +78,7 @@
     "en": "a site I write, run and measure myself"
    },
    "why": {
-    "zh": "一個人做的網站，背後沒有公司：14.9 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次，全部跑在免費方案上。",
+    "zh": "一個人做的網站，背後沒有公司。14.9 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次。全部跑在免費方案上。",
     "en": "A one-person site with no company behind it: 149,000 devices, 11,205 saves and 4,784 user reports, all running on free tiers."
    }
   },
@@ -91,7 +91,7 @@
     "en": "about NT$90M (≈US$2.8M), 60% of 2026 company revenue"
    },
    "why": {
-    "zh": "單案從 30 萬到 4,000 萬都有，而且是同時在跑。公司 2026 年業績約 1.4 億，其中約 9,000 萬是我手上的案子，兩件 4,000 萬的從開案跟到交付。",
+    "zh": "單案從 30 萬到 4,000 萬都有，而且是同時在跑。公司 2026 年業績約 1.4 億，其中約 9,000 萬是我手上的案子。兩件 4,000 萬的案子從開案跟到交付。",
     "en": "Projects ranged from NT$0.3M to NT$40M, all running at once. Of the company's roughly NT$140M revenue in 2026, about NT$90M came from my projects, including two NT$40M jobs I took from kickoff to handover."
    }
   },
@@ -285,7 +285,7 @@
     "en": "A software company moves into MEP engineering: I ran its first and largest MEP project"
    },
    "result": {
-    "zh": "2026 年公司業績約 1.4 億元，其中約 9,000 萬元是我負責的案子，大約六成。",
+    "zh": "2026 年公司業績約 1.4 億元，我負責的案子約占六成（約 9,000 萬元）。",
     "en": "Of the company's roughly NT$140M (≈US$4.4M) revenue in 2026, about NT$90M (≈US$2.8M), around 60%, came from projects I ran."
    },
    "s": {
@@ -364,7 +364,7 @@
       "en": "My role"
      },
      "v": {
-      "zh": "公司第一件機電案，也是最大的一件，由我負責。業務、採購發包、專案管理、成本控管、財務規劃、工程文件，都是我在做。後來接的案子越來越多，同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。",
+      "zh": "公司第一件機電案，也是最大的一件，由我負責。業務、採購發包、專案管理、成本控管、財務規劃、工程文件，都是我在做。後來接的案子越來越多，同時在跑的有 20 件以上。單案從 30 萬到 4,000 萬都有。",
       "en": "The company's first MEP project, also its largest, was mine: sales, procurement, project management, cost control, financial planning and engineering paperwork. More projects followed; at any time 20+ were running, from NT$300K to NT$40M each."
      },
      "sec": "bg",
@@ -403,7 +403,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "2026 年公司業績約 1.4 億元，我負責的案子約 9,000 萬元，大約六成。兩件 4,000 萬元的案子從開案跟到交付。",
+      "zh": "2026 年公司業績約 1.4 億元，我負責的案子約占六成（約 9,000 萬元）。兩件 4,000 萬元的案子從開案跟到交付。",
       "en": "Company revenue was about NT$140M in 2026; my projects accounted for about NT$90M, around 60%. I took two NT$40M projects from kickoff to delivery."
      },
      "sec": "res"
@@ -465,7 +465,7 @@
       "en": "Twenty projects at once"
      },
      "v": {
-      "zh": "同時在跑的有 20 件以上，單案從 30 萬到 4,000 萬都有。",
+      "zh": "同時在跑的有 20 件以上。單案從 30 萬到 4,000 萬都有。",
       "en": "20+ projects running in parallel, from NT$0.3M to NT$40M each."
      }
     },
@@ -604,7 +604,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "議價時就拿那張表談：重疊的部分攤開來，讓廠商知道我清楚誰在報什麼，再把範圍重新切乾淨，整併成單一份執行契約。",
+      "zh": "議價時就拿那張表談。重疊的部分攤開來，讓廠商知道我清楚誰在報什麼。再把範圍重新切乾淨，整併成一份執行契約。",
       "en": "I negotiated with that sheet on the table: overlaps were laid out so vendors knew I could see what each had quoted. Then I re-cut the scope cleanly and merged it into one execution contract."
      },
      "sec": "step",
@@ -618,7 +618,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "20 家以上的下包整併成單一執行合約，範圍責任歸屬在簽約時就清楚，不留到施工期吵。",
+      "zh": "20 家以上的下包整併成單一執行合約。範圍責任在簽約時就分清楚，不留到施工期吵。",
       "en": "20+ subcontractors consolidated into one execution contract, and scope ownership was unambiguous at signing, not argued during construction."
      },
      "sec": "res"
@@ -957,7 +957,7 @@
       "en": "A total that looked fine"
      },
      "v": {
-      "zh": "但責任邊界是破的，照這樣發包，施工時每個介面都會吵。",
+      "zh": "但責任邊界是破的。照這樣發包，施工時每個介面都會吵。",
       "en": "But the responsibility boundaries were broken; every interface would turn into a dispute on site."
      }
     }
@@ -1062,7 +1062,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "做一套統一範本，規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。",
+      "zh": "做一套統一範本：規範條文、投標型錄、送審型號三欄並排，每家廠商都套同一份。再把它寫成自動產出：放進標單、廠商型錄和施工規範，就產出規範比較表、契約數量表和送審書。",
       "en": "One template for every vendor, with spec clause, tendered catalogue and submitted model side by side. Then I automated it: feed in the bill of quantities, vendor catalogues and specs, and it produces the comparison table, quantity schedule and submittal letter."
      },
      "sec": "step",
@@ -1246,7 +1246,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段，要找的人就不一樣：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。",
+      "zh": "先把「錢的狀態」拆成三段：已發包、已計價、已收款。卡在哪一段就找不同的人：卡在計價是我們自己的事，卡在收款是業主的事，卡在發包是採購的事。三段分開記，問題才找得到人負責。",
       "en": "I split cash into three states: committed, billed, collected. Where a delay sits determines who can unblock it: billing is ours, collection is the client's, commitment is sourcing's. Separating the three gave every delay an owner."
      },
      "sec": "step",
@@ -1260,7 +1260,7 @@
       "en": "Solution"
      },
      "v": {
-      "zh": "把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表，全部專案共用一組專案編號，管理層與各專案看的是同一份。",
+      "zh": "把每個專案的「已發包／已計價／已收款」與付款期程整理成同一張月報表。全部專案共用一組專案編號，主管和各專案看的是同一份。",
       "en": "Committed, billed and collected amounts plus payment timing for every project in one monthly report, with one project numbering so management and project teams read the same figures."
      },
      "sec": "step",
@@ -1285,7 +1285,7 @@
       "en": "Extension"
      },
      "v": {
-      "zh": "後來我用同一套做法，做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
+      "zh": "後來我用同一套做法做了一個案子的請款預估和現金流分析，去識別化後放在分析筆記裡。",
       "en": "I later used the same approach for one project's billing forecast and cash-flow analysis. It is de-identified and in the analysis notes."
      },
      "sec": "ext",
@@ -1439,7 +1439,7 @@
       "en": "Context"
      },
      "v": {
-      "zh": "量化交易新創，模型剛做好我就加入，是第一批負責業務的人。原本的成員都只懂技術，東西做得出來，但對外一份材料都沒有，投資人會議是 0。",
+      "zh": "量化交易新創。模型剛做好我就加入，是第一批負責業務的人。原本的成員都只懂技術。東西做得出來，但對外一份材料都沒有，投資人會議是 0。",
       "en": "A quant-trading start-up. I joined right after the model was built, in the first group doing sales. Everyone else was technical: the product worked, but there were no external materials and no investor meetings."
      },
      "sec": "bg"
@@ -1461,7 +1461,7 @@
       "en": "Who to call"
      },
      "v": {
-      "zh": "寫爬蟲把 OpenVC、DocSend、Mercury 和歐洲科技創投清單抓下來，合成一張 3,303 筆的表，欄位統一成國家、投資階段、單筆金額上下限、關注產業。再用產業描述的文字特徵加數值欄位做 KMeans 分群，依「投不投種子輪」「單筆金額夠不夠大」「有沒有投過量化或金融科技」打分。",
+      "zh": "寫爬蟲把 OpenVC、DocSend、Mercury 和歐洲科技創投清單抓下來，合成一張 3,303 筆的表。欄位統一成國家、投資階段、單筆金額上下限、關注產業。再用產業描述的文字特徵加數值欄位做 KMeans 分群，依「投不投種子輪」「單筆金額夠不夠大」「有沒有投過量化或金融科技」打分。",
       "en": "Scraped OpenVC, DocSend, Mercury and a European tech-VC list into one 3,303-row table with the same columns: country, stage, min and max cheque, sectors. Clustered with KMeans on text and numeric features, then scored on seed-stage fit, cheque size, and past quant or fintech deals."
      },
      "sec": "step",
@@ -1475,7 +1475,7 @@
       "en": "Tiers"
      },
      "v": {
-      "zh": "Tier 1 是分數前 20%、投種子輪、單筆金額也夠大的，共 364 位，先打；Tier 2 有 1,117 位，至少投過量化、金融科技、AI 或數據其中一種；其餘 1,818 位放 Tier 3 慢慢接觸。",
+      "zh": "Tier 1 是分數前 20%、投種子輪、單筆金額也夠大的 364 位，先打。Tier 2 有 1,117 位，至少投過量化、金融科技、AI 或數據其中一種。其餘 1,818 位放 Tier 3 慢慢接觸。",
       "en": "Tier 1: top 20% by score, seed-stage with a large enough cheque, 364 investors to call first. Tier 2: 1,117 with at least one quant, fintech, AI or data deal. Tier 3: the remaining 1,818, for slower outreach."
      },
      "sec": "step"
@@ -1500,7 +1500,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "從不知道找誰，變成一份分好級的名單，第一波排了 300 位。10 位以上進入投資人追蹤表，每個人在哪個階段、成交機率多少，都記在同一個地方。",
+      "zh": "從不知道找誰，變成一份分好級的名單，第一波排了 300 位。10 位以上進入投資人追蹤表。每個人在哪個階段、成交機率多少都記在同一個地方。",
       "en": "From not knowing who to call to a tiered list with 300 in the first wave. 10+ investors moved into the tracker, with stage and odds recorded in one place."
      },
      "sec": "res"
@@ -1740,11 +1740,11 @@
     "en": "Investor list: ML clustering to pick about 300 people worth contacting"
    },
    "result": {
-    "zh": "幾千筆名單分成幾種投資人類型，每一類的轉化率算得出來，先找轉化高的那幾類。",
+    "zh": "幾千筆名單分成幾種投資人類型，算出每一類的轉化率。先找轉化高的那幾類。",
     "en": "Thousands of records split into investor types, with a conversion rate per type; the best-converting types go first."
    },
    "s": {
-    "zh": "手上有幾千筆投資人資料，一個一個聯繫來不及，也不知道哪一類投資人比較可能回。",
+    "zh": "手上有幾千筆投資人資料，一個一個聯繫來不及。也不知道哪一類投資人比較可能回。",
     "en": "Thousands of investor records, too many to contact one by one, and no idea which kind of investor was likely to reply."
    },
    "a": {
@@ -1932,7 +1932,7 @@
     "en": "A 150-person camp delivered; I wrote the full run-of-show."
    },
    "s": {
-    "zh": "清大科管院的營隊，150 人規模，工作團隊 40 人。",
+    "zh": "清大科管院 150 人的營隊，工作團隊 40 人。",
     "en": "A 150-person camp run by NTHU's College of Technology Management, with a 40-person crew."
    },
    "a": {
@@ -2147,7 +2147,7 @@
       "en": "How it iterates"
      },
      "v": {
-      "zh": "使用者回饋一批批進來（10/29 一次 15 件），先整理成待辦、依影響排序，再拆成小版本發布，每版寫更新紀錄。效能改版先做 A/B 原型實測（各 7 次取中位數）：主程式拆檔後首頁解析時間從 1.17 秒降到 0.63 秒，上線；另一項快了一倍，但量不到首次繪製，決定先不上。回訪自己定義指標：兩次打開隔 30 分鐘以上才算新的一次造訪，近 30 天活躍會員有 61% 回訪 2 次以上、平均每人 4.8 次（2026.12）。",
+      "zh": "使用者回饋一批批進來（10/29 一次 15 件）。我先整理成待辦、依影響排序，再拆成小版本發布，每版都寫更新紀錄。效能改版先做 A/B 原型實測（各 7 次取中位數）：主程式拆檔後首頁解析時間從 1.17 秒降到 0.63 秒，這項上線。另一項雖然快一倍，量不到首次繪製就先不上。回訪自己定義指標：兩次打開隔 30 分鐘以上才算新的一次造訪，近 30 天活躍會員有 61% 回訪 2 次以上、平均每人 4.8 次（2026.12）。",
       "en": "Feedback arrives in batches (15 items on 29 Oct alone). It becomes a backlog ranked by impact, then ships as small releases, each with a changelog entry. Performance changes get an A/B prototype test first (median of 7 runs): splitting out the main script cut page parse time from 1.17 s to 0.63 s and shipped; another change was twice as fast but its first paint could not be measured, so it was held back. Return visits use my own definition (a new visit only after a 30-minute gap): 61% of members active in the last 30 days came back 2+ times, 4.8 visits each on average (Dec 2026)."
      },
      "sec": "step"
@@ -2441,7 +2441,7 @@
       "en": "Context"
      },
      "v": {
-      "zh": "好康地圖是從壽星日分出來的新站，整理全台灣有檔期的優惠，每天用爬蟲更新、過期自動下架，並在地圖上顯示附近有哪些優惠。壽星日那邊已經有 148 個人工圈出來的商圈，名字、中心點、半徑都是一個一個手工定的。",
+      "zh": "好康地圖是從壽星日分出來的新站，整理全台灣有檔期的優惠。每天用爬蟲更新、過期自動下架，地圖上看得到附近有哪些優惠。壽星日那邊已經有 148 個人工圈出來的商圈，名字、中心點、半徑都是一個一個手工定的。",
       "en": "Taiwan Deals Map spun off from Birthday Deals: it collects time-limited deals across Taiwan, updates them daily by crawler, removes expired ones automatically, and shows what is nearby on a map. Birthday Deals already had 148 hand-drawn districts, each name, centre and radius set by hand."
      },
      "sec": "bg"
@@ -2463,7 +2463,7 @@
       "en": "Analysis"
      },
      "v": {
-      "zh": "先定義什麼叫商圈：店夠密，品牌也夠雜。只看密度會把同一條街的五家手搖當成商圈，那其實是展店策略，所以加一條「至少三個不同品牌」。參數掃 12 組，拿人工圈的 148 個商圈當對照組驗收，沒有只看 silhouette 分數。",
+      "zh": "先定義什麼叫商圈：店夠密，品牌也夠雜。只看密度會把同一條街的五家手搖當成商圈，那其實是展店策略。所以加一條「至少三個不同品牌」。參數掃 12 組，拿人工圈的 148 個商圈當對照組驗收，沒有只看 silhouette 分數。",
       "en": "First define a district: dense enough, and mixed enough. Density alone would call five branches of one chain a district, which is an expansion strategy, not a district, so clusters need at least three distinct brands. Twelve parameter sets, validated against the 148 manual districts rather than against silhouette alone."
      },
      "sec": "step"
@@ -2616,11 +2616,11 @@
     "en": "Runs daily; malformed records are stopped before they reach users."
    },
    "s": {
-    "zh": "好康地圖要收全台灣有檔期的優惠，來源是每天的新聞，一則一則手動整理跟不上。",
+    "zh": "好康地圖要收全台灣有檔期的優惠，來源是每天的新聞。一則一則手動整理跟不上。",
     "en": "Deals Map collects time-limited offers across Taiwan from daily news, too many to transcribe by hand."
    },
    "a": {
-    "zh": "GitHub Actions 每天爬新聞，用 Claude API 的結構化輸出（JSON schema）轉成優惠資料；再用程式檢查品牌、分類、起訖日期，不合格的整筆丟掉並記錄，合格的進人工審核佇列，核准才上架，過期自動下架。",
+    "zh": "GitHub Actions 每天爬新聞，用 Claude API 的結構化輸出（JSON schema）轉成優惠資料。程式再檢查品牌、分類和起訖日期：不合格的整筆丟掉並記錄，合格的進人工審核佇列。核准才上架，過期自動下架。",
     "en": "GitHub Actions crawls news daily and the Claude API with structured outputs (JSON schema) turns each article into offer records. Code then checks brand, category and date order, drops and logs bad rows, and sends the rest to a human review queue; approved offers go live and expire automatically."
    },
    "r": {
@@ -2723,7 +2723,7 @@
       "en": "Context"
      },
      "v": {
-      "zh": "好康地圖每天用爬蟲從新聞抓新的優惠，交給 Claude 整理成固定欄位，審核後上架；去重後的優惠有 588 筆。",
+      "zh": "好康地圖每天用爬蟲從新聞抓新的優惠，交給 Claude 整理成固定欄位，審核後上架。去重後的優惠有 588 筆。",
       "en": "Taiwan Deals Map crawls news for new deals every day, has Claude structure them into fixed fields, and publishes them after review; 588 deals after de-duplication."
      },
      "sec": "bg"
@@ -2781,7 +2781,7 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "命令列問答附註腳與新聞網址；同一套搜尋包成 MCP server，Claude Code 等 AI 助理可以直接呼叫，那一端不需要 API 金鑰。",
+      "zh": "命令列問答附註腳與新聞網址。同一套搜尋包成 MCP server，Claude Code 等 AI 助理不用 API 金鑰就能直接呼叫。",
       "en": "A command-line Q&A with footnoted sources, and the same search exposed as an MCP server that assistants such as Claude Code can call without an API key."
      },
      "sec": "res"
@@ -3014,15 +3014,15 @@
     "en": "I took this to management to show which roles to hire and which must be on site: 2.5–3.5 people for a small project, 5–6.5 mid-size, 11–16 large, adjustable per project."
    },
    "s": {
-    "zh": "公司剛從軟體轉做機電，沒有帶過工務所，也還沒編人力預算，不知道一個案子要配幾個人；現有成員大多不熟工程現場。",
+    "zh": "公司剛從軟體轉做機電，沒帶過工務所，也還沒編人力預算。一個案子要配幾個人沒人知道，現有成員也大多不熟工程現場。",
     "en": "The company had just moved from software into MEP work. No site-office experience, no staffing budget, no idea how many people a project needed, and most of the team did not know construction sites."
    },
    "a": {
-    "zh": "把工地主任和工務行政的工作各拆成十幾個工項，逐項估每月工時，用一人月 150 小時（176 小時扣掉交通、等待、會議和請假）回推人數；每個職位再判斷要駐點還是可以遠端。法規強制配置另外做成對照表，數字跟顧問核對過。",
+    "zh": "把工地主任和工務行政的工作各拆成十幾個工項，逐項估每月工時。再用一人月 150 小時（176 小時扣掉交通、等待、會議和請假）回推人數，每個職位也判斷要駐點還是可以遠端。法規強制配置另外做成對照表，數字跟顧問核對過。",
     "en": "Broke the site-manager and site-admin jobs into a dozen tasks each, estimated monthly hours, and divided by a 150-hour person-month (176 less travel, waiting, meetings and leave). Each role is marked on-site or remote. Statutory minimums are a separate table; figures checked with a consultant."
    },
    "r": {
-    "zh": "中型案裡工地主任與工務行政都落在 130 小時上下，佔一人月 150 小時的九成，所以中型案最容易「看起來人夠、實際上天天加班」。另外現場人力的尖峰在結構期、行政文件的尖峰在裝修期，兩條曲線不同步，不能用同一條排人。",
+    "zh": "中型案裡工地主任與工務行政都落在 130 小時上下，佔一人月 150 小時的九成。所以中型案最容易「看起來人夠、實際上天天加班」。另外現場人力的尖峰在結構期、行政文件的尖峰在裝修期。兩條曲線不同步，不能用同一條排人。",
     "en": "On a mid-size project both the site manager and the site admin land around 130 hours, about 90% of a 150-hour person-month. Field headcount peaks during structure, paperwork peaks during fit-out, and the two do not coincide."
    },
    "links": [
@@ -3090,11 +3090,11 @@
     "en": "Site, live demo and three how-to guides are up; the demo was tested on a real 1,000+ line MEP bid and matches the source line by line."
    },
    "s": {
-    "zh": "營造廠和機電分包的工地主任，晚上都在做送審文件、估驗計價和成本報表，這些我在本業每天都在做。",
+    "zh": "營造廠和機電分包的工地主任晚上都在做送審文件、估驗計價和成本報表。這些我在本業每天都在做。",
     "en": "Site managers spend their evenings on submittals, progress billing and cost reports, the same work I do every day."
    },
    "a": {
-    "zh": "寫了接案網站，服務照「投標、施工、結算」三個階段排，每項標起價；做了一個成本控管工具放在網站上給人直接玩，資料只存在使用者自己的電腦。另外寫三篇教學文章（材料送審、估驗計價、工地資金流量），做 SEO。",
+    "zh": "寫了接案網站，服務照「投標、施工、結算」三個階段排，每項標起價。網站上放了一個成本控管工具給人直接玩，資料只存在使用者自己的電腦。另外寫三篇教學文章（材料送審、估驗計價、工地資金流量），做 SEO。",
     "en": "Built the site with services laid out by tender, construction and close-out, each with a starting price; put a cost-control tool on it that runs in the browser and keeps data on the user's machine; wrote three SEO guides on submittals, progress billing and site cash flow."
    },
    "r": {
@@ -3177,7 +3177,7 @@
    "zh": "範圍先寫清楚，再開始比價",
    "en": "Pin down scope before comparing prices",
    "body": {
-    "zh": "4,000 萬的標案，20 幾家下包各報各的，範圍互相重疊，價格根本沒辦法比。我先把工項整理成同一張表、寫清楚誰包哪一塊，才開始議價，最後整併成一份執行合約。",
+    "zh": "4,000 萬的標案有 20 幾家下包各報各的。範圍互相重疊，價格根本沒辦法比。我先把工項整理成同一張表、寫清楚誰包哪一塊，才開始議價。最後整併成一份執行合約。",
     "en": "On a NT$40M tender, 20-odd subcontractors quoted overlapping scopes, so the prices weren't comparable. I put every line item into one sheet and assigned each piece before negotiating, then merged it all into one contract."
    }
   },
@@ -3185,7 +3185,7 @@
    "zh": "出問題先查數字，再動手改",
    "en": "Check the numbers before fixing anything",
    "body": {
-    "zh": "壽星日有一次流量超過免費額度。我沒有先關功能，而是先查是哪一塊在吃流量，只改那裡，之後每天用量少了 25%，網站照常開著。",
+    "zh": "壽星日有一次流量超過免費額度。我沒有先關功能，先查是哪一塊在吃流量，只改那裡。之後每天用量少了 25%，網站照常開著。",
     "en": "Birthday Deals once went over its free bandwidth. Instead of switching features off, I found which part was using it and fixed only that. Daily usage fell 25% and the site stayed up."
    }
   },
@@ -3193,7 +3193,7 @@
    "zh": "回報一定附上「要誰決定什麼」",
    "en": "Every update ends with the decision I need",
    "body": {
-    "zh": "同時跟二十件案子，老闆沒空看細節。所以我的進度報告最後一段固定寫：需要誰決定什麼、最晚哪一天，看完就能回覆，不用再開一次會。",
+    "zh": "同時跟二十件案子，老闆沒空看細節。所以我的進度報告最後一段固定寫：需要誰決定什麼、最晚哪一天。看完就能回覆，不用再開一次會。",
     "en": "With twenty projects running, my manager has no time for detail. So every report ends with who needs to decide what, and by when. It can be answered on the spot, without another meeting."
    }
   }
@@ -3605,7 +3605,7 @@
       },
       "v": [
        {
-        "zh": "同一個人在 LINE 叫「王小明」、在 IG 叫「Ming_Wang」，數字會拆成兩個人，所以做了帳號合併。",
+        "zh": "同一個人在 LINE 叫「王小明」、在 IG 叫「Ming_Wang」，數字會拆成兩個人。所以做了帳號合併。",
         "en": "The same person is 'Wang Hsiao-ming' on LINE and 'Ming_Wang' on Instagram, which splits their numbers in two. Hence account merging."
        },
        {
@@ -3682,11 +3682,11 @@
       },
       "v": [
        {
-        "zh": "先從我自己開始：2022 到 2025 年我去了 45 場演出（14、7、9、15 場），我先把這些場次整理成一張表，再決定 app 要記什麼、統計頁要算什麼。",
+        "zh": "先從我自己開始：2022 到 2025 年我去了 45 場演出（14、7、9、15 場）。我先把這些場次整理成一張表，再決定 app 要記什麼、統計頁要算什麼。",
         "en": "I started with myself: 45 shows from 2022 to 2025 (14, 7, 9 and 15 a year). I put them all in one table first, then decided what the app should record and what the stats page should count."
        },
        {
-        "zh": "整理時發現演出不只一種：專場、音樂節（一天好幾團）、見面會、免費活動，所以新增時先選類型，音樂節可以填好幾位藝人。",
+        "zh": "整理時發現演出不只一種：專場、音樂節（一天好幾團）、見面會、免費活動。所以新增時先選類型，音樂節可以填好幾位藝人。",
         "en": "Sorting them showed the shows were not all alike: solo concerts, festivals with many acts a day, fan meetings, free events. So you pick a type first, and a festival can list several artists."
        }
       ]
@@ -3787,7 +3787,7 @@
  },
  "about": {
   "lede": {
-   "zh": "清大經濟系畢業，修過計量經濟、演算法和人工智慧：計量讓我會用迴歸看數據背後的原因，演算法和 AI 讓我自己寫得出程式、做得出會自動分類的模型。大學時辦過梅竹音樂祭、拉贊助、當 150 人營隊的副召集人，也幫社團做海報和拍照；大四開始在資產管理公司實習，做數據分析。畢業後做量化交易新創的募資，現在在系統整合公司管專案和標案，下班自己寫 app、做網站。",
+   "zh": "清大經濟系畢業，修過計量經濟、演算法和人工智慧：計量讓我會用迴歸看數據背後的原因，演算法和 AI 讓我自己寫得出程式、做得出會自動分類的模型。大學時辦過梅竹音樂祭、拉贊助、當 150 人營隊的副召集人，也幫社團做海報和拍照；大四開始在資產管理公司實習，做數據分析。畢業後做量化交易新創的募資。現在在系統整合公司管專案和標案，下班自己寫 app、做網站。",
    "en": "Economics at National Tsing Hua University, with coursework in econometrics, algorithms and AI: econometrics taught me to read data with regression, and algorithms and AI are why I can write my own code and build models that classify data on their own. At university I planned the Meichu Music Festival, raised sponsorship, co-led a 150-person camp, made posters and photos for clubs, and from my final year joined an asset manager as a data-analysis intern. Since graduating: fundraising at a quant start-up, and now projects and tenders at a systems integrator, with my own apps and sites after work."
   },
   "rows": [
@@ -4442,7 +4442,7 @@
     "en": "Too many projects running at once"
    },
    "v": {
-    "zh": "我同時管過 20 多件工程案，從發包、送審一路跟到收款，合計約 9,000 萬。",
+    "zh": "我同時管過合計約 9,000 萬的 20 多件工程案，從發包、送審一路跟到收款。",
     "en": "I've run 20+ construction projects at once, from procurement and approvals to billing and collection, about NT$90M in total."
    },
    "href": "#featured"
@@ -4453,7 +4453,7 @@
     "en": "Lots of data, no clear decision"
    },
    "v": {
-    "zh": "我寫過 8 份 SQL 和 Python 分析，從投資人分群到工時試算，每份都附上查詢和程式。",
+    "zh": "我寫過 8 份 SQL 和 Python 分析，從投資人分群到工時試算都有。每份都附上查詢和程式。",
     "en": "I've written eight analyses in SQL and Python, from investor segments to staffing estimates, each with the queries and code attached."
    },
    "href": "case/a-gtm.html"
