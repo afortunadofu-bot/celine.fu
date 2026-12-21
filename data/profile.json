@@ -4505,6 +4505,28 @@
    "date": "2026-12",
    "until": "2029-12",
    "logo": "img/logo/google.svg"
+  },
+  {
+   "zh": "AI Fluency：框架與基礎",
+   "en": "AI Fluency: Framework and Foundations",
+   "by": "Claude Academy",
+   "date": "2026-12",
+   "logo": "img/logo/claude.svg"
+  },
+  {
+   "zh": "OpenAI AI 基礎認證",
+   "en": "OpenAI AI Foundations",
+   "by": "OpenAI",
+   "date": "2026-12",
+   "until": "2027-06",
+   "logo": "img/logo/openai.svg"
+  },
+  {
+   "zh": "Canva 平面設計基礎",
+   "en": "Canva Graphic Design Essentials",
+   "by": "Canva",
+   "date": "2026-12",
+   "logo": "img/logo/canva.svg"
   }
  ],
  "hero_facts": [
