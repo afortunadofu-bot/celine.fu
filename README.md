@@ -36,6 +36,10 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-22　消消樂吊牌可以改字
+
+- 自己貼過的吊牌，除了刪掉，現在也能按 ✎ 改字。
+
 ### 2026-12-21　新增三張證照
 
 - 首頁證照多了 Claude Academy 的 AI Fluency、OpenAI AI 基礎認證（效期到 2027 年 6 月）和 Canva 平面設計基礎。
