@@ -51,14 +51,14 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 @media print{.nbar,.nb-menu{display:none!important}}
 </style>
 <div class="nbar"><div class="nbar-in">
-  <a class="nb-name" href="#" data-k="home">Fu Sheng-Lan</a>
-  <span class="nb-r">
-    <a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
-    <button class="nb-tog" type="button">◐</button>
-    <button class="nb-bg" type="button" aria-expanded="false"><span></span><span></span></button>
-  </span>
+<a class="nb-name" data-k="home" href="#">Fu Sheng-Lan</a>
+<span class="nb-r">
+<a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+<button class="nb-tog" type="button">◐</button>
+<button aria-expanded="false" class="nb-bg" type="button"><span></span><span></span></button>
+</span>
 </div></div>
-<nav class="nb-menu" hidden></nav>
+<nav class="nb-menu" hidden=""></nav>
 <script>
 (function () {
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
@@ -71,7 +71,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
   zh.href = inEn ? "../" + file : file; ee.href = inEn ? file : "en/" + file;
   (en ? ee : zh).classList.add("on");
   var L = en ? ["More pages", "Home", "Marketing, PR and social", "Design and photography", "Gallery", "Analysis and writing", "On the home page", "Selected cases", "About", "Live demos", "Contact and résumé", "Analysis notes", "All notes"]
-             : ["其他頁面", "首頁", "行銷、公關與社群", "設計與攝影", "單位與作品牆", "分析筆記與文章", "首頁段落", "精選案例", "關於我", "可以點開的作品", "聯絡與履歷", "分析筆記", "全部筆記"];
+             : ["其他頁面", "首頁", "行銷、公關與社群", "設計與攝影", "Unit與作品牆", "分析筆記與文章", "首頁段落", "精選案例", "關於我", "可by點開的作品", "聯絡與履歷", "分析筆記", "All筆記"];
   // 分兩組：獨立頁面、首頁裡的段落（她 2026-12-18：混在一起怪）
   var H = [root + "index.html", root + "marketing.html", root + "design.html", root + "gallery.html", root + "blog/"],
       H2 = [root + "index.html#featured", root + "index.html#about", root + "index.html#demos", root + "index.html#contact"];
@@ -1610,7 +1610,7 @@ draw();
 @media (prefers-reduced-motion:reduce){.sp-cue i{animation:none}.sp-rv{opacity:1;transform:none;transition:none}}
 @media print{#spBar,.sp-cue{display:none}.sp-rv{opacity:1;transform:none}}
 </style>
-<div id="spBar" aria-hidden="true"></div>
+<div aria-hidden="true" id="spBar"></div>
 <script>(function(){
   var bar=document.getElementById("spBar"),de=document.documentElement;
   function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}
@@ -1626,7 +1626,7 @@ draw();
     var h=next(),t=h?txt(h):"";if(t.length>22)t=t.slice(0,21)+"…";
     cue=document.createElement("button");cue.type="button";cue.className="sp-cue";
     cue.innerHTML="<span></span><i aria-hidden='true'>↓</i>";
-    cue.firstChild.textContent=t?(en()?"Next: ":"往下看：")+t:(en()?"More below":"往下還有");
+    cue.firstChild.textContent=t?(en()?"Next: ":"往下看：")+t:(en()?"More below":"往下還");
     var pill=document.querySelector("nav.pill");
     if(pill){var pr=pill.getBoundingClientRect();if(pr.height&&getComputedStyle(pill).position==="fixed"&&pr.top>innerHeight/2)cue.style.bottom=(innerHeight-pr.top+12)+"px";}
     cue.onclick=function(){hide();var y=h?h.getBoundingClientRect().top+scrollY-90:innerHeight*.85;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};

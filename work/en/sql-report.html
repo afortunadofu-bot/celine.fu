@@ -414,7 +414,7 @@ if (!/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
   if (!localStorage.getItem("cf-v")) { localStorage.setItem("cf-v", "1"); fetch(u + "visitors", o).catch(function () {}); }
 } catch (e) {} })();
 </script>
-<style>:where(img){height:auto}</style><script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='reload')return;history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('load',function(){scrollTo(0,0)});}catch(e){}})();</script></head>
+</head>
 <body class="is-note"><a class="lang-sw" href="../sql-report.html" lang="zh-Hant" style="position:fixed;top:14px;right:64px;z-index:50;font:600 13px/1 system-ui;padding:8px 12px;border-radius:999px;background:#15140f;color:#f0ede5;text-decoration:none">中文</a>
 <div class="prog" id="prog"></div>
 <style>
@@ -449,14 +449,14 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 @media print{.nbar,.nb-menu{display:none!important}}
 </style>
 <div class="nbar"><div class="nbar-in">
-  <a class="nb-name" href="#" data-k="home">Fu Sheng-Lan</a>
-  <span class="nb-r">
-    <a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
-    <button class="nb-tog" type="button">◐</button>
-    <button class="nb-bg" type="button" aria-expanded="false"><span></span><span></span></button>
-  </span>
+<a class="nb-name" data-k="home" href="#">Fu Sheng-Lan</a>
+<span class="nb-r">
+<a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+<button class="nb-tog" type="button">◐</button>
+<button aria-expanded="false" class="nb-bg" type="button"><span></span><span></span></button>
+</span>
 </div></div>
-<nav class="nb-menu" hidden></nav>
+<nav class="nb-menu" hidden=""></nav>
 <script>
 (function () {
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
@@ -494,7 +494,7 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Eleven SQL questions on Birthday Deals data</h1>
 <p class="sub">Eleven SQL questions about Taiwan's birthday offers</p>
-<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-18 14:19 (UTC+8)</p>
+<p class="byline">Data: Birthday Deals <code>offers.json</code> (last verified 2026-11-22) + Google Places store counts · Tools: SQLite + Python standard library · Generated 2026-12-22 14:47 (UTC+8)</p>
 <p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a class="on" href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
@@ -731,7 +731,7 @@ select bucket,
 <section class="card" id="q4">
 <div class="qno">Q4</div>
 <h2>Whose member do you need to be, and what do you get?</h2>
-<p class="answer"><b>176 of 581 offers are tied to one third-party platform.</b> The Ocard loyalty platform alone accounts for 30%. Good for birthday people, since one account unlocks lots of brands. A risk for this site: if it changes its rules, a big chunk of the data has to change.</p>
+<p class="answer"><b>581 筆裡有 176 筆綁在同一個第三方平台上。</b>Ocard 第三方集點一個人就占了 30%。對壽星是好事，辦一個帳號就解鎖一堆品牌。對這個網站是風險：它一改規則，資料就要大改。</p>
 <p class="caption">Membership type × offer type (darker = more offers; every number is printed, so colour isn't needed to read it)</p><div class="tsc"><table class="matrix"><thead><tr><th></th><th>Total</th><th>Free, no minimum</th><th>Free with minimum spend</th><th>Buy one get one</th><th>Discount</th><th>Median value</th><th>Same-day</th></tr></thead><tbody><tr><th scope="row">Ocard loyalty platform</th><td><b>176</b></td><td style="background:rgba(42,120,214,0.26)">13</td><td class="on-fill" style="background:rgba(42,120,214,0.92)">93</td><td style="background:rgba(42,120,214,0.35)">21</td><td class="on-fill" style="background:rgba(42,120,214,0.60)">48</td><td>120</td><td>54</td></tr><tr><th scope="row">No membership</th><td><b>150</b></td><td style="background:rgba(42,120,214,0.22)">10</td><td class="on-fill" style="background:rgba(42,120,214,0.88)">87</td><td style="background:rgba(42,120,214,0.05)">1</td><td class="on-fill" style="background:rgba(42,120,214,0.60)">48</td><td>300</td><td>41</td></tr><tr><th scope="row">Brand app</th><td><b>111</b></td><td style="background:rgba(42,120,214,0.23)">11</td><td class="on-fill" style="background:rgba(42,120,214,0.58)">46</td><td style="background:rgba(42,120,214,0.12)">4</td><td class="on-fill" style="background:rgba(42,120,214,0.61)">49</td><td>100</td><td>24</td></tr><tr><th scope="row">LINE official account</th><td><b>88</b></td><td style="background:rgba(42,120,214,0.23)">11</td><td style="background:rgba(42,120,214,0.49)">35</td><td style="background:rgba(42,120,214,0.22)">10</td><td style="background:rgba(42,120,214,0.46)">32</td><td>116</td><td>26</td></tr><tr><th scope="row">Brand's own membership</th><td><b>43</b></td><td style="background:rgba(42,120,214,0.12)">4</td><td style="background:rgba(42,120,214,0.32)">18</td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.35)">21</td><td>160</td><td>4</td></tr><tr><th scope="row">Specific credit card</th><td><b>9</b></td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.08)">2</td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.17)">7</td><td>150</td><td>2</td></tr><tr><th scope="row">Requires a membership tier</th><td><b>4</b></td><td style="background:rgba(42,120,214,0.00)">·</td><td style="background:rgba(42,120,214,0.05)">1</td><td style="background:rgba(42,120,214,0.05)">1</td><td style="background:rgba(42,120,214,0.08)">2</td><td>50</td><td>1</td></tr></tbody></table></div><p class="note">Read the same-day column carefully: 22 offers in the no-membership group have a null advance_days (the brand didn't say), so it shows 0 even though they are in fact usable in time. That's why Q3 keeps "not stated" as its own group.</p>
 <div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/04_membership_matrix.sql</code></summary><pre><code>-- Q4 Whose member do you need to be, and what does it get you?
 --
@@ -781,7 +781,7 @@ select l.access,
 <section class="card" id="q5">
 <div class="qno">Q5</div>
 <h2>Who says these offers exist, and when were they last checked?</h2>
-<p class="answer"><b>Only 24% of offers are backed by the brand itself.</b> For 39%, the best source is a blog roundup or a social post; the 130 backed only by social posts have a 78% manual re-check rate. On re-checks: 186 have never been checked, the median for the rest is 100 days ago, and 245 are over 90 days. This section is about whether the data is reliable, not how big the offers are.</p>
+<p class="answer"><b>Only 24% of offers are backed by the brand itself.</b> For 39%, the best source is a blog roundup or a social post; the 130 backed only by social posts have a 78% manual re-check rate. On re-checks: 186 have never been checked, the median for the rest is 104 days ago, and 257 are over 90 days. This section is about whether the data is reliable, not how big the offers are.</p>
 <p class="caption">Offers grouped by most reliable source</p><svg aria-label="Offers by their most reliable source" class="chart" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 720 202">
 <line class="grid" x1="158.0" x2="158.0" y1="6" y2="174"></line>
 <text class="tick" text-anchor="middle" x="158.0" y="190">0</text>
@@ -856,7 +856,7 @@ select tier_label,
        max(days_since_check)                                   as days_since_check
   from t
  group by tier_label, tier
- order by tier;</code></pre></details><details class="tablebox"><summary>Full table</summary><div class="tsc"><table class="data"><thead><tr><th>Best source</th><th>Records</th><th>Share %</th><th>Re-checked</th><th>Re-check rate %</th><th>Avg value</th><th>Avg sources</th><th>Days since check</th></tr></thead><tbody><tr><td>1 Brand official</td><td>141</td><td>24.3</td><td>99</td><td>70</td><td>158</td><td>1.3</td><td>136</td></tr><tr><td>2 News media</td><td>3</td><td>0.5</td><td>3</td><td>100</td><td>473</td><td>1</td><td>136</td></tr><tr><td>3 Blog roundups</td><td>97</td><td>16.7</td><td>85</td><td>88</td><td>187</td><td>1.1</td><td>136</td></tr><tr><td>4 Social posts</td><td>130</td><td>22.4</td><td>102</td><td>78</td><td>205</td><td>1</td><td>136</td></tr><tr><td>Unlabelled</td><td>14</td><td>2.4</td><td>9</td><td>64</td><td>170</td><td>1</td><td>100</td></tr><tr><td>Unlabelled</td><td>196</td><td>33.7</td><td>89</td><td>45</td><td>158</td><td>0</td><td>123</td></tr></tbody></table></div></details></div>
+ order by tier;</code></pre></details><details class="tablebox"><summary>Full table</summary><div class="tsc"><table class="data"><thead><tr><th>Best source</th><th>Records</th><th>Share %</th><th>Re-checked</th><th>Re-check rate %</th><th>Avg value</th><th>Avg sources</th><th>Days since check</th></tr></thead><tbody><tr><td>1 Brand official</td><td>141</td><td>24.3</td><td>99</td><td>70</td><td>158</td><td>1.3</td><td>140</td></tr><tr><td>2 News media</td><td>3</td><td>0.5</td><td>3</td><td>100</td><td>473</td><td>1</td><td>140</td></tr><tr><td>3 Blog roundups</td><td>97</td><td>16.7</td><td>85</td><td>88</td><td>187</td><td>1.1</td><td>140</td></tr><tr><td>4 Social posts</td><td>130</td><td>22.4</td><td>102</td><td>78</td><td>205</td><td>1</td><td>140</td></tr><tr><td>Unlabelled</td><td>14</td><td>2.4</td><td>9</td><td>64</td><td>170</td><td>1</td><td>104</td></tr><tr><td>Unlabelled</td><td>196</td><td>33.7</td><td>89</td><td>45</td><td>158</td><td>0</td><td>127</td></tr></tbody></table></div></details></div>
 </section>
 <section class="card" id="q6">
 <div class="qno">Q6</div>
@@ -1372,7 +1372,7 @@ select category,
 <div class="qno">Q11</div>
 <h2>Which offers fail most often?</h2>
 <p class="answer"><b>4 offers go into the next re-check.</b> The rule is three or more reports and under 80% success. With too few reports you can't conclude anything; one person's failure may just be a bad day. Overall success is 98%, so a short list is expected.</p>
-<p class="caption">Offers with 3+ reports and under 80% success</p><div class="tsc"><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Reports</th><th>Success %</th><th>Saves</th><th>Last used</th><th>Days ago</th><th>Source tier</th></tr></thead><tbody><tr><td>LINE Gift</td><td>Other</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>33</td><td>—</td></tr><tr><td>Ren Cong Zhong Thick-cut Steak</td><td>Restaurants</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>65</td><td>1</td></tr><tr><td>Lane 235 Pasta</td><td>Restaurants</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>40</td><td>1</td></tr><tr><td>Uncle Chicken Soup</td><td>Restaurants</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>60</td><td>4</td></tr></tbody></table></div>
+<p class="caption">Offers with 3+ reports and under 80% success</p><div class="tsc"><table class="data"><thead><tr><th>Brand</th><th>Category</th><th>Reports</th><th>Success %</th><th>Saves</th><th>Last used</th><th>Days ago</th><th>Source tier</th></tr></thead><tbody><tr><td>LINE Gift</td><td>Other</td><td>4</td><td>50</td><td>48</td><td>2026-11-15</td><td>37</td><td>—</td></tr><tr><td>Ren Cong Zhong Thick-cut Steak</td><td>Restaurants</td><td>4</td><td>75</td><td>59</td><td>2026-10-14</td><td>69</td><td>1</td></tr><tr><td>Lane 235 Pasta</td><td>Restaurants</td><td>4</td><td>75</td><td>51</td><td>2026-11-08</td><td>44</td><td>1</td></tr><tr><td>Uncle Chicken Soup</td><td>Restaurants</td><td>3</td><td>67</td><td>—</td><td>2026-10-19</td><td>64</td><td>4</td></tr></tbody></table></div>
 <div class="foot"><details class="sqlbox"><summary>SQL for this question<code>queries/11_offer_health.sql</code></summary><pre><code>-- Q11 Which offers look good on paper but don't work? (demand side, needs --live)
 --
 -- When users report "I used it" they mark success or failure; offer_stats turns that into success_rate.
@@ -1417,7 +1417,7 @@ having coalesce(d.success_rate, 100) &lt; 80
 <h2>Data limitations</h2>
 <p class="answer">What this analysis can't be used to claim, stated up front.</p>
 <ul class="limits">
-<li><b>Source and timing.</b> The offers are 581 approved offers pulled on 2026-12-18 from the live database's public view (<code>offers_public</code>), last verified 2026-11-22. Without a fetch it falls back to the 2026-08 snapshot in the repo (139 offers), and the dates on the page change accordingly.</li>
+<li><b>Source and timing.</b> The offers are 581 approved offers pulled on 2026-12-22 from the live database's public view (<code>offers_public</code>), last verified 2026-11-22. Without a fetch it falls back to the 2026-08 snapshot in the repo (139 offers), and the dates on the page change accordingly.</li>
 <li><b>Values are estimates.</b> <code>value_twd</code> converts offers like "a portion of nuggets" or "10% off" into an estimated NT$ amount. The 358 that can't be estimated (all-you-can-eat, "see store notice") stay null rather than 0. All averages and medians use only the estimable ones.</li>
 <li><b>Store counts only cover brands that matched.</b> Stores come from Google Places brand searches. 117 brands have store data and 87 of those also have a value, which are the 87 dots in Q7. Brands that didn't match (co-branded cards, renamed brands, small shops) have no store count, so this question leans towards chains by design.</li>
 <li><b>City coverage only counts presence.</b> Q6 counts offers per city without normalising by population or store count, since I have no citable population data.</li>
@@ -1651,7 +1651,7 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
 @media print{[class^="msc-"]{display:none!important}}
 @media (prefers-reduced-motion:reduce){.msc-on,.msc-peek:hover,.msc-hug:hover,.msc-flat:hover,.msc-sleep:hover{animation:none}}
 </style>
-<div hidden="" id="mscBank"><img width="128" height="119" alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img width="201" height="123" alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
+<div hidden="" id="mscBank"><img alt="" aria-hidden="true" class="msc-peek" decoding="async" loading="lazy" src="../../img/mascot/hug.png"/><img alt="" aria-hidden="true" class="msc-flat" decoding="async" loading="lazy" src="../../img/mascot/flat.png"/></div>
 <script>
 (function () {
   var bank = document.getElementById("mscBank"); if (!bank) return;
@@ -1726,48 +1726,4 @@ img.msc-peek,img.msc-sleep,img.msc-hug,img.msc-flat{width:auto!important;max-wid
   addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f();
 })();
 </script>
-<style>
-#spBar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gold,#e0ad3a);transform-origin:0 50%;transform:scaleX(0);z-index:10000;pointer-events:none}
-.sp-cue{position:fixed;left:50%;bottom:22px;z-index:9000;transform:translate(-50%,14px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 40px);
-  padding:10px 16px 10px 18px;border:0;border-radius:999px;background:var(--gold,#e0ad3a);color:#15140f;font:700 13px/1.3 var(--sans,system-ui,sans-serif);
-  box-shadow:0 10px 26px rgba(0,0,0,.2);cursor:pointer;transition:opacity .35s,transform .35s,visibility .35s}
-.sp-cue.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.sp-cue span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-cue i{font-style:normal;display:inline-block;animation:spB 1.4s ease-in-out infinite}
-@keyframes spB{50%{transform:translateY(4px)}}
-.sp-rv{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
-.sp-rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.sp-cue i{animation:none}.sp-rv{opacity:1;transform:none;transition:none}}
-@media print{#spBar,.sp-cue{display:none}.sp-rv{opacity:1;transform:none}}
-</style>
-<div id="spBar" aria-hidden="true"></div>
-<script>(function(){
-  var bar=document.getElementById("spBar"),de=document.documentElement;
-  function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}
-  addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);prog();
-  var en=function(){var l=de.getAttribute("data-lang");return l?l==="en":/^en/i.test(de.lang||"");};
-  function txt(h){var s=h.querySelector(en()?".en":".zh");return ((s||h).textContent||"").replace(/\s+/g," ").trim();}
-  var cue=null,shown=false;
-  function hide(){if(cue)cue.classList.remove("on");}
-  function next(){var hs=document.querySelectorAll("main h2, article h2, section h2, main h3");
-    for(var i=0;i<hs.length;i++){var h=hs[i],r=h.getBoundingClientRect();if(r.top>innerHeight*.55&&r.height>0&&txt(h))return h;}return null;}
-  setTimeout(function(){
-    if(scrollY>40||de.scrollHeight<innerHeight*1.5||document.querySelector("dialog[open]"))return;
-    var h=next(),t=h?txt(h):"";if(t.length>22)t=t.slice(0,21)+"…";
-    cue=document.createElement("button");cue.type="button";cue.className="sp-cue";
-    cue.innerHTML="<span></span><i aria-hidden='true'>↓</i>";
-    cue.firstChild.textContent=t?(en()?"Next: ":"往下看：")+t:(en()?"More below":"往下還有");
-    var pill=document.querySelector("nav.pill");
-    if(pill){var pr=pill.getBoundingClientRect();if(pr.height&&getComputedStyle(pill).position==="fixed"&&pr.top>innerHeight/2)cue.style.bottom=(innerHeight-pr.top+12)+"px";}
-    cue.onclick=function(){hide();var y=h?h.getBoundingClientRect().top+scrollY-90:innerHeight*.85;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
-    document.body.appendChild(cue);requestAnimationFrame(function(){cue.classList.add("on");shown=true;});
-    setTimeout(hide,9000);
-  },1400);
-  addEventListener("scroll",function(){if(shown&&scrollY>80)hide();},{passive:true});
-  if(document.querySelector(".rv")||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  var els=[].slice.call(document.querySelectorAll("main > section, main > article > section, article > section, main > .blk, main > figure, main > div > section"))
-    .filter(function(e){return e.getBoundingClientRect().top>innerHeight;});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-  els.forEach(function(e){e.classList.add("sp-rv");io.observe(e);});
-  addEventListener("scroll",function(){els.forEach(function(e){if(!e.classList.contains("in")&&e.getBoundingClientRect().top<innerHeight){e.classList.add("in");io.unobserve(e);}});},{passive:true});  // 捲很快跳過去的也要出現
-})();</script></body></html>
+</body></html>

@@ -51,14 +51,14 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 @media print{.nbar,.nb-menu{display:none!important}}
 </style>
 <div class="nbar"><div class="nbar-in">
-  <a class="nb-name" href="#" data-k="home">Fu Sheng-Lan</a>
-  <span class="nb-r">
-    <a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
-    <button class="nb-tog" type="button">◐</button>
-    <button class="nb-bg" type="button" aria-expanded="false"><span></span><span></span></button>
-  </span>
+<a class="nb-name" data-k="home" href="#">Fu Sheng-Lan</a>
+<span class="nb-r">
+<a class="nb-l" data-k="zh" href="#"></a><span class="nb-sep">·</span><a class="nb-l" data-k="en" href="#">EN</a>
+<button class="nb-tog" type="button">◐</button>
+<button aria-expanded="false" class="nb-bg" type="button"><span></span><span></span></button>
+</span>
 </div></div>
-<nav class="nb-menu" hidden></nav>
+<nav class="nb-menu" hidden=""></nav>
 <script>
 (function () {
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
@@ -286,7 +286,7 @@ footer ol{padding-left:20px} footer li{margin-bottom:6px}
 <div class="inner">
 <p class="eyebrow">Building site office · duties and hour benchmarks</p>
 <h1>How many people does a site office need?</h1>
-<p class="lede">Every task of the site manager and the site administrator on a building project, broken out with frequency and time per occurrence, converted to monthly hours and worked back to headcount. Includes small, medium and large projects side by side, plus the staffing levels the law requires.</p>
+<p class="lede">把一個建案工務所裡「工地主任」與「行政庶務」的每一件事拆開，標上頻率與單次工時。換算成月工時後，再回推需要幾個人。含小型、中型、大型三級對照，以及現行法規強制編制門檻。</p>
 <div class="meta">
 <span class="tag">Regulations checked: 2026-09</span>
 <span class="tag">Basis: 1 person-month = 150 workable hours</span>
@@ -350,7 +350,7 @@ footer ol{padding-left:20px} footer li{margin-bottom:6px}
 </ul>
 </div>
 </div>
-<div class="note"><b>The line to watch:</b> on a medium project the site manager is already at 141 hours a month and site admin at 131, both close to the 150-hour ceiling for one person. One manager plus one administrator just about works on a normal day. Month-end billing, submittal peaks, labour inspections and occupancy checks always overflow it, and the extra hours usually get absorbed by the manager or covered by admin overtime. Staffing has to survive the peaks, not the average.</div>
+<div class="note"><b>最該看的一條線：</b>中型案的工地主任月工時已達 141 小時、工務行政 131 小時，兩者都逼近單人 150 小時的天花板。這代表「一主任＋一行政」的配置在平常日勉強成立。但每逢月底估驗計價、材料送審高峰、勞檢或使照查驗就一定爆量，超時的部分通常由主任自己吞掉，或行政加班補。編制要撐得住的是尖峰，不是平均。</div>
 </section>
 <section id="legal">
 <p class="eyebrow">Regulations</p>
@@ -961,7 +961,7 @@ draw();
 @media (prefers-reduced-motion:reduce){.sp-cue i{animation:none}.sp-rv{opacity:1;transform:none;transition:none}}
 @media print{#spBar,.sp-cue{display:none}.sp-rv{opacity:1;transform:none}}
 </style>
-<div id="spBar" aria-hidden="true"></div>
+<div aria-hidden="true" id="spBar"></div>
 <script>(function(){
   var bar=document.getElementById("spBar"),de=document.documentElement;
   function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}
