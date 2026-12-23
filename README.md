@@ -36,6 +36,11 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-23　反爬蟲：擋 AI 訓練爬蟲、放行搜尋引擎
+
+- 每頁 head 的 robots 加上 `noai, noimageai`，告訴遵守的 AI 爬蟲不要拿去訓練；Google 忽略這標記、照常收錄，不影響找工作被搜到。
+- 新增 robots.txt：放行搜尋引擎，擋 GPTBot／ClaudeBot／CCBot／Google-Extended／PerplexityBot 等。注意這檔要在網域根目錄才生效——現在是 GitHub 專案子路徑，爬蟲讀不到，等接上自訂網域 celine.fu 就會生效。真正能「硬擋」的 rate limit／封鎖要靠 Cloudflare 或自訂網域（帳號端設定）。
+
 ### 2026-12-23　vault 完整經歷加搜尋
 
 - 68 件經歷難分類、不好找。上方分類列加一個搜尋框：打字就跨全部分類即時過濾（公司、專案、技能、年份都能搜），會顯示筆數，找不到時給提示。搜尋時自動切回「全部」，不用先選對分類。
