@@ -2205,11 +2205,6 @@
      "href": "https://github.com/afortunadofu-bot/birthday-deals",
      "zh": "原始碼",
      "en": "Source"
-    },
-    {
-     "href": "../work/bi-dashboards.html",
-     "zh": "Power BI／Tableau 儀表板",
-     "en": "Power BI / Tableau dashboards"
     }
    ],
    "skills": [
@@ -2221,8 +2216,6 @@
     "ETL",
     "API 串接 (REST)",
     "資料視覺化",
-    "Power BI",
-    "Tableau",
     "指標設計 (KPI)",
     "Supabase",
     "Cloudflare Workers",

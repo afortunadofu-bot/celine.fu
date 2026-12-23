@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Analysis notes | Power BI and Tableau dashboards</title>
-<meta content="One dashboard each in Power BI and Tableau from Birthday Deals data: data prep, a many-to-many model, DAX measures and Tableau calculated fields." name="description"/>
+<meta content="Power BI shows which month and product gross margin started to slip on; Tableau shows who owes money and for how long. With DAX measures, the data model and how it was built. Made-up company, simulated data." name="description"/>
 <meta content="index, follow, noimageindex, max-image-preview:none" name="robots"/>
 <link href="https://afortunadofu-bot.github.io/celine.fu/work/bi-dashboards.html" hreflang="zh-Hant" rel="alternate"/>
 <link href="https://afortunadofu-bot.github.io/celine.fu/work/en/bi-dashboards.html" hreflang="en" rel="alternate"/>
@@ -493,9 +493,8 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 <a class="brand" href="../../">← Fu Sheng-Lan</a>
 <p class="eyebrow">ANALYSIS NOTES</p>
 <h1>Power BI and Tableau dashboards</h1>
-<p class="sub">581 Birthday Deals offers, one dashboard in each tool, each answering its own question.</p>
-<p class="byline">Data: 581 Birthday Deals offers · updated 2026-12-23</p>
-<p class="ctx">This page shows the working. <a href="../../case/s-birthday.html">Background and results of this project →</a></p>
+<p class="sub">When gross margin started to slip and on which product; who owes money and for how long. One made-up company, two dashboards.</p>
+<p class="byline">Data: a made-up company, all simulated · updated 2026-12-23</p>
 <nav class="jump"><a href="index.html">Contents</a><a href="birthday-deals.html">Birthday Deals</a><a href="bandary.html">Bandary</a><a href="relatestats.html">RelateStats</a><a href="ml-autofill.html">ML autofill</a><a href="venue-clusters.html">Shopping districts</a><a href="billing-forecast.html">Billing forecast</a><a href="sql-report.html">SQL report</a></nav>
 <button aria-label="Toggle light and dark" class="theme" type="button">◐</button>
 </div>
@@ -503,55 +502,55 @@ body:has(.nbar) .lang-sw, body:has(.nbar) header.top .theme, body:has(.nbar) hea
 <div aria-hidden="true" class="nmq"><div class="nmq-t"><span>SQL</span><span>PYTHON</span><span>POWER BI</span><span>TABLEAU</span><span>DAX</span><span>SCIKIT-LEARN</span><span>BALLTREE</span><span>BM25</span><span>WINDOW FUNCTIONS</span><span>CASH FLOW</span><span>METRICS</span><span>SQL</span><span>PYTHON</span><span>POWER BI</span><span>TABLEAU</span><span>DAX</span><span>SCIKIT-LEARN</span><span>BALLTREE</span><span>BM25</span><span>WINDOW FUNCTIONS</span><span>CASH FLOW</span><span>METRICS</span></div></div>
 <main class="wrap">
 <section class="card">
-<p class="lede">The charts in the other notes are drawn in Python. Most companies read reports in Power BI or Tableau, though, so I built one dashboard in each from the same Birthday Deals data.</p>
-<p>They answer different questions. The Power BI version looks at <b>what people want and whether they can get it</b>. The Tableau version looks at <b>how much it matters where you live</b>. Every chart title states its conclusion, and orange is used only for things to watch.</p>
-</section><section class="card"><h2>Preparing the data</h2>
-<p>Three tables are exported from the analysis database (<code>bi/export_bi.py</code>), and both tools read the same CSVs:</p>
-<div class="tsc"><table class="metrics"><thead><tr><th>Table</th><th>One row is</th><th>Records</th></tr></thead><tbody>
-<tr><th scope="row">offers</th><td>One offer, with category, membership type, offer type, report count and success rate</td><td>581</td></tr>
-<tr><th scope="row">offer_county</th><td>One offer available in one city/county. A nationwide chain expands into 22 rows</td><td>3,261</td></tr>
-<tr><th scope="row">counties</th><td>City/county, region and sort order</td><td>22</td></tr>
+<p class="lede">One made-up company, three tools, one question each. The Excel page looks at why profit fell short. Here, Power BI shows which month and which product margin started to slip on, and Tableau shows who owes money and for how long.</p>
+<p class="note">The company is made up, all the data is simulated, and I planted the problems on purpose. The dashboards are in Chinese; their unit, 萬, is NT$10,000.</p>
+</section><section class="card"><h2>Power BI: where margin started to slip</h2>
+<figure class="shot"><img width="1147" height="793" alt="Power BI dashboard: revenue is on target but gross margin has fallen since April, with monthly margin, the gap to target by product line, the causes of the shortfall and R&amp;D spending" loading="lazy" src="../img/bi/powerbi.jpg"/>
+<figcaption>Power BI Desktop, January to November. The quarter buttons at the top right filter every chart at once.</figcaption></figure>
+<p><b>What it shows</b></p>
+<ul>
+<li>Revenue was on or near target every month, yet gross margin fell from 42.2% in March to 35.3% in November. Looking at revenue alone, you would find out at year end.</li>
+<li>Of four product lines, hardware and implementation projects are the ones getting worse: 4.6 and 5.9 points below target in November. Maintenance barely moved.</li>
+<li>Software subscriptions simply sold too little and cost NT$2.96M of margin. Hardware earned NT$1.97M from extra sales and lost NT$1.98M to lower margin, so the extra work brought in nothing.</li>
+<li>R&amp;D is five people short and fills the gap with outsourcing. Since August that has cost nearly NT$200K more each month.</li>
+</ul>
+<p><b>What to decide next</b>: whether to renegotiate hardware and project pricing, whether software sales needs more people, and whether to fill the R&amp;D vacancies soon.</p>
+</section><section class="card"><h2>Tableau: who owes money, and for how long</h2>
+<figure class="shot"><img width="1280" height="800" alt="Tableau dashboard: two customers stopped paying in May and June and owe 84% of overdue money, with the payment status of every invoice, overdue totals at each month end and ageing" loading="lazy" src="../img/bi/tableau.jpg"/>
+<figcaption>Tableau Public, receivables at the end of November.</figcaption></figure>
+<p><b>What it shows</b></p>
+<ul>
+<li>NT$68.54M is still uncollected. NT$22.37M of it is overdue, and customers C and G owe 84% of that.</li>
+<li>Each cell on the left is one invoice. None of the invoices now due have been paid by C since May's or by G since June's. Other customers sometimes pay late, but only A has one still unpaid.</li>
+<li>Overdue money was NT$1.13M at the end of June. Five months later it was NT$22.37M.</li>
+<li>Customer C owes NT$12.01M, and 40% of it is more than 90 days late.</li>
+</ul>
+<p>A's NT$3.66M invoice only just fell due, less than 30 days ago. The amount is large, but it is a different case from C and G. A phone call comes first.</p>
+<p><b>What to decide next</b>: whether to stop shipping to C and G and ask for cash, and who should have that talk.</p>
+</section><section class="card"><h2>Using it for another company</h2>
+<p>Most companies already have these fields in their accounting and sales systems. To move the dashboards to another company, match these:</p>
+<div class="tsc"><table class="metrics"><thead><tr><th>Dashboard</th><th>Data needed</th><th>What another industry could look at</th></tr></thead><tbody>
+<tr><th scope="row">Gross margin</th><td>Monthly revenue, gross profit and targets by product; budget and actual spend by department</td><td>Which store, construction project or client account started to thin out, and when</td></tr>
+<tr><th scope="row">Receivables</th><td>Customer, issue date, amount and payment date of each invoice</td><td>Who always pays late: progress billings, dealer payments, subscription renewals</td></tr>
 </tbody></table></div>
-<p>Tableau also gets offers_flat (3,262 rows), offers and offer_county joined in advance. The reason is below.</p>
-<p>The database stores codes such as <code>free_min</code> and <code>ocard</code>. The export swaps them for readable Chinese labels so report readers never have to look codes up.</p>
-<figure class="dg"><div class="dg-flow"><div class="dg-s"><b>Analysis database</b><small>SQLite</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s"><b>bi/export_bi.py</b><small>Codes turned into readable labels</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-s dg-hi"><b>offers ／ offer_county ／ counties</b><small>Three CSV files</small></div><i aria-hidden="true" class="dg-a"></i><div class="dg-split"><div class="dg-s"><b>Power BI</b><small>offer_county as a bridge table, two-way filtering</small></div><div class="dg-s"><b>Tableau</b><small>Pre-joined into offers_flat, de-duplicated with COUNTD</small></div></div></div><figcaption>The same CSVs feed both tools, and both total 581 offers.</figcaption></figure><figure class="dg"><div class="dg-flow"><div class="dg-s"><b>offers</b><small>One row per offer</small></div><i aria-hidden="true" class="dg-a"><span>Two-way</span></i><div class="dg-s dg-hi"><b>offer_county</b><small>Offer × county, bridge table</small></div><i aria-hidden="true" class="dg-a"><span>One-way</span></i><div class="dg-s"><b>counties</b><small>22 counties</small></div></div><figcaption>The many-to-many model in Power BI: pick a region and the other charts follow.</figcaption></figure></section><section class="card"><h2>Power BI version</h2>
-<figure class="shot"><img width="1147" height="793" alt="Power BI dashboard: retail and beauty is most wanted but has only 19 offers, most free offers need a purchase, and several of the most saved brands require signing up ahead" loading="lazy" src="../img/bi/powerbi.jpg"/>
-<figcaption>Power BI Desktop. The region filter at the top right updates every chart together.</figcaption></figure>
-<p><b>What it shows</b></p>
-<ul>
-<li>Retail and beauty offers are saved 54.7 times each on average, against 19.3 across the site, yet there are only 19 of them. That is the first category to add to.</li>
-<li>Many offers say free, but only 8.4% need no purchase at all. Hot pot and barbecue almost always have a minimum spend.</li>
-<li>Among offers that state a rule, 34.2% require signing up ahead of time. Six in ten app memberships do, while eight in ten OCard offers still work on the day.</li>
-</ul>
-<p><b>Data model</b>: one offer can be used in many cities, and each city has many offers, so the relationship is many-to-many. offer_county sits between them as a bridge table, and its link to offers filters both ways, so the other charts follow when you pick a region.</p>
-<p><b>Measures</b> are written in DAX. This one is the share that is truly free:</p>
-<pre><code>Truly free share =
-DIVIDE (
-    CALCULATE ( [Offers], offers[Offer type] = "Free (no minimum)" ),
-    [Offers]
-)</code></pre>
-<p>The sign-up-ahead share only counts the 231 offers that state how many days are needed. Membership types with fewer than 10 such offers are left off the chart, because a ratio from so few cases would mislead.</p>
-<p>The project is saved as PBIP, so the model and every visual are plain-text files generated by Python (<code>bi/build_pbip.py</code>). It lives in version control and any change shows up in a diff.</p>
-</section><section class="card"><h2>Tableau version</h2>
-<figure class="shot"><img width="1324" height="837" alt="Tableau dashboard: 388 usable birthday offers in Taipei and 67 in Lienchiang, with a tile map, bars by city and a category heatmap by region" loading="lazy" src="../img/bi/tableau.jpg"/>
-<figcaption>Tableau Public, reading offers_flat.</figcaption></figure>
-<p><b>What it shows</b></p>
-<ul>
-<li>Taipei City has 388 usable offers and Lienchiang County has 67, a 5.8x gap.</li>
-<li>Nationwide chains give every city the same 66 offers, so the whole gap comes from offers limited to some cities: 322 in Taipei, 1 in Lienchiang.</li>
-<li>On the outlying islands, hot pot and dessert offers drop to under 20% of the northern level, while retail and beauty keeps 85%, because most of those brands are nationwide chains.</li>
-</ul>
-<p>The tile map on the left gives each city or county one square. On a real map, Hualien and Nantou would take up a lot of space and Taipei and Chiayi City would almost disappear, but what matters here is the number of offers, not the area.</p>
-<p>Tableau reads the flattened offers_flat table, where an offer repeats once for every city it works in. That makes city charts simple, but plain sums are wrong because a nationwide offer would count 22 times. Offer counts therefore always use a distinct count.</p>
-<p>The heatmap compares each region with the north, but the north itself does not need a column. FIXED works out the northern figure first, so the denominator survives even when the north is filtered out:</p>
-<pre><code>Offers = COUNTD([offer_id])
+</section><section class="card"><h2>How it's built</h2>
+<p>The simulated data is the same set used in the <a href="ops-dashboard.html">Excel operations dashboard</a>, exported by <code>bi/export_ops.py</code>, so revenue, profit and overdue amounts match in all three.</p>
+<p><b>Power BI</b>: the revenue, expense and headcount tables all join one month table, so picking a quarter filters them together. Two DAX measures split the margin shortfall into how much was sold and how much each dollar of sales earned:</p>
+<pre><code>Volume effect =
+SUMX (
+    VALUES ( 'Revenue'[Product line] ),
+    CALCULATE ( ( SUM ( 'Revenue'[Actual revenue] ) - SUM ( 'Revenue'[Target revenue] ) ) * [Target margin] )
+)
 
-Relative to north =
-( COUNT([offer_id]) / MIN({FIXED [Region] : COUNTD([City])}) )
-/ ( MIN({FIXED [Category] : COUNT(IF [Region] = "North" THEN [offer_id] END)})
-    / MIN({FIXED : COUNTD(IF [Region] = "North" THEN [City] END)}) )</code></pre>
-<p>The workbook is also generated with Python (<code>bi/build_twb.py</code>) and opened in Tableau Public. It has not been uploaded to the Tableau Public cloud.</p>
-</section><section class="card"><h2>Skills used</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">Power BI</th><td>Built the data model and relationships, wrote DAX measures and made a cross-filtering dashboard</td></tr><tr><th scope="row">Tableau</th><td>Connected CSVs, wrote calculated fields and assembled the dashboard</td></tr><tr><th scope="row">Data preparation</th><td>Exported tables both tools read easily, with codes swapped for labels</td></tr></tbody></table></div></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis/bi">Export and project-generation scripts</a></li><li><a href="sql-report.html">SQL analysis of the same data</a></li><li><a href="https://birthdaydeals.celine-fu-work.workers.dev/">Birthday Deals (live site)</a></li></ul></section>
+Margin effect =
+SUMX (
+    VALUES ( 'Revenue'[Product line] ),
+    CALCULATE ( SUM ( 'Revenue'[Actual gross profit] ) - SUM ( 'Revenue'[Actual revenue] ) * [Target margin] )
+)</code></pre>
+<p>It has to be worked out product by product and then summed. Using the company-wide margin directly would mistake "we sold more of the low-margin product" for "margins got worse".</p>
+<p><b>Tableau</b>: the data has one row per invoice per month end, recording whether it had been paid and how many days late it was. The same invoice appears many times, so every chart except "overdue at each month end" looks only at the end of November to avoid double counting.</p>
+<p>Both files are generated in Python (<code>bi/build_pbip.py</code>, <code>bi/build_twb.py</code>), then opened in Power BI Desktop and Tableau Public to check the numbers and the layout.</p>
+</section><section class="card"><h2>Skills used</h2><div class="tsc"><table class="tools"><tbody><tr><th scope="row">Power BI</th><td>Data model and relationships, DAX measures, conditional formatting, a quarter filter across charts</td></tr><tr><th scope="row">Tableau</th><td>Invoice payment-status grid, ageing analysis, dashboard layout</td></tr><tr><th scope="row">Financial analysis</th><td>Splitting a margin shortfall into volume and rate; reading receivables by age</td></tr><tr><th scope="row">Python</th><td>Generates the simulated data and both project files</td></tr></tbody></table></div></section><section class="card"><h2>Links</h2><ul class="links"><li><a href="ops-dashboard.html">Excel operations dashboard</a></li><li><a href="https://github.com/afortunadofu-bot/birthday-deals/tree/main/analysis/bi">Export and project-generation scripts</a></li><li><a href="billing-forecast.html">MEP billing forecast and cash flow</a></li></ul></section>
 </main>
 <footer class="wrap foot-note">
 <p class="site-links">
