@@ -1610,7 +1610,7 @@ draw();
 @media (prefers-reduced-motion:reduce){.sp-cue i{animation:none}.sp-rv{opacity:1;transform:none;transition:none}}
 @media print{#spBar,.sp-cue{display:none}.sp-rv{opacity:1;transform:none}}
 </style>
-<div aria-hidden="true" id="spBar"></div>
+<div id="spBar" aria-hidden="true"></div>
 <script>(function(){
   var bar=document.getElementById("spBar"),de=document.documentElement;
   function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}
@@ -1626,7 +1626,7 @@ draw();
     var h=next(),t=h?txt(h):"";if(t.length>22)t=t.slice(0,21)+"…";
     cue=document.createElement("button");cue.type="button";cue.className="sp-cue";
     cue.innerHTML="<span></span><i aria-hidden='true'>↓</i>";
-    cue.firstChild.textContent=t?(en()?"Next: ":"往下看：")+t:(en()?"More below":"往下還");
+    cue.firstChild.textContent=t?(en()?"Next: ":"往下看：")+t:(en()?"More below":"往下還有");
     var pill=document.querySelector("nav.pill");
     if(pill){var pr=pill.getBoundingClientRect();if(pr.height&&getComputedStyle(pill).position==="fixed"&&pr.top>innerHeight/2)cue.style.bottom=(innerHeight-pr.top+12)+"px";}
     cue.onclick=function(){hide();var y=h?h.getBoundingClientRect().top+scrollY-90:innerHeight*.85;scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};

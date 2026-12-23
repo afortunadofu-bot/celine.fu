@@ -961,7 +961,7 @@ draw();
 @media (prefers-reduced-motion:reduce){.sp-cue i{animation:none}.sp-rv{opacity:1;transform:none;transition:none}}
 @media print{#spBar,.sp-cue{display:none}.sp-rv{opacity:1;transform:none}}
 </style>
-<div aria-hidden="true" id="spBar"></div>
+<div id="spBar" aria-hidden="true"></div>
 <script>(function(){
   var bar=document.getElementById("spBar"),de=document.documentElement;
   function prog(){var m=de.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")";}

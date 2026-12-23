@@ -78,8 +78,8 @@
     "en": "a site I write, run and measure myself"
    },
    "why": {
-    "zh": "一個人做的網站，背後沒有公司。14.9 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次。全部跑在免費方案上。",
-    "en": "A one-person site with no company behind it: 149,000 devices, 11,205 saves and 4,784 user reports, all running on free tiers."
+    "zh": "一個人做的網站，背後沒有公司。15.4 萬個裝置來看過，使用者收藏 11,205 次、回報 4,784 次。全部跑在免費方案上。",
+    "en": "A one-person site with no company behind it: 154,000 devices, 11,205 saves and 4,784 user reports, all running on free tiers."
    }
   },
   {
@@ -96,16 +96,16 @@
    }
   },
   {
-   "value": "60",
+   "value": "59",
    "zh": "壽星日 NPS（使用者推薦分數）",
    "en": "Birthday Deals Net Promoter Score (NPS)",
    "note": {
-    "zh": "478 份站內問卷，平均滿意度 4.6／5",
-    "en": "478 in-site survey responses, 4.6/5 average satisfaction"
+    "zh": "601 份站內問卷，平均滿意度 4.6／5",
+    "en": "601 in-site survey responses, 4.6/5 average satisfaction"
    },
    "why": {
-    "zh": "NPS 的範圍是 -100 到 100，一般 50 以上就算很好。478 份問卷裡，推薦者 68%、批評者只有 8%。",
-    "en": "NPS runs from −100 to 100, and anything above 50 is generally considered excellent. Of 478 responses, 68% were promoters and only 8% detractors."
+    "zh": "NPS 的範圍是 -100 到 100，一般 50 以上就算很好。601 份問卷裡，推薦者 67%、批評者只有 8%。",
+    "en": "NPS runs from −100 to 100, and anything above 50 is generally considered excellent. Of 601 responses, 67% were promoters and only 8% detractors."
    }
   }
  ],
@@ -2007,16 +2007,16 @@
     "en": "Birthday Deals"
    },
    "result": {
-    "zh": "線上營運中，累計超過 30 萬次瀏覽、14.9 萬個裝置來看過。",
-    "en": "Live, with over 300,000 page views from 149,000 devices."
+    "zh": "線上營運中，累計超過 30 萬次瀏覽、15.4 萬個裝置來看過。",
+    "en": "Live, with over 300,000 page views from 154,000 devices."
    },
    "s": {
     "zh": "生日優惠散在各品牌的公告與部落格懶人包裡，而且常常過期。",
     "en": "Birthday offers are scattered across brand announcements and blog round-ups, and go stale fast."
    },
    "a": {
-    "zh": "一個人做完企劃、前後端、資料整理與分析，154 個版本、92 支回歸測試。",
-    "en": "Solo: product, front and back end, data curation and analysis. 154 versions, 92 regression tests."
+    "zh": "一個人做完企劃、前後端、資料整理與分析，200 多個版本、127 支回歸測試。",
+    "en": "Solo: product, front and back end, data curation and analysis. 200+ versions, 127 regression tests."
    },
    "r": {
     "zh": "超過 30 萬次瀏覽；581 筆優惠在線，兌換成功率 98%。",
@@ -2029,14 +2029,14 @@
     "en": "Own product · Small Data Office"
    },
    "big": {
-    "v": "303,895",
+    "v": "321,477",
     "zh": "次瀏覽（累計，即時更新）",
     "en": "page views (live)",
     "live": "pageviews"
    },
    "stats": [
     {
-     "v": "149,337",
+     "v": "154,755",
      "zh": "個不重複裝置來看過",
      "en": "unique devices",
      "live": "visitors"
@@ -2067,8 +2067,8 @@
     },
     {
      "src": "../img/bd-nps.jpg",
-     "zh": "站內問卷 478 份：平均滿意度 4.6／5，NPS 60（推薦者 68%、批評者 8%）",
-     "en": "478 in-site survey responses: 4.6/5 satisfaction, NPS 60"
+     "zh": "站內問卷（截圖時 478 份）：平均滿意度 4.6／5，NPS 60（推薦者 68%、批評者 8%）",
+     "en": "In-site survey, 478 responses at the time of the screenshot: 4.6/5 satisfaction, NPS 60"
     },
     {
      "src": "../img/bd-voice.jpg",
@@ -2110,8 +2110,8 @@
       "en": "Scale"
      },
      "v": {
-      "zh": "581 筆優惠、22 個縣市、4,700 家對得上的門市；154 個版本、92 支回歸測試；企劃、前後端、資料整理與分析都一個人做。",
-      "en": "581 offers, 22 counties, 4,700 matched stores; 154 releases, 92 regression tests; product, front and back end, data and analysis all solo."
+      "zh": "581 筆優惠、22 個縣市、4,700 家對得上的門市；200 多個版本、127 支回歸測試；企劃、前後端、資料整理與分析都一個人做。",
+      "en": "581 offers, 22 counties, 4,700 matched stores; 200+ releases, 127 regression tests; product, front and back end, data and analysis all solo."
      },
      "sec": "bg"
     },
@@ -2147,8 +2147,19 @@
       "en": "How it iterates"
      },
      "v": {
-      "zh": "使用者回饋一批批進來（10/29 一次 15 件）。我先整理成待辦、依影響排序，再拆成小版本發布，每版都寫更新紀錄。效能改版先做 A/B 原型實測（各 7 次取中位數）：主程式拆檔後首頁解析時間從 1.17 秒降到 0.63 秒，這項上線。另一項雖然快一倍，量不到首次繪製就先不上。回訪自己定義指標：兩次打開隔 30 分鐘以上才算新的一次造訪，近 30 天活躍會員有 61% 回訪 2 次以上、平均每人 4.8 次（2026.12）。",
-      "en": "Feedback arrives in batches (15 items on 29 Oct alone). It becomes a backlog ranked by impact, then ships as small releases, each with a changelog entry. Performance changes get an A/B prototype test first (median of 7 runs): splitting out the main script cut page parse time from 1.17 s to 0.63 s and shipped; another change was twice as fast but its first paint could not be measured, so it was held back. Return visits use my own definition (a new visit only after a 30-minute gap): 61% of members active in the last 30 days came back 2+ times, 4.8 visits each on average (Dec 2026)."
+      "zh": "使用者回饋一批批進來（10/29 一次 15 件）。我先整理成待辦、依影響排序，動工前寫一份規格（目標、不做什麼、怎麼驗收），再拆成小版本發布，每版都寫更新紀錄。效能改版先做 A/B 原型實測（各 7 次取中位數）：主程式拆檔後首頁解析時間從 1.17 秒降到 0.63 秒，這項上線。另一項雖然快一倍，量不到首次繪製就先不上。回訪自己定義指標：兩次打開隔 30 分鐘以上才算新的一次造訪，近 30 天活躍會員有 61% 回訪 2 次以上、平均每人 4.8 次（2026.12）。",
+      "en": "Feedback arrives in batches (15 items on 29 Oct alone). It becomes a backlog ranked by impact; I write a short spec (goal, non-goals, acceptance checks) before building, then ship small releases, each with a changelog entry. Performance changes get an A/B prototype test first (median of 7 runs): splitting out the main script cut page parse time from 1.17 s to 0.63 s and shipped; another change was twice as fast but its first paint could not be measured, so it was held back. Return visits use my own definition (a new visit only after a 30-minute gap): 61% of members active in the last 30 days came back 2+ times, 4.8 visits each on average (Dec 2026)."
+     },
+     "sec": "step"
+    },
+    {
+     "k": {
+      "zh": "使用者怎麼來的",
+      "en": "How people found it"
+     },
+     "v": {
+      "zh": "主要靠 Threads。站內問卷有回答來源的 479 人裡，400 人（84%）是從 Threads 知道的，朋友推薦 39 人、Google 搜尋 14 人。487 人回答「跟自己上網查比起來快不快」，96% 說有變快。後來做了好康地圖，就從壽星日站內導流，連結帶 UTM 標記來源，已有 877 人點過去（2026.12）。",
+      "en": "Mostly through Threads. Of the 479 survey respondents who named a source, 400 (84%) said Threads, 39 a friend and 14 Google search. Asked whether it was faster than searching themselves, 96% of 487 said yes. When I launched Deals Map I promoted it from inside Birthday Deals with UTM-tagged links: 877 people have clicked through (Dec 2026)."
      },
      "sec": "step"
     },
@@ -2158,8 +2169,8 @@
       "en": "Outcome"
      },
      "v": {
-      "zh": "累計超過 30 萬次瀏覽、14.9 萬個裝置來看過；11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
-      "en": "300,000+ page views from 149,000 devices; 11,205 saves, 4,784 usage reports, 98% redemption success. All on free tiers; after one bandwidth overrun I cut daily usage by 25%."
+      "zh": "累計超過 30 萬次瀏覽、15.4 萬個裝置來看過；11,205 次收藏、4,784 次回報、98% 兌換成功率。全部跑在免費方案上，一次流量超額之後把每日用量砍掉 25%。",
+      "en": "300,000+ page views from 154,000 devices; 11,205 saves, 4,784 usage reports, 98% redemption success. All on free tiers; after one bandwidth overrun I cut daily usage by 25%."
      },
      "sec": "res",
      "media": [
