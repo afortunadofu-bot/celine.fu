@@ -36,6 +36,10 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-24　vault 英文校對：自強基金會統一用官方拼法
+
+- 私人作品庫（vault）英文版把自強基金會拼成 Tzu-Chiang，但公開站用的是基金會官方名 Tze-Chiang Foundation。統一成 Tze-Chiang。其餘 68 筆英文掃過沒問題。
+
 ### 2026-12-24　全站校對：補一句斷掉的介紹
 
 - 首頁自我介紹那句「下班自己做產品，寫程式、上架到用 SQL 和 Python 看數據都自己來」少了一個「從」，讀起來會卡在「上架到用」。補成「從寫程式、上架，到用 SQL 和 Python 看數據」。
