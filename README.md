@@ -36,6 +36,12 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-28　完整經歷頁三件：修空白、刪掉的標籤救得回、SEO 補中文名
+- 完整經歷頁搜尋列下面的大空白縮掉（`#main` 上緣 64→22px、第一個區段不再多留 56px）。
+- 消消樂留言管理現在連「已刪」的訪客吊牌都看得到（標灰），按 ↩ 就救回來。
+  **要先跑一次 `claude/analysis/sql/portfolio_tags_delete.sql`**（新增 `portfolio_tag_admin_list`、`portfolio_tag_admin_restore` 兩個 RPC）；沒跑之前面板只顯示公開的、不會壞。
+- SEO：首頁 `<title>` 加上中文名「傅聖嵐」，方便 HR 用中文搜；JSON-LD Person 補一段 description。
+
 ### 2026-12-24　vault 英文校對：自強基金會統一用官方拼法
 
 - 私人作品庫（vault）英文版把自強基金會拼成 Tzu-Chiang，但公開站用的是基金會官方名 Tze-Chiang Foundation。統一成 Tze-Chiang。其餘 68 筆英文掃過沒問題。
