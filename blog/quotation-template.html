@@ -796,6 +796,10 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .hx-in{max-width:1180px;margin:0 auto;padding:64px 24px 110px;display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
 .hx-k{font:500 12.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.26em;color:var(--gold);margin:0}
+.hx-open{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 14px;border:1px solid rgba(143,191,159,.5);border-radius:999px;background:rgba(143,191,159,.1);font-size:12.5px;letter-spacing:.03em;color:#a7cbb3;animation:hxFade .5s .25s both}
+.hx-dot{width:8px;height:8px;border-radius:50%;background:#6fcaa0;box-shadow:0 0 0 0 rgba(111,202,160,.55);animation:hxPing 2.4s ease-out infinite}
+@keyframes hxPing{0%{box-shadow:0 0 0 0 rgba(111,202,160,.5)}70%{box-shadow:0 0 0 7px rgba(111,202,160,0)}100%{box-shadow:0 0 0 0 rgba(111,202,160,0)}}
+@media (prefers-reduced-motion:reduce){.hx-dot{animation:none}}
 .hx-bar{margin:0 .5em;color:#57524a}
 .hx-w{font-family:"Archivo Black",sans-serif;font-size:clamp(68px,10.5vw,158px);line-height:.86;
   letter-spacing:-.015em;margin:22px 0 30px}

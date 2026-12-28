@@ -804,6 +804,10 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 .hx-in{max-width:1180px;margin:0 auto;padding:64px 24px 110px;display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center}
 .hx-k{font:500 12.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.26em;color:var(--gold);margin:0}
+.hx-open{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:5px 14px;border:1px solid rgba(143,191,159,.5);border-radius:999px;background:rgba(143,191,159,.1);font-size:12.5px;letter-spacing:.03em;color:#a7cbb3;animation:hxFade .5s .25s both}
+.hx-dot{width:8px;height:8px;border-radius:50%;background:#6fcaa0;box-shadow:0 0 0 0 rgba(111,202,160,.55);animation:hxPing 2.4s ease-out infinite}
+@keyframes hxPing{0%{box-shadow:0 0 0 0 rgba(111,202,160,.5)}70%{box-shadow:0 0 0 7px rgba(111,202,160,0)}100%{box-shadow:0 0 0 0 rgba(111,202,160,0)}}
+@media (prefers-reduced-motion:reduce){.hx-dot{animation:none}}
 .hx-bar{margin:0 .5em;color:#57524a}
 .hx-w{font-family:"Archivo Black",sans-serif;font-size:clamp(68px,10.5vw,158px);line-height:.86;
   letter-spacing:-.015em;margin:22px 0 30px}
@@ -922,6 +926,7 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
     <div class="hx-t">
       <p class="hx-k"><span class="zh">傅聖嵐</span><span class="en">FU SHENG-LAN</span>
         <span class="hx-bar">｜</span>PROJECT MANAGER · PRODUCT ANALYST</p>
+      <p class="hx-open"><span class="hx-dot" aria-hidden="true"></span><span class="zh">開放新工作機會・可面試・可遠端</span><span class="en">Open to new roles · remote-friendly</span></p>
       <p class="hx-w" aria-hidden="true"><span><i>CELINE</i></span><span><i>FU<b>.</b></i></span></p>
       <script>(function(){var w=document.querySelector(".hx-w");if(!w||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),ns=[],x,k=0;while(x=tw.nextNode())ns.push(x);
@@ -961,6 +966,7 @@ var pp=pc.querySelector(".pc-p");if(pp&&window.__moShow)window.__moShow(pp);});}
       <style>.ct-hi .ct-l{animation:hxFade .6s ease both}.pc-hi{animation:pcHi 1.4s cubic-bezier(.3,1.5,.5,1)}@keyframes pcHi{0%{transform:translateY(40px) rotate(-3deg);opacity:.3}45%{transform:translateY(-8px) rotate(1.5deg);opacity:1}70%{transform:rotate(-.8deg)}}</style>
       <dl class="hx-f"><div><dt><span class="zh">現職</span><span class="en">Now</span></dt><dd><span class="zh">集星資通　業務專案經理（2025.11 起）</span><span class="en">JustXtar, Business Project Manager (since Nov 2025)</span></dd></div><div><dt><span class="zh">接案</span><span class="en">Freelance</span></dt><dd><a href="marketing.html"><span class="zh">社群小編、活動與贊助提案、網站和 app、成效報表 →</span><span class="en">Social media, events and sponsorship decks, websites and apps, performance reports →</span></a></dd></div><div><dt><span class="zh">學歷</span><span class="en">Education</span></dt><dd><span class="zh">國立清華大學 經濟學系　2021–2025</span><span class="en">B.A. Economics, National Tsing Hua University, 2021–2025</span></dd></div><div><dt><span class="zh">地點</span><span class="en">Based in</span></dt><dd><span class="zh">台北 · 新竹 · 台中 · 遠端</span><span class="en">Taipei · Hsinchu · Taichung · Remote</span></dd></div></dl>
       <div class="btns hx-btns">
+        <a class="btn" href="mailto:afortunado.fu@gmail.com?subject=%E9%9D%A2%E8%A9%A6%E9%82%80%E7%B4%84%EF%BD%9C%E5%82%85%E8%81%96%E5%B5%90"><span class="zh">想找我面試 →</span><span class="en">Hiring? Email me →</span></a>
         <a class="btn zh" href="files/celine-fu-resume-zh.pdf" download>下載履歷 PDF</a>
         <a class="btn en" href="files/celine-fu-resume-en.pdf" download>Download résumé (PDF)</a>
         <a class="btn ghost" href="#contact" id="heroCt"><span class="zh">聯絡我</span><span class="en">Contact me</span></a>
