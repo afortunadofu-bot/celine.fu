@@ -3910,7 +3910,57 @@
      "en": "Bandary's stats page and layouts were built on my own record of 45 shows: cramped layouts and meaningless numbers showed up in my own data first."
     }
    }
-  ]
+  ],
+  "labor": {
+   "zh": "徵才活動平板介面：新竹市政府勞工處",
+   "en": "Job-fair tablet interface: Hsinchu City labour office",
+   "note": {
+    "zh": "2022 新竹地區科技業無紙化徵才活動的平板介面，用 Figma 製作。求職者可以篩選職缺、收藏，再看廠商攤位在哪裡。",
+    "en": "A tablet interface for a paperless tech job fair in Hsinchu, 2022, made in Figma. Visitors filter jobs, save the ones they like and see where each company's booth is."
+   },
+   "shots": [
+    {
+     "img": "img/ui/labor-home.jpg",
+     "zh": "首頁",
+     "en": "Start screen",
+     "note": {
+      "zh": "輕觸畫面就開始",
+      "en": "Tap the screen to start"
+     }
+    },
+    {
+     "img": "img/ui/labor-filter.jpg",
+     "zh": "工作篩選",
+     "en": "Job filter",
+     "note": {
+      "zh": "先選行業、薪資和地區",
+      "en": "Pick industry, pay type and location"
+     }
+    },
+    {
+     "img": "img/ui/labor-list.jpg",
+     "zh": "職缺列表",
+     "en": "Job list",
+     "note": {
+      "zh": "左邊看職缺，右邊是已收藏的",
+      "en": "Jobs on the left, saved ones on the right"
+     }
+    },
+    {
+     "img": "img/ui/labor-map.jpg",
+     "zh": "廠商位置圖",
+     "en": "Booth map",
+     "note": {
+      "zh": "收藏的廠商會在攤位圖上標出來",
+      "en": "Saved companies are marked on the floor plan"
+     }
+    }
+   ],
+   "foot": {
+    "zh": "這是設計稿畫面，公司名稱已隱去。",
+    "en": "Design screens; company names are hidden."
+   }
+  }
  },
  "about": {
   "lede": {
