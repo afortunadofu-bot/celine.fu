@@ -1001,7 +1001,9 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
   .hx-in{padding:44px 24px 68px}
   .blk{padding-top:44px;margin-top:44px}
   .nb{margin-top:8px}
-  .fcs{grid-template-columns:1fr 1fr;gap:20px}
+  .fcs{display:flex;overflow-x:auto;gap:22px;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 0 12px;margin:0}
+  .fcs>.fc{flex:0 0 clamp(300px,31%,348px);scroll-snap-align:start}
+  #featured .swipe-h{display:flex;justify-content:flex-start;color:var(--muted)}
   .fc{grid-template-columns:1fr;gap:14px;align-items:start;padding:20px}
   .fc-flip .fc-img{order:0}
   .fc h3{font-size:18.5px;margin-bottom:8px}
