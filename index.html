@@ -684,6 +684,8 @@ details.row>summary{padding:14px 44px 14px 0}
 .dms{display:flex;overflow-x:auto;gap:18px;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 0 12px;margin:0}
 .dms>.dv{flex:0 0 clamp(300px,32%,360px);scroll-snap-align:start}
 #demos .swipe-h{display:flex;justify-content:flex-start;color:var(--muted)}
+/* 電腦版橫排滿版：突破 .wrap 的 940px，拉到視窗兩側、第一張卡仍對齊內文左緣，左右不再一大片留白 */
+@media (min-width:1000px){#featured .fcs,#demos .dms{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:24px;scroll-padding-left:calc(50vw - 50%)}}
 .th-pr{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 22px;background:var(--ink);border-radius:10px;overflow:hidden}
 .th-pr-i{padding:28px 26px 26px;border-right:1px solid rgba(255,255,255,.12)}.th-pr-i:last-child{border-right:0}
 .th-pv{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(32px,3.8vw,48px);line-height:1.1;color:var(--gold);margin:0 0 10px;white-space:nowrap}
