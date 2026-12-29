@@ -270,6 +270,21 @@
     "en": "A 150-person camp"
    },
    "no_tl": true
+  },
+  {
+   "id": "meichu-hack",
+   "zh": "2022 梅竹黑客松",
+   "en": "2022 Meichu Hackathon",
+   "role": {
+    "zh": "平面設計",
+    "en": "Visual design"
+   },
+   "period": "2022",
+   "note": {
+    "zh": "團隊作品",
+    "en": "Team project"
+   },
+   "no_tl": true
   }
  ],
  "work": [
@@ -1803,6 +1818,64 @@
     "zh": "燦通亞洲分公司選址研究",
     "en": "CTDAM Asia entity location study"
    }
+  },
+  {
+   "id": "h-hack",
+   "org": "meichu-hack",
+   "caps": [],
+   "name": {
+    "zh": "黑客松：新竹市政府網站改版",
+    "en": "Hackathon: Hsinchu City Government website redesign"
+   },
+   "title": {
+    "zh": "團隊作品，我負責平面設計",
+    "en": "Team project; I did the visual design"
+   },
+   "result": {
+    "zh": "用 Figma 做出手機版原型：市府首頁、旅遊首頁、附近商家地圖和收藏。",
+    "en": "A mobile prototype in Figma: city home, travel home, nearby shops map and saved items."
+   },
+   "s": {
+    "zh": "題目是重排新竹市政府網站，讓市民比較快找到要辦的事。",
+    "en": "The brief: reorganise the Hsinchu City Government website so residents can find the service they need faster."
+   },
+   "a": {
+    "zh": "我負責平面設計。這是比賽提案，不是市府的正式網站，畫面裡的店家資料是示意。",
+    "en": "I did the visual design. This is a competition concept, not the official city website; shop details are placeholders."
+   },
+   "skills": [
+    "Figma",
+    "平面設計"
+   ],
+   "shots": [
+    {
+     "img": "img/ui/hack-home.jpg",
+     "zh": "市府首頁",
+     "en": "City home page"
+    },
+    {
+     "img": "img/ui/hack-travel.jpg",
+     "zh": "旅遊首頁",
+     "en": "Travel home page"
+    },
+    {
+     "img": "img/ui/hack-map.jpg",
+     "zh": "附近商家",
+     "en": "Nearby shops"
+    },
+    {
+     "img": "img/ui/hack-saved.jpg",
+     "zh": "收藏",
+     "en": "Saved items"
+    }
+   ],
+   "links": [
+    {
+     "href": "design.html#hack",
+     "zh": "看大圖和說明",
+     "en": "Larger screens and notes"
+    }
+   ]
   },
   {
    "id": "c-pipeline",
@@ -3458,6 +3531,56 @@
   }
  ],
  "design": {
+  "hack": {
+   "zh": "黑客松：新竹市政府網站改版",
+   "en": "Hackathon: Hsinchu City Government website redesign",
+   "note": {
+    "zh": "2022 梅竹黑客松的團隊作品，用 Figma 做的手機版原型。我負責平面設計。",
+    "en": "Team project at the 2022 Meichu Hackathon: a mobile prototype made in Figma. I did the visual design."
+   },
+   "shots": [
+    {
+     "img": "img/ui/hack-home.jpg",
+     "zh": "市府首頁",
+     "en": "City home page",
+     "note": {
+      "zh": "九個常用服務做成圖示，放在第一屏",
+      "en": "Nine everyday services as icons on the first screen"
+     }
+    },
+    {
+     "img": "img/ui/hack-travel.jpg",
+     "zh": "旅遊首頁",
+     "en": "Travel home page",
+     "note": {
+      "zh": "用主題和行政區找景點",
+      "en": "Browse sights by theme or district"
+     }
+    },
+    {
+     "img": "img/ui/hack-map.jpg",
+     "zh": "附近商家",
+     "en": "Nearby shops",
+     "note": {
+      "zh": "地圖上直接看店家，再依類型切換",
+      "en": "Shops on a map, filtered by type"
+     }
+    },
+    {
+     "img": "img/ui/hack-saved.jpg",
+     "zh": "收藏",
+     "en": "Saved items",
+     "note": {
+      "zh": "把店家和市府資訊存在同一頁",
+      "en": "Shops and city notices saved in one place"
+     }
+    }
+   ],
+   "foot": {
+    "zh": "這是比賽提案，不是新竹市政府的正式網站；店家資料為示意。",
+    "en": "A competition concept, not the official city website; shop details are placeholders."
+   }
+  },
   "skills": [
    "簡報設計",
    "海報與文宣",
