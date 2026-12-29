@@ -869,6 +869,16 @@ body:has(.hx,.cx) .prog{background:var(--gold)}
 @media (max-width:760px){.nb-has .nb-why{left:0;right:auto}.nb-has:nth-child(even) .nb-why{left:auto;right:0}.nb-i{top:18px;right:8px}}
 @media (max-width:760px){.nb{grid-template-columns:1fr 1fr}.nb-c{border-right:0;border-bottom:1px solid var(--line);padding:22px 12px 18px 0}
   .nb-c+.nb-c{padding-left:0}.nb-c:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}}
+.hx-r{justify-self:center;width:100%;max-width:400px;display:flex;flex-direction:column;gap:30px}
+.hx-nums{display:grid;grid-template-columns:1fr 1fr}
+.hx-nums .nb-c{border-right:0;border-top:1px solid rgba(255,255,255,.12);padding:14px 12px 12px 0;min-width:0;container-type:inline-size}
+.hx-nums .nb-c:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.12)}
+.hx-nums .nb-v{font-size:min(30px,15cqi);color:var(--cream)}
+.hx-nums .nb-l{font-size:12px;margin-top:5px;color:var(--cream);font-weight:600}
+.hx-nums .nb-n{display:none}
+.hx-nums .nb-i{top:14px;right:0;border-color:rgba(255,255,255,.3);color:var(--dim)}
+.hx-nums .nb-has:hover .nb-i,.hx-nums .nb-has.open .nb-i,.hx-nums .nb-has:focus-visible .nb-i{background:var(--gold);border-color:var(--gold);color:#15140f}
+@media (max-width:860px){.hx-r{max-width:360px;justify-self:start;margin-left:4px;gap:24px}}
 /* 手機：長的卡片區改成左右滑，首頁不用滑那麼久 */
 @media (max-width:620px){.fcs,.dms,.bds,.hp{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-24px;margin-right:-24px;padding:8px 24px 16px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.fcs::-webkit-scrollbar,.dms::-webkit-scrollbar,.bds::-webkit-scrollbar,.hp::-webkit-scrollbar{display:none}.fcs>*,.dms>*,.bds>*,.hp>*{flex:0 0 84%!important;max-width:84%;scroll-snap-align:center;margin:0!important}.swipe-h{display:flex!important}#skills .sks{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-right:-24px;padding-right:24px}#skills .sks>*{flex:none}#skills .skg{margin-bottom:14px}}
 @media (max-width:620px){#skills .skg{display:grid!important;grid-template-columns:78px 1fr;align-items:center;gap:8px;margin-bottom:0;padding:10px 0!important}#skills .skg h3{margin:0;font-size:12.5px;line-height:1.35}
