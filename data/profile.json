@@ -3290,19 +3290,6 @@
    "case": "s-birthday"
   },
   {
-   "img": "img/demo/helper-demo.jpg",
-   "href": "https://engineering-helper-tw.netlify.app/demo/?demo",
-   "zh": "工程成本控管（試用版）",
-   "en": "Construction cost control (demo)",
-   "note": {
-    "zh": "預算、已花、完成比例放在一起看，哪個項目超支會先跳出來。",
-    "en": "Budget, spend and progress side by side; overruns surface first."
-   },
-   "frame": "browser",
-   "case": "s-helper",
-   "long": "img/demo/helper-demo-long.jpg"
-  },
-  {
    "img": "img/demo/bandary.jpg",
    "href": "https://play.google.com/store/apps/details?id=com.bandary.app",
    "zh": "Bandary 聽團曆",
@@ -3335,30 +3322,6 @@
    "long": "img/demo/ops-long.jpg"
   },
   {
-   "img": "img/demo/twdeals.jpg",
-   "href": "https://tw-deals.pages.dev/",
-   "zh": "好康地圖",
-   "en": "Deals Map",
-   "note": {
-    "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
-    "en": "New deals collected daily and grouped by occasion, from breakfast offers to last-day sales."
-   },
-   "frame": "browser",
-   "long": "img/demo/twdeals-long.jpg",
-   "case": "s-venues"
-  },
-  {
-   "img": "img/demo/costline.jpg",
-   "href": "https://chromewebstore.google.com/search/Costline",
-   "zh": "Costline（Chrome 擴充）",
-   "en": "Costline (Chrome extension)",
-   "note": {
-    "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
-    "en": "How far each holding is from your cost basis, with an intraday sparkline."
-   },
-   "frame": "browser"
-  },
-  {
    "img": "img/demo/relatestats.jpg",
    "href": "https://play.google.com/store/apps/details?id=com.relatestats.app",
    "zh": "RelateStats 社交時間統計",
@@ -3380,6 +3343,19 @@
    "case": "s-apps"
   },
   {
+   "img": "img/demo/twdeals.jpg",
+   "href": "https://tw-deals.pages.dev/",
+   "zh": "好康地圖",
+   "en": "Deals Map",
+   "note": {
+    "zh": "每天爬進新的全台優惠，依早餐、當天最後一天這類情境分類。",
+    "en": "New deals collected daily and grouped by occasion, from breakfast offers to last-day sales."
+   },
+   "frame": "browser",
+   "long": "img/demo/twdeals-long.jpg",
+   "case": "s-venues"
+  },
+  {
    "img": "img/demo/helper.jpg",
    "href": "https://engineering-helper-tw.netlify.app/",
    "zh": "工務幫手",
@@ -3391,6 +3367,30 @@
    "frame": "browser",
    "case": "s-helper",
    "long": "img/demo/helper-long.jpg"
+  },
+  {
+   "img": "img/demo/helper-demo.jpg",
+   "href": "https://engineering-helper-tw.netlify.app/demo/?demo",
+   "zh": "工程成本控管（試用版）",
+   "en": "Construction cost control (demo)",
+   "note": {
+    "zh": "預算、已花、完成比例放在一起看，哪個項目超支會先跳出來。",
+    "en": "Budget, spend and progress side by side; overruns surface first."
+   },
+   "frame": "browser",
+   "case": "s-helper",
+   "long": "img/demo/helper-demo-long.jpg"
+  },
+  {
+   "img": "img/demo/costline.jpg",
+   "href": "https://chromewebstore.google.com/search/Costline",
+   "zh": "Costline（Chrome 擴充）",
+   "en": "Costline (Chrome extension)",
+   "note": {
+    "zh": "看持股離自己的成本線多遠，每張卡片附當天走勢。",
+    "en": "How far each holding is from your cost basis, with an intraday sparkline."
+   },
+   "frame": "browser"
   },
   {
    "img": "img/demo/brand.jpg",
@@ -3991,16 +3991,61 @@
   ]
  },
  "praise": [
-  { "id": "pr-tutor", "who": { "zh": "家教學生的家長", "en": "Parent of a student I tutored" },
-    "quote": "說真的一開始只是想找人顧個功課，沒想到我兒子後來會自己說想上課。聖嵐很會抓他哪裡卡住，講話又不會兇。成績是有進步啦，但我比較開心的是他現在敢問問題了。" },
-  { "id": "pr-detail", "who": { "zh": "同事", "en": "A colleague" },
-    "quote": "吼她超細的，那種你以為不會有人看到的小錯她都抓得到。平常覺得她有點龜毛，可是真的要出包的時候就很慶幸有她。" },
-  { "id": "pr-time", "who": { "zh": "同事", "en": "A colleague" },
-    "quote": "我真的不知道她時間哪來的，手上一堆案子還每件都記得進度到哪，換我早就爆炸了。就工作狂一個啦哈哈。" },
-  { "id": "pr-boss", "who": { "zh": "前主管", "en": "A former manager" },
-    "quote": "帶過她。給她的事我幾乎不用再追，她自己會把前後想一遍再動手，越難搞的狀況反而越穩。老實說這種人很難找。" },
-  { "id": "pr-busy", "who": { "zh": "同事", "en": "A colleague" },
-    "quote": "她好像沒有在耍廢的欸，難得有空也在學東西、或把之後的事先做掉。有時候還要我們提醒她休息一下。" }
+  {
+   "id": "pr-tutor",
+   "who": {
+    "zh": "家教學生的家長",
+    "en": "Parent of a student I tutored"
+   },
+   "quote": {
+    "zh": "說真的一開始只是想找人顧個功課，沒想到我兒子後來會自己說想上課。聖嵐很會抓他哪裡卡住，講話又不會兇。成績是有進步啦，但我比較開心的是他現在敢問問題了。",
+    "en": "Honestly I just wanted someone to keep an eye on his homework, but my son ended up asking for the lessons himself. She's good at finding exactly where he's stuck, and she's never harsh about it. His grades did go up, but what I'm happier about is that he'll ask questions now."
+   }
+  },
+  {
+   "id": "pr-detail",
+   "who": {
+    "zh": "同事",
+    "en": "A colleague"
+   },
+   "quote": {
+    "zh": "吼她超細的，那種你以為不會有人看到的小錯她都抓得到。平常覺得她有點龜毛，可是真的要出包的時候就很慶幸有她。",
+    "en": "She catches everything. The tiny mistakes you figure nobody will ever notice, she finds them. A bit of a stickler day to day, but when something's about to go wrong you're just glad she's there."
+   }
+  },
+  {
+   "id": "pr-time",
+   "who": {
+    "zh": "同事",
+    "en": "A colleague"
+   },
+   "quote": {
+    "zh": "我真的不知道她時間哪來的，手上一堆案子還每件都記得進度到哪，換我早就爆炸了。就工作狂一個啦哈哈。",
+    "en": "I honestly don't know where she finds the time. A pile of projects at once and she still knows where every one of them stands. I'd have lost it. Total workaholic, haha."
+   }
+  },
+  {
+   "id": "pr-boss",
+   "who": {
+    "zh": "前主管",
+    "en": "A former manager"
+   },
+   "quote": {
+    "zh": "帶過她。給她的事我幾乎不用再追，她自己會把前後想一遍再動手，越難搞的狀況反而越穩。老實說這種人很難找。",
+    "en": "I managed her. I almost never had to chase anything I handed over, she'd think it through end to end before starting, and the trickier it got the steadier she was. People like that are hard to find."
+   }
+  },
+  {
+   "id": "pr-busy",
+   "who": {
+    "zh": "同事",
+    "en": "A colleague"
+   },
+   "quote": {
+    "zh": "她好像沒有在耍廢的欸，難得有空也在學東西、或把之後的事先做掉。有時候還要我們提醒她休息一下。",
+    "en": "She doesn't really do downtime. Even when she's free she's learning something or getting a head start on what's next. Sometimes we have to remind her to take a break."
+   }
+  }
  ],
  "photos": [
   {
