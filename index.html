@@ -70,6 +70,15 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.85 var(--sans)
 .ab-r dt{font-size:12.5px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
 .ab-r dd{margin:0;font-size:15px;line-height:1.75}
 @media (max-width:820px){.ab{grid-template-columns:1fr;gap:22px}}
+/* 別人怎麼說 */
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pr-c{margin:0;padding:24px 26px;background:var(--card);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;gap:16px}
+.pr-c.pr-off{display:none}
+.pr-q{margin:0;font-size:16.5px;line-height:1.85;color:var(--ink)}
+.pr-q::before{content:"\201C";color:var(--gold);font-family:var(--serif);font-size:34px;line-height:0;vertical-align:-12px;margin-right:3px}
+.pr-who{margin-top:auto;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:9px}
+.pr-who::before{content:"";width:16px;height:2px;background:var(--gold);flex:none}
+@media (max-width:820px){.pr-grid{grid-template-columns:1fr;gap:14px}}
 /* 連結卡 */
 .lk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.lk{grid-template-columns:repeat(2,minmax(0,1fr))}.lk>*{min-width:0}.lk>* *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -1366,6 +1375,7 @@ p.addEventListener("click",function(){p.classList.toggle("tap");});})();</script
   });
 })();</script>
   </section>
+  <section class="blk pr" id="praise"><div class="bh"><h2><span class="zh">別人怎麼說</span><span class="en">What others say</span></h2><p class="bn"><span class="zh">合作過的人、帶過的學生家長，隨口講的。</span><span class="en">Offhand words from people I've worked with and a parent whose child I tutored.</span></p></div><div class="pr-grid"><figure class="pr-c" data-pr="pr-tutor"><blockquote class="pr-q">說真的一開始只是想找人顧個功課，沒想到我兒子後來會自己說想上課。聖嵐很會抓他哪裡卡住，講話又不會兇。成績是有進步啦，但我比較開心的是他現在敢問問題了。</blockquote><figcaption class="pr-who"><span class="zh">家教學生的家長</span><span class="en">Parent of a student I tutored</span></figcaption></figure><figure class="pr-c" data-pr="pr-detail"><blockquote class="pr-q">吼她超細的，那種你以為不會有人看到的小錯她都抓得到。平常覺得她有點龜毛，可是真的要出包的時候就很慶幸有她。</blockquote><figcaption class="pr-who"><span class="zh">同事</span><span class="en">A colleague</span></figcaption></figure><figure class="pr-c" data-pr="pr-time"><blockquote class="pr-q">我真的不知道她時間哪來的，手上一堆案子還每件都記得進度到哪，換我早就爆炸了。就工作狂一個啦哈哈。</blockquote><figcaption class="pr-who"><span class="zh">同事</span><span class="en">A colleague</span></figcaption></figure><figure class="pr-c" data-pr="pr-boss"><blockquote class="pr-q">帶過她。給她的事我幾乎不用再追，她自己會把前後想一遍再動手，越難搞的狀況反而越穩。老實說這種人很難找。</blockquote><figcaption class="pr-who"><span class="zh">前主管</span><span class="en">A former manager</span></figcaption></figure><figure class="pr-c" data-pr="pr-busy"><blockquote class="pr-q">她好像沒有在耍廢的欸，難得有空也在學東西、或把之後的事先做掉。有時候還要我們提醒她休息一下。</blockquote><figcaption class="pr-who"><span class="zh">同事</span><span class="en">A colleague</span></figcaption></figure></div></section><script>(function(){var U="https://lwihahcedssmhampedqa.supabase.co",K="sb_publishable_qO4zIrcbZ4mha1M5tqKJjw_A4gqoPpp";fetch(U+"/rest/v1/praise_hidden?select=praise_id",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.ok?r.json():[];}).then(function(rows){rows.forEach(function(row){var c=document.querySelector('.pr-c[data-pr="'+row.praise_id+'"]');if(c)c.classList.add("pr-off");});}).catch(function(){});})();</script>
 
 </main>
 <section class="dk" id="where">
