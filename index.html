@@ -1695,13 +1695,14 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
         <p class="pc-hd"><b>CELINE.FU</b><span class="zh">點單</span><span class="en">ORDER</span></p>
         <p class="pc-no" aria-hidden="true"><span>TABLE 01</span><span id="pcDate">2026</span></p>
         <fieldset class="pc-ts"><legend><span class="zh">想聊什麼？</span><span class="en">What to talk about</span></legend><label class="pc-t"><input type="checkbox" name="t" value="工作機會"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">工作機會</span><span class="en">A job opportunity</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="9527">$9,527</span></label><label class="pc-t"><input type="checkbox" name="t" value="接案"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">接案</span><span class="en">Freelance work</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="1314">$1,314</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我辦活動"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我辦活動</span><span class="en">Running an event</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="666">$666</span></label><label class="pc-t"><input type="checkbox" name="t" value="找我當顧問"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">找我當顧問</span><span class="en">Advising</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="1999">$1,999</span></label><label class="pc-t"><input type="checkbox" name="t" value="合作"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">合作</span><span class="en">Working together</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="168">$168</span></label><label class="pc-t"><input type="checkbox" name="t" value="演講或分享"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">演講或分享</span><span class="en">A talk or workshop</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="87">$87</span></label><label class="pc-t"><input type="checkbox" name="t" value="約咖啡聊聊"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">約咖啡聊聊</span><span class="en">A coffee chat</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="65">$65</span></label><label class="pc-t"><input type="checkbox" name="t" value="其他想法"><span class="pc-box" aria-hidden="true"></span><span class="pc-tn"><span class="zh">其他想法</span><span class="en">Something else</span></span><span class="pc-dots" aria-hidden="true"></span><span class="pc-qty" data-p="0.5">$0.5</span></label></fieldset>
+        <button type="button" class="pc-just" id="pcJust"><span class="zh">或者，只想寫幾句就好 →</span><span class="en">Or just leave a few words →</span></button>
         <div class="pc-more" id="pcMore">
         <label class="pc-f"><span class="zh">備註</span><span class="en">Notes</span><textarea name="m" rows="2" required></textarea></label>
         <label class="pc-f pc-in"><span class="zh">稱呼</span><span class="en">Name</span><input name="n" autocomplete="name" required></label>
         <label class="pc-f pc-in"><span>Email</span><input name="e" type="email" autocomplete="email"></label>
         <p class="pc-sum"><span class="zh">小計</span><span class="en">Subtotal</span><span class="pc-dots" aria-hidden="true"></span><b id="pcSum">$0</b></p>
         <p class="pc-fp"><span class="zh">＊實際收費：請我喝一杯咖啡</span><span class="en">* Actual price: one coffee</span></p>
-        <button class="pc-go" type="submit"><span class="zh">送出點單</span><span class="en">Place order</span></button>
+        <button class="pc-go" type="submit"><span class="pc-go-o"><span class="zh">送出點單</span><span class="en">Place order</span></span><span class="pc-go-j"><span class="zh">送出留言</span><span class="en">Send</span></span></button>
         </div>
         <p class="pc-ok" id="pcOk" aria-live="polite"></p>
         <p class="pc-bc" aria-hidden="true"><i></i><span>THANK YOU · 謝謝光臨</span><em class="pc-bye">In case I don't see you, good afternoon, good evening, and good night.</em></p>
@@ -1742,9 +1743,16 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
   background:repeating-linear-gradient(90deg,#15140f 0 2px,transparent 2px 4px,#15140f 4px 5px,transparent 5px 8px,#15140f 8px 11px,transparent 11px 12px,#15140f 12px 13px,transparent 13px 17px)}
 .pc-w{display:block}
 .pc-more{max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .5s ease,opacity .35s,visibility 0s .5s}
-.pc.has .pc-more{max-height:640px;opacity:1;visibility:visible;transition:max-height .5s ease,opacity .35s}
-.pc.has .pc-tip{display:none}
+.pc.has .pc-more,.pc.just .pc-more{max-height:640px;opacity:1;visibility:visible;transition:max-height .5s ease,opacity .35s}
+.pc.has .pc-tip,.pc.just .pc-tip{display:none}
 .pc-tip{margin:12px 0 0;font-size:12px;color:#6b6556;text-align:center}
+/* 只想寫幾句：不用勾餐點就能留言，進純留言模式後藏起選單和小計 */
+.pc-just{display:block;width:100%;margin:12px 0 0;padding:10px 0 0;font:inherit;font-size:12.5px;color:#6b6556;text-align:center;background:none;border:0;border-top:1.5px dashed #15140f;cursor:pointer}
+.pc-just span{text-decoration:underline;text-decoration-color:#e0ad3a;text-underline-offset:3px}
+.pc-just:hover{color:#15140f}
+.pc.has .pc-just,.pc.just .pc-just{display:none}
+.pc.just .pc-ts,.pc.just .pc-sum,.pc.just .pc-fp{display:none}
+.pc-go-j{display:none}.pc.just .pc-go-o{display:none}.pc.just .pc-go-j{display:inline}
 .pc-bye{display:block;margin-top:6px;font-style:italic;font-size:11px;letter-spacing:0;text-transform:none;color:#6b6556}
 @media (max-width:820px){.pc-p{transform:none}}
 /* 手機：點單壓短，選項排兩欄、拿掉桌號和條碼 */
@@ -1755,6 +1763,9 @@ b.addEventListener("click",function(e){var a=e.target.closest("a[data-case]");if
 </style>
 <script>(function(){
   var f=document.getElementById("pcForm"); if(!f) return;
+  // 只想寫幾句：進純留言模式，直接跳到留言框
+  var just=document.getElementById("pcJust");
+  if(just) just.addEventListener("click",function(){ f.classList.add("just"); var ta=f.querySelector("textarea[name=m]"); if(ta) setTimeout(function(){ ta.focus(); },80); });
   // 小計＝勾的那幾項價錢加起來（嵐 2026-12-21：小計要有錢）
   var sum=document.getElementById("pcSum");
   f.addEventListener("change",function(){ var ck=f.querySelectorAll("input[name=t]:checked"), tot=0; [].forEach.call(ck,function(x){ tot+=parseFloat(x.parentNode.querySelector(".pc-qty").dataset.p)||0; }); f.classList.toggle("has", ck.length>0); if(sum) sum.textContent="$"+tot.toLocaleString("en-US",{maximumFractionDigits:1}); });
