@@ -36,6 +36,11 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-30　遊戲台詞去 AI 味（4 處）
+- 拉霸「標案」英文改 I know how the public sector works.（原本反問句 red tape 偏行銷腔）。
+- 拉霸「時間管理」改「空檔都被我塞滿，同事得提醒我休息。」／I fill every gap. A blessing and a curse.（拿掉「是缺點也是優點」兩面話與英文破折號）。
+- 翻牌副標英文改 My own photos. Flip to find the pairs.（拿掉破折號）。
+
 ### 2026-12-30　轉盤轉出結果加真實作品範例圖
 - 幸運轉盤停在某一類（海報／簡報／品牌／介面／主視覺／資訊圖／貼文／網站）後，下面會秀出那一類我真的做過的一張作品圖＋名稱。
 - 對應：海報 p06、簡報 p02、品牌 小數據所主視覺、介面 RelateStats、主視覺 成長營手冊、資訊圖 RelateStats 趨勢、貼文 經濟系學會貼文、網站 黑客松市府原型。
