@@ -36,6 +36,9 @@ python publish_portfolio.py        # 重建 work/ 與首頁 + 推兩個 repo
 
 由新到舊。
 
+### 2026-12-30　轉盤改左右並排
+- 桌機：轉盤在左、轉出的結果（類別＋作品圖）在右，一左一右；手機自動改成上下堆疊、置中。
+
 ### 2026-12-30　遊戲台詞去 AI 味（4 處）
 - 拉霸「標案」英文改 I know how the public sector works.（原本反問句 red tape 偏行銷腔）。
 - 拉霸「時間管理」改「空檔都被我塞滿，同事得提醒我休息。」／I fill every gap. A blessing and a curse.（拿掉「是缺點也是優點」兩面話與英文破折號）。
