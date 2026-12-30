@@ -3992,17 +3992,6 @@
  },
  "praise": [
   {
-   "id": "pr-tutor",
-   "who": {
-    "zh": "家教學生的家長",
-    "en": "Parent of a student I tutored"
-   },
-   "quote": {
-    "zh": "說真的一開始只是想找人顧個功課，沒想到我兒子後來會自己說想上課。聖嵐很會抓他哪裡卡住，講話又不會兇。成績是有進步啦，但我比較開心的是他現在敢問問題了。",
-    "en": "Honestly I just wanted someone to keep an eye on his homework, but my son ended up asking for the lessons himself. She's good at finding exactly where he's stuck, and she's never harsh about it. His grades did go up, but what I'm happier about is that he'll ask questions now."
-   }
-  },
-  {
    "id": "pr-detail",
    "who": {
     "zh": "同事",
@@ -4044,6 +4033,17 @@
    "quote": {
     "zh": "她好像沒有在耍廢的欸，難得有空也在學東西、或把之後的事先做掉。有時候還要我們提醒她休息一下。",
     "en": "She doesn't really do downtime. Even when she's free she's learning something or getting a head start on what's next. Sometimes we have to remind her to take a break."
+   }
+  },
+  {
+   "id": "pr-tutor",
+   "who": {
+    "zh": "家教學生的家長",
+    "en": "Parent of a student I tutored"
+   },
+   "quote": {
+    "zh": "說真的一開始只是想找人顧個功課，沒想到我兒子後來會自己說想上課。聖嵐很會抓他哪裡卡住，講話又不會兇。成績是有進步啦，但我比較開心的是他現在敢問問題了。",
+    "en": "Honestly I just wanted someone to keep an eye on his homework, but my son ended up asking for the lessons himself. She's good at finding exactly where he's stuck, and she's never harsh about it. His grades did go up, but what I'm happier about is that he'll ask questions now."
    }
   }
  ],
